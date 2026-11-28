@@ -429,3 +429,30 @@ for(let k=0;k<300;k++) {
 const immutableFacts=JSON.stringify(reviewedHolidays);
 calc.holidayRange2027('2027-01-01','2027-12-31',true,reviewedHolidays);
 assert.equal(JSON.stringify(reviewedHolidays),immutableFacts);
+
+// Start is excluded in both directions, even on a weekday or a holiday.
+for (const [start, operation, amount, date, days] of [
+    ['2027-02-05', 'add', 1, '2027-02-10', 5],
+    ['2027-02-10', 'subtract', 1, '2027-02-05', -5],
+    ['2027-05-01', 'add', 1, '2027-05-04', 3],
+    ['2027-05-10', 'add', 1, '2027-05-11', 1],
+    ['2027-06-04', 'add', 1, '2027-06-07', 3],
+    ['2027-01-01', 'add', 246, '2027-12-31', 364],
+    ['2027-12-31', 'subtract', 245, '2027-01-04', -361],
+]) {
+    assert.deepEqual(calc.holidayShift2027(start, operation, amount, reviewedHolidays), {date, days});
+}
+assert.deepEqual(calc.holidayShift2027('2027-05-01', 'subtract', 0), {date:'2027-05-01', days:0});
+for (const [start, operation, amount] of [
+    ['2026-12-31', 'add', 0], ['2028-01-01', 'subtract', 1],
+    ['2027-01-04', 'subtract', 1], ['2027-12-31', 'add', 1],
+    ['2027-01-01', 'add', 247], ['2027-12-31', 'subtract', 246],
+    ['2027-06-01', 'add', Number.MAX_SAFE_INTEGER],
+]) {
+    assert.throws(() => calc.holidayShift2027(start, operation, amount, reviewedHolidays), /unsupported_year/);
+}
+assert.throws(() => calc.holidayShift2027('2027-01-01', 'add', 1, []), /invalid_holidays/);
+assert.throws(() => calc.holidayShift2027('2027-01-01', 'add', 1, [reviewedHolidays[0], reviewedHolidays[0]]), /invalid_holidays/);
+assert.throws(() => calc.holidayShift2027('2027-01-01', 'add', -1, reviewedHolidays), /invalid_amount/);
+assert.throws(() => calc.holidayShift2027('2027-01-01', 'other', 1, reviewedHolidays), /invalid_operation/);
+assert.equal(JSON.stringify(reviewedHolidays), immutableFacts);

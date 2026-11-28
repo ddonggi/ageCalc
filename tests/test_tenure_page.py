@@ -33,7 +33,7 @@ class TenurePageTests(unittest.TestCase):
         self.assertIn('<option value="weekday">평일(토·일 제외)</option>', html)
         self.assertIn('<option value="day">일</option>', html)
         for marker in ('tracking-config', 'adsbygoogle.js', 'js/analytics.js',
-                       'js/cookie-consent.js', 'id="cookie-banner"', 'id="holiday-copy"'):
+                       'js/cookie-consent.js', 'id="cookie-banner"', 'id="tenure-config"'):
             self.assertNotIn(marker, html)
         self.assertEqual(405, self.client.post(path).status_code)
 

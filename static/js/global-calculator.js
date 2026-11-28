@@ -68,26 +68,33 @@
     }
 
     const holidayMode = document.getElementById('holiday-mode');
+    const holidayShiftOption = document.getElementById('holiday-shift-option');
+    const shiftUnit = document.getElementById('shift-unit');
     const holidayCopy = holidayMode ? JSON.parse(document.getElementById('holiday-copy').textContent) : null;
     const holidayResult = document.getElementById('holiday-result');
     function renderHolidays(state) {
         const details = document.getElementById('holiday-details');
         const list = document.getElementById('holiday-list');
         const output = document.getElementById('holiday-values');
-        output.replaceChildren(); list.replaceChildren();
+        output.replaceChildren();
+        list?.replaceChildren();
         document.getElementById('holiday-metadata').textContent = '';
         document.getElementById('holiday-source').removeAttribute('href');
         details.hidden = true;
         holidayResult.hidden = state.state === 'idle';
         document.getElementById('holiday-status').textContent = holidayCopy[state.state] || '';
         if (state.state !== 'ready') return;
-        for (const key of ['referenceDays','weekendDays','holidayDays']) row(key,unit(state.answer[key],'day'),output,holidayCopy[key]);
-        state.answer.excludedHolidays.forEach(item => {
-            const li = document.createElement('li');
-            li.textContent = `${item.date} · ${item.label}`;
-            list.append(li);
-        });
-        document.getElementById('holiday-empty').hidden = state.answer.excludedHolidays.length !== 0;
+        if (holidayShiftOption) {
+            row('holiday_date', formatDateWithWeekday(state.answer.date), output, ui.result_date);
+        } else {
+            for (const key of ['referenceDays','weekendDays','holidayDays']) row(key,unit(state.answer[key],'day'),output,holidayCopy[key]);
+            state.answer.excludedHolidays.forEach(item => {
+                const li = document.createElement('li');
+                li.textContent = `${item.date} · ${item.label}`;
+                list.append(li);
+            });
+            document.getElementById('holiday-empty').hidden = state.answer.excludedHolidays.length !== 0;
+        }
         const meta = state.metadata;
         document.getElementById('holiday-metadata').textContent = `${holidayCopy.verified}: ${meta.verified_on} · ${holidayCopy.nextReview}: ${meta.next_review} · ${meta.version}`;
         document.getElementById('holiday-source').href = meta.source_url;
@@ -98,9 +105,19 @@
         online: () => window.navigator.onLine !== false,
         setTimeout: window.setTimeout.bind(window), clearTimeout: window.clearTimeout.bind(window),
         setInterval: window.setInterval.bind(window), clearInterval: window.clearInterval.bind(window),
-        render: renderHolidays, calculate: rules.holidayRange2027
+        render: renderHolidays, calculate: rules.holidayRange2027, calculateShift: rules.holidayShift2027
     }) : null;
-    function clearHolidays(reason = 'idle') { holidayController?.invalidate(reason); }
+    function clearHolidays(reason = 'idle') {
+        if (holidayController) holidayController.invalidate(reason);
+        else if (holidayShiftOption) renderHolidays({state: reason});
+    }
+    function syncHolidayShift() {
+        if (!holidayShiftOption) return;
+        const enabled = shiftUnit.value === 'weekday';
+        holidayShiftOption.hidden = !enabled;
+        holidayMode.disabled = !enabled;
+        if (!enabled) holidayMode.checked = false;
+    }
     if (holidayController) {
         document.addEventListener('visibilitychange', () => clearHolidays(holidayMode.checked ? 'invalidated' : 'idle'));
         for (const name of ['pagehide','pageshow','focus']) window.addEventListener(name, () => clearHolidays(holidayMode.checked ? 'invalidated' : 'idle'));
@@ -154,7 +171,9 @@
         document.dispatchEvent?.(new Event('agecalc:result-cleared'));
     }
 
-    form.addEventListener('change', () => {
+    form.addEventListener('change', event => {
+        if (holidayShiftOption && event.target === holidayMode) return;
+        syncHolidayShift();
         syncReference();
         clearTenure();
         clearWeekdays();
@@ -162,7 +181,11 @@
         errorElement.textContent = '';
         clearResult();
     });
-    form.addEventListener('input', () => {
+    form.addEventListener('input', event => {
+        if (holidayShiftOption && event.target === holidayMode) {
+            clearHolidays();
+            return;
+        }
         clearTenure();
         clearWeekdays();
         clearHolidays();
@@ -176,7 +199,7 @@
         clearTenure();
         clearWeekdays();
         clearHolidays();
-        window.setTimeout(() => { syncReference(); clearTenure(); }, 0);
+        window.setTimeout(() => { syncHolidayShift(); syncReference(); clearTenure(); }, 0);
     });
     document.getElementById('swap-dates')?.addEventListener('click', () => {
         for (const part of ['year', 'month', 'day']) {
@@ -209,13 +232,21 @@
                 const operation = form.querySelector('[name="operation"]:checked')?.value;
                 const amountValue = document.getElementById('shift-amount').value.trim();
                 if (!amountValue) throw new Error('required');
-                const selectedUnit = document.getElementById('shift-unit').value;
+                const selectedUnit = shiftUnit.value;
                 if (selectedUnit === 'weekday') {
                     if (!ui.unit_weekday) throw new Error('invalid_unit');
                     if (!/^[0-9]+$/.test(amountValue)) throw new Error('invalid_amount');
                 }
-                const answer = rules.dateShift(start, operation, Number(amountValue), selectedUnit);
-                row('result_date', formatDateWithWeekday(answer.date));
+                const amount = Number(amountValue);
+                const answer = rules.dateShift(start, operation, amount, selectedUnit);
+                const wantsHolidayShift = holidayShiftOption && selectedUnit === 'weekday' && holidayMode.checked;
+                row('result_date', formatDateWithWeekday(answer.date), values,
+                    wantsHolidayShift ? holidayCopy.baseline : ui.result_date);
+                if (wantsHolidayShift && amount > 0) {
+                    if (!start.startsWith('2027-') || !answer.date.startsWith('2027-')) clearHolidays('unsupported');
+                    else if (holidayController) holidayController.submitShift(start, operation, amount);
+                    else clearHolidays('unavailable');
+                }
                 row('start_date', formatDate(start));
                 row('calendar_days_moved', unit(Math.abs(answer.days), 'day'));
                 const calendar = rules.calendarInfo(answer.date);
@@ -302,5 +333,6 @@
     });
     document.getElementById('calculator-inputs').disabled = false;
     document.getElementById('calculator-unavailable').hidden = true;
+    syncHolidayShift();
     syncReference();
 }());

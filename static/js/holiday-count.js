@@ -48,13 +48,16 @@
             abort = timeout = expiry = clockCheck = undefined;
             env.render({state});
         }
-        function submit(selected,start,end,inclusive) {
-            clear();
-            if (!selected) return;
-            if (!date(start) || !date(end) || end < start) {env.render({state:'unavailable'}); return;}
-            if (!/^2027-\d{2}-\d{2}$/.test(start) || !/^2027-\d{2}-\d{2}$/.test(end)) {env.render({state:'unsupported'}); return;}
+        function request(calculate, isShift = false) {
             if (!env.online()) {env.render({state:'unavailable'}); return;}
             const mine = generation, began = env.now(), wallBegan = env.wall();
+            function remainingLease(leaseMs) {
+                const elapsed = env.now() - began;
+                const wallElapsed = env.wall() - wallBegan;
+                if (!Number.isFinite(elapsed) || elapsed < 0 || !Number.isFinite(wallElapsed) ||
+                    wallElapsed < 0 || Math.abs(wallElapsed - elapsed) > 2000) return 0;
+                return leaseMs - elapsed;
+            }
             abort = new AbortController();
             env.render({state:'loading'});
             timeout = env.setTimeout(() => {if(mine === generation) clear('unavailable');},10000);
@@ -62,21 +65,52 @@
                 .then(response => {if(!response.ok) throw new Error('unavailable'); return response.json();})
                 .then(raw => {
                     if (mine !== generation) return;
-                    const data = validate(raw), elapsed = env.now()-began, wallElapsed = env.wall()-wallBegan;
-                    const remaining = data.lease_ms-elapsed;
-                    if (!Number.isFinite(elapsed) || elapsed < 0 || remaining <= 0 || wallElapsed < 0 || Math.abs(wallElapsed-elapsed)>2000) throw new Error('unavailable');
-                    const answer = env.calculate(start,end,inclusive,data.holidays);
+                    if (isShift && raw?.available === false && raw.year === 2027 && raw.state === 'needs_review') {
+                        clear('needs_review');
+                        return;
+                    }
+                    const data = validate(raw);
+                    if (remainingLease(data.lease_ms) <= 0) throw new Error('unavailable');
+                    let answer;
+                    try {
+                        answer = calculate(data.holidays);
+                    } catch (error) {
+                        if (!isShift || error?.message !== 'unsupported_year') throw error;
+                        clear('unsupported');
+                        return;
+                    }
+                    const remaining = remainingLease(data.lease_ms);
+                    if (remaining <= 0) {
+                        clear('expired');
+                        return;
+                    }
                     env.clearTimeout(timeout);
-                    env.render({state:'ready',answer,metadata:data.metadata});
                     expiry = env.setTimeout(() => {if(mine === generation) clear('expired');},remaining);
                     clockCheck = env.setInterval(() => {
-                        if(mine !== generation) return;
-                        const monotonic = env.now()-began, wall = env.wall()-wallBegan;
-                        if(monotonic < 0 || wall < 0 || Math.abs(wall-monotonic)>2000 || monotonic >= data.lease_ms) clear('expired');
+                        if (mine === generation && remainingLease(data.lease_ms) <= 0) clear('expired');
                     },1000);
+                    env.render({state:'ready',answer,metadata:data.metadata});
                 }).catch(() => {if(mine === generation) clear('unavailable');});
         }
-        return {submit,invalidate:clear};
+        function submit(selected,start,end,inclusive) {
+            clear();
+            if (!selected) return;
+            if (!date(start) || !date(end) || end < start) {env.render({state:'unavailable'}); return;}
+            if (!start.startsWith('2027-') || !end.startsWith('2027-')) {env.render({state:'unsupported'}); return;}
+            request(holidays => env.calculate(start,end,inclusive,holidays));
+        }
+        function submitShift(start, operation, amount) {
+            clear();
+            if (amount === 0) return;
+            if (!date(start) || !['add', 'subtract'].includes(operation) ||
+                !Number.isSafeInteger(amount) || amount < 0) {
+                env.render({state:'unavailable'});
+                return;
+            }
+            if (!start.startsWith('2027-')) {env.render({state:'unsupported'}); return;}
+            request(holidays => env.calculateShift(start, operation, amount, holidays), true);
+        }
+        return {submit, submitShift, invalidate:clear};
     }
     return {create,validate};
 }));

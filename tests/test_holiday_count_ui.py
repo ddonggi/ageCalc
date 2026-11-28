@@ -34,8 +34,23 @@ class HolidayCountUITests(unittest.TestCase):
         self.assertNotIn('X-Robots-Tag', response.headers)
         self.assertIn('href="https://agecalc.cloud/days-between-dates"', text)
 
+    def test_korean_shift_option_starts_disabled_and_cannot_be_prefilled(self):
+        response = self.client.get('/date-add-subtract-calculator?holiday=true&start=2027-05-01')
+        self.assertEqual(200, response.status_code)
+        text = response.get_data(as_text=True)
+        attrs = next(attrs for _, attrs in Tags(text).items if attrs.get('id') == 'holiday-mode')
+        self.assertIn('disabled', attrs)
+        self.assertNotIn('checked', attrs)
+        self.assertNotIn('name', attrs)
+        self.assertIn('id="holiday-shift-option" hidden', text)
+        self.assertIn('id="holiday-result" hidden', text)
+        self.assertIn('js/holiday-count.js', text)
+        self.assertNotIn('js/analytics.js', text)
+        self.assertNotIn('adsbygoogle.js', text)
+        self.assertEqual('no-referrer', response.headers['Referrer-Policy'])
+
     def test_other_pages_unchanged(self):
-        for path in ['/en/days-between-dates','/ja/days-between-dates','/es/days-between-dates','/pt-br/days-between-dates','/zh-cn/days-between-dates','/date-add-subtract-calculator']:
+        for path in ['/en/days-between-dates','/ja/days-between-dates','/es/days-between-dates','/pt-br/days-between-dates','/zh-cn/days-between-dates','/en/date-add-subtract-calculator']:
             with self.subTest(path=path):
                 text = self.client.get(path).get_data(as_text=True)
                 self.assertNotIn('id="holiday-mode"', text)

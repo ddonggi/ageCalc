@@ -1,7 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const holiday = require('../static/js/holiday-count.js');
-function setup() {
+function setup(calculateShift) {
     let online = true, interval;
     let now = 0, wall = Date.parse('2026-11-02T03:00:00Z'), timer;
     const pending = [], states = [];
@@ -10,7 +10,7 @@ function setup() {
         now: () => now, wall: () => wall, online: () => online,
         setTimeout: callback => {timer = callback; return 1;}, clearTimeout: () => {},
         setInterval: callback => {interval = callback; return 2;}, clearInterval: () => {},
-        render: state => states.push(state), calculate: () => ({referenceDays: 1})
+        render: state => states.push(state), calculate: () => ({referenceDays: 1}), calculateShift
     });
     return {controller, pending, states, timer: () => timer(), advance: n => {now += n; wall += n;}, offline: () => {online=false;}, jump: n => {wall+=n;}, tick: () => interval()};
 }
@@ -29,6 +29,67 @@ test('opt-in and supported range required; fixed anonymous request', async () =>
     assert.equal(h.pending[0].options.credentials,'omit'); assert.equal(h.pending[0].options.referrerPolicy,'no-referrer');
     await reply(h.pending[0],payload()); assert.equal(h.states.at(-1).state,'ready');
 });
+test('shift uses the fixed anonymous request and validated facts without sending inputs', async () => {
+    const h = setup((start, operation, amount, holidays) => {
+        assert.equal(start, '2027-05-01');
+        assert.equal(operation, 'add');
+        assert.equal(amount, 1);
+        assert.deepEqual(holidays, FACTS);
+        return {date: '2027-05-04', days: 3};
+    });
+    h.controller.submitShift('2027-05-01', 'add', 0);
+    assert.equal(h.pending.length, 0);
+    assert.deepEqual(h.states.at(-1), {state:'idle'});
+    h.controller.submitShift('2026-12-31', 'add', 1);
+    assert.equal(h.pending.length, 0);
+    assert.deepEqual(h.states.at(-1), {state:'unsupported'});
+    h.controller.submitShift('2027-05-01', 'add', 1);
+    assert.equal(h.pending.length, 1);
+    assert.equal(h.pending[0].url, '/api/calendar/korea/2027');
+    const {signal, ...request} = h.pending[0].options;
+    assert.equal(signal.aborted, false);
+    assert.deepEqual(request, {method:'GET', credentials:'omit', referrerPolicy:'no-referrer', cache:'no-store'});
+    await reply(h.pending[0], payload());
+    assert.equal(h.states.at(-1).state, 'ready');
+    assert.deepEqual(h.states.at(-1).answer, {date:'2027-05-04', days:3});
+    h.timer();
+    assert.deepEqual(h.states.at(-1), {state:'expired'});
+    assert.equal(h.pending.length, 1);
+});
+
+test('shift removes any previous result on review expiry, bounds failure, and cancellation', async () => {
+    const h = setup(() => { throw new Error('unsupported_year'); });
+    h.controller.submitShift('2027-01-04', 'subtract', 1);
+    await reply(h.pending[0], payload());
+    assert.deepEqual(h.states.at(-1), {state:'unsupported'});
+    h.controller.submitShift('2027-01-04', 'subtract', 1);
+    await reply(h.pending[1], payload({available:false, state:'needs_review', holidays:[], lease_ms:0}));
+    assert.deepEqual(h.states.at(-1), {state:'needs_review'});
+    h.controller.submitShift('2027-01-04', 'subtract', 1);
+    h.controller.submitShift('2027-01-04', 'subtract', 0);
+    assert.equal(h.pending[2].options.signal.aborted, true);
+    await reply(h.pending[2], payload());
+    assert.deepEqual(h.states.at(-1), {state:'idle'});
+    h.controller.submitShift('2027-01-04', 'subtract', 1);
+    h.pending[3].reject(new Error('network unavailable'));
+    await new Promise(setImmediate);
+    assert.deepEqual(h.states.at(-1), {state:'unavailable'});
+});
+
+test('shift never publishes an answer if calculation runs past Seoul midnight', async () => {
+    const h = setup(() => {
+        h.advance(2);
+        return {date: '2027-05-04', days: 3};
+    });
+    h.controller.submitShift('2027-05-01', 'add', 1);
+    await reply(h.pending[0], payload({
+        server_now: '2026-11-02T23:59:59.999+09:00',
+        expires_at: '2026-11-03T00:00:00.000+09:00',
+        lease_ms: 1
+    }));
+    assert.deepEqual(h.states.map(frame => frame.state), ['idle', 'loading', 'expired']);
+});
+
 test('late responses cannot restore invalidated facts',async()=>{
     const h=setup(); h.controller.submit(true,'2027-01-01','2027-01-02',false);
     h.controller.invalidate(); await reply(h.pending[0],payload()); assert.equal(h.states.at(-1).state,'idle');

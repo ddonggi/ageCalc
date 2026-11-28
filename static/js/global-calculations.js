@@ -69,16 +69,12 @@
         return {weekdays, weekendDays: days - weekdays};
     }
 
-    function holidayRange2027(start, end, includeEnd = false, holidays) {
-        const {weekdays, weekendDays} = weekdayRange(start, end, includeEnd);
-        if (date(start).getUTCFullYear() !== 2027 || date(end).getUTCFullYear() !== 2027) {
-            throw new Error('unsupported_year');
-        }
+    function weekdayHolidays2027(holidays) {
         if (!Array.isArray(holidays) || !holidays.length || holidays.length > 366) {
             throw new Error('invalid_holidays');
         }
         const seen = new Set();
-        const excludedHolidays = [];
+        const weekdays = [];
         for (const row of holidays) {
             let parsed;
             try { parsed = date(row?.date); } catch (_) { throw new Error('invalid_holidays'); }
@@ -86,14 +82,44 @@
                 typeof row.label !== 'string' || !row.label.trim() || row.label.length > 200 ||
                 !['national', 'substitute'].includes(row.type)) throw new Error('invalid_holidays');
             seen.add(row.date);
-            if (row.date >= start && (includeEnd ? row.date <= end : row.date < end) &&
-                parsed.getUTCDay() !== 0 && parsed.getUTCDay() !== 6) {
-                excludedHolidays.push({date: row.date, label: row.label});
+            if (parsed.getUTCDay() !== 0 && parsed.getUTCDay() !== 6) {
+                weekdays.push({date: row.date, label: row.label});
             }
         }
+        return weekdays;
+    }
+
+    function holidayRange2027(start, end, includeEnd = false, holidays) {
+        const {weekdays, weekendDays} = weekdayRange(start, end, includeEnd);
+        if (date(start).getUTCFullYear() !== 2027 || date(end).getUTCFullYear() !== 2027) {
+            throw new Error('unsupported_year');
+        }
+        const excludedHolidays = weekdayHolidays2027(holidays)
+            .filter(row => row.date >= start && (includeEnd ? row.date <= end : row.date < end));
         excludedHolidays.sort((a, b) => a.date.localeCompare(b.date));
         return {referenceDays: weekdays - excludedHolidays.length, weekendDays,
             holidayDays: excludedHolidays.length, excludedHolidays};
+    }
+
+    function holidayShift2027(start, operation, amount, holidays) {
+        let shifted = date(start);
+        validateShift(operation, amount);
+        if (shifted.getUTCFullYear() !== 2027) throw new Error('unsupported_year');
+        if (amount === 0) return {date: start, days: 0};
+        const direction = operation === 'subtract' ? -1 : 1;
+        const limit = date(direction > 0 ? '2027-12-31' : '2027-01-01');
+        if (amount > Math.abs(limit - shifted) / DAY) throw new Error('unsupported_year');
+
+        const excluded = new Set(weekdayHolidays2027(holidays).map(row => row.date));
+        let remaining = amount;
+        while (remaining > 0) {
+            shifted = rules.addUtcDays(shifted, direction);
+            if (shifted.getUTCFullYear() !== 2027) throw new Error('unsupported_year');
+            const weekday = shifted.getUTCDay();
+            if (weekday >= 1 && weekday <= 5 && !excluded.has(iso(shifted))) remaining -= 1;
+        }
+        const shiftedIso = iso(shifted);
+        return {date: shiftedIso, days: daysBetween(start, shiftedIso)};
     }
 
     function shiftWeekdays(origin, days) {
@@ -116,10 +142,14 @@
         return shifted;
     }
 
-    function dateShift(start, operation, amount, unit) {
-        const origin = date(start);
+    function validateShift(operation, amount) {
         if (!['add', 'subtract'].includes(operation)) throw new Error('invalid_operation');
         if (typeof amount !== 'number' || !Number.isSafeInteger(amount) || amount < 0) throw new Error('invalid_amount');
+    }
+
+    function dateShift(start, operation, amount, unit) {
+        const origin = date(start);
+        validateShift(operation, amount);
         const count = amount;
         if (!['day', 'week', 'month', 'year', 'weekday'].includes(unit)) throw new Error('invalid_unit');
         const signed = operation === 'subtract' ? -count : count;
@@ -230,5 +260,5 @@
         return Math.abs(values[0] - values[1]);
     }
 
-    return {isoParts, today, daysBetween, dateRange, weekdayRange, holidayRange2027, dateShift, calendarInfo, completedMonths, duration, birthday, age, baby, hundred, yearGap};
+    return {isoParts, today, daysBetween, dateRange, weekdayRange, holidayRange2027, holidayShift2027, dateShift, calendarInfo, completedMonths, duration, birthday, age, baby, hundred, yearGap};
 }));
