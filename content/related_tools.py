@@ -26,7 +26,7 @@ RELATED_TOOLS = {
     "school_grade_calculator": ("selected_row", ("grade_birth_year_table", "birth_year_age_table")),
     "grade_birth_year_table": ("selected_row", ("school_grade_calculator", "college_entry_year_calculator")),
     "college_entry_year_calculator": ("selected_row", ("birth_year_age_table", "school_grade_calculator")),
-    "life_timeline": ("timeline", ("birthday_dday_calculator", "birth_year_zodiac_table")),
+    "life_timeline": (None, ("birthday_dday_calculator", "birth_year_zodiac_table")),
     "birthday_dday_calculator": ("selected_snapshot", ("d_day", "age")),
     "d_day": ("dday_result", ("days_between_dates", "hundred_day_calculator")),
     "hundred_day_calculator": ("selected_snapshot", ("d_day", "date_add_subtract")),
@@ -62,7 +62,8 @@ def baseline_destinations(locale):
         path = localized_url(key, locale)
         destinations[path] = {"tool": key, "measurable": path not in PRIVACY_NO_THIRD_PARTY_PATHS}
     if locale == "ko":
-        destinations["/life-timeline"] = {"tool": "life_timeline", "measurable": True}
+        path = "/life-timeline"
+        destinations[path] = {"tool": "life_timeline", "measurable": path not in PRIVACY_NO_THIRD_PARTY_PATHS}
     return destinations
 
 

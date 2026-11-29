@@ -164,7 +164,6 @@ class RelatedToolTests(unittest.TestCase):
             ("/parent-child?parent_role=mother&parent_birth=19800213&child_role=son&child_birth=20150831&child_role=daughter&child_birth=20191216",
              ["school_grade_calculator", "birthday_dday_calculator"]),
             ("/d-day?date=20270102&mode=until&label=private-event", ["days_between_dates", "hundred_day_calculator"]),
-            ("/life-timeline?birth_date=19970312", ["birthday_dday_calculator", "birth_year_zodiac_table"]),
         ]
         for path, expected in cases:
             with self.subTest(path=path):
@@ -172,6 +171,13 @@ class RelatedToolTests(unittest.TestCase):
                 self.assertEqual(expected, list(nav.cards))
                 self.assertNotIn("hidden", nav.nav)
                 self.assertTrue(all(not urlsplit(link["href"]).query for link in nav.cards.values()))
+
+    def test_timeline_cards_are_ready_for_client_results_without_query_values(self):
+        nav = RelatedNav(self.client.get("/life-timeline"))
+        self.assertEqual(["birthday_dday_calculator", "birth_year_zodiac_table"], list(nav.cards))
+        self.assertEqual("false", nav.nav["data-ssr-success"])
+        self.assertIn("hidden", nav.nav)
+        self.assertTrue(all(not urlsplit(link["href"]).query for link in nav.cards.values()))
 
     def test_regional_post_distinguishes_success_failure_and_mode(self):
         path = "/ja/business-days-calculator"

@@ -2,28 +2,11 @@
     'use strict';
 
     const ZODIAC = ['원숭이', '닭', '개', '돼지', '쥐', '소', '호랑이', '토끼', '용', '뱀', '말', '양'];
-    const RELATED_TOOL_DESTINATIONS = {
-        '/age': 'age',
-        '/birthday-dday-calculator': 'birthday_dday',
-        '/birth-year-zodiac-table': 'birth_year_zodiac'
-    };
-
-    function trackEvent(name, params) {
-        if (root.AgeCalcTracking && typeof root.AgeCalcTracking.trackEvent === 'function') {
-            root.AgeCalcTracking.trackEvent(name, params);
-        }
-    }
+    const dateRules = root.AgeCalcDateRules || (typeof module !== 'undefined' && module.exports && require('./date-rules.js'));
 
     function parseIso(value) {
-        const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(value || ''));
-        if (!match) throw new Error('invalid date');
-        const year = Number(match[1]);
-        const month = Number(match[2]);
-        const day = Number(match[3]);
-        const parsed = new Date(Date.UTC(year, month - 1, day));
-        if (parsed.getUTCFullYear() !== year || parsed.getUTCMonth() !== month - 1 || parsed.getUTCDate() !== day) {
-            throw new Error('invalid date');
-        }
+        const parsed = dateRules.parseIsoDate(value);
+        if (parsed.getUTCFullYear() === 0) throw new Error('invalid date');
         return parsed;
     }
 
@@ -31,16 +14,11 @@
         return date.toISOString().slice(0, 10);
     }
 
-    function dateForAge(year, month, day) {
-        const candidate = new Date(Date.UTC(year, month - 1, day));
-        if (candidate.getUTCMonth() !== month - 1) return new Date(Date.UTC(year, 2, 1));
-        return candidate;
-    }
-
     function nextExactBirthday(birth, asOf) {
         let year = asOf.getUTCFullYear();
         while (true) {
-            const candidate = new Date(Date.UTC(year, birth.getUTCMonth(), birth.getUTCDate()));
+            const candidate = new Date(asOf);
+            candidate.setUTCFullYear(year, birth.getUTCMonth(), birth.getUTCDate());
             const isExact = candidate.getUTCMonth() === birth.getUTCMonth() && candidate.getUTCDate() === birth.getUTCDate();
             if (isExact && candidate >= asOf) return candidate;
             year += 1;
@@ -70,7 +48,8 @@
 
         const year = asOf.getUTCFullYear();
         const birthYear = birth.getUTCFullYear();
-        const birthdayThisYear = dateForAge(year, birth.getUTCMonth() + 1, birth.getUTCDate());
+        const birthdayThisYear = new Date(asOf);
+        birthdayThisYear.setUTCFullYear(year, birth.getUTCMonth(), birth.getUTCDate());
         const nextBirthday = nextExactBirthday(birth, asOf);
         const dayMs = 24 * 60 * 60 * 1000;
 
@@ -90,78 +69,74 @@
         return `${parsed.getUTCFullYear()}년 ${parsed.getUTCMonth() + 1}월 ${parsed.getUTCDate()}일`;
     }
 
-    function renderResult(result) {
-        const dday = result.daysUntilBirthday === 0 ? '오늘' : `D-${result.daysUntilBirthday}`;
-        return `
-            <div class="life-timeline-track">
-                <article class="life-moment is-now">
-                    <span class="life-moment-dot" aria-hidden="true"></span>
-                    <p class="eyebrow">지금</p>
-                    <h3>만 ${result.fullAge}세</h3>
-                    <p>출생연도 기준 연 나이는 ${result.yearAge}세입니다.</p>
-                    <a href="/age">만 나이 계산 기준 보기</a>
-                </article>
-                <article class="life-moment">
-                    <span class="life-moment-dot" aria-hidden="true"></span>
-                    <p class="eyebrow">지나온 시간</p>
-                    <h3>${result.daysLived.toLocaleString('ko-KR')}일</h3>
-                    <p>출생일부터 오늘까지의 순수한 날짜 차이입니다.</p>
-                </article>
-                <article class="life-moment is-next">
-                    <span class="life-moment-dot" aria-hidden="true"></span>
-                    <p class="eyebrow">다음 생일 · ${dday}</p>
-                    <h3>${formatKoreanDate(result.nextBirthday)}</h3>
-                    <p>${result.daysUntilBirthday === 0 ? '오늘이 생일입니다.' : `다음 생일까지 ${result.daysUntilBirthday}일 남았습니다.`}</p>
-                    <a href="/birthday-dday-calculator">생일 D-day 자세히 보기</a>
-                </article>
-                <article class="life-moment is-profile">
-                    <span class="life-moment-dot" aria-hidden="true"></span>
-                    <p class="eyebrow">출생 프로필</p>
-                    <h3>${result.zodiac}띠 · ${result.constellation}</h3>
-                    <p>띠는 출생연도 기준이며 음력 설·입춘 기준과 다를 수 있습니다.</p>
-                    <a href="/birth-year-zodiac-table">출생연도별 띠표 보기</a>
-                </article>
-            </div>`;
+    function renderResult(slots, timeline) {
+        const birthdayIsToday = timeline.daysUntilBirthday === 0;
+        const values = {
+            fullAge: `만 ${timeline.fullAge}세`,
+            yearAge: `출생연도 기준 연 나이는 ${timeline.yearAge}세입니다.`,
+            daysLived: `${timeline.daysLived.toLocaleString('ko-KR')}일`,
+            birthdayDday: birthdayIsToday ? '오늘' : `D-${timeline.daysUntilBirthday}`,
+            nextBirthday: formatKoreanDate(timeline.nextBirthday),
+            birthdayMessage: birthdayIsToday ? '오늘이 생일입니다.' : `다음 생일까지 ${timeline.daysUntilBirthday}일 남았습니다.`,
+            birthProfile: `${timeline.zodiac}띠 · ${timeline.constellation}`
+        };
+        slots.forEach(slot => { slot.textContent = values[slot.dataset.timelineValue]; });
     }
 
     function bindPage() {
         const form = document.getElementById('life-timeline-form');
-        if (!form || !root.AgeCalcDateRules) return;
+        if (!form || !dateRules) return;
         const input = document.getElementById('life-birth-date');
         const error = document.getElementById('life-timeline-error');
         const result = document.getElementById('life-timeline-result');
+        const submit = form.querySelector('button[type="submit"]');
+        const slots = result.querySelectorAll('[data-timeline-value]');
         const asOf = form.dataset.today;
 
-        function trackRelatedLink(event) {
-            const link = event.target.closest('a[href]');
-            const destination = link && RELATED_TOOL_DESTINATIONS[link.getAttribute('href')];
-            if (destination) {
-                trackEvent('life_timeline_related_tool_click', {
-                    calculator: 'life_timeline',
-                    destination
-                });
-            }
+        function clearResult() {
+            result.hidden = true;
+            slots.forEach(slot => { slot.textContent = ''; });
+            document.dispatchEvent(new Event('agecalc:result-cleared'));
         }
-        result.addEventListener('click', trackRelatedLink);
-        document.querySelector?.('[data-related-tools]')?.addEventListener('click', trackRelatedLink);
+
+        function clearError() {
+            error.textContent = '';
+            input.classList.remove('error');
+            input.removeAttribute('aria-invalid');
+        }
 
         input.addEventListener('input', () => {
-            input.value = root.AgeCalcDateRules.formatDateDigits(input.value);
-            error.textContent = '';
+            input.value = dateRules.formatDateDigits(input.value);
+            clearError();
+            clearResult();
+        });
+        form.addEventListener('reset', () => {
+            clearError();
+            clearResult();
         });
         form.addEventListener('submit', (event) => {
+            event.preventDefault();
+            let timeline;
             try {
-                const birthDate = root.AgeCalcDateRules.parseDateDigits(input.value);
-                error.textContent = '';
-                input.classList.remove('error');
+                const birthDate = dateRules.parseBirthDateDigits(input.value, asOf);
+                timeline = buildLifeTimeline(iso(birthDate), asOf);
             } catch (exception) {
-                event.preventDefault();
-                error.textContent = String(exception.message).includes('future')
+                clearResult();
+                error.textContent = exception.message.includes('future')
                     ? '미래 날짜는 입력할 수 없습니다.'
                     : '존재하는 생년월일 8자리를 입력해 주세요.';
                 input.classList.add('error');
+                input.setAttribute('aria-invalid', 'true');
+                input.focus();
+                return;
             }
+            clearError();
+            renderResult(slots, timeline);
+            result.hidden = false;
+            document.dispatchEvent(new Event('agecalc:result-completed'));
         });
+        input.disabled = false;
+        submit.disabled = false;
     }
 
     if (typeof document !== 'undefined') document.addEventListener('DOMContentLoaded', bindPage);

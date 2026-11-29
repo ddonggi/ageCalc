@@ -31,6 +31,7 @@ PRIVACY_NO_THIRD_PARTY_PATHS = frozenset({
     "/weekly-work-hours-calculator",
     "/100-day-calculator",
     "/birthday-dday-calculator",
+    "/life-timeline",
     "/days-between-dates",
     "/date-add-subtract-calculator",
     "/d-day",

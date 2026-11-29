@@ -55,8 +55,9 @@ class LifeTimelineTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "기준일보다 늦을 수 없습니다"):
             self.build(date(2026, 8, 24), date(2026, 8, 23))
 
-    def test_ten_hand_checked_samples_match_python_and_browser_calculators(self):
+    def test_hand_checked_samples_match_python_and_browser_calculators(self):
         samples = (
+            ("0001-01-01", "2026-01-01", {"full_age": 2025, "korean_year_age": 2025, "days_lived": 739616, "next_birthday": "2026-01-01", "days_until_birthday": 0, "zodiac": "닭", "constellation": "염소자리"}),
             ("2000-08-24", "2026-08-23", {"full_age": 25, "korean_year_age": 26, "days_lived": 9495, "next_birthday": "2026-08-24", "days_until_birthday": 1, "zodiac": "용", "constellation": "처녀자리"}),
             ("2000-08-24", "2026-08-25", {"full_age": 26, "korean_year_age": 26, "days_lived": 9497, "next_birthday": "2027-08-24", "days_until_birthday": 364, "zodiac": "용", "constellation": "처녀자리"}),
             ("2000-08-23", "2026-08-23", {"full_age": 26, "korean_year_age": 26, "days_lived": 9496, "next_birthday": "2026-08-23", "days_until_birthday": 0, "zodiac": "용", "constellation": "처녀자리"}),
@@ -138,58 +139,67 @@ process.stdout.write(JSON.stringify(result));
         self.assertNotIn("fetch(", javascript)
         self.assertNotIn("XMLHttpRequest", javascript)
 
-    def test_tracks_only_safe_completion_and_related_tool_events_after_rendering(self):
+    def test_submit_renders_and_clears_results_without_tracking(self):
         program = r"""
+const assert = require('node:assert/strict');
 const listeners = {};
+const events = [];
 function element() {
   return {
     value: '', hidden: true, innerHTML: '', dataset: {}, listeners: {},
     classList: { add() {}, remove() {} },
-    addEventListener(name, listener) { this.listeners[name] = listener; }
+    addEventListener(name, listener) { this.listeners[name] = listener; },
+    querySelector() { return button; },
+    closest() { return null; },
+    setAttribute() {},
+    removeAttribute() {},
+    toggleAttribute() {},
+    focus() {},
+    scrollIntoView() {},
   };
 }
 const form = element();
+const button = element();
 form.dataset.today = '2026-08-23';
 const input = element();
 const error = element();
 const result = element();
-result.listeners.click = () => {};
+const slots = ['fullAge', 'yearAge', 'daysLived', 'birthdayDday', 'nextBirthday', 'birthdayMessage', 'birthProfile']
+  .map(timelineValue => ({dataset: {timelineValue}, textContent: ''}));
+result.querySelectorAll = () => slots;
 const elements = {
   'life-timeline-form': form,
   'life-birth-date': input,
   'life-timeline-error': error,
   'life-timeline-result': result
 };
-const events = [];
 global.window = {
-  AgeCalcTracking: {
-    trackEvent(name, params) {
-      events.push({ name, params, rendered: !result.hidden && Boolean(result.innerHTML) });
-    }
-  },
-  AgeCalcDateRules: {
-    formatDateDigits(value) { return value; },
-    parseDateDigits(value) {
-      const [year, month, day] = value.split('.').map(Number);
-      return new Date(Date.UTC(year, month - 1, day));
-    }
-  }
+  AgeCalcDateRules: require('./static/js/date-rules.js'),
+  AgeCalcTracking: {trackEvent() { assert.fail('tracking is disabled on this page'); }},
+  matchMedia() { return {matches: true}; },
 };
 global.document = {
   addEventListener(name, listener) { listeners[name] = listener; },
-  getElementById(id) { return elements[id]; }
+  dispatchEvent(event) { events.push(event.type); },
+  querySelector() { return null; },
+  getElementById(id) { return elements[id]; },
 };
 require('./static/js/life-timeline.js');
 listeners.DOMContentLoaded();
-input.value = '2000.08.24';
+let cancelled = false;
+const event = {preventDefault() { cancelled = true; }};
+input.value = '20000824';
+form.listeners.submit(event);
+assert.equal(cancelled, true);
+assert.equal(result.hidden, false);
+assert.match(slots[0].textContent, /만 25세/);
+assert.equal(events.at(-1), 'agecalc:result-completed');
+input.value = '20260824';
 input.listeners.input();
-for (const href of ['/age', '/birthday-dday-calculator', '/birth-year-zodiac-table']) {
-  result.listeners.click({
-    target: { closest() { return { getAttribute() { return href; } }; } },
-    preventDefault() {}
-  });
-}
-process.stdout.write(JSON.stringify(events));
+form.listeners.submit(event);
+assert.equal(result.hidden, true);
+assert.equal(events.at(-1), 'agecalc:result-cleared');
+assert.match(error.textContent, /미래 날짜/);
 """
         completed = subprocess.run(
             ["node", "-e", program],
@@ -198,16 +208,7 @@ process.stdout.write(JSON.stringify(events));
             text=True,
             check=False,
         )
-
         self.assertEqual(0, completed.returncode, completed.stderr)
-        self.assertEqual(
-            [
-                {"name": "life_timeline_related_tool_click", "params": {"calculator": "life_timeline", "destination": "age"}, "rendered": False},
-                {"name": "life_timeline_related_tool_click", "params": {"calculator": "life_timeline", "destination": "birthday_dday"}, "rendered": False},
-                {"name": "life_timeline_related_tool_click", "params": {"calculator": "life_timeline", "destination": "birth_year_zodiac"}, "rendered": False},
-            ],
-            json.loads(completed.stdout),
-        )
 
 
 class LifeTimelinePageTests(unittest.TestCase):
@@ -215,7 +216,7 @@ class LifeTimelinePageTests(unittest.TestCase):
         app.config.update(TESTING=True)
         self.client = app.test_client()
 
-    def test_page_uses_a_masked_get_result_form(self):
+    def test_page_uses_a_client_only_form_without_third_party_loaders(self):
         response = self.client.get("/life-timeline")
         html = response.get_data(as_text=True)
 
@@ -223,11 +224,18 @@ class LifeTimelinePageTests(unittest.TestCase):
         self.assertIn("<title>내 생애 타임라인 계산기 | AgeCalc</title>", html)
         self.assertIn("<h1>내 생애 타임라인 계산기</h1>", html)
         self.assertIn('id="life-birth-date"', html)
-        self.assertIn('data-clarity-mask="true"', html)
-        self.assertNotIn("js/clarity-init.js", html)
+        self.assertNotIn('name="birth_date"', html)
         self.assertIn("life-timeline.js", html)
         self.assertIn('id="life-timeline-result"', html)
-        self.assertIn('action="/life-timeline#life-timeline-result" method="get"', html)
+        self.assertIn("<noscript>", html)
+        self.assertIn("noindex", html)
+        self.assertEqual("no-referrer", response.headers["Referrer-Policy"])
+        for consent in ("accepted", "rejected"):
+            self.client.set_cookie("cookieConsent", consent)
+            html = self.client.get("/life-timeline").get_data(as_text=True)
+            for marker in ("js/clarity-init.js", "js/analytics.js", "js/cookie-consent.js",
+                           'id="tracking-config"', 'id="cookie-banner"', "pagead2.googlesyndication.com"):
+                self.assertNotIn(marker, html)
 
     def test_empty_state_prioritizes_the_form_without_a_decorative_orbit(self):
         html = self.client.get("/life-timeline").get_data(as_text=True)
@@ -237,17 +245,18 @@ class LifeTimelinePageTests(unittest.TestCase):
         self.assertNotIn('class="life-orbit"', hero)
         self.assertIn('id="life-timeline-form"', form_section)
 
-    def test_query_renders_a_private_result_page_and_post_is_not_allowed(self):
-        query_response = self.client.get("/life-timeline?birth_date=2000-08-24")
-        post_response = self.client.post(
-            "/life-timeline",
-            data={"birth_date": "2000-08-24"},
-        )
-
-        self.assertEqual(200, query_response.status_code)
-        self.assertEqual("no-store", query_response.headers["Cache-Control"])
-        self.assertIn("출생 프로필", query_response.get_data(as_text=True))
-        self.assertEqual(405, post_response.status_code)
+    def test_legacy_query_redirects_without_echo_and_post_is_not_allowed(self):
+        for query in ("birth_date=2000-08-24", "birth_date=20000824&birth_date=20000825", "unexpected=20000824", "&&"):
+            with self.subTest(query=query):
+                response = self.client.get(f"/life-timeline?{query}")
+                self.assertEqual(302, response.status_code)
+                self.assertEqual("/life-timeline", response.headers["Location"])
+                self.assertEqual("no-store", response.headers["Cache-Control"])
+                self.assertEqual("no-referrer", response.headers["Referrer-Policy"])
+                self.assertIn("noindex", response.headers["X-Robots-Tag"])
+                self.assertNotIn("2000", response.get_data(as_text=True))
+        response = self.client.post("/life-timeline", data={"birth_date": "2000-08-24"})
+        self.assertEqual(405, response.status_code)
 
 
 if __name__ == "__main__":

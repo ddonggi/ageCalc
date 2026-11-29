@@ -440,7 +440,7 @@ def add_security_headers(response):
     response.headers["X-Content-Type-Options"] = "nosniff"
     response.headers["X-Frame-Options"] = "DENY"
     hide_referrer = (
-        request.endpoint in {"hundred_day_calculator", "birthday_dday_calculator", "parent_child"}
+        request.endpoint in {"hundred_day_calculator", "birthday_dday_calculator", "parent_child", "life_timeline"}
         or request.path in {"/days-between-dates", "/d-day"}
     )
     response.headers.setdefault("Referrer-Policy", "no-referrer" if hide_referrer else "strict-origin-when-cross-origin")
@@ -1415,30 +1415,6 @@ def _build_parent_child_results(parents, children, today):
     return results
 
 
-def _constellation(month: int, day: int) -> str:
-    value = month * 100 + day
-    if value >= 1222 or value <= 119:
-        return "염소자리"
-    for boundary, label in ((1123, "사수자리"), (1023, "전갈자리"), (923, "천칭자리"), (823, "처녀자리"), (723, "사자자리"), (622, "게자리"), (521, "쌍둥이자리"), (420, "황소자리"), (321, "양자리"), (219, "물고기자리"), (120, "물병자리")):
-        if value >= boundary:
-            return label
-    return "염소자리"
-
-
-def _build_life_timeline_snapshot(birth_date, today):
-    next_birthday = _next_birthday_date(birth_date.month, birth_date.day, today)
-    zodiac = ["원숭이", "닭", "개", "돼지", "쥐", "소", "호랑이", "토끼", "용", "뱀", "말", "양"][birth_date.year % 12]
-    return {
-        "full_age": _age_on(today, birth_date),
-        "year_age": today.year - birth_date.year,
-        "days_lived": (today - birth_date).days,
-        "next_birthday": next_birthday,
-        "days_until_birthday": (next_birthday - today).days,
-        "zodiac": zodiac,
-        "constellation": _constellation(birth_date.month, birth_date.day),
-    }
-
-
 def _short_school_label(stage: str, grade: int) -> str:
     return {
         "elementary": f"초{grade}",
@@ -1833,17 +1809,12 @@ def index():
 
 @app.get('/life-timeline')
 def life_timeline():
-    """생년월일 기반 통합 결과를 표시하는 페이지."""
-    today = _current_local_date()
-    if request.args and not _query_keys_are_exact("birth_date"):
-        return redirect(url_for('life_timeline'))
-    birth_date = _parse_eight_digit_date(request.args.get("birth_date"), today) if request.args else None
-    if request.args and birth_date is None:
-        return redirect(url_for('life_timeline'))
-    timeline = _build_life_timeline_snapshot(birth_date, today) if birth_date else None
-    if timeline:
+    """브라우저에서 생애 타임라인을 계산하는 페이지."""
+    if request.query_string:
         _mark_result_query_noindex()
         g.private_result_query = True
+        return redirect(url_for('life_timeline'))
+
     breadcrumbs = [
         {"label": "홈", "url": f"{SITE_BASE_URL}/", "current": False},
         {"label": HUB_PAGE_BY_KEY["age"]["title"], "url": f"{SITE_BASE_URL}{HUB_PAGE_BY_KEY['age']['path']}", "current": False},
@@ -1858,7 +1829,7 @@ def life_timeline():
         ],
     }
     return render_template(
-        'life-timeline.html', today=today, birth_date=birth_date, timeline=timeline,
+        'life-timeline.html', today=_current_local_date(),
         breadcrumbs=breadcrumbs, breadcrumb_schema=breadcrumb_schema,
     )
 

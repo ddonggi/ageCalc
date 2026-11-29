@@ -221,7 +221,6 @@ assert.strictEqual(replaceCalls, 0, '결과 URL의 계산 파라미터를 지우
             "/dog?mode=known-age&birth_date=&years=2&months=6&adoption_date=&size=small": "사람 나이 환산",
             "/cat?mode=known-age&birth_date=&years=2&months=6&adoption_date=": "사람 나이 환산",
             "/parent-child?parent_role=mother&parent_birth=19800101&child_role=son&child_birth=20100101": "출산 당시 엄마 만 나이",
-            "/life-timeline?birth_date=19921002": "출생 프로필",
         }
 
         for url, expected_text in cases.items():
