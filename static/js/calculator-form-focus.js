@@ -112,7 +112,13 @@
 
   function scrollToLoadedResult() {
     if (!window.location.search || !document.body || !document.body.classList.contains("calculator-flat-page")) return;
-    var target = document.querySelector(".result-container.show, [id$='-result']:not([hidden]), .birth-year-summary, table.data-table");
+    var target = null;
+    if (window.location.pathname === "/birth-year-age-table" && window.location.hash === "#preview-2027") {
+      var preview = document.getElementById("preview-2027");
+      // Realign the fragment after the table sections have moved.
+      if (preview?.getClientRects().length) target = preview;
+    }
+    target = target || document.querySelector(".result-container.show, [id$='-result']:not([hidden]), .birth-year-summary, table.data-table");
     if (!target) return;
     target = target.closest("section") || target;
     window.setTimeout(function () { scrollToResult(target); }, 0);
