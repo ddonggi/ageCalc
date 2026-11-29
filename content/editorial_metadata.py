@@ -149,7 +149,7 @@ def editorial_metadata_for(page: dict[str, object] | None, *, holiday_metadata=N
             "reviewer": EDITORIAL_REVIEWER,
             "review_method": EDITORIAL_REVIEW_METHOD,
             "policy_review_cadence": "화면의 다음 확인 예정일에 검수합니다. 공식 변경 공지가 있으면 다시 확인합니다.",
-            "reviewed_at": "2026-10-31",
+            "reviewed_at": "2026-11-29",
             "modified_at": str(page["lastmod"]),
             "official_source_required": True,
             "sources": tuple({

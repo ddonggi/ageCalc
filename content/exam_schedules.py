@@ -33,6 +33,19 @@ EXAM_SCHEDULES = (
         'review_due': '2027-03-31',
         'enabled': True,
     }),
+    MappingProxyType({
+        'id': 'csat-academic-2029',
+        'academic_year': 2029,
+        'execution_year': 2028,
+        'exam_date': '2028-11-16',
+        'label': '2029학년도 수능 (2028년 시행)',
+        'source_url': 'https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=106921&lev=0&m=020402&opType=N&s=moe&statusYN=W',
+        'source_title': '2029학년도 대학수학능력시험은 2028년 11월 16일(목)에 시행됩니다',
+        'published_on': '2026-08-18',
+        'verified_on': '2026-11-29',
+        'review_due': '2027-03-31',
+        'enabled': True,
+    }),
 )
 
 

@@ -478,7 +478,7 @@ STATIC_PAGE_REGISTRY = (
         "특정 날짜까지 남은 일수와 지난 일수 계산",
         priority="core",
         related_endpoints=("hundred_day_calculator", "birthday_dday_calculator", "baby_months"),
-        lastmod="2026-10-31",
+        lastmod="2026-11-29",
     ),
     _page(
         "parent_child",

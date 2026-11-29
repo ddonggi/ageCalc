@@ -35,8 +35,11 @@ class DDayPresetPageTests(unittest.TestCase):
         rows = self.payload(html)
         self.assertEqual([(x['id'],x['date_digits'],x['d100_date']) for x in rows], [
             ('csat-academic-2027','20261119','2026-08-11'),
-            ('csat-academic-2028','20271118','2027-08-10')])
-        self.assertEqual(len(re.findall(r'<button[^>]*data-dday-preset="[^"]+"[^>]*disabled',html)),2)
+            ('csat-academic-2028','20271118','2027-08-10'),
+            ('csat-academic-2029','20281116','2028-08-08')])
+        self.assertEqual(len(re.findall(r'<button[^>]*data-dday-preset="[^"]+"[^>]*disabled',html)),3)
+        self.assertIn('2029학년도 수능 · 2028년 시행', html)
+        self.assertRegex(html, r'/static/js/d-day\.js\?v=[a-f0-9]{12}')
         self.assertIn('for="dday-label"',html)
         self.assertIn('datetime="2026-10-31"',html)
         self.assertIn('action="/d-day#dday-result-container" method="get"',html)
@@ -61,8 +64,11 @@ class DDayPresetPageTests(unittest.TestCase):
         from content.editorial_metadata import editorial_metadata_for
         from content.page_registry import find_page
         metadata=editorial_metadata_for(find_page('d_day'))
-        self.assertEqual(metadata['reviewed_at'],'2026-10-31')
-        self.assertEqual(len(metadata['sources']),2)
+        self.assertEqual(metadata['reviewed_at'], '2026-11-29')
+        self.assertEqual(metadata['modified_at'], '2026-11-29')
+        self.assertEqual(len(metadata['sources']), 3)
+        self.assertIn('boardSeq=106921', metadata['sources'][2]['url'])
+        self.assertEqual(metadata['sources'][2]['checked_at'], '2026-11-29')
         self.assertTrue(all(s['institution']=='교육부' for s in metadata['sources']))
 
     def test_review_gate_is_render_time_snapshot(self):
@@ -70,6 +76,18 @@ class DDayPresetPageTests(unittest.TestCase):
             rows=self.payload(self.client.get('/d-day').get_data(as_text=True))
         self.assertEqual((rows[0]['state'],rows[0]['can_fill']),('needs_review',False))
         self.assertTrue(rows[1]['can_fill'])
+        self.assertEqual(len(rows), 3)
+        self.assertTrue(rows[2]['can_fill'])
+        for reference, expected in (
+            (date(2027, 3, 31), ('upcoming', True)),
+            (date(2027, 4, 1), ('needs_review', False)),
+        ):
+            with self.subTest(reference=reference), patch.object(app_module, '_current_local_date', return_value=reference):
+                html = self.client.get('/d-day').get_data(as_text=True)
+                rows = self.payload(html)
+                self.assertEqual((rows[2]['state'], rows[2]['can_fill']), expected)
+                self.assertIn('2028-11-16', html)
+                self.assertIn('boardSeq=106921', html)
 
     def test_no_tracking_or_consent_loaders_even_when_preaccepted(self):
         self.client.set_cookie('cookieConsent','accepted')

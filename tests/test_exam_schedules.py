@@ -15,7 +15,8 @@ class ExamSchedulesTests(unittest.TestCase):
         rows = self.schedules().build_exam_presets(date(2026, 10, 31))
         self.assertEqual([(r['academic_year'], r['execution_year'], r['exam_date'], r['d100_date'], r['date_digits']) for r in rows], [
             (2027, 2026, '2026-11-19', '2026-08-11', '20261119'),
-            (2028, 2027, '2027-11-18', '2027-08-10', '20271118')])
+            (2028, 2027, '2027-11-18', '2027-08-10', '20271118'),
+            (2029, 2028, '2028-11-16', '2028-08-08', '20281116')])
         self.assertTrue(all(r['can_fill'] and r['state'] == 'upcoming' for r in rows))
 
     def test_review_deadline_and_ended_priority(self):
@@ -34,6 +35,21 @@ class ExamSchedulesTests(unittest.TestCase):
             self.assertEqual((row['state'], row['can_fill']), ('under_review', False))
         self.assertEqual(module.build_exam_presets(date(2027,3,31))[1]['state'], 'upcoming')
         self.assertEqual(module.build_exam_presets(date(2027,4,1))[1]['state'], 'needs_review')
+
+    def test_2029_review_deadline_is_inclusive(self):
+        module = self.schedules()
+        for today, state, can_fill in [
+            (date(2027, 3, 31), 'upcoming', True),
+            (date(2027, 4, 1), 'needs_review', False),
+        ]:
+            with self.subTest(today=today):
+                rows = {row['id']: row for row in module.build_exam_presets(today)}
+                self.assertIn('csat-academic-2029', rows)
+                row = rows['csat-academic-2029']
+                self.assertEqual((row['state'], row['can_fill']), (state, can_fill))
+                self.assertEqual(row['published_on'], '2026-08-18')
+                self.assertEqual(row['verified_on'], '2026-11-29')
+                self.assertEqual(row['review_due'], '2027-03-31')
 
     def test_projection_does_not_mutate_source(self):
         module = self.schedules()
@@ -77,6 +93,10 @@ class DDayIntegrationTests(unittest.TestCase):
             self.assertEqual(captured[-1]['dday_result']['days'], 19)
             self.assertEqual(captured[-1]['dday_values']['label'], 'exam')
             self.assertEqual(captured[-1]['dday_exam_presets'][0]['state'], 'upcoming')
+            presets = {row['id']: row for row in captured[-1]['dday_exam_presets']}
+            self.assertIn('csat-academic-2029', presets)
+            self.assertEqual(presets['csat-academic-2029']['date_digits'], '20281116')
+            self.assertTrue(presets['csat-academic-2029']['can_fill'])
         finally:
             template_rendered.disconnect(receive, self.module.app)
 
