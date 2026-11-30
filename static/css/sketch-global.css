@@ -117,6 +117,8 @@ html:lang(ja) .sketch-localized main, html:lang(zh-CN) .sketch-localized main {
 .global-next li:nth-child(2) a { background: #f9e3d8; }
 .global-next li:nth-child(3) a { background: var(--sk-sky); }
 .global-next a span:last-child { margin-inline-start: auto; }
+.new-calculator-list strong, .new-calculator-list small { display: block; overflow-wrap: anywhere; }
+.new-calculator-list small { margin-top: .35rem; color: var(--sk-muted); font-size: .9rem; font-weight: 400; }
 .sketch-localized .global-copy { max-width: 78ch; line-height: 1.7; }
 .sketch-localized .global-copy details { background: var(--sk-sheet); border: 1px solid var(--sk-ink); border-radius: 10px 8px 9px 7px; padding: 0 14px; margin: 8px 0; }
 .sketch-localized .global-copy summary { padding: 10px 0; min-height: 44px; box-sizing: border-box; }
@@ -126,9 +128,12 @@ html:lang(ja) .sketch-localized main, html:lang(zh-CN) .sketch-localized main {
 .sketch-localized .cookie-banner { position: static; width: auto; max-width: 1188px; margin: 12px auto; padding: 12px 16px; background: var(--sk-sheet); border: 1px dashed var(--sk-rule); box-shadow: none; }
 .sketch-localized .cookie-banner.show { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
 .sketch-localized .cookie-banner p { flex: 1 1 260px; margin: 0; font-size: .875rem; }
+@media (min-width: 901px) {
+    html body.sketch-localized .agecalc-mast .global-shortcuts { flex: 1; min-width: 0; flex-wrap: wrap; }
+    html body.sketch-localized .agecalc-mast .global-shortcuts a { white-space: normal; padding-inline: 6px; line-height: 1.25; }
+}
 @media (min-width: 901px) and (max-width: 1100px) {
-    html body .agecalc-mast .global-shortcuts { min-width: 0; flex: 1; }
-    html body .agecalc-mast .global-shortcuts a { white-space: normal; padding-inline: 6px; line-height: 1.25; }
+    html body.sketch-localized .global-shortcuts :is([data-shortcut="birthday_dday_calculator"], [data-shortcut="d_day"]) { display: none; }
 }
 @media (max-width: 900px) {
     .global-directory-label { display: none; }

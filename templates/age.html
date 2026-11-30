@@ -181,6 +181,6 @@
     {% include 'partials/editorial-meta.html' %}
 </main>
 
-<footer><div class="wrap"><a class="brand" href="{{ url_for('index') }}">{{ icon('cal') }}<span>AgeCalc</span></a><nav aria-label="운영 안내">{% for link in footer_policy_links %}<a href="{{ url_for(link.endpoint) }}">{{ link.label }}</a>{% endfor %}<a href="mailto:{{ contact_email }}">운영자 이메일</a><a href="#main">맨 위로</a><details class="support"><summary>후원하기</summary><img src="{{ versioned_static('images/donationQR.svg') }}" width="160" height="160" alt="후원 QR 코드" loading="lazy"><a href="https://qr.kakaopay.com/FWrwwhb7C" target="_blank" rel="noopener noreferrer">모바일로 후원하기</a></details></nav></div></footer>
+<footer><div class="wrap"><a class="brand" href="{{ url_for('index') }}">{{ icon('cal') }}<span>AgeCalc</span></a>{% include 'partials/finance-footer-links.html' %}<nav aria-label="운영 안내">{% for link in footer_policy_links %}<a href="{{ url_for(link.endpoint) }}">{{ link.label }}</a>{% endfor %}<a href="mailto:{{ contact_email }}">운영자 이메일</a><a href="#main">맨 위로</a><details class="support"><summary>후원하기</summary><img src="{{ versioned_static('images/donationQR.svg') }}" width="160" height="160" alt="후원 QR 코드" loading="lazy"><a href="https://qr.kakaopay.com/FWrwwhb7C" target="_blank" rel="noopener noreferrer">모바일로 후원하기</a></details></nav></div></footer>
 </body></html>
 {% endif %}

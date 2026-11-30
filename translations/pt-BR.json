@@ -42,6 +42,246 @@
     "language": "Idioma", "tagline": "Datas do dia a dia, calculadas com clareza.", "tools": "Calculadoras", "calculate": "Calcular", "reset": "Limpar", "result": "Resultado", "year": "Ano", "month": "Mês", "day": "Dia", "choose_month": "Escolha um mês", "birth_date": "Data de nascimento", "reference_date": "Calcular a idade em", "today": "Hoje", "specific_date": "Uma data específica", "birthday": "Aniversário", "start_date": "Data inicial", "target_date": "Data do evento", "event_name": "Nome do evento (opcional)", "event_placeholder": "Uma viagem, prova ou aniversário", "until": "Dias que faltam", "since": "Dias decorridos", "year_a": "Primeiro ano de nascimento", "year_b": "Segundo ano de nascimento", "date_help": "Selecione o mês e informe o dia e o ano com quatro dígitos.", "privacy_note": "Suas datas ficam neste navegador. Elas não são enviadas ao nosso servidor nem salvas.", "js_required": "Ative o JavaScript para usar a calculadora. Você ainda pode ler as instruções e os exemplos abaixo.", "faq": "Perguntas frequentes", "related": "Experimente outra calculadora", "how": "Como funciona", "reference_label": "Data de referência", "current_age": "Idade em anos completos", "exact_age": "Idade em anos, meses e dias", "total_days": "Dias vividos", "total_months": "Meses completos", "next_birthday": "Próximo aniversário", "days_until": "Dias até o aniversário", "birthday_today": "Hoje é seu aniversário!", "days_remaining": "Dias restantes", "days_elapsed": "Dias decorridos", "hundredth_date": "100º dia", "year_gap": "Diferença entre anos de nascimento", "years_months": "Anos e meses", "same_day": "Essa data é hoje.", "before_start": "A data inicial ainda não chegou.", "invalid_date": "Informe uma data real com o ano de quatro dígitos.", "required": "Preencha todos os campos obrigatórios.", "future_birth": "A data de nascimento não pode estar no futuro.", "reference_before_birth": "A data de referência deve ser igual ou posterior à data de nascimento.", "invalid_year": "Escolha um ano de nascimento dentro do intervalo disponível.", "date_range": "A data calculada está fora do intervalo compatível de anos com quatro dígitos.", "about": "Sobre", "privacy": "Privacidade", "terms": "Termos", "contact": "Contato", "korean_only": "em coreano", "footer": "Ferramentas gratuitas para entender idades e datas do calendário.", "copyright": "Todos os direitos reservados.", "cookie_notice": "Usamos cookies para análise e publicidade. Você pode aceitar ou recusar o rastreamento opcional.", "accept": "Aceitar", "reject": "Recusar", "back_top": "Voltar ao topo", "units": {"year": {"one": "{n} ano", "other": "{n} anos"}, "month": {"one": "{n} mês", "other": "{n} meses"}, "day": {"one": "{n} dia", "other": "{n} dias"}}, "duration_separator": " ", "months": ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"]
   },
   "pages": {
+    "hub:new-calculators": {
+      "title": "Novas calculadoras de economia, salário e porcentagem | AgeCalc",
+      "h1": "Novas calculadoras",
+      "description": "Conheça quatro calculadoras para comparar juros, planejar uma meta de economia, estimar o salário por hora e calcular descontos ou variações percentuais.",
+      "intro": "Escolha o que você quer calcular: os juros de um depósito, quanto guardar por mês, o pagamento pelas horas trabalhadas ou uma porcentagem. Os valores monetários são expressos em won sul-coreano (KRW)."
+    },
+    "deposit_interest_calculator": {
+      "title": "Calculadora de juros de depósitos e aportes mensais | AgeCalc",
+      "h1": "Calculadora de juros de depósitos e aportes mensais",
+      "description": "Compare em won sul-coreano um depósito único com aportes mensais. Estime o principal, os juros antes dos impostos e o valor no vencimento.",
+      "intro": "Compare um depósito inicial com aportes no início de cada mês usando a mesma taxa anual e o mesmo prazo.",
+      "form_title": "Condições do depósito",
+      "help": "O cálculo usa juros simples. Informe zero para o imposto se quiser ver o total bruto ou a alíquota aplicável para estimar o total líquido. Os valores estão em won sul-coreano (KRW).",
+      "fields": {
+        "deposit": "Depósito único (KRW)",
+        "monthly": "Aporte mensal (KRW)",
+        "months": "Prazo (meses)",
+        "rate": "Taxa anual de juros (%)",
+        "tax": "Alíquota sobre os juros (%)"
+      },
+      "errors": {
+        "invalid_parameters": "Confira os valores informados."
+      },
+      "results": [
+        "Total depositado",
+        "Juros brutos",
+        "Imposto estimado",
+        "Valor estimado no vencimento"
+      ],
+      "columns": [
+        "Item",
+        "Depósito único",
+        "Aportes mensais"
+      ],
+      "sections": [
+        {
+          "heading": "Por que o mesmo valor depositado rende juros diferentes?",
+          "paragraphs": [
+            "Um depósito de 1.200.000 KRW a 5% ao ano por 12 meses rende 60.000 KRW antes dos impostos. Doze aportes mensais de 100.000 KRW rendem 32.500 KRW, pois os últimos aportes ficam aplicados por menos tempo."
+          ]
+        },
+        {
+          "heading": "Compare o mesmo valor total",
+          "paragraphs": [
+            "Para comparar duas formas de aplicar 7.200.000 KRW, informe esse valor como depósito único, 300.000 KRW como aporte mensal e 24 meses de prazo. Se o saldo disponível hoje for outro, use seus valores reais e compare os juros separadamente do principal."
+          ]
+        },
+        {
+          "heading": "Como o imposto afeta o resultado",
+          "paragraphs": [
+            "Sobre juros brutos de 60.000 KRW, uma alíquota de exemplo de 10% resulta em imposto estimado de 6.000 KRW. O principal permanece igual. Para conferir somente o dinheiro depositado, coloque a taxa anual de juros em zero."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "Como o valor no vencimento é arredondado?",
+          "answer": "Os juros e o imposto estimado são arredondados separadamente para o won mais próximo. Meio won é arredondado para cima. O banco pode adotar outra contagem de dias ou regra de arredondamento."
+        }
+      ]
+    },
+    "percentage_calculator": {
+      "title": "Calculadora de porcentagem e desconto | AgeCalc",
+      "h1": "Calculadora de porcentagem e desconto",
+      "description": "Calcule o preço com desconto, descubra o preço original ou encontre a variação percentual e a participação no total.",
+      "intro": "Escolha a pergunta de acordo com o valor que você quer descobrir. Os preços são expressos em won sul-coreano (KRW).",
+      "form_title": "Escolha o cálculo",
+      "help": "Ao trocar a pergunta, você verá um exemplo. Substitua os valores pelos seus.",
+      "fields": {
+        "mode": "Pergunta"
+      },
+      "errors": {
+        "invalid_parameters": "Confira os valores informados.",
+        "whole": "O total deve ser maior que zero.",
+        "previous": "Não é possível calcular a variação percentual quando o valor anterior é zero.",
+        "original_rate": "Use um desconto inferior a 100% para recuperar o preço original.",
+        "discount_rate": "O desconto não pode ultrapassar 100%.",
+        "range": "Use valores menores.",
+        "mode": "Selecione uma pergunta."
+      },
+      "modes": {
+        "discount": {
+          "question": "Qual é o preço com desconto?",
+          "a": "Preço original (KRW)",
+          "b": "Desconto (%)",
+          "result": "Preço com desconto"
+        },
+        "original": {
+          "question": "Qual era o preço original?",
+          "a": "Preço com desconto (KRW)",
+          "b": "Desconto (%)",
+          "result": "Preço original"
+        },
+        "change": {
+          "question": "Qual foi a variação percentual?",
+          "a": "Valor anterior",
+          "b": "Valor atual",
+          "result": "Variação percentual"
+        },
+        "share": {
+          "question": "Qual é a porcentagem dessa parte no total?",
+          "a": "Parte",
+          "b": "Total",
+          "result": "Participação no total"
+        },
+        "part": {
+          "question": "Quanto é uma porcentagem de um valor?",
+          "a": "Valor total",
+          "b": "Porcentagem (%)",
+          "result": "Valor correspondente"
+        }
+      },
+      "sections": [
+        {
+          "heading": "Como recuperar o preço original",
+          "paragraphs": [
+            "Um produto de 80.000 KRW sai por 68.000 KRW com 15% de desconto. Para encontrar o preço original, divida 68.000 por 0,85."
+          ]
+        },
+        {
+          "heading": "Dois descontos seguidos",
+          "paragraphs": [
+            "Um produto de 100.000 KRW passa a custar 80.000 KRW após um desconto de 20%. Outro desconto de 10% incide sobre 80.000 e reduz o preço para 72.000 KRW. Faça cada cálculo em sequência porque o preço de referência muda."
+          ]
+        },
+        {
+          "heading": "Porcentagem ou pontos percentuais?",
+          "paragraphs": [
+            "Uma participação que sobe de 20% para 25% cresce cinco pontos percentuais. Para achar o aumento relativo, escolha variação percentual e informe 20 e 25. O crescimento é de 25% em relação à participação inicial."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "Por que a porcentagem muda ao inverter os valores?",
+          "answer": "A diferença é dividida pelo valor inicial. Passar de 80 para 100 é um aumento de 25%; passar de 100 para 80 é uma queda de 20%."
+        }
+      ]
+    },
+    "hourly_pay_calculator": {
+      "title": "Calculadora de salário por hora | AgeCalc",
+      "h1": "Calculadora de salário por hora",
+      "description": "Estime o salário-base em won sul-coreano pelas horas, minutos e valor da hora. Some os adicionais e informe as deduções separadamente.",
+      "intro": "Informe as horas trabalhadas descontando os intervalos e o valor da hora aplicável ao período.",
+      "form_title": "Horas e remuneração",
+      "help": "Informe adicionais e deduções referentes ao mesmo período das horas trabalhadas. O cálculo considera apenas os valores informados.",
+      "fields": {
+        "hours": "Horas trabalhadas",
+        "minutes": "Minutos adicionais",
+        "hourly": "Valor da hora (KRW)",
+        "allowance": "Adicionais (KRW)",
+        "deduction": "Deduções (KRW)"
+      },
+      "errors": {
+        "invalid_parameters": "Confira os valores informados."
+      },
+      "results": [
+        "Salário-base",
+        "Adicionais",
+        "Deduções",
+        "Pagamento estimado"
+      ],
+      "sections": [
+        {
+          "heading": "Como calcular o valor dos minutos trabalhados",
+          "paragraphs": [
+            "A 12.000 KRW por hora, 32 horas rendem 384.000 KRW de salário-base. Mais 15 minutos acrescentam 3.000 KRW. Os minutos são somados antes do arredondamento do salário-base para o won mais próximo."
+          ]
+        },
+        {
+          "heading": "Separe as horas dos minutos",
+          "paragraphs": [
+            "Para 7 horas e 45 minutos, informe 7 no campo de horas e 45 no campo de minutos. A 12.000 KRW por hora, esses 45 minutos acrescentam 9.000 KRW ao salário-base correspondente às sete horas completas."
+          ]
+        },
+        {
+          "heading": "Como interpretar o pagamento estimado",
+          "paragraphs": [
+            "Some 20.000 KRW de adicionais a um salário-base de 384.000 KRW e subtraia 5.000 KRW de deduções. O resultado é 399.000 KRW. Informe a dedução como valor positivo; ela é subtraída uma vez no cálculo."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "Os impostos e adicionais de horas extras são automáticos?",
+          "answer": "Informe os adicionais aplicáveis no campo de adicionais e os impostos no campo de deduções. Caso o valor da hora varie, calcule cada período separadamente e depois some os resultados."
+        }
+      ]
+    },
+    "savings_goal_calculator": {
+      "title": "Calculadora de meta de economia | AgeCalc",
+      "h1": "Calculadora de meta de economia",
+      "description": "Descubra quantos aportes mensais cabem antes da sua data-alvo e quanto guardar por mês em won sul-coreano para atingir a meta.",
+      "intro": "Informe a meta, o valor já guardado e a data em que você pode fazer o primeiro aporte.",
+      "form_title": "Meta e datas dos aportes",
+      "help": "Os aportes começam na data do primeiro depósito e se repetem no mesmo dia de cada mês. Nos meses mais curtos, usa-se o último dia. A data-alvo fica fora da contagem.",
+      "fields": {
+        "target": "Meta (KRW)",
+        "saved": "Valor já guardado (KRW)",
+        "start": "Data do primeiro aporte",
+        "end": "Data-alvo"
+      },
+      "errors": {
+        "invalid_parameters": "Confira os valores informados.",
+        "date_order": "Escolha uma data-alvo posterior ao primeiro aporte.",
+        "term": "Escolha um prazo de até 600 aportes mensais."
+      },
+      "results": [
+        "Número de aportes",
+        "Valor que falta",
+        "Valor mensal a guardar"
+      ],
+      "interest_link": "Estimar os juros destes aportes",
+      "sections": [
+        {
+          "heading": "Quanto preciso guardar por mês?",
+          "paragraphs": [
+            "Se você parte do zero e quer juntar 10.000.000 KRW em 18 aportes, precisa guardar 555.556 KRW por mês. O valor é arredondado para cima, em won inteiros, para alcançar a meta."
+          ]
+        },
+        {
+          "heading": "Conte os aportes antes do prazo",
+          "paragraphs": [
+            "Um plano que começa em 15 de janeiro com meta em 15 de abril inclui os aportes de 15 de janeiro, fevereiro e março. Se a meta mudar para 16 de abril, o aporte de 15 de abril também conta. Ao começar no dia 31, usa-se o último dia nos meses mais curtos e volta-se ao dia 31 quando ele existir."
+          ]
+        },
+        {
+          "heading": "Considere o saldo já guardado",
+          "paragraphs": [
+            "Se a meta é de 10.000.000 KRW e você já guardou 2.800.000 KRW, faltam 7.200.000 KRW. Com 18 aportes, são 400.000 KRW por mês. Se o saldo já cobrir a meta, o valor mensal a guardar será zero."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "Os juros entram no cálculo da meta?",
+          "answer": "O aporte mensal cobre a diferença entre a meta e o valor já guardado. Use o link de juros para simular esse mesmo aporte e prazo com a taxa anual de sua escolha."
+        }
+      ]
+    },
     "days_between_dates": {
       "title": "Dias entre datas — Calculadora de dias e semanas | AgeCalc",
       "h1": "Calculadora de dias entre datas",

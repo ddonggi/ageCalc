@@ -1,0 +1,63 @@
+{% import 'partials/sketch-localized.html' as sketch with context %}
+{% from 'sketch-icons.html' import sprite %}
+<!DOCTYPE html>
+<html lang="{{ locale_code }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>{{ copy.title }}</title>
+    <meta name="description" content="{{ copy.description }}">
+    {% if adsense_review_mode %}<meta name="robots" content="noindex,follow" />{% endif %}
+    <link rel="canonical" href="{{ page_canonical_url }}">
+    {% include 'partials/hreflang.html' %}
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="AgeCalc">
+    <meta property="og:title" content="{{ copy.title }}">
+    <meta property="og:description" content="{{ copy.description }}">
+    <meta property="og:url" content="{{ page_canonical_url }}">
+    <meta property="og:image" content="{{ site_base_url }}/static/images/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/favicon.ico">
+    {% for sheet in ('i18n', 'sketch-global', 'sketch-collections') %}
+    <link rel="stylesheet" href="{{ versioned_static('css/' ~ sheet ~ '.css') }}">
+    {% endfor %}
+    {% for schema in global_schema %}
+    <script type="application/ld+json" nonce="{{ csp_nonce }}">{{ schema | tojson }}</script>
+    {% endfor %}
+    {% include 'partials/adsense.html' %}
+    <script src="{{ versioned_static('js/cookie-consent.js') }}" defer></script>
+    <script src="{{ versioned_static('js/analytics.js') }}" defer></script>
+</head>
+<body class="global-page sketch-localized">
+{{ sprite() }}
+<div class="container">
+    {{ sketch.header() }}
+    <main>
+        <nav class="breadcrumbs" aria-label="{{ ui.tools }}">
+            {% for item in global_breadcrumbs %}{% if not loop.last %}<a href="{{ item.url }}">{{ item.label }}</a> / {% else %}<span aria-current="page">{{ item.label }}</span>{% endif %}{% endfor %}
+        </nav>
+        {{ sketch.hero() }}
+        <nav class="global-next new-calculator-list" aria-label="{{ copy.h1 }}">
+            <ul>{% for tool in new_tools %}
+                <li><a href="{{ tool.url }}">
+                    <span><strong>{{ tool.label }}</strong><small>{{ tool.summary }}</small></span>
+                    <span aria-hidden="true">→</span>
+                </a></li>
+            {% endfor %}</ul>
+        </nav>
+    </main>
+    <footer class="global-footer">
+        {{ sketch.finance_links() }}
+        <nav>{% for endpoint in ('about', 'contact', 'privacy', 'terms') %}<a href="{{ url_for(endpoint) }}">{{ ui[endpoint] }} ({{ ui.korean_only }})</a>{% endfor %}</nav>
+        <p class="small">© 2026 AgeCalc. {{ ui.copyright }}</p>
+    </footer>
+</div>
+<div class="cookie-banner" id="cookie-banner" role="region" aria-label="{{ ui.privacy }}">
+    <p>{{ ui.cookie_notice }} <a href="{{ url_for('privacy') }}">{{ ui.privacy }} ({{ ui.korean_only }})</a></p>
+    <div class="global-actions">
+        <button id="accept-cookies" type="button">{{ ui.accept }}</button>
+        <button id="reject-cookies" type="button" class="secondary">{{ ui.reject }}</button>
+    </div>
+</div>
+</body>
+</html>

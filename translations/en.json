@@ -62,6 +62,246 @@
     "months": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
   },
   "pages": {
+    "hub:new-calculators": {
+      "title": "New calculators for savings, pay and percentages | AgeCalc",
+      "h1": "New calculators",
+      "description": "Explore four new calculators for deposit interest, savings goals, hourly pay and percentage changes or discounts. Financial amounts are in Korean won (KRW).",
+      "intro": "Compare interest, plan monthly savings, estimate pay from hours worked or work out a discount. Choose a calculator to get started."
+    },
+    "deposit_interest_calculator": {
+      "title": "Deposit and savings interest calculator | AgeCalc",
+      "h1": "Deposit and savings interest calculator",
+      "description": "Compare a lump-sum deposit and monthly savings in Korean won. Estimate interest, tax on interest and the total at maturity.",
+      "intro": "Compare a lump sum with deposits at the start of each month, using the same annual rate and term.",
+      "form_title": "Deposit terms",
+      "help": "Enter an annual simple interest rate. Enter zero for tax to see the pre-tax total, or enter the tax rate for your account. All amounts are in Korean won (KRW).",
+      "fields": {
+        "deposit": "Lump sum (KRW)",
+        "monthly": "Monthly deposit (KRW)",
+        "months": "Term (months)",
+        "rate": "Annual rate (%)",
+        "tax": "Tax rate on interest (%)"
+      },
+      "errors": {
+        "invalid_parameters": "Check the values you entered."
+      },
+      "results": [
+        "Principal paid in",
+        "Interest before tax",
+        "Estimated tax on interest",
+        "Estimated maturity amount"
+      ],
+      "columns": [
+        "Item",
+        "Lump sum",
+        "Monthly deposits"
+      ],
+      "sections": [
+        {
+          "heading": "Why do equal contributions earn different amounts?",
+          "paragraphs": [
+            "At 5% for 12 months, a lump sum of KRW 1,200,000 earns KRW 60,000 before tax. Twelve monthly deposits of KRW 100,000 earn KRW 32,500 because each later payment earns interest for fewer months."
+          ]
+        },
+        {
+          "heading": "Compare the same principal",
+          "paragraphs": [
+            "To compare two ways of investing KRW 7,200,000, enter that amount as the lump sum, KRW 300,000 as the monthly payment and 24 as the term. If you have a different lump sum available today, enter your actual amounts and compare the interest row separately from the principal."
+          ]
+        },
+        {
+          "heading": "How tax affects the result",
+          "paragraphs": [
+            "If gross interest is KRW 60,000 and you enter a sample tax rate of 10%, the estimated tax is KRW 6,000. The principal is unchanged. Setting the annual rate to zero shows just the money you contribute."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "How is the maturity amount rounded?",
+          "answer": "Interest and estimated tax are each rounded to the nearest won, with half a won rounded up. Actual bank products may use different day counts or rounding rules."
+        }
+      ]
+    },
+    "percentage_calculator": {
+      "title": "Percentage and discount calculator | AgeCalc",
+      "h1": "Percentage and discount calculator",
+      "description": "Find sale prices, reverse a discount, or calculate percentage change, shares and portions.",
+      "intro": "Choose the question that matches the numbers you have. Price questions use Korean won (KRW).",
+      "form_title": "Choose a calculation",
+      "help": "Changing the question loads an example. Replace its values with your own.",
+      "fields": {
+        "mode": "Question"
+      },
+      "errors": {
+        "invalid_parameters": "Check the values you entered.",
+        "whole": "The total must be greater than zero.",
+        "previous": "Percentage change is undefined when the previous value is zero.",
+        "original_rate": "Enter a discount below 100% to recover the original price.",
+        "discount_rate": "A discount cannot exceed 100%.",
+        "range": "Use smaller values.",
+        "mode": "Select a question."
+      },
+      "modes": {
+        "discount": {
+          "question": "What is the sale price?",
+          "a": "Original price (KRW)",
+          "b": "Discount (%)",
+          "result": "Sale price"
+        },
+        "original": {
+          "question": "What was the original price?",
+          "a": "Sale price (KRW)",
+          "b": "Discount (%)",
+          "result": "Original price"
+        },
+        "change": {
+          "question": "What is the percentage change?",
+          "a": "Previous value",
+          "b": "New value",
+          "result": "Percentage change"
+        },
+        "share": {
+          "question": "What percentage of the total is this?",
+          "a": "Part",
+          "b": "Total",
+          "result": "Share of total"
+        },
+        "part": {
+          "question": "What is a percentage of this amount?",
+          "a": "Amount",
+          "b": "Percentage (%)",
+          "result": "Portion"
+        }
+      },
+      "sections": [
+        {
+          "heading": "Recover the original price after a discount",
+          "paragraphs": [
+            "An item priced at KRW 80,000 costs KRW 68,000 after a 15% discount. To recover its original price, divide 68,000 by 0.85."
+          ]
+        },
+        {
+          "heading": "Two discounts in a row",
+          "paragraphs": [
+            "A price of KRW 100,000 falls to KRW 80,000 after a 20% discount. A further 10% discount applies to 80,000, giving KRW 72,000. Calculate each step in turn because the base price changes."
+          ]
+        },
+        {
+          "heading": "Percent or percentage points?",
+          "paragraphs": [
+            "A share that rises from 20% to 25% gains five percentage points. To find the relative increase, choose percentage change and enter 20 and 25. The answer is a 25% increase relative to the original share."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "Why are the changes from 80 to 100 and back different?",
+          "answer": "The change is divided by the starting value. Going from 80 to 100 is a 25% increase; going from 100 to 80 is a 20% decrease."
+        }
+      ]
+    },
+    "hourly_pay_calculator": {
+      "title": "Hourly pay calculator | AgeCalc",
+      "h1": "Hourly pay calculator",
+      "description": "Estimate basic pay from hours, minutes and an hourly rate in Korean won. Add allowances and deduct amounts separately.",
+      "intro": "Enter time worked after breaks and the hourly rate for that time.",
+      "form_title": "Hours and pay",
+      "help": "Enter allowances and deductions for the same period as the hours. The calculator uses only the amounts you enter.",
+      "fields": {
+        "hours": "Hours worked",
+        "minutes": "Additional minutes",
+        "hourly": "Hourly rate (KRW)",
+        "allowance": "Allowances (KRW)",
+        "deduction": "Deductions (KRW)"
+      },
+      "errors": {
+        "invalid_parameters": "Check the values you entered."
+      },
+      "results": [
+        "Basic pay",
+        "Allowances",
+        "Deductions",
+        "Estimated pay"
+      ],
+      "sections": [
+        {
+          "heading": "Calculate pay from minutes worked",
+          "paragraphs": [
+            "At KRW 12,000 per hour, 32 hours earns KRW 384,000 in basic pay. Another 15 minutes adds KRW 3,000. Total paid minutes are used before rounding basic pay to the nearest won."
+          ]
+        },
+        {
+          "heading": "Separate hours and minutes",
+          "paragraphs": [
+            "For 7 hours and 45 minutes, enter 7 in the hours field and 45 in the minutes field. At KRW 12,000 per hour, the 45 minutes add KRW 9,000 to the basic pay for the seven full hours."
+          ]
+        },
+        {
+          "heading": "Read the payment estimate",
+          "paragraphs": [
+            "For example, add KRW 20,000 in allowances to KRW 384,000 in basic pay, then subtract KRW 5,000 in deductions. The estimate is KRW 399,000. Enter the deduction as a positive amount; the calculator subtracts it once."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "Are taxes or overtime premiums calculated automatically?",
+          "answer": "Enter any applicable premiums as allowances and taxes as deductions. For different hourly rates, calculate each period separately before adding the results."
+        }
+      ]
+    },
+    "savings_goal_calculator": {
+      "title": "Savings goal calculator | AgeCalc",
+      "h1": "Savings goal calculator",
+      "description": "Find how many monthly payments fit before your target date and how much to save each time in Korean won.",
+      "intro": "Enter your savings goal, current balance and the date you can make your first payment.",
+      "form_title": "Savings and dates",
+      "help": "Payments start on the first payment date. They repeat on the same day each month, or on the last day of shorter months. The target date is excluded.",
+      "fields": {
+        "target": "Savings goal (KRW)",
+        "saved": "Already saved (KRW)",
+        "start": "First payment date",
+        "end": "Target date"
+      },
+      "errors": {
+        "invalid_parameters": "Check the values you entered.",
+        "date_order": "Choose a target date after the first payment.",
+        "term": "Choose a term of up to 600 monthly payments."
+      },
+      "results": [
+        "Number of payments",
+        "Amount still needed",
+        "Monthly savings"
+      ],
+      "interest_link": "Estimate interest on these monthly deposits",
+      "sections": [
+        {
+          "heading": "How much do I need each month?",
+          "paragraphs": [
+            "With a goal of KRW 10,000,000, nothing already saved and 18 payments, the monthly amount is KRW 555,556. The amount is rounded up to the next whole won to cover the goal."
+          ]
+        },
+        {
+          "heading": "Count payments before the deadline",
+          "paragraphs": [
+            "A plan starting on 15 January with a 15 April target includes 15 January, 15 February and 15 March. Move the target to 16 April and the 15 April payment also counts. If you start on the 31st, a shorter month uses its last day and the next 31-day month returns to the 31st."
+          ]
+        },
+        {
+          "heading": "Include money already saved",
+          "paragraphs": [
+            "With KRW 2,800,000 already saved towards KRW 10,000,000, the gap is KRW 7,200,000. Across 18 payments that is KRW 400,000 per month. If your savings already cover the goal, the monthly amount is zero."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "Does my goal include interest?",
+          "answer": "The monthly amount uses only the gap between your goal and current savings. Follow the interest link to compare the same payment amount and term at an annual rate you choose."
+        }
+      ]
+    },
     "days_between_dates": {
       "title": "Days Between Dates Calculator — Count Days and Weeks | AgeCalc",
       "h1": "Days Between Dates Calculator",

@@ -8,8 +8,9 @@ from datetime import date
 
 from flask import g, make_response, redirect, render_template, request
 
-from content.locale_config import LOCALE_CONFIG, LOCALE_FEATURES
-from content.page_registry import PRIVACY_NO_THIRD_PARTY_PATHS, PUBLIC_PAGE_REGISTRY
+from content.hub_pages import HUB_PAGE_BY_KEY
+from content.locale_config import LOCALE_CONFIG, LOCALE_FEATURES, locale_path
+from content.page_registry import FINANCE_CALCULATOR_KEYS, PRIVACY_NO_THIRD_PARTY_PATHS, PUBLIC_PAGE_REGISTRY
 from content.regional_pages import REGIONAL_COPY, regional_copy
 from models.regional_calculators import calculate as calculate_regional
 
@@ -40,7 +41,7 @@ def localized_url(page_key, locale):
         raise ValueError(f'{page_key} does not support {locale}')
     if locale == 'ko':
         return page['path']
-    return f"/{LOCALE_CONFIG[locale]['prefix']}/{page['localization']['slug']}"
+    return locale_path(locale, page['localization']['slug'])
 
 
 def language_links(page, base_url):
@@ -223,6 +224,9 @@ def register_localized_routes(app, base_url):
         canonical_path = localized_url(page_key, locale)
         g.page_canonical_url = base_url + canonical_path
         private_input_page = canonical_path in PRIVACY_NO_THIRD_PARTY_PATHS
+        if page_key in FINANCE_CALCULATOR_KEYS and request.query_string:
+            g.result_query_noindex = True
+            g.private_result_query = True
         resources = catalog(locale)
         copy = page_copy(page_key, locale)
         ui = {**resources['common'], **copy.get('ui', {})}
@@ -239,10 +243,16 @@ def register_localized_routes(app, base_url):
             label = page_copy(candidate['key'], locale)['h1'] if translated else candidate['title']
             nav.append({'key': candidate['key'], 'url': localized_url(candidate['key'], locale), 'label': label})
         available = {item['key']: item for item in nav}
+        new_tools = []
+        if page_key == 'hub:new-calculators':
+            for link in HUB_PAGE_BY_KEY[page['hub']]['tool_links']:
+                key = link['endpoint']
+                if key in available:
+                    new_tools.append({**available[key], 'summary': page_copy(key, locale)['description']})
         # Reverse links also surface relevant localized tools when a domestic tool
         # in the original recommendation list is unavailable in this language.
         related_keys = dict.fromkeys((*page['related_endpoints'], *(
-            key for key in available if page_key in PAGE_BY_KEY[key]['related_endpoints']
+            key for key in available if not key.startswith('hub:') and page_key in PAGE_BY_KEY[key]['related_endpoints']
         )))
         related_tools = [available[key] for key in related_keys if key in available and key != page_key][:3]
         home_key = 'age' if locale in supported_locales(PAGE_BY_KEY['age']) else page_key
@@ -282,7 +292,8 @@ def register_localized_routes(app, base_url):
                 status = 400
         response = make_response(render_template(
             page['localization']['template'], copy=copy, ui=ui,
-            global_nav=nav, related_tools=related_tools, global_schema=schema, page_key=page_key,
+            finance_nav=[available[key] for key in FINANCE_CALCULATOR_KEYS if key in available],
+            new_tools=new_tools, global_nav=nav, related_tools=related_tools, global_schema=schema, page_key=page_key,
             global_breadcrumbs=breadcrumb_items,
             global_home=localized_url(home_key, locale),
             private_input_page=private_input_page,
@@ -310,4 +321,5 @@ def register_localized_routes(app, base_url):
             endpoint = page['endpoint'] if locale == 'ko' else f'i18n_{locale}_{page["key"]}'
             methods = ('GET', 'POST') if (page['key'], locale) in REGIONAL_COPY else ('GET',)
             app.add_url_rule(path, endpoint=endpoint, view_func=render_localized, defaults=defaults, methods=methods)
-            app.add_url_rule(path + '/', endpoint=f'i18n_slash_{locale}_{page["key"]}', view_func=normalize_localized, defaults=defaults)
+            if not path.endswith('/'):
+                app.add_url_rule(path + '/', endpoint=f'i18n_slash_{locale}_{page["key"]}', view_func=normalize_localized, defaults=defaults)

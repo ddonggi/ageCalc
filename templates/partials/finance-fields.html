@@ -1,0 +1,5 @@
+{% macro number(id, label, value, max, min=0, step=1) %}
+<label><span id="{{ id }}-label">{{ label }}</span>
+    <input id="{{ id }}" type="number" min="{{ min }}" max="{{ max }}" step="{{ step }}" value="{{ value }}" required>
+</label>
+{% endmacro %}

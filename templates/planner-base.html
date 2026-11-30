@@ -6,6 +6,7 @@
     <title>{% block title %}{% endblock %} | AgeCalc</title>
     <meta name="description" content="{% block description %}{% endblock %}">
     <link rel="canonical" href="{{ page_canonical_url }}">
+    {% include 'partials/hreflang.html' %}
     <meta property="og:url" content="{{ page_canonical_url }}">
     <meta property="og:title" content="{{ self.title() }}">
     <meta property="og:description" content="{{ self.description() }}">

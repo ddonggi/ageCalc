@@ -64,7 +64,7 @@ KOREAN_REVIEW_PATHS = frozenset('''
 /guides/baby-anniversary-calculation-guide
 /guides/parent-child-age-gap-guide
 '''.split())
-GLOBAL_SLUGS = ('age-calculator', 'birthday-dday-calculator', 'd-day', 'baby-months', '100-day-calculator', 'age-gap-calculator', 'days-between-dates', 'date-add-subtract-calculator')
+GLOBAL_SLUGS = ('deposit-interest-calculator', 'percentage-calculator', 'hourly-pay-calculator', 'savings-goal-calculator', 'age-calculator', 'birthday-dday-calculator', 'd-day', 'baby-months', '100-day-calculator', 'age-gap-calculator', 'days-between-dates', 'date-add-subtract-calculator')
 GLOBAL_PREFIXES = ('en', 'ja', 'es', 'pt-br', 'zh-cn')
 REGIONAL_REVIEW_PATHS = frozenset({
     '/ja/business-days-calculator',

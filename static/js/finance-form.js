@@ -4,8 +4,15 @@
     const form = byId('finance-form');
     const result = byId('finance-result');
     const number = id => byId(id).valueAsNumber;
-    const format = new Intl.NumberFormat('ko-KR', {maximumFractionDigits: 4});
-    const won = amount => format.format(amount) + '원';
+    const config = byId('finance-copy');
+    const copy = config ? JSON.parse(config.textContent) : null;
+    const locale = document.documentElement.lang;
+    const format = new Intl.NumberFormat(locale, {maximumFractionDigits: 4});
+    const currency = new Intl.NumberFormat(locale, {
+        style: 'currency', currency: 'KRW', currencyDisplay: 'code', maximumFractionDigits: 4
+    });
+    const percentFormat = new Intl.NumberFormat(locale, {style: 'percent', maximumFractionDigits: 4});
+    const won = amount => copy ? currency.format(amount) : format.format(amount) + '원';
     const tool = form.dataset.tool;
     const fragment = new URLSearchParams(location.hash.slice(1));
 
@@ -27,24 +34,45 @@
         ]));
     }
 
-    const questions = {
-        discount: ['할인 전 가격 (원)', '할인율 (%)', 80000, 15, '할인 후 가격', '원'],
-        original: ['할인 후 가격 (원)', '할인율 (%)', 68000, 15, '할인 전 가격', '원'],
-        change: ['이전 값', '현재 값', 80, 100, '증감률', '%'],
-        share: ['부분 값', '전체 값', 20, 80, '비중', '%'],
-        part: ['전체 값', '비율 (%)', 80000, 15, '계산한 값', '']
+    const examples = {
+        discount: [80000, 15], original: [68000, 15], change: [80, 100],
+        share: [20, 80], part: [80000, 15]
+    };
+    const questions = copy ? copy.modes : {
+        discount: {a: '할인 전 가격 (원)', b: '할인율 (%)', result: '할인 후 가격'},
+        original: {a: '할인 후 가격 (원)', b: '할인율 (%)', result: '할인 전 가격'},
+        change: {a: '이전 값', b: '현재 값', result: '증감률'},
+        share: {a: '부분 값', b: '전체 값', result: '비중'},
+        part: {a: '전체 값', b: '비율 (%)', result: '계산한 값'}
+    };
+    const errors = copy ? copy.errors : {
+        whole: '전체 값은 0보다 커야 합니다.',
+        previous: '이전 값이 0이면 증감률을 계산할 수 없습니다.',
+        original_rate: '원래 가격을 구하려면 할인율을 100% 미만으로 입력하세요.',
+        discount_rate: '할인율은 100% 이하여야 합니다.',
+        mode: '계산할 질문을 선택하세요.',
+        date_order: '목표 날짜는 첫 납입일 이후로 정해 주세요.',
+        term: '목표 기간은 600개월 이내로 정해 주세요.',
+        range: '입력한 값의 범위를 줄여 주세요.',
+        invalid_parameters: '입력값을 확인해 주세요.'
     };
 
     if (tool === 'percentage_calculator') {
         byId('mode').addEventListener('change', () => {
             const mode = byId('mode').value;
-            const [first, second, a, b] = questions[mode];
-            byId('a-label').textContent = first;
-            byId('b-label').textContent = second;
+            const [a, b] = examples[mode];
+            byId('a-label').textContent = questions[mode].a;
+            byId('b-label').textContent = questions[mode].b;
             byId('a').value = a;
             byId('b').value = b;
             byId('b').max = ['discount','original'].includes(mode) ? 100 : 1e12;
         });
+    }
+    if (tool === 'savings_goal_calculator' && !byId('start').value) {
+        const now = new Date();
+        const month = String(now.getMonth() + 1).padStart(2, '0');
+        const day = String(now.getDate()).padStart(2, '0');
+        byId('start').value = [now.getFullYear(), month, day].join('-');
     }
     if (tool === 'hourly_pay_calculator') {
         const minutes = fragmentNumber('minutes', 10080);
@@ -67,7 +95,8 @@
     const calculators = {
         deposit_interest_calculator() {
             const [deposit, savings] = interest(...['deposit','monthly','months','rate','tax'].map(number));
-            const rows = ['납입 원금','세전 이자','예상 세액','예상 만기 수령액'].map((label, i) => {
+            const labels = copy ? copy.results : ['납입 원금','세전 이자','예상 세액','예상 만기 수령액'];
+            const rows = labels.map((label, i) => {
                 const row = document.createElement('tr');
                 const heading = element('th', label);
                 heading.scope = 'row';
@@ -79,17 +108,19 @@
         percentage_calculator() {
             const mode = byId('mode').value;
             const value = percent(mode, number('a'), number('b'));
-            if (!Number.isFinite(value)) throw Error('입력한 값의 범위를 줄여 주세요.');
-            const [, , , , label, unit] = questions[mode];
-            byId('percentage-answer').textContent = label + ' ' + format.format(value) + unit;
+            if (!Number.isFinite(value)) throw Error('range');
+            let answer = format.format(value);
+            if (mode === 'discount' || mode === 'original') answer = won(value);
+            if (mode === 'change' || mode === 'share') answer = percentFormat.format(value / 100);
+            byId('percentage-answer').textContent = questions[mode].result + ' ' + answer;
         },
         hourly_pay_calculator() {
             const values = wages(...['hours','minutes','hourly','allowance','deduction'].map(number));
-            amounts('pay-rows', ['기본급','수당','공제','예상 지급액'], values.map(won));
+            amounts('pay-rows', copy ? copy.results : ['기본급','수당','공제','예상 지급액'], values.map(won));
         },
         savings_goal_calculator() {
             const [months, remaining, monthly] = goal(number('target'), number('saved'), byId('start').value, byId('end').value);
-            amounts('goal-rows', ['목표일까지 납입 기회','더 모을 금액','월 저축액'], [months + '회', won(remaining), won(monthly)]);
+            amounts('goal-rows', copy ? copy.results : ['목표일까지 납입 기회','더 모을 금액','월 저축액'], [copy ? format.format(months) : months + '회', won(remaining), won(monthly)]);
             byId('interest-link').hash = new URLSearchParams({months, monthly}).toString();
         }
     };
@@ -98,6 +129,11 @@
         byId('finance-error').textContent = '';
     }
     function onEdit() {
+        const previousInvalid = form.querySelector('[aria-invalid]');
+        if (previousInvalid) {
+            previousInvalid.removeAttribute('aria-invalid');
+            previousInvalid.removeAttribute('aria-describedby');
+        }
         if (tool === 'deposit_interest_calculator' && form.checkValidity()) {
             calculators.deposit_interest_calculator();
             result.hidden = false;
@@ -110,12 +146,21 @@
     form.addEventListener('submit', event => {
         event.preventDefault();
         invalidate();
+        if (form.noValidate && !form.checkValidity()) {
+            const invalid = form.querySelector('input:invalid');
+            invalid.setAttribute('aria-invalid', 'true');
+            invalid.setAttribute('aria-describedby', 'finance-error');
+            byId('finance-error').textContent = invalid.validity.valueMissing
+                ? copy.required : errors.invalid_parameters;
+            invalid.focus();
+            return;
+        }
         try {
             calculators[tool]();
             result.hidden = false;
             byId('finance-heading').focus();
         } catch (error) {
-            byId('finance-error').textContent = error.message;
+            byId('finance-error').textContent = errors[error.message] || errors.invalid_parameters;
         }
     });
     form.querySelector('fieldset').disabled = false;

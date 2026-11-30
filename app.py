@@ -31,6 +31,7 @@ from content.hub_pages import HUB_PAGE_BY_KEY, HUB_PAGE_BY_SLUG, HUB_PAGES
 from content.tool_finder import TOOL_FINDER_GROUPS, build_tool_finder_items
 from content.page_registry import (
     STATIC_PAGE_REGISTRY,
+    HUB_PAGE_REGISTRY,
     PUBLIC_PAGE_REGISTRY,
     PRIVACY_NO_THIRD_PARTY_PATHS,
     PUBLIC_SITEMAP_ENDPOINTS,
@@ -192,7 +193,7 @@ COUPANG_PARTNERS_ENABLED = (os.getenv("COUPANG_PARTNERS_ENABLED", "false") or "f
     "yes",
     "on",
 }
-ADSENSE_REVIEW_HUB_PATHS = frozenset(str(hub["path"]) for hub in HUB_PAGES)
+ADSENSE_REVIEW_HUB_PATHS = frozenset(page["path"] for page in localized_sitemap_entries(HUB_PAGE_REGISTRY))
 COUPANG_EVENT_PROMOTIONS_FILE = PROJECT_ROOT / "content" / "coupang_event_promotions.json"
 COUPANG_BABY_PROMOTIONS = [
     {
@@ -1969,7 +1970,11 @@ def _render_private_planner(template):
     if request.query_string:
         _mark_result_query_noindex()
         g.private_result_query = True
-    return render_template(template, today=_current_local_date().isoformat(), navigation_language_links=())
+    page = find_page(request.endpoint, request.view_args)
+    context = {'today': _current_local_date().isoformat()}
+    if not page.get('localization'):
+        context['navigation_language_links'] = ()
+    return render_template(template, **context)
 
 
 @app.route('/study-plan-calculator')

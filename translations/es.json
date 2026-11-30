@@ -34,6 +34,246 @@
     "language": "Idioma", "tagline": "Fechas cotidianas, calculadas con claridad.", "tools": "Calculadoras", "calculate": "Calcular", "reset": "Restablecer", "result": "Resultado", "year": "Año", "month": "Mes", "day": "Día", "choose_month": "Elige un mes", "birth_date": "Fecha de nacimiento", "reference_date": "Calcular la edad en", "today": "Hoy", "specific_date": "Una fecha específica", "birthday": "Cumpleaños", "start_date": "Fecha de inicio", "target_date": "Fecha del evento", "event_name": "Nombre del evento (opcional)", "event_placeholder": "Un viaje, examen o aniversario", "until": "Días que faltan", "since": "Días transcurridos", "year_a": "Primer año de nacimiento", "year_b": "Segundo año de nacimiento", "date_help": "Selecciona el mes e introduce el día y el año con cuatro cifras.", "privacy_note": "Tus fechas permanecen en este navegador. No se envían a nuestro servidor ni se guardan.", "js_required": "Activa JavaScript para usar la calculadora. Aun así, puedes leer las instrucciones y los ejemplos de abajo.", "faq": "Preguntas frecuentes", "related": "Prueba otra calculadora", "how": "Cómo funciona", "reference_label": "Fecha de referencia", "current_age": "Edad en años cumplidos", "exact_age": "Edad en años, meses y días", "total_days": "Días vividos", "total_months": "Meses cumplidos", "next_birthday": "Próximo cumpleaños", "days_until": "Días hasta el cumpleaños", "birthday_today": "¡Hoy es tu cumpleaños!", "days_remaining": "Días restantes", "days_elapsed": "Días transcurridos", "hundredth_date": "Día 100", "year_gap": "Diferencia entre años de nacimiento", "years_months": "Años y meses", "same_day": "Esa fecha es hoy.", "before_start": "La fecha de inicio aún no ha llegado.", "invalid_date": "Introduce una fecha real con un año de cuatro cifras.", "required": "Completa todos los campos obligatorios.", "future_birth": "La fecha de nacimiento no puede estar en el futuro.", "reference_before_birth": "La fecha de referencia debe ser igual o posterior a la fecha de nacimiento.", "invalid_year": "Elige un año de nacimiento dentro del intervalo disponible.", "date_range": "La fecha calculada está fuera del intervalo admitido de años con cuatro cifras.", "about": "Acerca de", "privacy": "Privacidad", "terms": "Términos", "contact": "Contacto", "korean_only": "en coreano", "footer": "Herramientas gratuitas para entender edades y fechas del calendario.", "copyright": "Todos los derechos reservados.", "cookie_notice": "Usamos cookies para análisis y publicidad. Puedes aceptar o rechazar el seguimiento opcional.", "accept": "Aceptar", "reject": "Rechazar", "back_top": "Volver arriba", "units": {"year": {"one": "{n} año", "other": "{n} años"}, "month": {"one": "{n} mes", "other": "{n} meses"}, "day": {"one": "{n} día", "other": "{n} días"}}, "duration_separator": " ", "months": ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
   },
   "pages": {
+    "hub:new-calculators": {
+      "title": "Nuevas calculadoras de ahorro, salarios y porcentajes | AgeCalc",
+      "h1": "Nuevas calculadoras",
+      "description": "Descubre cuatro calculadoras para comparar intereses, planificar tu ahorro, estimar el salario por horas y calcular descuentos o variaciones porcentuales.",
+      "intro": "Elige qué quieres calcular: los intereses de un depósito, cuánto ahorrar al mes, el salario según las horas trabajadas o un porcentaje. Los importes se expresan en wones coreanos (KRW)."
+    },
+    "deposit_interest_calculator": {
+      "title": "Calculadora de intereses de depósitos y ahorro mensual | AgeCalc",
+      "h1": "Calculadora de intereses de depósitos y ahorro mensual",
+      "description": "Compara en wones coreanos un depósito único con aportaciones mensuales. Calcula el capital, los intereses antes de impuestos y el importe al vencimiento.",
+      "intro": "Compara un depósito inicial con aportaciones a principios de cada mes usando el mismo tipo anual y el mismo plazo.",
+      "form_title": "Condiciones del depósito",
+      "help": "Se aplica interés simple. Introduce un tipo impositivo del 0% para ver el importe bruto o el que corresponda a tu cuenta para estimar el neto. Los importes se expresan en wones coreanos (KRW).",
+      "fields": {
+        "deposit": "Depósito único (KRW)",
+        "monthly": "Aportación mensual (KRW)",
+        "months": "Plazo (meses)",
+        "rate": "Tipo de interés anual (%)",
+        "tax": "Impuesto sobre los intereses (%)"
+      },
+      "errors": {
+        "invalid_parameters": "Revisa los valores introducidos."
+      },
+      "results": [
+        "Capital aportado",
+        "Intereses brutos",
+        "Impuesto estimado",
+        "Importe estimado al vencimiento"
+      ],
+      "columns": [
+        "Concepto",
+        "Depósito único",
+        "Aportaciones mensuales"
+      ],
+      "sections": [
+        {
+          "heading": "¿Por qué cambia el interés si aporto el mismo capital?",
+          "paragraphs": [
+            "Un depósito único de 1.200.000 KRW al 5% durante 12 meses genera 60.000 KRW de intereses brutos. Doce aportaciones mensuales de 100.000 KRW generan 32.500 KRW porque las últimas permanecen menos tiempo en la cuenta."
+          ]
+        },
+        {
+          "heading": "Comparar el mismo capital",
+          "paragraphs": [
+            "Para comparar dos formas de aportar 7.200.000 KRW, indica esa cantidad como depósito único, 300.000 KRW como aportación mensual y 24 meses de plazo. Si hoy dispones de otro importe inicial, introduce tus cifras reales y compara por separado el capital y los intereses."
+          ]
+        },
+        {
+          "heading": "Efecto de los impuestos",
+          "paragraphs": [
+            "Si los intereses brutos son 60.000 KRW y pruebas un tipo impositivo del 10%, el impuesto estimado es de 6.000 KRW. El principal se mantiene. Con un interés anual del 0% solo verás el dinero aportado."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "¿Cómo se redondea el importe al vencimiento?",
+          "answer": "Los intereses y el impuesto se redondean por separado al won más cercano. Una fracción de medio won se redondea hacia arriba. El banco puede usar un cómputo de días o un método de redondeo diferente."
+        }
+      ]
+    },
+    "percentage_calculator": {
+      "title": "Calculadora de porcentajes y descuentos | AgeCalc",
+      "h1": "Calculadora de porcentajes y descuentos",
+      "description": "Calcula el precio rebajado, el precio original, la variación porcentual o la proporción de una cantidad respecto al total.",
+      "intro": "Elige la pregunta según el valor que quieras obtener. Los precios se expresan en wones coreanos (KRW).",
+      "form_title": "Elige el cálculo",
+      "help": "Al cambiar de pregunta se carga un ejemplo. Sustituye los datos por los tuyos.",
+      "fields": {
+        "mode": "Pregunta"
+      },
+      "errors": {
+        "invalid_parameters": "Revisa los valores introducidos.",
+        "whole": "El total debe ser mayor que cero.",
+        "previous": "La variación porcentual no está definida si el valor anterior es cero.",
+        "original_rate": "Introduce un descuento inferior al 100% para recuperar el precio original.",
+        "discount_rate": "El descuento no puede superar el 100%.",
+        "range": "Introduce valores más pequeños.",
+        "mode": "Selecciona una pregunta."
+      },
+      "modes": {
+        "discount": {
+          "question": "¿Cuál es el precio rebajado?",
+          "a": "Precio original (KRW)",
+          "b": "Descuento (%)",
+          "result": "Precio rebajado"
+        },
+        "original": {
+          "question": "¿Cuál era el precio original?",
+          "a": "Precio rebajado (KRW)",
+          "b": "Descuento (%)",
+          "result": "Precio original"
+        },
+        "change": {
+          "question": "¿Cuánto ha aumentado o disminuido en porcentaje?",
+          "a": "Valor anterior",
+          "b": "Valor actual",
+          "result": "Variación porcentual"
+        },
+        "share": {
+          "question": "¿Qué porcentaje del total representa esta cantidad?",
+          "a": "Parte",
+          "b": "Total",
+          "result": "Porcentaje del total"
+        },
+        "part": {
+          "question": "¿A cuánto equivale un porcentaje de una cantidad?",
+          "a": "Cantidad total",
+          "b": "Porcentaje (%)",
+          "result": "Cantidad resultante"
+        }
+      },
+      "sections": [
+        {
+          "heading": "Cómo recuperar el precio original",
+          "paragraphs": [
+            "Tras un descuento del 15%, un artículo de 80.000 KRW cuesta 68.000 KRW. Para recuperar el precio original, divide 68.000 entre 0,85."
+          ]
+        },
+        {
+          "heading": "Dos descuentos consecutivos",
+          "paragraphs": [
+            "Si rebajas un precio de 100.000 KRW un 20%, el resultado es 80.000 KRW. Un segundo descuento del 10% se aplica sobre 80.000 y deja el precio en 72.000 KRW. Calcula cada paso por separado porque el precio de referencia cambia."
+          ]
+        },
+        {
+          "heading": "¿Porcentaje o puntos porcentuales?",
+          "paragraphs": [
+            "Una proporción que pasa del 20% al 25% aumenta cinco puntos porcentuales. Para hallar el aumento relativo, elige variación porcentual e introduce 20 y 25. El aumento es del 25% respecto a la proporción inicial."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "¿Por qué cambian los porcentajes al invertir los valores?",
+          "answer": "Se divide la diferencia entre el valor inicial. Pasar de 80 a 100 supone un aumento del 25%; pasar de 100 a 80 supone una disminución del 20%."
+        }
+      ]
+    },
+    "hourly_pay_calculator": {
+      "title": "Calculadora de salario por horas | AgeCalc",
+      "h1": "Calculadora de salario por horas",
+      "description": "Calcula el salario base en wones coreanos a partir del tiempo trabajado y la tarifa por hora. Añade complementos y deducciones por separado.",
+      "intro": "Introduce el tiempo trabajado sin contar las pausas y la tarifa correspondiente a esas horas.",
+      "form_title": "Tiempo de trabajo y remuneración",
+      "help": "Introduce los complementos y las deducciones correspondientes al mismo periodo que las horas. Solo se aplican los importes que indiques.",
+      "fields": {
+        "hours": "Horas trabajadas",
+        "minutes": "Minutos adicionales",
+        "hourly": "Tarifa por hora (KRW)",
+        "allowance": "Complementos (KRW)",
+        "deduction": "Deducciones (KRW)"
+      },
+      "errors": {
+        "invalid_parameters": "Revisa los valores introducidos."
+      },
+      "results": [
+        "Salario base",
+        "Complementos",
+        "Deducciones",
+        "Importe estimado a cobrar"
+      ],
+      "sections": [
+        {
+          "heading": "Cómo incluir los minutos trabajados",
+          "paragraphs": [
+            "Con una tarifa de 12.000 KRW por hora, 32 horas equivalen a 384.000 KRW de salario base. Otros 15 minutos añaden 3.000 KRW. Se suman los minutos antes de redondear el salario base al won más cercano."
+          ]
+        },
+        {
+          "heading": "Separar las horas y los minutos",
+          "paragraphs": [
+            "Para 7 horas y 45 minutos, introduce 7 en el campo de horas y 45 en el de minutos. Con una tarifa de 12.000 KRW por hora, esos 45 minutos añaden 9.000 KRW al salario base de las siete horas completas."
+          ]
+        },
+        {
+          "heading": "Interpretar el importe estimado",
+          "paragraphs": [
+            "A un salario base de 384.000 KRW súmale 20.000 KRW de complementos y réstale 5.000 KRW de deducciones. El resultado es 399.000 KRW. Introduce la deducción como importe positivo; la calculadora la resta una vez."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "¿Se incluyen impuestos o recargos por horas extra?",
+          "answer": "Introduce los recargos aplicables como complementos y los impuestos como deducciones. Si hubo varias tarifas por hora, calcula cada periodo por separado y suma los importes."
+        }
+      ]
+    },
+    "savings_goal_calculator": {
+      "title": "Calculadora de ahorro para una meta | AgeCalc",
+      "h1": "Calculadora de ahorro para una meta",
+      "description": "Calcula cuántas aportaciones mensuales puedes hacer antes de la fecha objetivo y cuánto necesitas ahorrar cada mes en wones coreanos.",
+      "intro": "Introduce tu meta de ahorro, el saldo actual y la fecha en la que podrás hacer la primera aportación.",
+      "form_title": "Meta y fechas de ahorro",
+      "help": "Las aportaciones comienzan en la fecha inicial y se repiten el mismo día de cada mes, o el último día en meses más cortos. La fecha objetivo queda excluida.",
+      "fields": {
+        "target": "Meta de ahorro (KRW)",
+        "saved": "Ahorro actual (KRW)",
+        "start": "Fecha de la primera aportación",
+        "end": "Fecha objetivo"
+      },
+      "errors": {
+        "invalid_parameters": "Revisa los valores introducidos.",
+        "date_order": "Elige una fecha objetivo posterior a la primera aportación.",
+        "term": "Elige un plazo de hasta 600 aportaciones mensuales."
+      },
+      "results": [
+        "Número de aportaciones",
+        "Importe pendiente",
+        "Ahorro mensual"
+      ],
+      "interest_link": "Calcular los intereses de estas aportaciones",
+      "sections": [
+        {
+          "heading": "¿Cuánto necesito ahorrar cada mes?",
+          "paragraphs": [
+            "Si empiezas desde cero, quieres reunir 10.000.000 KRW y puedes hacer 18 aportaciones, necesitas 555.556 KRW al mes. El importe se redondea hacia arriba al siguiente won entero para alcanzar la meta."
+          ]
+        },
+        {
+          "heading": "Contar aportaciones antes de la fecha objetivo",
+          "paragraphs": [
+            "Un plan que empieza el 15 de enero con fecha objetivo del 15 de abril incluye los días 15 de enero, febrero y marzo. Si mueves la meta al 16 de abril, también cuenta el aporte del 15 de abril. Si empiezas un día 31, se usa el último día en los meses más cortos y se vuelve al 31 cuando existe."
+          ]
+        },
+        {
+          "heading": "Contar con el dinero ya ahorrado",
+          "paragraphs": [
+            "Si ya tienes 2.800.000 KRW y quieres llegar a 10.000.000 KRW, te faltan 7.200.000 KRW. Con 18 aportaciones necesitas 400.000 KRW al mes. Si el ahorro actual cubre la meta, el importe mensual es cero."
+          ]
+        }
+      ],
+      "faq": [
+        {
+          "question": "¿La meta de ahorro incluye intereses?",
+          "answer": "La aportación mensual cubre la diferencia entre la meta y el ahorro actual. Sigue el enlace de intereses para probar el mismo importe y el mismo plazo con el tipo anual que elijas."
+        }
+      ]
+    },
     "days_between_dates": {
       "title": "Días entre fechas — Calculadora de días y semanas | AgeCalc",
       "h1": "Calculadora de días entre fechas",

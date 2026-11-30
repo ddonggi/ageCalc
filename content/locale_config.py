@@ -20,3 +20,8 @@ LOCALE_FEATURES = {
     }
     for code in LOCALE_CONFIG
 }
+
+
+def locale_path(locale, slug):
+    prefix = LOCALE_CONFIG[locale]['prefix']
+    return f'/{prefix}/{slug}' if prefix else f'/{slug}'

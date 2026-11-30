@@ -30,3 +30,9 @@ test('이자와 세액의 정확한 0.5원 경계를 올림한다', () => {
     assert.equal(interest(375, 375, 1, 36.8, 0)[1][1], 12);
     assert.equal(interest(375000, 0, 12, 100, 0.122)[0][2], 458);
 });
+
+test('errors identify the same calculation boundary in every language', () => {
+    assert.throws(() => percent('change', 0, 1), {message: 'previous'});
+    assert.throws(() => percent('original', 50, 100), {message: 'original_rate'});
+    assert.throws(() => goal(10, 1, '2028-01-01', '2028-01-01'), {message: 'date_order'});
+});

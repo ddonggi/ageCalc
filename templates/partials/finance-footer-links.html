@@ -1,0 +1,7 @@
+<nav class="footer-links footer-links-compact editorial-link-row" aria-label="금융·급여와 생활 수학 계산기">
+    {% for hub in life_hubs if hub.key in ('finance', 'math') %}
+        {% for link in hub.tool_links %}
+        <a href="{{ url_for(link.endpoint) }}">{{ link.label }}</a>
+        {% endfor %}
+    {% endfor %}
+</nav>

@@ -1,0 +1,126 @@
+{% import 'partials/sketch-localized.html' as sketch with context %}
+{% from 'sketch-icons.html' import sprite %}
+{% from 'partials/finance-fields.html' import number %}
+<!DOCTYPE html>
+<html lang="{{ locale_code }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>{{ copy.title }}</title>
+    <meta name="description" content="{{ copy.description }}">
+    <link rel="canonical" href="{{ page_canonical_url }}">
+    {% include 'partials/hreflang.html' %}
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="AgeCalc">
+    <meta property="og:title" content="{{ copy.title }}">
+    <meta property="og:description" content="{{ copy.description }}">
+    <meta property="og:url" content="{{ page_canonical_url }}">
+    <meta property="og:image" content="{{ site_base_url }}/static/images/og-image.png">
+    <link rel="icon" href="/favicon.ico">
+    {% for sheet in ('i18n', 'sketch-global', 'sketch-collections', 'planners') %}
+    <link rel="stylesheet" href="{{ versioned_static('css/' ~ sheet ~ '.css') }}">
+    {% endfor %}
+    {% for schema in global_schema %}
+    <script type="application/ld+json" nonce="{{ csp_nonce }}">{{ schema | tojson }}</script>
+    {% endfor %}
+    <script id="finance-copy" type="application/json" nonce="{{ csp_nonce }}">{{ {
+        'required': ui.required, 'errors': copy.errors, 'results': copy.get('results', []),
+        'modes': copy.get('modes', {})
+    } | tojson }}</script>
+    <script src="{{ versioned_static('js/finance-math.js') }}" defer></script>
+    <script src="{{ versioned_static('js/finance-form.js') }}" defer></script>
+</head>
+<body class="global-page sketch-localized" data-disable-clarity="true" data-disable-analytics="true">
+{{ sprite() }}
+<div class="container">
+    {{ sketch.header() }}
+    <main id="planner">
+        <nav class="breadcrumbs" aria-label="{{ ui.tools }}">
+            {% for item in global_breadcrumbs %}{% if not loop.last %}<a href="{{ item.url }}">{{ item.label }}</a> / {% else %}<span aria-current="page">{{ item.label }}</span>{% endif %}{% endfor %}
+        </nav>
+        {{ sketch.hero() }}
+        <section class="global-panel" aria-labelledby="finance-form-title">
+            <h2 id="finance-form-title">{{ copy.form_title }}</h2>
+            <noscript><p>{{ ui.js_required }}</p></noscript>
+            <form id="finance-form" autocomplete="off" data-tool="{{ page_key }}" novalidate>
+                <fieldset disabled aria-labelledby="finance-form-title">
+                    <div class="planner-fields">
+                    {% if page_key == 'deposit_interest_calculator' %}
+                        {{ number('deposit', copy.fields.deposit, 1200000, 100000000000) }}
+                        {{ number('monthly', copy.fields.monthly, 100000, 100000000000) }}
+                        {{ number('months', copy.fields.months, 12, 600, 1) }}
+                        {{ number('rate', copy.fields.rate, 5, 100, 0, 0.001) }}
+                        {{ number('tax', copy.fields.tax, 0, 100, 0, 0.001) }}
+                    {% elif page_key == 'percentage_calculator' %}
+                        <label>{{ copy.fields.mode }}
+                            <select id="mode">
+                                {% for key in ('discount','original','change','share','part') %}
+                                <option value="{{ key }}">{{ copy.modes[key].question }}</option>
+                                {% endfor %}
+                            </select>
+                        </label>
+                        {{ number('a', copy.modes.discount.a, 80000, 1000000000000, 0, 'any') }}
+                        {{ number('b', copy.modes.discount.b, 15, 100, 0, 'any') }}
+                    {% elif page_key == 'hourly_pay_calculator' %}
+                        {{ number('hours', copy.fields.hours, 32, 10000) }}
+                        {{ number('minutes', copy.fields.minutes, 0, 59) }}
+                        {{ number('hourly', copy.fields.hourly, 12000, 100000000) }}
+                        {{ number('allowance', copy.fields.allowance, 0, 100000000000) }}
+                        {{ number('deduction', copy.fields.deduction, 0, 100000000000) }}
+                    {% elif page_key == 'savings_goal_calculator' %}
+                        {{ number('target', copy.fields.target, 10000000, 100000000000, 1) }}
+                        {{ number('saved', copy.fields.saved, 0, 100000000000) }}
+                        {% for field in ('start', 'end') %}
+                        <label>{{ copy.fields[field] }}<input type="date" min="1000-01-01" max="9999-12-31" id="{{ field }}" required></label>
+                        {% endfor %}
+                    {% endif %}
+                    </div>
+                    <p>{{ copy.help }}</p>
+                    <div class="global-actions"><button type="submit">{{ ui.calculate }}</button></div>
+                </fieldset>
+            </form>
+            <p id="finance-error" class="global-error" role="alert"></p>
+        </section>
+        <section id="finance-result" class="global-panel" aria-labelledby="finance-heading" hidden>
+            <h2 id="finance-heading" tabindex="-1">{{ ui.result }}</h2>
+            {% if page_key == 'deposit_interest_calculator' %}
+                <div class="planner-scroll"><table aria-labelledby="finance-heading">
+                    <thead><tr>{% for label in copy.columns %}<th scope="col">{{ label }}</th>{% endfor %}</tr></thead>
+                    <tbody id="interest-rows"></tbody>
+                </table></div>
+            {% elif page_key == 'percentage_calculator' %}
+                <p id="percentage-answer"></p>
+            {% elif page_key == 'hourly_pay_calculator' %}
+                <dl id="pay-rows"></dl>
+            {% elif page_key == 'savings_goal_calculator' %}
+                <dl id="goal-rows"></dl>
+                {% for tool in global_nav if tool.key == 'deposit_interest_calculator' %}
+                <a id="interest-link" href="{{ tool.url }}">{{ copy.interest_link }}</a>
+                {% endfor %}
+            {% endif %}
+        </section>
+        <div class="global-copy">
+            {% for section in copy.sections %}
+            <section{% if loop.first %} class="direct-answer"{% endif %}>
+                <h2>{{ section.heading }}</h2>
+                {% for paragraph in section.paragraphs %}<p>{{ paragraph }}</p>{% endfor %}
+            </section>
+            {% endfor %}
+            <section><h2>{{ ui.faq }}</h2>
+                {% for faq in copy.faq %}<details><summary>{{ faq.question }}</summary><p>{{ faq.answer }}</p></details>{% endfor %}
+            </section>
+        </div>
+        <aside class="editorial-meta">
+            <a href="{{ url_for('about') }}">AgeCalc ({{ ui.korean_only }})</a>
+            · <time datetime="{{ current_page.lastmod }}">{{ current_page.lastmod }}</time>
+            · <a href="mailto:{{ contact_email }}">{{ ui.contact }}</a>
+        </aside>
+    </main>
+    <footer class="global-footer">
+        {{ sketch.finance_links(contextual=true) }}
+        <nav>{% for endpoint in ('about', 'contact', 'privacy', 'terms') %}<a href="{{ url_for(endpoint) }}">{{ ui[endpoint] }} ({{ ui.korean_only }})</a>{% endfor %}</nav>
+        <p class="small">© 2026 AgeCalc. {{ ui.copyright }}</p>
+    </footer>
+</div>
+</body>
+</html>

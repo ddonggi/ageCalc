@@ -6,8 +6,8 @@
         <a class="agecalc-wordmark" rel="home" href="{{ global_home }}">{{ icon('cal') }}<span>AgeCalc</span></a>
         {% set short_labels = {'birthday_dday_calculator': ui.birthday, 'd_day': ui.until} %}
         <nav class="mega-nav global-shortcuts" aria-label="{{ ui.tools }}">
-            {% for tool in global_nav if tool.key in ('age', 'birthday_dday_calculator', 'd_day') %}
-            <a href="{{ tool.url }}" title="{{ tool.label }}"{% if tool.url == request.path %} class="is-active" aria-current="page"{% endif %}>{{ short_labels.get(tool.key, tool.label) }}</a>
+            {% for tool in global_nav if tool.key in ('age', 'birthday_dday_calculator', 'd_day', 'hub:new-calculators') %}
+            <a href="{{ tool.url }}" data-shortcut="{{ tool.key }}" title="{{ tool.label }}"{% if tool.url == request.path %} class="is-active" aria-current="page"{% endif %}>{{ short_labels.get(tool.key, tool.label) }}</a>
             {% endfor %}
         </nav>
         <div class="agecalc-mast-actions">
@@ -47,6 +47,15 @@
     <ul>{% for tool in related_tools %}
         <li><a href="{{ tool.url }}">{{ tool_icon(tool.key) }}<span>{{ tool.label }}</span><span aria-hidden="true">→</span></a></li>
     {% endfor %}</ul>
+</nav>
+{% endif %}
+{% endmacro %}
+
+
+{% macro finance_links(contextual=false) %}
+{% if finance_nav %}
+<nav{% if contextual %} class="related-paths"{% endif %} aria-label="{{ ui.tools }}">
+    {% for tool in finance_nav %}<a href="{{ tool.url }}"{% if tool.url == request.path %} aria-current="page"{% endif %}>{{ tool.label }}</a>{% endfor %}
 </nav>
 {% endif %}
 {% endmacro %}

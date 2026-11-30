@@ -244,6 +244,7 @@
             </div></nav>
         </main>
         <footer class="global-footer">
+            {{ sketch.finance_links() }}
             <p>{{ ui.footer }}</p>
             <nav>{% for endpoint in ('about', 'contact', 'privacy', 'terms') %}<a href="{{ url_for(endpoint) }}">{{ ui[endpoint] }}{% if locale_code != 'ko' %} ({{ ui.korean_only }}){% endif %}</a>{% endfor %}</nav>
             <p><a href="mailto:{{ contact_email }}">{{ ui.contact }}</a></p>

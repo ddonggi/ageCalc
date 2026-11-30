@@ -14,6 +14,10 @@ from flask import g
 
 
 PATHS = {
+    '/deposit-interest-calculator': 'deposit-interest-calculator',
+    '/percentage-calculator': 'percentage-calculator',
+    '/hourly-pay-calculator': 'hourly-pay-calculator',
+    '/savings-goal-calculator': 'savings-goal-calculator',
     '/days-between-dates': 'days-between-dates',
     '/date-add-subtract-calculator': 'date-add-subtract-calculator',
     '/age': 'age-calculator',
@@ -57,6 +61,55 @@ class LocalizedPageTests(unittest.TestCase):
                     self.assertEqual(expected, {a['hreflang']: a['href'] for a in markup.attrs('link', rel='alternate') if 'hreflang' in a})
                     self.assertEqual(url, markup.attrs('meta', property='og:url')[0]['content'])
                     self.assertNotIn('noindex', response.headers.get('X-Robots-Tag', ''))
+
+    def test_global_finance_directory_and_private_queries(self):
+        slugs = ('deposit-interest-calculator', 'percentage-calculator', 'hourly-pay-calculator', 'savings-goal-calculator')
+        for prefix in list(LANGUAGES.values())[1:]:
+            home = self.client.get(f'/{prefix}/age-calculator').get_data(as_text=True)
+            directory = re.search(r'<details class="global-directory">(.*?)</details>', home, re.S)[1]
+            links = {a['href'] for a in Markup(directory).attrs('a')}
+            footer = re.search(r'<footer[^>]*>(.*?)</footer>', home, re.S)[1]
+            footer_links = {a['href'] for a in Markup(footer).attrs('a')}
+            for slug in slugs:
+                path = f'/{prefix}/{slug}'
+                with self.subTest(path=path):
+                    self.assertIn(path, links)
+                    self.assertIn(path, footer_links)
+                    self.assertEqual(405, self.client.post(path).status_code)
+                    response = self.client.get(path + '?amount=qa-private')
+                    self.assertEqual(200, response.status_code)
+                    self.assertIn('no-store', response.headers['Cache-Control'])
+                    self.assertIn('noindex', response.headers['X-Robots-Tag'])
+                    self.assertEqual('no-referrer', response.headers['Referrer-Policy'])
+                    html = response.get_data(as_text=True)
+                    self.assertNotIn('qa-private', html)
+                    self.assertNotRegex(html, r'<script[^>]+src="[^"]*(?:clarity\.ms|googletagmanager|googlesyndication)')
+
+    def test_new_calculators_hub_language_links_and_review_policy(self):
+        paths = {lang: (f'/{prefix}' if prefix else '') + '/new-calculators/'
+                 for lang, prefix in LANGUAGES.items()}
+        for lang, path in paths.items():
+            with self.subTest(lang=lang):
+                page = self.client.get(path)
+                self.assertEqual(200, page.status_code)
+                markup = Markup(page.get_data(as_text=True))
+                self.assertEqual(lang, markup.attrs('html')[0]['lang'])
+                if lang != 'ko':
+                    body = page.get_data(as_text=True)
+                    listing = re.search(r'<nav class="global-next new-calculator-list"[^>]*>(.*?)</nav>', body, re.S)[1]
+                    hrefs = [a['href'] for a in Markup(listing).attrs('a')]
+                    slugs = ('deposit-interest', 'hourly-pay', 'savings-goal', 'percentage')
+                    self.assertCountEqual(hrefs, [f'/{LANGUAGES[lang]}/{slug}-calculator' for slug in slugs])
+                self.assertIn('noindex', page.headers['X-Robots-Tag'])
+                self.assertEqual({key: 'https://agecalc.cloud' + url for key, url in paths.items()},
+                                 {a['hreflang']: a['href'] for a in markup.attrs('link', rel='alternate')})
+                self.assertEqual('https://agecalc.cloud' + path, markup.attrs('link', rel='canonical')[0]['href'])
+        with patch('app.ADSENSE_REVIEW_MODE', False):
+            xml = self.client.get('/sitemaps/new-calculators.xml').get_data(as_text=True)
+            self.assertEqual(set(paths.values()), {url.removeprefix('https://agecalc.cloud')
+                             for url in re.findall(r'<loc>(.*?)</loc>', xml)})
+            for path in paths.values():
+                self.assertNotIn('noindex', self.client.get(path).headers.get('X-Robots-Tag', ''))
 
     def test_global_content_is_rendered_without_javascript(self):
         titles = {'en': 'Age Calculator', 'ja': '年齢計算', 'es': 'Calculadora de edad',

@@ -12,6 +12,7 @@
     <meta name="robots" content="noindex,follow" />
     {% endif %}
     <link rel="canonical" href="{{ hub.canonical }}" />
+    {% include 'partials/hreflang.html' %}
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="AgeCalc" />
@@ -40,7 +41,7 @@
         <section class="section-shell life-hub-tools" aria-labelledby="hub-tools-title">
             <div class="section-heading">
                 <p class="eyebrow">계산기 목록</p>
-                <h1 id="hub-tools-title">{{ hub.title }} 계산기</h1>
+                <h1 id="hub-tools-title">{{ hub.title }}{% if hub.key != 'new-calculators' %} 계산기{% endif %}</h1>
                 <p class="page-intro">{{ hub.intro }}</p>
                 <p class="small">{{ hub.description }}</p>
             </div>
@@ -88,6 +89,13 @@
                 <h2>결과를 다음 생활 기준으로 연결하세요</h2>
             </div>
             <div class="life-hub-link-list">
+                {% if hub.key == 'new-calculators' %}
+                <a href="{{ url_for('index') }}#tool-finder"><strong>전체 도구 찾기</strong><span>계산기 이름이나 하고 싶은 계산을 입력해 검색합니다.</span></a>
+                {% elif hub.key == 'finance' %}
+                <a href="{{ url_for('weekly_work_hours_calculator') }}"><strong>주간 근무시간 계산기</strong><span>휴게를 제외한 일주일 근무시간을 구한 뒤 기본급 계산기로 가져옵니다.</span></a>
+                {% elif hub.key == 'math' %}
+                <a href="{{ url_for('life_hub', hub_slug='finance') }}"><strong>금융·급여 계산기</strong><span>금리로 예금과 적금 이자를 비교하거나 월 저축액과 기본급을 구합니다.</span></a>
+                {% endif %}
                 {% for link in hub.supporting_links %}
                 <a href="{{ url_for(link.endpoint) }}">
                     <strong>{{ link.label }}</strong>
@@ -111,10 +119,12 @@
                 </div>
                 {% endfor %}
             </div>
+            {% if hub.key not in ('finance', 'math', 'new-calculators') %}
             <p class="small">
                 {{ hub.title }}의 계산 공식과 참고 범위는 <a href="{{ url_for('references') }}">계산 기준과 참고 자료</a>에 정리해 두었습니다.
                 {{ hub.title }}와 관련한 제도·건강 판단은 관계 기관과 전문가의 최신 안내를 우선하세요.
             </p>
+            {% endif %}
         </section>
 
         {% include 'partials/footer.html' %}

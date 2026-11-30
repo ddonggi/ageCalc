@@ -3,11 +3,17 @@ from content.korean_holiday_copy import HOLIDAY_COPY
 
 from content.guide_pages import GUIDE_PAGES
 from content.hub_pages import HUB_PAGE_BY_KEY, HUB_PAGES
-from content.locale_config import ALL_LOCALES
+from content.locale_config import ALL_LOCALES, locale_path
 
+
+FINANCE_CALCULATOR_KEYS = (
+    'deposit_interest_calculator', 'percentage_calculator', 'hourly_pay_calculator', 'savings_goal_calculator',
+)
 
 # These are functional equivalents; Korean paths remain the established paths.
 LOCALIZED_PAGE_SETTINGS = {
+    **{key: {'slug': key.replace('_', '-'), 'template': 'partials/finance-localized.html', 'lastmod': '2026-11-30'}
+       for key in FINANCE_CALCULATOR_KEYS},
     'lunar_birthday': {'slug': 'lunar-birthday-calculator', 'template': 'partials/regional-calculator.html', 'register_ko': True, 'lastmod': '2026-09-15'},
     'business_days': {'slug': 'business-days-calculator', 'template': 'partials/regional-calculator.html', 'lastmod': '2026-09-15'},
     'school_year': {'slug': 'school-year-calculator', 'template': 'partials/regional-calculator.html', 'lastmod': '2026-09-15'},
@@ -26,6 +32,8 @@ LOCALIZED_PAGE_SETTINGS = {
 
 # No third-party collection scripts on these input-sensitive calculator pages.
 PRIVACY_NO_THIRD_PARTY_PATHS = frozenset({
+    *(locale_path(locale, LOCALIZED_PAGE_SETTINGS[key]['slug'])
+      for key in FINANCE_CALCULATOR_KEYS for locale in ALL_LOCALES),
     "/world-time-converter",
     "/time-duration-calculator",
     "/weekly-work-hours-calculator",
@@ -36,10 +44,6 @@ PRIVACY_NO_THIRD_PARTY_PATHS = frozenset({
     "/pet-anniversary-calendar",
     "/presentation-timer-planner",
     "/running-pace-calculator",
-    "/deposit-interest-calculator",
-    "/percentage-calculator",
-    "/hourly-pay-calculator",
-    "/savings-goal-calculator",
     "/shift-calendar",
     "/100-day-calculator",
     "/birthday-dday-calculator",
@@ -470,22 +474,22 @@ STATIC_PAGE_REGISTRY = (
     _page(
         "deposit_interest_calculator", "/deposit-interest-calculator", "finance", "예금·적금 이자 계산기",
         "같은 금리와 기간으로 목돈 예금과 월 납입 적금의 원금, 이자, 만기 수령액을 비교하세요.", related_endpoints=("savings_goal_calculator",),
-        lastmod="2026-11-30", locales=("ko",),
+        lastmod="2026-11-30",
     ),
     _page(
         "percentage_calculator", "/percentage-calculator", "math", "퍼센트·할인율 계산기",
         "할인가, 할인 전 가격, 증감률, 비중, 전체의 일부를 질문별로 계산하세요.", related_endpoints=("deposit_interest_calculator",),
-        lastmod="2026-11-30", locales=("ko",),
+        lastmod="2026-11-30",
     ),
     _page(
         "hourly_pay_calculator", "/hourly-pay-calculator", "finance", "시급·기본급 계산기",
         "휴게를 뺀 근무시간과 시급으로 기본급을 구하고 수당과 공제를 각각 반영하세요.", related_endpoints=("weekly_work_hours_calculator",),
-        lastmod="2026-11-30", locales=("ko",),
+        lastmod="2026-11-30",
     ),
     _page(
         "savings_goal_calculator", "/savings-goal-calculator", "finance", "목표 저축액 계산기",
         "현재 모은 돈과 목표 날짜로 남은 납입 횟수와 매달 모을 금액을 확인하세요.", related_endpoints=("deposit_interest_calculator",),
-        lastmod="2026-11-30", locales=("ko",),
+        lastmod="2026-11-30",
     ),
     _page(
         "shift_calendar", "/shift-calendar", "anniversary", "교대근무 달력",
@@ -623,7 +627,10 @@ HUB_PAGE_REGISTRY = tuple(
         "content_action": "keep",
         "indexable": True,
         "release_batch": "foundation",
-        "lastmod": "2026-06-22",
+        **({"supported_locales": ALL_LOCALES, "localization": {
+            "slug": hub["slug"] + "/", "template": "partials/new-calculators.html", "lastmod": "2026-11-30",
+        }} if hub["key"] == "new-calculators" else {}),
+        "lastmod": "2026-11-30" if hub["key"] in {"finance", "math", "new-calculators"} else "2026-06-22",
         "priority": "core",
         "related_endpoints": tuple(link["endpoint"] for link in hub["primary_links"]),
         "related_link_groups": _related_link_groups(
@@ -774,6 +781,7 @@ SITEMAP_GROUPS = (
     "pets",
     "finance",
     "math",
+    "new-calculators",
     "guides",
 )
 

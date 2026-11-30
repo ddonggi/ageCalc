@@ -134,6 +134,7 @@
         <nav class="related-paths" aria-label="{{ ui.related }}"><h2>{{ ui.related }}</h2><div class="global-tools">{% for tool in global_nav if tool.url != request.path %}<a href="{{ tool.url }}"{% if tool.url in card_paths %} data-also-in-result{% endif %}>{{ tool_icon(tool.key) }}{{ tool.label }}</a>{% endfor %}</div></nav>
     </main>
     <footer class="global-footer">
+        {{ sketch.finance_links() }}
         <p>{{ ui.footer }}</p>
         <nav>{% for endpoint in ('about', 'contact', 'privacy', 'terms') %}<a href="{{ url_for(endpoint) }}">{{ ui[endpoint] }}{% if locale_code != 'ko' %} ({{ ui.korean_only }}){% endif %}</a>{% endfor %}</nav>
         <p class="small">© 2026 AgeCalc. {{ ui.copyright }}</p>

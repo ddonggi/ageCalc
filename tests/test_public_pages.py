@@ -967,7 +967,7 @@ assert.strictEqual(publisherRefreshes, 0);
                 self.assertIn('"adsense_client": ""', html)
 
         home_html = client.get("/").get_data(as_text=True)
-        for path in ("/age-tools/", "/education/", "/anniversary/", "/pets/"):
+        for path in ("/age-tools/", "/education/", "/anniversary/", "/pets/", "/finance/", "/math/", "/new-calculators/"):
             self.assertIn(f'href="{path}"', home_html)
 
     # This contract checks the reviewed, available snapshot; expiry has separate coverage.
@@ -1994,7 +1994,8 @@ assert.doesNotMatch(html, /birth_date=|year=|month=|day=/);
 
                 self.assertEqual(response.status_code, 200)
                 html = response.get_data(as_text=True)
-                self.assertRegex(html, rf"<h1[^>]*>{re.escape(title)} 계산기</h1>")
+                heading = title if path == "/new-calculators/" else f"{title} 계산기"
+                self.assertRegex(html, rf"<h1[^>]*>{re.escape(heading)}</h1>")
                 self.assertIn(
                     f'<link rel="canonical" href="https://agecalc.cloud{path}" />',
                     html,
@@ -2029,6 +2030,13 @@ assert.doesNotMatch(html, /birth_date=|year=|month=|day=/);
             },
             "anniversary": {"d_day", "birthday_dday_calculator", "hundred_day_calculator"},
             "pets": {"dog", "cat", "pet_age_table", "pet_months_table"},
+            "finance": {"deposit_interest_calculator", "hourly_pay_calculator", "savings_goal_calculator"},
+            "math": {"percentage_calculator"},
+            "new-calculators": {
+                "deposit_interest_calculator", "percentage_calculator", "hourly_pay_calculator", "savings_goal_calculator",
+                "wedding_anniversary_calendar", "pet_anniversary_calendar", "presentation_timer_planner",
+                "running_pace_calculator", "study_plan_calculator", "lecture_time_calculator", "meeting_planner", "shift_calendar",
+            },
         }
 
         for hub in HUB_PAGES:
@@ -2038,9 +2046,11 @@ assert.doesNotMatch(html, /birth_date=|year=|month=|day=/);
                 self.assertRegex(html, r'class="[^"]*\bdirect-answer\b[^"]*"')
                 self.assertIn('class="related-paths"', html)
                 self.assertLess(html.index('class="section-shell life-hub-tools"'), html.index('class="section-shell direct-answer"'))
+                tool_list = html.split('aria-labelledby="hub-tools-title"', 1)[1].split("</section>", 1)[0]
+                self.assertEqual(len(expected_tool_endpoints[hub["key"]]), tool_list.count("<a "))
                 for endpoint in expected_tool_endpoints[str(hub["key"])]:
                     path = app.url_map.bind("").build(endpoint)
-                    self.assertIn(f'href="{path}"', html)
+                    self.assertIn(f'href="{path}"', tool_list)
 
     def test_anniversary_hub_lists_only_anniversary_calculators(self):
         html = app.test_client().get("/anniversary/").get_data(as_text=True)
@@ -3621,11 +3631,11 @@ assert.doesNotMatch(html, /birth_date=|year=|month=|day=/);
         for phrase in ["Core Utility", "Dual", "Guide", "Policy", "설명형 결과 해석"]:
             self.assertNotIn(phrase, html)
 
-    def test_header_uses_four_category_navigation(self):
+    def test_header_links_all_calculator_categories(self):
         with app.test_request_context("/"):
             html = render_template("partials/header.html", blog_public_indexable=True)
 
-        for label in ["나이", "학교", "기념일", "반려동물"]:
+        for label in ["나이", "학교", "기념일", "반려동물", "금융·급여", "생활 수학", "새 계산기"]:
             self.assertIn('class="hub-nav-direct"', html)
             self.assertIn(f">{label}</a>", html)
         for hub in HUB_PAGES:
@@ -3660,10 +3670,10 @@ assert.doesNotMatch(html, /birth_date=|year=|month=|day=/);
         with app.test_request_context("/"):
             html = render_template("partials/header.html", blog_public_indexable=False)
 
-        self.assertEqual(4, html.count('class="mobile-hub-group"'))
+        self.assertEqual(7, html.count('class="mobile-hub-group"'))
         self.assertNotIn("mobile-nav-group-toggle", html)
         self.assertNotIn("mobile-nav-home", html)
-        self.assertIn("카테고리 4개", html)
+        self.assertIn("카테고리 7개", html)
         for hub in HUB_PAGES:
             key = str(hub["key"])
             block = html.split(f'id="mobile-hub-{key}"', 1)[1].split("</section>", 1)[0]
@@ -3676,6 +3686,17 @@ assert.doesNotMatch(html, /birth_date=|year=|month=|day=/);
                 path = app.url_map.bind("").build(str(link["endpoint"]))
                 self.assertIn(f'href="{path}"', block)
                 self.assertRegex(block, rf'<strong><svg class="icon tool-list-icon"[^>]*><use [^>]+/></svg>{re.escape(link["label"])}</strong>')
+
+    def test_finance_math_links_in_both_directories_and_footer(self):
+        client = app.test_client()
+        for page in ("/", "/age"):
+            html = client.get(page).get_data(as_text=True)
+            for tag in ('<aside class="mobile-nav-panel', '<aside class="desktop-nav-panel', '<footer'):
+                end = "</footer>" if tag.startswith("<footer") else "</aside>"
+                region = html.split(tag, 1)[1].split(end, 1)[0]
+                for path in ("deposit-interest", "hourly-pay", "savings-goal", "percentage"):
+                    with self.subTest(page=page, region=tag, path=path):
+                        self.assertIn(f'href="/{path}-calculator"', region)
 
     def test_age_hub_labels_the_age_calculator_correctly(self):
         response = app.test_client().get("/age-tools/")
@@ -4317,8 +4338,8 @@ assert.doesNotMatch(html, /birth_date=|year=|month=|day=/);
 
         self.assertEqual(response.status_code, 200)
         html = response.get_data(as_text=True)
-        self.assertIn("4개의 생활 영역", html)
-        self.assertEqual(4, html.count('class="home-life-hub-card'))
+        self.assertIn("7개의 계산기 카테고리", html)
+        self.assertEqual(7, html.count('class="home-life-hub-card'))
         for hub in HUB_PAGES:
             self.assertIn(f'href="{hub["path"]}"', html)
         self.assertNotIn("표·비교 모음", html)

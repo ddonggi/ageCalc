@@ -126,14 +126,14 @@
 
         <section class="section-shell home-life-hubs" aria-labelledby="home-life-hubs-title">
             <div class="section-heading">
-                <h2 id="home-life-hubs-title">4개의 생활 영역</h2>
-                <p class="section-intro">나이, 학교, 기념일, 반려동물 관련 계산을 한곳에서 찾아보세요.</p>
+                <h2 id="home-life-hubs-title">{{ life_hubs|length }}개의 계산기 카테고리</h2>
+                <p class="section-intro">분야별 계산기를 선택하거나 최근 추가된 도구를 살펴보세요.</p>
             </div>
             <div class="home-life-hub-grid">
                 {% for hub in life_hubs %}
                 <a class="home-life-hub-card" href="{{ hub.path }}" data-hub-key="{{ hub.key }}">
                     <article>
-                        <h3>{{ icon({'age':'cal', 'education':'school', 'anniversary':'cake', 'pets':'paw'}[hub.key], 'tool-list-icon') }}{{ hub.title }}</h3>
+                        <h3>{{ icon({'age':'cal', 'education':'school', 'anniversary':'cake', 'pets':'paw', 'finance':'grid', 'math':'calc', 'new-calculators':'sun'}[hub.key], 'tool-list-icon') }}{{ hub.title }}</h3>
                         <p>{{ hub.description }}</p>
                         <span class="home-life-hub-action">계산하러 가기</span>
                     </article>
