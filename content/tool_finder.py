@@ -35,7 +35,10 @@ CURATION = (
     ('pet_months_table', 'pets', ('반려동물',)),
     ('days_between_dates', 'anniversary', ('날짜 차이', '기간', '근속기간', '재직기간', '입사일')),
     ('date_add_subtract', 'anniversary', ('날짜 더하기', '날짜 빼기', 'ISO 주차', '연간 진행률')),
-    ('time_duration_calculator', 'work_time', ('휴게시간', '익일', '근무시간', '점심시간 제외', '출퇴근', '일한 시간')),
+    ('time_duration_calculator', 'work_time', (
+        '휴게시간', '익일', '근무시간', '점심시간 제외', '출퇴근', '일한 시간',
+        '퇴근 시각', '퇴근 시간', '퇴근 계산기',
+    )),
     ('lunar_birthday', 'anniversary', ('음력 생일',)),
     ('weekly_work_hours_calculator', 'work_time', ('주간 근무시간', '주간 시간', '근무표')),
     ('world_time_converter', 'work_time', ('세계시간', '시차', '회의시간', 'UTC')),
