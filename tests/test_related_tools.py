@@ -70,7 +70,7 @@ class RelatedToolTests(unittest.TestCase):
                         self.assertNotEqual(key, "life_timeline")
                         self.assertEqual(paths[target]["tool"], key)
                         self.assertEqual(str(target not in PRIVACY_NO_THIRD_PARTY_PATHS).lower(), link["data-measurable"])
-        self.assertEqual([27, 9, 11, 8, 10, 8], counts)
+        self.assertEqual([27, 10, 12, 9, 11, 9], counts)
 
     def test_all_reachable_copy_including_optional_modes_is_required(self):
         for locale in ALL_LOCALES:

@@ -224,7 +224,7 @@ def register_localized_routes(app, base_url):
         canonical_path = localized_url(page_key, locale)
         g.page_canonical_url = base_url + canonical_path
         private_input_page = canonical_path in PRIVACY_NO_THIRD_PARTY_PATHS
-        if page_key in FINANCE_CALCULATOR_KEYS and request.query_string:
+        if request.query_string and (page_key in FINANCE_CALCULATOR_KEYS or page_key == 'time_duration_calculator'):
             g.result_query_noindex = True
             g.private_result_query = True
         resources = catalog(locale)

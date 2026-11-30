@@ -42,6 +42,73 @@
     "language": "Idioma", "tagline": "Datas do dia a dia, calculadas com clareza.", "tools": "Calculadoras", "calculate": "Calcular", "reset": "Limpar", "result": "Resultado", "year": "Ano", "month": "Mês", "day": "Dia", "choose_month": "Escolha um mês", "birth_date": "Data de nascimento", "reference_date": "Calcular a idade em", "today": "Hoje", "specific_date": "Uma data específica", "birthday": "Aniversário", "start_date": "Data inicial", "target_date": "Data do evento", "event_name": "Nome do evento (opcional)", "event_placeholder": "Uma viagem, prova ou aniversário", "until": "Dias que faltam", "since": "Dias decorridos", "year_a": "Primeiro ano de nascimento", "year_b": "Segundo ano de nascimento", "date_help": "Selecione o mês e informe o dia e o ano com quatro dígitos.", "privacy_note": "Suas datas ficam neste navegador. Elas não são enviadas ao nosso servidor nem salvas.", "js_required": "Ative o JavaScript para usar a calculadora. Você ainda pode ler as instruções e os exemplos abaixo.", "faq": "Perguntas frequentes", "related": "Experimente outra calculadora", "how": "Como funciona", "reference_label": "Data de referência", "current_age": "Idade em anos completos", "exact_age": "Idade em anos, meses e dias", "total_days": "Dias vividos", "total_months": "Meses completos", "next_birthday": "Próximo aniversário", "days_until": "Dias até o aniversário", "birthday_today": "Hoje é seu aniversário!", "days_remaining": "Dias restantes", "days_elapsed": "Dias decorridos", "hundredth_date": "100º dia", "year_gap": "Diferença entre anos de nascimento", "years_months": "Anos e meses", "same_day": "Essa data é hoje.", "before_start": "A data inicial ainda não chegou.", "invalid_date": "Informe uma data real com o ano de quatro dígitos.", "required": "Preencha todos os campos obrigatórios.", "future_birth": "A data de nascimento não pode estar no futuro.", "reference_before_birth": "A data de referência deve ser igual ou posterior à data de nascimento.", "invalid_year": "Escolha um ano de nascimento dentro do intervalo disponível.", "date_range": "A data calculada está fora do intervalo compatível de anos com quatro dígitos.", "about": "Sobre", "privacy": "Privacidade", "terms": "Termos", "contact": "Contato", "korean_only": "em coreano", "footer": "Ferramentas gratuitas para entender idades e datas do calendário.", "copyright": "Todos os direitos reservados.", "cookie_notice": "Usamos cookies para análise e publicidade. Você pode aceitar ou recusar o rastreamento opcional.", "accept": "Aceitar", "reject": "Recusar", "back_top": "Voltar ao topo", "units": {"year": {"one": "{n} ano", "other": "{n} anos"}, "month": {"one": "{n} mês", "other": "{n} meses"}, "day": {"one": "{n} dia", "other": "{n} dias"}}, "duration_separator": " ", "months": ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"]
   },
   "pages": {
+    "time_duration_calculator": {
+      "title": "Calculadora de horas trabalhadas e horário de saída | AgeCalc",
+      "description": "Calcule as horas trabalhadas pelos horários de entrada e saída ou veja a que horas sair com sua meta de trabalho e o intervalo.",
+      "h1": "Calculadora de horas trabalhadas e horário de saída",
+      "intro": "Veja quanto tempo você trabalhou entre a entrada e a saída ou calcule o horário de saída a partir da sua meta de trabalho e do intervalo.",
+      "sections": [
+        {
+          "heading": "Como calcular o horário de saída",
+          "paragraphs": [
+            "Informe o horário de entrada, sua meta de tempo de trabalho sem o intervalo e os minutos de pausa. Se você entrar às 22:00, trabalhar 7 horas e fizer 60 minutos de intervalo, a saída será às 06:00 do dia seguinte."
+          ]
+        },
+        {
+          "heading": "Como calcular as horas trabalhadas",
+          "paragraphs": [
+            "Informe os horários de entrada e saída e os minutos de intervalo. Marque que a saída é no dia seguinte se passar da meia-noite. Das 09:00 às 18:00, com 60 minutos de intervalo, são 8 horas trabalhadas."
+          ]
+        },
+        {
+          "heading": "Meia-noite e limite de 24 horas",
+          "paragraphs": [
+            "Com 0 minutos no total, a saída é no horário de entrada, no mesmo dia. Se o período terminar à meia-noite, o resultado será 00:00 do dia seguinte. Com 24 horas exatas, a saída é no mesmo horário do dia seguinte. O total com intervalos não pode passar de 24 horas."
+          ]
+        }
+      ],
+      "ui": {
+        "form_title": "Horários e intervalo",
+        "mode_label": "Modo de cálculo",
+        "mode_duration": "Calcular horas trabalhadas",
+        "mode_clock_out": "Calcular horário de saída",
+        "duration_legend": "Período a calcular",
+        "start": "Horário de entrada",
+        "end": "Horário de saída",
+        "time_help": "Informe o horário entre 00:00 e 23:59, com horas e minutos. O formato de 12 ou 24 horas depende do seu dispositivo.",
+        "next_day": "A saída é no dia seguinte",
+        "day_help": "Por padrão, a entrada e a saída são no mesmo dia. Marque o dia seguinte se passar da meia-noite.",
+        "work_hours": "Meta de trabalho (horas)",
+        "work_minutes": "Meta de trabalho (minutos)",
+        "work_help": "Informe quanto tempo pretende trabalhar sem contar o intervalo. Trabalho e intervalo juntos podem somar até 24 horas.",
+        "rest": "Intervalo (minutos)",
+        "break_help": "Use um número inteiro de 0 a 1440. No cálculo de horas trabalhadas, o intervalo não pode ser maior que o período total.",
+        "calculate": "Calcular",
+        "reset": "Limpar",
+        "privacy": "Os dados e resultados ficam nesta tela. Eles não são enviados ao servidor nem salvos.",
+        "unavailable": "A calculadora precisa de JavaScript. Sem ele, use os exemplos abaixo para fazer a conta à mão.",
+        "result_title": "Resultado do cálculo",
+        "result_note": "O tempo trabalhado é o total menos o intervalo informado. A calculadora não determina salário nem jornada legal.",
+        "timezone_note": "O cálculo usa horários do relógio e não considera datas, fusos horários ou mudanças no horário de verão.",
+        "net": "Tempo trabalhado",
+        "gross": "Tempo total",
+        "rest_result": "Tempo de intervalo",
+        "decimal": "Horas trabalhadas em decimal",
+        "clock_out": "Horário de saída",
+        "same_day": "Mesmo dia",
+        "next_day_result": "Dia seguinte",
+        "duration_format": "{hours} h {minutes} min ({total} min)",
+        "decimal_format": "{decimal} h",
+        "invalid_time": "Informe um horário válido entre 00:00 e 23:59, sem segundos.",
+        "invalid_day": "Confira em que dia o período termina.",
+        "invalid_break": "Informe um número inteiro de 0 a 1440 para os minutos de intervalo.",
+        "end_before_start": "No mesmo dia, a saída está antes da entrada. Marque o dia seguinte se passar da meia-noite.",
+        "duration_too_long": "O tempo total com intervalos não pode passar de 24 horas. Confira os valores.",
+        "break_exceeds_duration": "O intervalo é maior que o tempo total. Confira os minutos de intervalo.",
+        "invalid_work_hours": "Informe um número inteiro de 0 a 24 para as horas da meta.",
+        "invalid_work_minutes": "Informe um número inteiro de 0 a 59 para os minutos da meta."
+      }
+    },
     "hub:new-calculators": {
       "title": "Novas calculadoras de economia, salário e porcentagem | AgeCalc",
       "h1": "Novas calculadoras",

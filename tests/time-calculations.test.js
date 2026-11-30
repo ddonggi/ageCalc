@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const {calculateDuration} = require('../static/js/time-calculations.js');
+const {calculateDuration, calculateClockOut} = require('../static/js/time-calculations.js');
 const input = (start='09:00',end='18:00',nextDay=false,breakMinutes='0') => ({start,end,nextDay,breakMinutes});
 const cases = [
  ['09:00','18:00',false,'60',540,480,'8.00'],
@@ -40,3 +40,44 @@ for (const nextDay of ['true','false',0,1,null,undefined,{}]) {
 test('same day reversal requires explicit next day',()=>assert.deepEqual(calculateDuration(input('22:00','06:00')),{ok:false,field:'end',code:'end_before_start'}));
 test('more than 24 hours rejected',()=>assert.deepEqual(calculateDuration(input('09:00','09:01',true)),{ok:false,field:'end',code:'duration_too_long'}));
 test('break exceeds gross rejected',()=>assert.deepEqual(calculateDuration(input('12:00','13:01',false,'62')),{ok:false,field:'breakMinutes',code:'break_exceeds_duration'}));
+
+const clockOutInput = (start = '09:00', workHours = '8', workMinutes = '0', breakMinutes = '60') =>
+    ({start, workHours, workMinutes, breakMinutes});
+
+test('clock-out time agrees with forward duration across day boundaries', () => {
+    assert.equal(typeof calculateClockOut, 'function');
+    const scenarios = [
+        [clockOutInput(), '18:00', false],
+        [clockOutInput('22:00', '7', '0', '60'), '06:00', true],
+        [clockOutInput('23:59', '0', '1', '0'), '00:00', true],
+        [clockOutInput('09:00', '0', '0', '0'), '09:00', false],
+        [clockOutInput('09:00', '0', '0', '60'), '10:00', false],
+        [clockOutInput('09:00', '24', '0', '0'), '09:00', true],
+        [clockOutInput('09:00', '23', '59', '1'), '09:00', true],
+        [clockOutInput('09:00', '0', '0', '1440'), '09:00', true]
+    ];
+    for (const [values, endTime, nextDay] of scenarios) {
+        const {start, workHours, workMinutes, breakMinutes} = values;
+        const forward = calculateDuration(input(start, endTime, nextDay, breakMinutes));
+        assert.equal(forward.netMinutes, Number(workHours) * 60 + Number(workMinutes));
+        assert.deepEqual(calculateClockOut(Object.freeze(values)), {...forward, endTime, nextDay});
+    }
+});
+
+test('clock-out rejects invalid inputs and spans exceeding 24 hours', () => {
+    assert.equal(typeof calculateClockOut, 'function');
+    const fieldErrors = [
+        ['start', 'invalid_time', ['24:00', '23:59:00']],
+        ['workHours', 'invalid_work_hours', ['', '-1', '2.5', '1e1', '25', 8]],
+        ['workMinutes', 'invalid_work_minutes', ['', '-1', '60', '25.5', ' 5']],
+        ['breakMinutes', 'invalid_break', ['', '-1', '1441', '1.5', '1e3']]
+    ];
+    for (const [field, code, invalidValues] of fieldErrors) {
+        for (const value of invalidValues) {
+            assert.deepEqual(calculateClockOut({...clockOutInput(), [field]: value}), {ok: false, field, code});
+        }
+    }
+    for (const values of [clockOutInput('09:00', '24', '1', '0'), clockOutInput('09:00', '24', '0', '1')]) {
+        assert.deepEqual(calculateClockOut(values), {ok: false, field: 'workHours', code: 'duration_too_long'});
+    }
+});

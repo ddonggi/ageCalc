@@ -34,6 +34,73 @@
     "language": "Idioma", "tagline": "Fechas cotidianas, calculadas con claridad.", "tools": "Calculadoras", "calculate": "Calcular", "reset": "Restablecer", "result": "Resultado", "year": "Año", "month": "Mes", "day": "Día", "choose_month": "Elige un mes", "birth_date": "Fecha de nacimiento", "reference_date": "Calcular la edad en", "today": "Hoy", "specific_date": "Una fecha específica", "birthday": "Cumpleaños", "start_date": "Fecha de inicio", "target_date": "Fecha del evento", "event_name": "Nombre del evento (opcional)", "event_placeholder": "Un viaje, examen o aniversario", "until": "Días que faltan", "since": "Días transcurridos", "year_a": "Primer año de nacimiento", "year_b": "Segundo año de nacimiento", "date_help": "Selecciona el mes e introduce el día y el año con cuatro cifras.", "privacy_note": "Tus fechas permanecen en este navegador. No se envían a nuestro servidor ni se guardan.", "js_required": "Activa JavaScript para usar la calculadora. Aun así, puedes leer las instrucciones y los ejemplos de abajo.", "faq": "Preguntas frecuentes", "related": "Prueba otra calculadora", "how": "Cómo funciona", "reference_label": "Fecha de referencia", "current_age": "Edad en años cumplidos", "exact_age": "Edad en años, meses y días", "total_days": "Días vividos", "total_months": "Meses cumplidos", "next_birthday": "Próximo cumpleaños", "days_until": "Días hasta el cumpleaños", "birthday_today": "¡Hoy es tu cumpleaños!", "days_remaining": "Días restantes", "days_elapsed": "Días transcurridos", "hundredth_date": "Día 100", "year_gap": "Diferencia entre años de nacimiento", "years_months": "Años y meses", "same_day": "Esa fecha es hoy.", "before_start": "La fecha de inicio aún no ha llegado.", "invalid_date": "Introduce una fecha real con un año de cuatro cifras.", "required": "Completa todos los campos obligatorios.", "future_birth": "La fecha de nacimiento no puede estar en el futuro.", "reference_before_birth": "La fecha de referencia debe ser igual o posterior a la fecha de nacimiento.", "invalid_year": "Elige un año de nacimiento dentro del intervalo disponible.", "date_range": "La fecha calculada está fuera del intervalo admitido de años con cuatro cifras.", "about": "Acerca de", "privacy": "Privacidad", "terms": "Términos", "contact": "Contacto", "korean_only": "en coreano", "footer": "Herramientas gratuitas para entender edades y fechas del calendario.", "copyright": "Todos los derechos reservados.", "cookie_notice": "Usamos cookies para análisis y publicidad. Puedes aceptar o rechazar el seguimiento opcional.", "accept": "Aceptar", "reject": "Rechazar", "back_top": "Volver arriba", "units": {"year": {"one": "{n} año", "other": "{n} años"}, "month": {"one": "{n} mes", "other": "{n} meses"}, "day": {"one": "{n} día", "other": "{n} días"}}, "duration_separator": " ", "months": ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
   },
   "pages": {
+    "time_duration_calculator": {
+      "title": "Calculadora de horas trabajadas y hora de salida | AgeCalc",
+      "description": "Calcula el tiempo trabajado a partir de las horas de inicio y fin, o averigua a qué hora terminas si conoces tu objetivo de trabajo y tus descansos.",
+      "h1": "Calculadora de horas trabajadas y hora de salida",
+      "intro": "Consulta cuánto tiempo trabajaste entre dos horas o calcula a qué hora terminas si sabes cuántas horas quieres trabajar y cuánto vas a descansar.",
+      "sections": [
+        {
+          "heading": "Cómo calcular la hora de salida",
+          "paragraphs": [
+            "Introduce la hora de inicio, el tiempo de trabajo que quieres completar sin contar los descansos y los minutos de descanso. Si empiezas a las 22:00, trabajas 7 horas y descansas 60 minutos, sales a las 06:00 del día siguiente."
+          ]
+        },
+        {
+          "heading": "Cómo calcular el tiempo trabajado",
+          "paragraphs": [
+            "Introduce las horas de inicio y fin y los minutos de descanso. Si terminas después de medianoche, marca que el fin es al día siguiente. De 09:00 a 18:00 con un descanso de 60 minutos, trabajas 8 horas."
+          ]
+        },
+        {
+          "heading": "Medianoche y límite de 24 horas",
+          "paragraphs": [
+            "Con 0 minutos en total, la salida coincide con la hora de inicio del mismo día. Si terminas justo a medianoche, verás las 00:00 del día siguiente. Con 24 horas exactas, terminas a la misma hora del día siguiente. El intervalo total, incluidos los descansos, no puede superar las 24 horas."
+          ]
+        }
+      ],
+      "ui": {
+        "form_title": "Horario y descansos",
+        "mode_label": "Modo de cálculo",
+        "mode_duration": "Calcular horas trabajadas",
+        "mode_clock_out": "Calcular hora de salida",
+        "duration_legend": "Intervalo de tiempo",
+        "start": "Hora de inicio",
+        "end": "Hora de fin",
+        "time_help": "Introduce la hora y los minutos, entre 00:00 y 23:59. El formato de 12 o 24 horas depende de tu dispositivo.",
+        "next_day": "La hora de fin es al día siguiente",
+        "day_help": "Por defecto, el inicio y el fin son el mismo día. Marca el día siguiente si pasas de medianoche.",
+        "work_hours": "Horas que quieres trabajar",
+        "work_minutes": "Minutos que quieres trabajar",
+        "work_help": "Indica el tiempo de trabajo sin contar los descansos. La suma del trabajo y los descansos no puede superar las 24 horas.",
+        "rest": "Descanso (minutos)",
+        "break_help": "Introduce un número entero de 0 a 1440. Al calcular horas trabajadas, el descanso no puede superar el tiempo total.",
+        "calculate": "Calcular",
+        "reset": "Restablecer",
+        "privacy": "Los datos y los resultados solo se usan en esta pantalla. No se guardan ni se envían al servidor.",
+        "unavailable": "Para calcular hace falta JavaScript. Puedes usar los ejemplos de abajo para hacerlo a mano.",
+        "result_title": "Resultado del cálculo",
+        "result_note": "El tiempo trabajado es el tiempo total menos el descanso indicado. La calculadora no determina el salario ni la jornada legal.",
+        "timezone_note": "El cálculo usa las horas del reloj y no tiene en cuenta fechas, zonas horarias ni cambios de horario de verano.",
+        "net": "Tiempo trabajado",
+        "gross": "Tiempo total",
+        "rest_result": "Tiempo de descanso",
+        "decimal": "Horas trabajadas en decimales",
+        "clock_out": "Hora de salida",
+        "same_day": "Mismo día",
+        "next_day_result": "Día siguiente",
+        "duration_format": "{hours} h {minutes} min ({total} min)",
+        "decimal_format": "{decimal} h",
+        "invalid_time": "Introduce una hora válida entre 00:00 y 23:59, sin segundos.",
+        "invalid_day": "Revisa el día en que termina el intervalo.",
+        "invalid_break": "Introduce un número entero de 0 a 1440 para los minutos de descanso.",
+        "end_before_start": "La hora de fin es anterior a la de inicio en el mismo día. Si pasas de medianoche, marca el día siguiente.",
+        "duration_too_long": "El tiempo total con descansos no puede superar las 24 horas. Revisa los datos.",
+        "break_exceeds_duration": "El descanso supera el tiempo total. Revisa los minutos de descanso.",
+        "invalid_work_hours": "Introduce un número entero de 0 a 24 para las horas que quieres trabajar.",
+        "invalid_work_minutes": "Introduce un número entero de 0 a 59 para los minutos que quieres trabajar."
+      }
+    },
     "hub:new-calculators": {
       "title": "Nuevas calculadoras de ahorro, salarios y porcentajes | AgeCalc",
       "h1": "Nuevas calculadoras",

@@ -62,6 +62,73 @@
     "months": ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
   },
   "pages": {
+    "time_duration_calculator": {
+      "title": "Work hours and clock-out calculator | AgeCalc",
+      "description": "Calculate hours worked from start and end times, or find when to clock out from your start time, target hours and break.",
+      "h1": "Work hours and clock-out calculator",
+      "intro": "Find the time you worked between two clock times, or see when to clock out after working your target hours and taking a break.",
+      "sections": [
+        {
+          "heading": "Find your clock-out time",
+          "paragraphs": [
+            "Enter your start time, the hours and minutes you plan to work, and your break in minutes. Starting at 22:00, working 7 hours and taking a 60-minute break gives a clock-out time of 06:00 the next day."
+          ]
+        },
+        {
+          "heading": "Calculate hours worked",
+          "paragraphs": [
+            "Enter the start and end times and the number of minutes spent on breaks. Select “End time is the next day” if the shift crosses midnight. A shift from 09:00 to 18:00 with a 60-minute break gives 8 hours of work."
+          ]
+        },
+        {
+          "heading": "Midnight and the 24-hour limit",
+          "paragraphs": [
+            "A zero-minute span ends at the start time on the same day. Midnight appears as 00:00 the next day. Exactly 24 hours ends at the same clock time on the next day. The total span, including breaks, has a 24-hour limit."
+          ]
+        }
+      ],
+      "ui": {
+        "form_title": "Enter times and breaks",
+        "mode_label": "Calculation mode",
+        "mode_duration": "Calculate hours worked",
+        "mode_clock_out": "Find clock-out time",
+        "duration_legend": "Time span",
+        "start": "Start time",
+        "end": "End time",
+        "time_help": "Enter hours and minutes from 00:00 to 23:59. Your device may show AM and PM.",
+        "next_day": "End time is the next day",
+        "day_help": "The same day is selected by default. Select the next day if the shift crosses midnight.",
+        "work_hours": "Target work hours",
+        "work_minutes": "Target work minutes",
+        "work_help": "Enter your target work time excluding breaks. In total, work and breaks can add up to 24 hours.",
+        "rest": "Break (minutes)",
+        "break_help": "Enter a whole number from 0 to 1440. In hours-worked mode, the break cannot exceed the total time.",
+        "calculate": "Calculate",
+        "reset": "Reset",
+        "privacy": "Your entries and results stay on this screen. They are neither sent to the server nor stored.",
+        "unavailable": "This calculator needs JavaScript. You can still use the examples below to work it out by hand.",
+        "result_title": "Time calculation result",
+        "result_note": "Hours worked are the total time minus the break you entered. The calculator does not determine pay or statutory working time.",
+        "timezone_note": "This uses clock times and does not account for calendar dates, time zones or daylight saving time.",
+        "net": "Time worked",
+        "gross": "Total time",
+        "rest_result": "Break time",
+        "decimal": "Hours worked (decimal)",
+        "clock_out": "Clock-out time",
+        "same_day": "Same day",
+        "next_day_result": "Next day",
+        "duration_format": "{hours} hr {minutes} min ({total} min)",
+        "decimal_format": "{decimal} hr",
+        "invalid_time": "Enter a valid time from 00:00 to 23:59, with hours and minutes only.",
+        "invalid_day": "Check which day the shift ends.",
+        "invalid_break": "Enter a whole number of break minutes from 0 to 1440.",
+        "end_before_start": "The end time is earlier than the start on the same day. Select the next day if the shift crosses midnight.",
+        "duration_too_long": "The total time including breaks cannot exceed 24 hours. Check your entries.",
+        "break_exceeds_duration": "The break exceeds the total time. Check the break length.",
+        "invalid_work_hours": "Enter a whole number of target hours from 0 to 24.",
+        "invalid_work_minutes": "Enter a whole number of target minutes from 0 to 59."
+      }
+    },
     "hub:new-calculators": {
       "title": "New calculators for savings, pay and percentages | AgeCalc",
       "h1": "New calculators",

@@ -34,6 +34,73 @@
     "language": "语言", "tagline": "清晰计算日常日期。", "tools": "计算工具", "calculate": "计算", "reset": "重置", "result": "计算结果", "year": "年", "month": "月", "day": "日", "choose_month": "选择月份", "birth_date": "出生日期", "reference_date": "计算年龄的日期", "today": "今天", "specific_date": "指定日期", "birthday": "生日", "start_date": "开始日期", "target_date": "事件日期", "event_name": "事件名称（可选）", "event_placeholder": "旅行、考试或纪念日", "until": "距离日期还有", "since": "距今已经", "year_a": "第一个出生年份", "year_b": "第二个出生年份", "date_help": "请选择月份，并输入日期和四位数年份。", "privacy_note": "您输入的日期仅保留在此浏览器中，不会发送到我们的服务器或被保存。", "js_required": "请启用 JavaScript 以使用计算器。即使不启用，您仍可阅读下方的说明和示例。", "faq": "常见问题", "related": "试试其他计算器", "how": "计算方式", "reference_label": "参考日期", "current_age": "周岁", "exact_age": "按年、月、日表示的年龄", "total_days": "出生至今的天数", "total_months": "足月月数", "next_birthday": "下一个生日", "days_until": "距离生日的天数", "birthday_today": "今天是您的生日！", "days_remaining": "剩余天数", "days_elapsed": "已过天数", "hundredth_date": "第100天", "year_gap": "出生年份之差", "years_months": "年和月", "same_day": "该日期就是今天。", "before_start": "开始日期尚未到来。", "invalid_date": "请输入真实日期，年份须为四位数。", "required": "请填写所有必填项。", "future_birth": "出生日期不能晚于今天。", "reference_before_birth": "参考日期必须等于或晚于出生日期。", "invalid_year": "请在可用范围内选择出生年份。", "date_range": "计算出的日期超出了支持的四位数年份范围。", "about": "关于", "privacy": "隐私", "terms": "条款", "contact": "联系我们", "korean_only": "仅提供韩语", "footer": "帮助理解年龄和日历日期的免费工具。", "copyright": "保留所有权利。", "cookie_notice": "我们使用 Cookie 进行分析和广告投放。您可以接受或拒绝非必要的跟踪。", "accept": "接受", "reject": "拒绝", "back_top": "返回顶部", "units": {"year": {"one": "{n}年", "other": "{n}年"}, "month": {"one": "{n}个月", "other": "{n}个月"}, "day": {"one": "{n}天", "other": "{n}天"}}, "duration_separator": " ", "months": ["一月", "二月", "三月", "四月", "五月", "六月", "七月", "八月", "九月", "十月", "十一月", "十二月"]
   },
   "pages": {
+    "time_duration_calculator": {
+      "title": "工作时长与下班时间计算器 | AgeCalc",
+      "description": "根据开始、结束时间和休息分钟数计算实际工作时长，或根据开始时间、目标工时和休息时长推算下班时间。",
+      "h1": "工作时长与下班时间计算器",
+      "intro": "输入开始和结束时间可计算实际工作时长。也可以输入开始时间、目标工时和休息时长，算出几点下班。",
+      "sections": [
+        {
+          "heading": "怎样推算下班时间？",
+          "paragraphs": [
+            "输入开始时间、不含休息的目标工时和休息分钟数。例如 22:00 开始，工作 7 小时并休息 60 分钟，下班时间是次日 06:00。"
+          ]
+        },
+        {
+          "heading": "怎样计算实际工作时长？",
+          "paragraphs": [
+            "输入开始时间、结束时间和休息分钟数。如果跨过午夜，请勾选“结束时间在次日”。例如 09:00 开始、18:00 结束，中间休息 60 分钟，实际工作 8 小时。"
+          ]
+        },
+        {
+          "heading": "如何处理 0 分钟、午夜和 24 小时？",
+          "paragraphs": [
+            "总时长为 0 分钟时，下班时间与当天的开始时间相同。恰好跨到午夜时显示次日 00:00。满 24 小时则显示次日的同一时刻。工作与休息的总时长不能超过 24 小时。"
+          ]
+        }
+      ],
+      "ui": {
+        "form_title": "输入时间和休息时长",
+        "mode_label": "计算方式",
+        "mode_duration": "计算工作时长",
+        "mode_clock_out": "计算下班时间",
+        "duration_legend": "计算时段",
+        "start": "开始时间",
+        "end": "结束时间",
+        "time_help": "请输入 00:00 至 23:59 之间的时间，精确到分钟。上午和下午的显示取决于设备设置。",
+        "next_day": "结束时间在次日",
+        "day_help": "默认在同一天结束。如果跨过午夜，请勾选次日。",
+        "work_hours": "目标工时（小时）",
+        "work_minutes": "目标工时（分钟）",
+        "work_help": "请输入不含休息的目标工时。工作和休息合计最多 24 小时。",
+        "rest": "休息时长（分钟）",
+        "break_help": "请输入 0 至 1440 之间的整数。计算工作时长时，休息时长不能超过整个时段。",
+        "calculate": "计算",
+        "reset": "重置",
+        "privacy": "输入和结果仅在此页面使用，不会发送到服务器，也不会保存。",
+        "unavailable": "计算功能需要 JavaScript。关闭时可参考下方示例手动计算。",
+        "result_title": "时间计算结果",
+        "result_note": "实际工作时长为总时长减去输入的休息时长。本工具不计算工资，也不判定法定工时。",
+        "timezone_note": "计算只使用钟表上的时间，不考虑日期、时区或夏令时变化。",
+        "net": "实际工作时长",
+        "gross": "总时长",
+        "rest_result": "休息时长",
+        "decimal": "实际工时（十进制）",
+        "clock_out": "下班时间",
+        "same_day": "当天",
+        "next_day_result": "次日",
+        "duration_format": "{hours} 小时 {minutes} 分钟（{total} 分钟）",
+        "decimal_format": "{decimal} 小时",
+        "invalid_time": "请输入 00:00 至 23:59 之间的有效时间，精确到分钟。",
+        "invalid_day": "请确认结束时间在当天还是次日。",
+        "invalid_break": "休息时长请输入 0 至 1440 之间的整数分钟。",
+        "end_before_start": "同一天内，结束时间早于开始时间。如果跨过午夜，请勾选次日。",
+        "duration_too_long": "包含休息在内的总时长不能超过 24 小时，请检查输入。",
+        "break_exceeds_duration": "休息时长超过了总时长，请检查休息分钟数。",
+        "invalid_work_hours": "目标工时的小时数请输入 0 至 24 之间的整数。",
+        "invalid_work_minutes": "目标工时的分钟数请输入 0 至 59 之间的整数。"
+      }
+    },
     "hub:new-calculators": {
       "title": "新上线的计算器：储蓄、时薪与百分比 | AgeCalc",
       "h1": "新计算器",

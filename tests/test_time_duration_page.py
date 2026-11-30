@@ -29,7 +29,7 @@ class TimeDurationPageTests(unittest.TestCase):
         self.assertIn('<title>시간 차이·하루 근무시간 계산기 | AgeCalc</title>', html)
         self.assertIn('href="https://agecalc.cloud/time-duration-calculator"', html)
         self.assertRegex(html, r'<h1[^>]*>시간 차이·하루 근무시간 계산기</h1>')
-        self.assertNotRegex(html, r'<link[^>]+hreflang=')
+        self.assertEqual(6, len(re.findall(r'<link[^>]+hreflang=', html)))
         scripts = re.findall(r'<script[^>]+type="application/ld\+json"[^>]*>(.*?)</script>', html, re.S)
         self.assertTrue(scripts)
         for script in scripts:
@@ -53,6 +53,7 @@ class TimeDurationPageTests(unittest.TestCase):
                 self.assertEqual(200, response.status_code)
                 html = response.get_data(as_text=True)
                 self.assertIn('noindex', response.headers.get('X-Robots-Tag', ''))
+                self.assertEqual('no-referrer', response.headers['Referrer-Policy'])
                 self.assertIn('href="https://agecalc.cloud/time-duration-calculator"', html)
                 self.assertNotIn('private-sentinel', html)
                 self.assertNotIn('value="09:17"', html)

@@ -1,25 +1,42 @@
 (function () {
     'use strict';
     var form = document.getElementById('time-duration-form');
-    if (!form || !window.TimeCalculations) return;
+    var engine = window.TimeCalculations;
+    var copyNode = document.getElementById('time-copy');
+    if (!form || !engine || typeof engine.calculateClockOut !== 'function' || !copyNode) return;
+    var copy;
+    try {
+        copy = JSON.parse(copyNode.textContent);
+    } catch (error) {
+        return;
+    }
+    if (!copy || typeof copy.duration_format !== 'string' || typeof copy.decimal_format !== 'string') return;
+    var mode = document.getElementById('time-mode');
+    var durationFields = document.getElementById('time-duration-fields');
+    var clockOutFields = document.getElementById('time-clock-out-fields');
     var start = document.getElementById('start-time');
     var end = document.getElementById('end-time');
     var nextDay = document.getElementById('next-day');
+    var workHours = document.getElementById('work-hours');
+    var workMinutes = document.getElementById('work-minutes');
     var rest = document.getElementById('break-minutes');
     var error = document.getElementById('time-error');
     var result = document.getElementById('time-result');
     var values = document.getElementById('time-result-values');
-    var fields = { start: start, end: end, nextDay: nextDay, breakMinutes: rest };
+    var fields = { start: start, end: end, nextDay: nextDay, workHours: workHours, workMinutes: workMinutes, breakMinutes: rest };
+    var decimalFormat = new Intl.NumberFormat(document.documentElement.lang, {
+        minimumFractionDigits: 2, maximumFractionDigits: 2
+    });
     var calculatedInput = null;
-    function currentInput() { return [start.value, end.value, nextDay.checked, rest.value].join('|'); }
-    var messages = {
-        invalid_time: '시작 시각과 종료 시각을 00:00~23:59 범위의 시·분으로 입력해 주세요.',
-        invalid_day: '종료일 선택을 확인해 주세요.',
-        invalid_break: '휴게시간을 0~1440 사이 정수 분으로 입력해 주세요. 빈값·음수·소수·지수 표기는 사용할 수 없습니다.',
-        end_before_start: '같은 날의 종료 시각이 시작보다 이릅니다. 자정을 넘는 구간이면 다음 날을 선택해 주세요.',
-        duration_too_long: '전체 시간은 최대 24시간입니다. 종료 시각과 다음 날 선택을 확인해 주세요.',
-        break_exceeds_duration: '휴게시간이 전체 시간보다 깁니다. 휴게시간을 확인해 주세요.'
-    };
+    function isClockOut() { return mode.value === 'clock_out'; }
+    function currentInput() {
+        return [mode.value, start.value, end.value, nextDay.checked, workHours.value, workMinutes.value, rest.value].join('|');
+    }
+    function syncMode() {
+        var isReverse = isClockOut();
+        durationFields.disabled = durationFields.hidden = isReverse;
+        clockOutFields.disabled = clockOutFields.hidden = !isReverse;
+    }
     function clearState() {
         calculatedInput = null;
         error.textContent = '';
@@ -28,7 +45,10 @@
         values.replaceChildren();
         Object.keys(fields).forEach(function (key) { fields[key].removeAttribute('aria-invalid'); });
     }
-    function duration(minutes) { return Math.floor(minutes / 60) + '시간 ' + (minutes % 60) + '분 (' + minutes + '분)'; }
+    function duration(minutes) {
+        return copy.duration_format.replace('{hours}', Math.floor(minutes / 60))
+            .replace('{minutes}', minutes % 60).replace('{total}', minutes);
+    }
     function row(label, value) {
         var wrapper = document.createElement('div');
         wrapper.className = 'global-result-row';
@@ -46,34 +66,53 @@
     }
     function calculate() {
         clearState();
-        var calculation = window.TimeCalculations.calculateDuration({ start: start.value, end: end.value, nextDay: nextDay.checked, breakMinutes: rest.value });
+        var calculation = isClockOut()
+            ? engine.calculateClockOut({
+                start: start.value, workHours: workHours.value, workMinutes: workMinutes.value, breakMinutes: rest.value
+            })
+            : engine.calculateDuration({
+                start: start.value, end: end.value, nextDay: nextDay.checked, breakMinutes: rest.value
+            });
         if (!calculation.ok) {
-            error.textContent = messages[calculation.code];
+            error.textContent = copy[calculation.code];
             fields[calculation.field].setAttribute('aria-invalid', 'true');
             focusInView(fields[calculation.field]);
             return;
         }
-        row('순시간', duration(calculation.netMinutes));
-        row('전체 시간', duration(calculation.grossMinutes));
-        row('휴게시간', duration(calculation.breakMinutes));
-        row('순 소수시간', calculation.decimalHours + '시간');
+        if (isClockOut()) {
+            row(copy.clock_out, calculation.endTime + ' · ' + (calculation.nextDay ? copy.next_day_result : copy.same_day));
+        }
+        row(copy.net, duration(calculation.netMinutes));
+        row(copy.gross, duration(calculation.grossMinutes));
+        row(copy.rest_result, duration(calculation.breakMinutes));
+        row(copy.decimal, copy.decimal_format.replace('{decimal}', decimalFormat.format(calculation.decimalHours)));
         calculatedInput = currentInput();
         result.hidden = false;
         document.dispatchEvent(new Event('agecalc:result-completed'));
         focusInView(document.getElementById('time-result-title'));
     }
-    function reset() {
+    function resetValues() {
         form.reset();
+        mode.value = 'duration';
         start.value = '';
         end.value = '';
         nextDay.checked = false;
+        workHours.value = '';
+        workMinutes.value = '0';
         rest.value = '0';
+        syncMode();
         clearState();
+    }
+    function reset() {
+        resetValues();
         focusInView(start);
     }
     form.addEventListener('submit', function (event) { event.preventDefault(); });
     form.addEventListener('keydown', function (event) {
-        if (event.key === 'Enter' && event.target.tagName === 'INPUT') { event.preventDefault(); calculate(); }
+        if (event.key === 'Enter' && !event.isComposing && event.target.tagName === 'INPUT') {
+            event.preventDefault();
+            calculate();
+        }
     });
     function inputChanged() {
         if (calculatedInput !== null && calculatedInput === currentInput()) return;
@@ -81,14 +120,11 @@
     }
     form.addEventListener('input', inputChanged);
     form.addEventListener('change', inputChanged);
+    mode.addEventListener('change', syncMode);
     document.getElementById('calculate-time').addEventListener('click', calculate);
     document.getElementById('reset-time').addEventListener('click', reset);
     document.getElementById('time-inputs').disabled = false;
     document.getElementById('time-unavailable').hidden = true;
-    start.value = '';
-    end.value = '';
-    nextDay.checked = false;
-    rest.value = '0';
-    clearState();
+    resetValues();
     window.addEventListener('pageshow', function (event) { if (event.persisted) reset(); });
 }());

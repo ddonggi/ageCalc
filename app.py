@@ -41,7 +41,7 @@ from content.page_registry import (
     indexable_pages_for_sitemap,
 )
 from content.related_tools import RELATED_TOOLS, baseline_destinations, related_tool_state
-from content.i18n import i18n_context, localized_sitemap_entries, register_localized_routes
+from content.i18n import i18n_context, localized_sitemap_entries, page_copy, register_localized_routes
 from db import SessionLocal, close_db_session, init_db
 from models.blog_models import GeneratedPost, PageFeedback
 from scripts.adsense_blog_review import audit_post
@@ -445,7 +445,7 @@ def add_security_headers(response):
     response.headers["X-Frame-Options"] = "DENY"
     hide_referrer = (
         request.endpoint in {"hundred_day_calculator", "birthday_dday_calculator", "parent_child", "life_timeline"}
-        or request.path in {"/days-between-dates", "/d-day"}
+        or request.path in {"/days-between-dates", "/d-day", "/time-duration-calculator"}
     )
     response.headers.setdefault("Referrer-Policy", "no-referrer" if hide_referrer else "strict-origin-when-cross-origin")
     response.headers["Permissions-Policy"] = "geolocation=(), microphone=(), camera=()"
@@ -1953,7 +1953,7 @@ def time_duration_calculator():
     if request.query_string:
         _mark_result_query_noindex()
         g.private_result_query = True
-    return render_template('time-duration-calculator.html', navigation_language_links=())
+    return render_template('time-duration-calculator.html', copy=page_copy('time_duration_calculator', 'ko'))
 
 
 @app.route('/weekly-work-hours-calculator')

@@ -14,6 +14,7 @@ from flask import g
 
 
 PATHS = {
+    '/time-duration-calculator': 'time-duration-calculator',
     '/deposit-interest-calculator': 'deposit-interest-calculator',
     '/percentage-calculator': 'percentage-calculator',
     '/hourly-pay-calculator': 'hourly-pay-calculator',
@@ -84,6 +85,26 @@ class LocalizedPageTests(unittest.TestCase):
                     html = response.get_data(as_text=True)
                     self.assertNotIn('qa-private', html)
                     self.assertNotRegex(html, r'<script[^>]+src="[^"]*(?:clarity\.ms|googletagmanager|googlesyndication)')
+
+    def test_time_duration_modes_preserve_private_calculation_across_languages(self):
+        for lang, prefix in LANGUAGES.items():
+            path = (f'/{prefix}' if prefix else '') + '/time-duration-calculator'
+            with self.subTest(lang=lang):
+                self.assertEqual(405, self.client.post(path).status_code)
+                self.client.set_cookie('cookieConsent', 'accepted')
+                response = self.client.get(path + '?start=private-sentinel')
+                self.assertEqual(200, response.status_code)
+                self.assertEqual('no-store', response.headers['Cache-Control'])
+                self.assertEqual('noindex, follow', response.headers['X-Robots-Tag'])
+                html = response.get_data(as_text=True)
+                markup = Markup(html)
+                self.assertNotIn('private-sentinel', html)
+                form_inputs = markup.attrs('input')
+                self.assertTrue(form_inputs)
+                self.assertTrue(all('name' not in attrs for attrs in form_inputs))
+                self.assertIn('time-duration-calculator.js', html)
+                self.assertIn(catalog(lang)['pages']['time_duration_calculator']['ui']['mode_clock_out'], html)
+                self.assertNotRegex(html, r'<script[^>]+src="[^"]*(?:clarity\.ms|googletagmanager|googlesyndication)')
 
     def test_new_calculators_hub_language_links_and_review_policy(self):
         paths = {lang: (f'/{prefix}' if prefix else '') + '/new-calculators/'
