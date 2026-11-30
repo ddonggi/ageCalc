@@ -87,6 +87,8 @@ function calculate() {
     appendRow(document.getElementById('weekly-result-totals'), totalCells(value.totals));
     document.getElementById('weekly-boundary').hidden = !value.crossesWeekBoundary;
     calculatedSnapshot = snapshot(current);
+    var payLink = document.getElementById('weekly-pay-link');
+    if (payLink) payLink.hash = 'minutes=' + value.totals.netMinutes;
     result.hidden = false;
     download.disabled = false;
     printButton.disabled = false;

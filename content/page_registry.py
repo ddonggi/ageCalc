@@ -36,6 +36,10 @@ PRIVACY_NO_THIRD_PARTY_PATHS = frozenset({
     "/pet-anniversary-calendar",
     "/presentation-timer-planner",
     "/running-pace-calculator",
+    "/deposit-interest-calculator",
+    "/percentage-calculator",
+    "/hourly-pay-calculator",
+    "/savings-goal-calculator",
     "/shift-calendar",
     "/100-day-calculator",
     "/birthday-dday-calculator",
@@ -464,6 +468,26 @@ STATIC_PAGE_REGISTRY = (
         lastmod="2026-11-30", locales=("ko",),
     ),
     _page(
+        "deposit_interest_calculator", "/deposit-interest-calculator", "finance", "예금·적금 이자 계산기",
+        "같은 금리와 기간으로 목돈 예금과 월 납입 적금의 원금, 이자, 만기 수령액을 비교하세요.", related_endpoints=("savings_goal_calculator",),
+        lastmod="2026-11-30", locales=("ko",),
+    ),
+    _page(
+        "percentage_calculator", "/percentage-calculator", "math", "퍼센트·할인율 계산기",
+        "할인가, 할인 전 가격, 증감률, 비중, 전체의 일부를 질문별로 계산하세요.", related_endpoints=("deposit_interest_calculator",),
+        lastmod="2026-11-30", locales=("ko",),
+    ),
+    _page(
+        "hourly_pay_calculator", "/hourly-pay-calculator", "finance", "시급·기본급 계산기",
+        "휴게를 뺀 근무시간과 시급으로 기본급을 구하고 수당과 공제를 각각 반영하세요.", related_endpoints=("weekly_work_hours_calculator",),
+        lastmod="2026-11-30", locales=("ko",),
+    ),
+    _page(
+        "savings_goal_calculator", "/savings-goal-calculator", "finance", "목표 저축액 계산기",
+        "현재 모은 돈과 목표 날짜로 남은 납입 횟수와 매달 모을 금액을 확인하세요.", related_endpoints=("deposit_interest_calculator",),
+        lastmod="2026-11-30", locales=("ko",),
+    ),
+    _page(
         "shift_calendar", "/shift-calendar", "anniversary", "교대근무 달력",
         "반복 근무 순서로 원하는 날짜의 근무 유형과 월별 교대표 확인",
         related_endpoints=("weekly_work_hours_calculator", "time_duration_calculator"),
@@ -748,6 +772,8 @@ SITEMAP_GROUPS = (
     "education",
     "anniversary",
     "pets",
+    "finance",
+    "math",
     "guides",
 )
 

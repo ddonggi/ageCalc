@@ -1,0 +1,28 @@
+{% extends 'planner-base.html' %}
+{% macro number(id, label, value, max, min=0, step=1) %}
+<label><span id="{{ id }}-label">{{ label }}</span>
+    <input id="{{ id }}" type="number" min="{{ min }}" max="{{ max }}" step="{{ step }}" value="{{ value }}" required>
+</label>
+{% endmacro %}
+{% block scripts %}
+<script defer src="{{ versioned_static('js/finance-math.js') }}"></script>
+<script defer src="{{ versioned_static('js/finance-form.js') }}"></script>
+{% endblock %}
+{% block content %}
+<section class="global-panel">
+    <noscript><p>계산 결과를 보려면 JavaScript를 켜 주세요.</p></noscript>
+    <form id="finance-form" autocomplete="off" data-tool="{{ request.endpoint }}">
+        <fieldset disabled><legend>{% block legend %}계산 조건{% endblock %}</legend>
+            <div class="planner-fields">{% block fields %}{% endblock %}</div>
+            <p>{% block help %}{% endblock %}</p>
+            <button class="btn btn-primary" type="submit">계산하기</button>
+        </fieldset>
+    </form>
+    <p id="finance-error" role="alert"></p>
+</section>
+<section class="global-panel" id="finance-result" hidden>
+    <h2 id="finance-heading" tabindex="-1">계산 결과</h2>
+    <div class="planner-scroll">{% block result %}{% endblock %}</div>
+</section>
+<section class="global-panel direct-answer">{% block example %}{% endblock %}</section>
+{% endblock %}

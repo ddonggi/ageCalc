@@ -2007,6 +2007,26 @@ def running_pace_calculator():
     return _render_private_planner('running-pace-calculator.html')
 
 
+@app.route('/deposit-interest-calculator')
+def deposit_interest_calculator():
+    return _render_private_planner('deposit-interest-calculator.html')
+
+
+@app.route('/percentage-calculator')
+def percentage_calculator():
+    return _render_private_planner('percentage-calculator.html')
+
+
+@app.route('/hourly-pay-calculator')
+def hourly_pay_calculator():
+    return _render_private_planner('hourly-pay-calculator.html')
+
+
+@app.route('/savings-goal-calculator')
+def savings_goal_calculator():
+    return _render_private_planner('savings-goal-calculator.html')
+
+
 @app.route('/shift-calendar')
 def shift_calendar():
     return _render_private_planner('shift-calendar.html')

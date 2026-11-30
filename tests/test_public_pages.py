@@ -4827,6 +4827,8 @@ assert.doesNotMatch(html, /birth_date=|year=|month=|day=/);
             "https://agecalc.cloud/sitemaps/education.xml",
             "https://agecalc.cloud/sitemaps/anniversary.xml",
             "https://agecalc.cloud/sitemaps/pets.xml",
+            "https://agecalc.cloud/sitemaps/finance.xml",
+            "https://agecalc.cloud/sitemaps/math.xml",
             "https://agecalc.cloud/sitemaps/guides.xml",
         }
         self.assertEqual(expected_children, set(child_locations))

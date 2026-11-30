@@ -26,6 +26,10 @@ KOREAN_REVIEW_PATHS = frozenset('''
 /days-between-dates
 /time-duration-calculator
 /weekly-work-hours-calculator
+/deposit-interest-calculator
+/percentage-calculator
+/hourly-pay-calculator
+/savings-goal-calculator
 /shift-calendar
 /wedding-anniversary-calendar
 /pet-anniversary-calendar
