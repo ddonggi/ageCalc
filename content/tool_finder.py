@@ -7,6 +7,7 @@ TOOL_FINDER_GROUPS = (
     {'id': 'age', 'label': '나이'},
     {'id': 'school', 'label': '학교'},
     {'id': 'anniversary', 'label': '기념일·날짜'},
+    {'id': 'work_time', 'label': '근무·시간'},
     {'id': 'pets', 'label': '반려동물'},
 )
 # Only curation lives here. Titles, canonical paths and summaries remain registry-owned.
@@ -20,7 +21,7 @@ CURATION = (
     ('baby_months', 'age', ('아기 월령',)),
     ('baby_months_table', 'age', ('개월 수',)),
     ('parent_child', 'age', ('부모 자녀',)),
-    ('school_grade_calculator', 'school', ('학년',)),
+    ('school_grade_calculator', 'school', ('학년', '초등학교 입학', '초등 입학', '중학교 입학', '고등학교 입학', '취학')),
     ('college_entry_year_calculator', 'school', ('대학 학번',)),
     ('grade_birth_year_table', 'school', ('학년별 출생연도',)),
     ('d_day', 'anniversary', ('디데이', '수능', '시험일', '수능디데이', '수능100일')),
@@ -32,10 +33,10 @@ CURATION = (
     ('pet_months_table', 'pets', ('반려동물',)),
     ('days_between_dates', 'anniversary', ('날짜 차이', '기간', '근속기간', '재직기간', '입사일')),
     ('date_add_subtract', 'anniversary', ('날짜 더하기', '날짜 빼기', 'ISO 주차', '연간 진행률')),
-    ('time_duration_calculator', 'anniversary', ('휴게시간', '익일', '근무시간')),
+    ('time_duration_calculator', 'work_time', ('휴게시간', '익일', '근무시간', '점심시간 제외', '출퇴근', '일한 시간')),
     ('lunar_birthday', 'anniversary', ('음력 생일',)),
-    ('weekly_work_hours_calculator', 'anniversary', ('주간 근무시간', '주간 시간', '근무표')),
-    ('world_time_converter', 'anniversary', ('세계시간', '시차', '회의시간', 'UTC')),
+    ('weekly_work_hours_calculator', 'work_time', ('주간 근무시간', '주간 시간', '근무표')),
+    ('world_time_converter', 'work_time', ('세계시간', '시차', '회의시간', 'UTC')),
     ('korean_holiday_calendar', 'anniversary', tuple(HOLIDAY_COPY['finder_aliases'])),
 )
 
