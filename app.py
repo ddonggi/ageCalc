@@ -16,6 +16,7 @@ from zoneinfo import ZoneInfo
 from werkzeug.middleware.proxy_fix import ProxyFix
 from controllers.age_controller import AgeController
 from content.blog_articles import BLOG_ARTICLE_BLUEPRINTS, structured_blog_article_for_slug
+from content.blog.safety import clean_blog_body, is_web_source
 from content.blog.schema import BLOG_CATEGORIES, CATEGORY_PAGE_EDITORIAL_CONTENT
 from content.blog.rendering import render_article_content_html
 from content.korean_holidays import build_holiday_calendar
@@ -128,6 +129,8 @@ def _resolve_flask_secret_key(
 
 
 app = Flask(__name__)
+app.add_template_filter(clean_blog_body)
+app.add_template_test(is_web_source, 'web_source')
 app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1)
 app.secret_key = _resolve_flask_secret_key(
     os.getenv("FLASK_SECRET_KEY"),
@@ -1700,7 +1703,7 @@ def public_rss():
                 "title": post.title,
                 "url": _absolute_url_for("blog_detail", slug=post.slug),
                 "description": post.excerpt or "",
-                "content_html": _escape_rss_cdata(post.content_html),
+                "content_html": _escape_rss_cdata(clean_blog_body(post.content_html)),
                 "published_at": _rss_date(post.published_at or post.created_at),
                 "updated_at": _rss_iso_date(post.updated_at or post.published_at or post.created_at),
                 "category": "블로그", "author": SITE_AUTHOR_NAME,

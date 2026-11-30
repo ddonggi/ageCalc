@@ -388,6 +388,7 @@ class BlogPipelineTests(unittest.TestCase):
         post = session.query(GeneratedPost).one()
         self.assertEqual("needs_review", post.status)
         self.assertIn("생성된 후보 본문", post.content_html)
+        self.assertIn("<pre>&lt;h2&gt;핵심 요약&lt;/h2&gt;", post.content_html)
         self.assertIn("시니어 운동 교실을 생활 기준과 함께 보는 방법", post.content_html)
         self.assertIn("만 나이 계산기", post.content_html)
 

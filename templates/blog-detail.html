@@ -243,7 +243,7 @@
             </section>
             {% endfor %}
             {% else %}
-            <div class="blog-content">{{ post.content_html | safe }}</div>
+            <div class="blog-content">{{ post.content_html | clean_blog_body | safe }}</div>
             {% endif %}
             {% if coupang_partners_enabled and not draft_mode and not review_mode %}
             <div class="editorial-ad-slot editorial-ad-slot--article">
@@ -257,9 +257,13 @@
                 <ul>
                     {% for source in post.sources %}
                     <li>
+                        {% if source.source_url is web_source %}
                         <a href="{{ source.source_url }}" target="_blank" rel="noopener noreferrer nofollow">
                             {{ source.source_name or source.source_url }}
                         </a>
+                        {% else %}
+                        {{ source.source_name or source.source_url }}
+                        {% endif %}
                         {% if source.attribution_text and 'Generated from RSS' not in source.attribution_text %}
                         <span> - {{ source.attribution_text }}</span>
                         {% endif %}

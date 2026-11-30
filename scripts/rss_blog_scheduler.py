@@ -652,7 +652,7 @@ def _build_needs_review_post(
             "<h3>생성된 후보 본문</h3>"
             f"<p><strong>후보 제목</strong>: {safe_candidate_title}</p>"
             f"<p><strong>후보 요약</strong>: {safe_candidate_excerpt}</p>"
-            f"{candidate_content_html}"
+            f"<pre>{html.escape(candidate_content_html)}</pre>"
         )
     content_html = (
         "<h2>자동 초안 생성 품질 검토 필요</h2>"

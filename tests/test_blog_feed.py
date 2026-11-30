@@ -85,6 +85,7 @@ class BlogFeedTests(unittest.TestCase):
     def test_rss_contains_curated_and_restored_published_posts(self):
         current = post_for("national-pension-receiving-age", 1)
         legacy = post_for("legacy-general-post", 2)
+        legacy.content_html += '<form id="untrusted-form"><strong>서식 보존</strong></form>'
         with mock.patch.object(app_module, "ADSENSE_REVIEW_MODE", False), mock.patch.object(
             app_module, "BLOG_PUBLIC_INDEXING_ENABLED", True
         ), mock.patch.object(app_module, "SessionLocal", return_value=FakeSession([current, legacy])), mock.patch.object(
@@ -102,7 +103,11 @@ class BlogFeedTests(unittest.TestCase):
             items[0].findtext("link"),
         )
         self.assertIn("정상 노령연금 개시연령은 출생연도에 따라 만 61~65세입니다", response.get_data(as_text=True))
-        self.assertIn("전체 본문", response.get_data(as_text=True))
+        legacy_body = items[1].findtext("{http://purl.org/rss/1.0/modules/content/}encoded")
+        self.assertIn("<strong>서식 보존</strong>", legacy_body)
+        self.assertNotIn("untrusted-form", legacy_body)
+        self.assertNotIn("<form", legacy_body)
+        self.assertIn("전체 본문", legacy_body)
         self.assertIn("legacy-general-post", response.get_data(as_text=True))
         namespaces = {"dc": "http://purl.org/dc/elements/1.1/"}
         self.assertEqual("AgeCalc 편집팀", items[0].findtext("dc:creator", namespaces=namespaces))

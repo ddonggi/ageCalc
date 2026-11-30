@@ -40,16 +40,16 @@ class BlogSecurityTests(unittest.TestCase):
     def test_review_response_is_private_and_does_not_forward_token(self):
         post = SimpleNamespace(
             id=7,
-            slug="2026-man-age-guide",
+            slug="legacy-review-post",
             title="검토 글",
             excerpt="요약",
-            content_html="<p>본문</p>",
+            content_html='<form id="stored-form"><p>본문</p></form>',
             cover_image_url=None,
             status="draft",
             published_at=None,
             created_at=None,
             updated_at=None,
-            sources=[],
+            sources=[SimpleNamespace(source_name="출처", source_url="urn:example:source", attribution_text="")],
         )
 
         class FakeQuery:
@@ -65,6 +65,11 @@ class BlogSecurityTests(unittest.TestCase):
         ):
             response = app.test_client().get("/blog/review/7?token=secret-token")
 
+        body = response.get_data(as_text=True)
+        self.assertIn("<p>본문</p>", body)
+        self.assertNotIn("stored-form", body)
+        self.assertIn("출처", body)
+        self.assertNotIn('href="urn:example:source"', body)
         self.assertEqual("no-store", response.headers.get("Cache-Control"))
         self.assertEqual("no-referrer", response.headers.get("Referrer-Policy"))
 
