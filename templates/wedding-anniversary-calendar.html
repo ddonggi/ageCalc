@@ -1,0 +1,57 @@
+{% extends 'planner-base.html' %}
+{% block title %}결혼기념일 달력{% endblock %}
+{% block description %}결혼 날짜로 다음 결혼기념일의 날짜·요일과 남은 날, 주요 주년의 날짜를 확인하고 원하는 일정을 달력에 저장하세요.{% endblock %}
+{% block intro %}결혼 날짜를 입력하면 가장 가까운 주년과 5주년·10주년·20주년 같은 기념일을 함께 볼 수 있습니다.{% endblock %}
+{% block scripts %}
+{% for script in ['date-rules', 'anniversary-calendar', 'annual-anniversaries'] %}
+<script defer src="{{ versioned_static('js/' ~ script ~ '.js') }}"></script>
+{% endfor %}
+{% endblock %}
+{% block content %}
+<section class="global-panel">
+    <h2>결혼 날짜</h2>
+    <p>기준일 {{ today }} · 양력</p>
+    <noscript><p>기념일을 계산하려면 JavaScript를 켜 주세요.</p></noscript>
+    <form data-anniversary-form data-today="{{ today }}" autocomplete="off">
+        <fieldset disabled class="planner-fields">
+            <legend>결혼 날짜 입력</legend>
+            <label>결혼일 <input type="date" data-event="wedding" min="1000-01-01" max="{{ today }}" required></label>
+            <div class="planner-actions"><button type="submit">주년 날짜 보기</button></div>
+        </fieldset>
+    </form>
+    <p id="annual-error" role="alert" tabindex="-1"></p>
+</section>
+<section class="global-panel" id="annual-result" aria-labelledby="annual-heading" hidden>
+    <h2 id="annual-heading" tabindex="-1"></h2>
+    <div class="planner-scroll"><table>
+        <caption>결혼기념일 목록</caption>
+        <thead><tr><th scope="col">기념일</th><th scope="col">날짜</th><th scope="col">남은 날</th><th scope="col">일정 파일</th></tr></thead>
+        <tbody id="annual-rows"></tbody>
+    </table></div>
+</section>
+<section class="global-panel direct-answer">
+    <h2>결혼 10주년은 몇 년도일까요?</h2>
+    <p>2017년 5월 20일에 결혼했다면 첫 주년은 2018년 5월 20일이고, 10주년은 2027년 5월 20일 목요일입니다. 결혼한 해에 10을 더하고 월과 일은 그대로 둡니다. 달력에서 같은 날짜를 찾으므로 몇 번의 윤년이 지났는지 세거나 3,650일을 따로 더할 필요가 없습니다.</p>
+    <details>
+        <summary>예식일과 혼인신고일 중 어떤 날을 넣나요?</summary>
+        <p>두 분이 매년 기념하고 싶은 날짜를 입력하세요. 예식이 6월 12일이고 혼인신고를 8월 3일에 했다면, 예식일을 넣은 표의 모든 주년은 6월 12일에 옵니다. 두 날을 각각 챙기고 싶다면 한 날짜로 계산해 일정 파일을 받은 다음 다른 날짜를 입력해 다시 계산하면 됩니다.</p>
+    </details>
+    <details>
+        <summary>결혼 3년 차와 결혼 3주년은 같은가요?</summary>
+        <p>결혼한 날부터 첫 번째 기념일 전날까지를 흔히 결혼 1년 차라고 부릅니다. 주년은 한 해를 채운 횟수입니다. 2024년 10월 5일에 결혼한 부부는 2026년 10월 5일에 2주년을 맞고 이날부터 세 번째 해를 보냅니다. 카드에 문구를 적거나 식당을 예약할 때는 표에서 실제로 기념할 주년의 날짜와 요일을 함께 확인하세요.</p>
+    </details>
+    <details>
+        <summary>다음 주년과 지난 주년은 어떻게 표시하나요?</summary>
+        <p>입력 위에 표시한 기준일과 기념일이 같으면 남은 날은 ‘오늘’입니다. 그보다 앞선 주요 주년은 ‘지남’으로 표시하고 다음 주년을 결과 맨 위에 놓습니다. 12주년을 앞둔 부부라면 5주년과 10주년은 기록으로 볼 수 있고, 다가오는 12주년과 이후의 15주년·20주년도 한 표에서 확인할 수 있습니다.</p>
+    </details>
+    <details>
+        <summary>2월 29일에 결혼했을 때는 어느 날로 계산하나요?</summary>
+        <p>이 달력은 2월 29일이 없는 해에는 3월 1일에 주년을 표시합니다. 2024년 2월 29일을 입력하면 2025년 첫 주년은 3월 1일, 2028년 4주년은 다시 2월 29일입니다. 기념하고 싶은 날이 2월 28일이라면 일정 파일을 달력 앱으로 가져온 뒤 그 해의 날짜를 옮길 수 있습니다.</p>
+    </details>
+    <details>
+        <summary>선택한 주년만 달력에 추가하려면?</summary>
+        <p>원하는 날짜 오른쪽의 ‘저장’을 눌러 ICS 파일을 받으세요. 파일을 열고 가족 달력이나 개인 달력 중 추가할 곳을 고르면 됩니다. 각 파일에는 선택한 날짜에 해당하는 하루 일정만 들어갑니다. 매년 되풀이되는 일정이나 알림이 필요하면 달력 앱에서 설정하세요. 계산할 때 입력한 결혼 날짜는 서버로 보내거나 브라우저에 저장하지 않습니다.</p>
+    </details>
+    <a href="{{ url_for('hundred_day_calculator') }}">결혼한 날을 포함해 100일째 날짜 계산하기</a>
+</section>
+{% endblock %}

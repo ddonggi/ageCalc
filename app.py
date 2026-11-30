@@ -1987,6 +1987,26 @@ def meeting_planner():
     return _render_private_planner('meeting-planner.html')
 
 
+@app.route('/wedding-anniversary-calendar')
+def wedding_anniversary_calendar():
+    return _render_private_planner('wedding-anniversary-calendar.html')
+
+
+@app.route('/pet-anniversary-calendar')
+def pet_anniversary_calendar():
+    return _render_private_planner('pet-anniversary-calendar.html')
+
+
+@app.route('/presentation-timer-planner')
+def presentation_timer_planner():
+    return _render_private_planner('presentation-timer-planner.html')
+
+
+@app.route('/running-pace-calculator')
+def running_pace_calculator():
+    return _render_private_planner('running-pace-calculator.html')
+
+
 @app.route('/shift-calendar')
 def shift_calendar():
     return _render_private_planner('shift-calendar.html')

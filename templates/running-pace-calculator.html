@@ -1,0 +1,59 @@
+{% extends 'planner-base.html' %}
+{% block title %}러닝 목표 기록·구간 페이스표{% endblock %}
+{% block description %}5km, 10km, 하프·풀마라톤 또는 원하는 거리와 목표 기록을 입력해 1km 평균 페이스와 구간별 누적 통과 시간을 확인하세요.{% endblock %}
+{% block intro %}목표 거리와 완주 시간을 정하면 매 km 표지판을 지날 때 시계에 표시될 목표 기록을 보여줍니다.{% endblock %}
+{% block scripts %}<script defer src="{{ versioned_static('js/running-pace-calculator.js') }}"></script>{% endblock %}
+{% block content %}
+<section class="global-panel">
+    <h2>거리와 목표 기록</h2>
+    <noscript><p>구간별 기록표를 만들려면 JavaScript를 켜 주세요.</p></noscript>
+    <form id="pace-form" autocomplete="off">
+        <fieldset disabled>
+            <legend>목표 페이스 계산</legend>
+            <div class="planner-fields">
+                <label>거리 (km)
+                    <input id="pace-distance" type="number" inputmode="decimal" min="0.001" max="200" step="0.0001" value="10" list="pace-distances" required aria-describedby="pace-distance-help">
+                </label>
+                <datalist id="pace-distances">
+                    <option value="5">5km</option><option value="10">10km</option>
+                    <option value="21.0975">하프마라톤</option><option value="42.195">풀마라톤</option>
+                </datalist>
+                <label>목표 완주 시간
+                    <input id="pace-time" type="text" value="55:00" maxlength="9" required aria-describedby="pace-time-help">
+                </label>
+            </div>
+            <p id="pace-distance-help">목록에서 고르거나 거리를 직접 입력하세요. 400m는 0.4km입니다.</p>
+            <p id="pace-time-help">분:초 또는 시간:분:초로 입력하세요. 예를 들어 55분은 55:00, 2시간 10분은 2:10:00입니다.</p>
+            <button class="btn btn-primary" type="submit">구간 기록표 만들기</button>
+        </fieldset>
+    </form>
+    <p id="pace-error" role="alert" tabindex="-1"></p>
+</section>
+<section class="global-panel" id="pace-result" aria-labelledby="pace-answer" hidden>
+    <h2 id="pace-answer" tabindex="-1"></h2>
+    <div class="planner-scroll"><table>
+        <caption>출발 후 구간별 목표 기록</caption>
+        <thead><tr><th scope="col">통과 지점</th><th scope="col">구간 소요</th><th scope="col">누적 시간</th></tr></thead>
+        <tbody id="pace-rows"></tbody>
+    </table></div>
+</section>
+<section class="global-panel direct-answer">
+    <h2>10km를 55분에 달리는 페이스는?</h2>
+    <p>평균 페이스는 1km당 5분 30초입니다. 55분을 초로 바꾸면 3,300초이고, 이를 10km로 나누면 330초가 됩니다. 같은 속도를 유지한다면 3km 표지판에서 16분 30초, 5km에서 27분 30초, 8km에서 44분이 경과합니다. 표의 마지막 줄은 처음 정한 완주 시간과 일치합니다.</p>
+    <h3>손목시계의 어느 숫자와 비교하나요?</h3>
+    <p>출발할 때 시계를 시작했다면 거리 표지판에서 시계의 전체 경과 시간과 표의 ‘누적 시간’을 비교하세요. 랩 버튼을 눌러 구간마다 기록하는 경우에는 최근 한 구간의 랩 기록을 ‘구간 소요’와 비교하면 됩니다. 예를 들어 5km 지점에서 시계가 28분이라면 55분 완주 계획보다 30초 늦게 그 지점을 지난 것입니다.</p>
+    <details><summary>10km를 1시간 안에 들어오고 싶을 때는?</summary>
+        <p>목표 완주 시간을 1:00:00으로 바꾸면 평균은 1km당 6분입니다. 4km에서 24분, 7km에서 42분으로 계산됩니다. 이 목표는 정확히 1시간에 맞춘 값입니다. 1시간보다 짧은 기록을 정했다면 원하는 초까지 입력하세요. 같은 거리에 다른 목표 시간을 넣어 중간 지점 기록이 얼마나 달라지는지 비교할 수 있습니다.</p>
+    </details>
+    <details><summary>하프마라톤이나 마지막 구간이 짧은 코스도 계산되나요?</summary>
+        <p>하프마라톤은 21.0975km, 풀마라톤은 42.195km를 선택합니다. 예를 들어 풀마라톤의 표는 42km까지 매 km를 표시하고 마지막 줄에서 남은 195m만 따로 계산합니다. 7.5km 코스 역시 마지막 구간은 7km부터 결승점까지의 500m입니다. 전체가 1km 미만이면 결승 지점 한 줄이 표시됩니다.</p>
+    </details>
+    <details><summary>같은 거리인데 구간마다 1초 차이가 나는 이유는?</summary>
+        <p>각 지점의 누적 목표는 전체 시간에 그 지점까지 달린 거리의 비율을 곱해 가장 가까운 초로 반올림합니다. 구간 소요는 두 지점의 누적 목표 차이입니다. 그래서 화면에 표시된 평균 페이스를 단순히 곱한 값과 몇 초 차이가 날 수 있지만, 표의 구간 기록을 모두 더하면 입력한 목표 시간과 같습니다.</p>
+    </details>
+    <details><summary>출발 대기나 급수대에서 보낸 시간도 포함되나요?</summary>
+        <p>이 표는 출발부터 결승까지 거리마다 같은 시간 비율을 배정합니다. 시계를 자동 일시정지로 사용하면 멈춰 있던 동안의 시간이 빠지므로 실제 전체 기록과 다를 수 있습니다. 언덕이나 급수대에서 걸린 시간까지 포함한 목표를 세울 때는 공식 거리 표지와 출발 뒤 전체 경과 시간을 함께 확인하세요.</p>
+    </details>
+    <p><a href="{{ url_for('time_duration_calculator') }}">출발·도착 시각으로 실제 걸린 시간 계산하기</a></p>
+</section>
+{% endblock %}

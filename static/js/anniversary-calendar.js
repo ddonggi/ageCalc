@@ -12,7 +12,10 @@
         hundredth: '100일째',
         'first-anniversary': '첫돌(1주년)',
         thousandth: '1000일째',
-        birthday: '다음 생일'
+        birthday: '다음 생일',
+        'wedding-anniversary': '결혼기념일',
+        'pet-birthday': '반려동물 생일',
+        'pet-adoption': '반려동물 입양기념일'
     });
 
     function leapYear(year) {

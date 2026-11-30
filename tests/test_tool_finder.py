@@ -9,7 +9,11 @@ EXPECTED_CURATED_TOOLS = (('age', '/age', 'age', 0, ('만나이', '만 나이'))
     ('shift_calendar', '/shift-calendar', 'work_time', 26, ('교대근무', '교대 근무표', '교대표', '주주야야휴휴')),
     ('study_plan_calculator', '/study-plan-calculator', 'school', 27, ('공부 계획', '하루 공부량', '시험 계획표')),
     ('lecture_time_calculator', '/lecture-time-calculator', 'school', 28, ('인강 배속', '완강 시간', '강의 시간')),
-    ('meeting_planner', '/meeting-planner', 'work_time', 29, ('회의 플래너', '해외 회의', '겹치는 시간')))
+    ('meeting_planner', '/meeting-planner', 'work_time', 29, ('회의 플래너', '해외 회의', '겹치는 시간')),
+    ('wedding_anniversary_calendar', '/wedding-anniversary-calendar', 'anniversary', 30, ('결혼기념일', '결혼 주년', '결혼 몇 주년')),
+    ('pet_anniversary_calendar', '/pet-anniversary-calendar', 'pets', 31, ('입양기념일', '반려동물 생일', '입양일')),
+    ('presentation_timer_planner', '/presentation-timer-planner', 'school', 32, ('발표 시간', '슬라이드 시간', '발표 연습')),
+    ('running_pace_calculator', '/running-pace-calculator', 'work_time', 33, ('러닝 페이스', '마라톤', '달리기', '페이스표')))
 
 class ToolFinderTests(unittest.TestCase):
     def test_reviewed_full_curation_fixture(self):
@@ -17,8 +21,8 @@ class ToolFinderTests(unittest.TestCase):
 
     def test_reviewed_current_candidates(self):
         items = tool_finder.build_tool_finder_items()
-        self.assertEqual(len(items), 30)
-        self.assertEqual(len({item['path'] for item in items}), 30)
+        self.assertEqual(len(items), 34)
+        self.assertEqual(len({item['path'] for item in items}), 34)
         self.assertTrue({'/100-day-calculator', '/time-duration-calculator', '/date-add-subtract-calculator', '/lunar-birthday-calculator'}.issubset({x['path'] for x in items}))
 
     def test_unpublished_nonindexable_and_foreign_only_excluded(self):
@@ -68,7 +72,7 @@ class ToolFinderHomeTests(unittest.TestCase):
             self.assertEqual(response.status_code, 200)
             html = response.get_data(as_text=True)
             elements = Elements(html).elements
-            self.assertEqual(len([a for t,a in elements if 'data-tool-endpoint' in a]), 30)
+            self.assertEqual(len([a for t,a in elements if 'data-tool-endpoint' in a]), 34)
             input_attrs = next(a for t,a in elements if a.get('id') == 'tool-finder-input')
             self.assertNotIn('name', input_attrs)
             self.assertTrue(any('hidden' in a for t,a in elements if 'data-tool-controls' in a))

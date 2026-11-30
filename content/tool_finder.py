@@ -42,6 +42,10 @@ CURATION = (
     ('study_plan_calculator', 'school', ('공부 계획', '하루 공부량', '시험 계획표')),
     ('lecture_time_calculator', 'school', ('인강 배속', '완강 시간', '강의 시간')),
     ('meeting_planner', 'work_time', ('회의 플래너', '해외 회의', '겹치는 시간')),
+    ('wedding_anniversary_calendar', 'anniversary', ('결혼기념일', '결혼 주년', '결혼 몇 주년')),
+    ('pet_anniversary_calendar', 'pets', ('입양기념일', '반려동물 생일', '입양일')),
+    ('presentation_timer_planner', 'school', ('발표 시간', '슬라이드 시간', '발표 연습')),
+    ('running_pace_calculator', 'work_time', ('러닝 페이스', '마라톤', '달리기', '페이스표')),
 )
 
 
