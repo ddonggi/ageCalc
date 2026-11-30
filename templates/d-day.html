@@ -144,6 +144,15 @@
                     {% endif %}
                     <dl>
                         <dt>{{ '필기시험 예정일' if preset.kind == 'national_grade9' else '시험일' }}</dt><dd>{{ preset.exam_date }}</dd>
+                        {% if preset.score_notice_date %}
+                        <dt>성적 통지일 (공식 일정)</dt>
+                        <dd>
+                            <time datetime="{{ preset.score_notice_date }}">{{ preset.score_notice_date }}</time>
+                            {% if preset.score_notice_source_url %}
+                            <a href="{{ preset.score_notice_source_url }}" rel="noreferrer noopener" target="_blank">한국교육과정평가원 시행세부계획</a>
+                            {% endif %}
+                        </dd>
+                        {% endif %}
                         <dt>D-100 날짜</dt><dd>{{ preset.d100_date }}</dd>
                         <dt>발표일</dt><dd>{{ preset.published_on }}</dd>
                         <dt>마지막 확인일</dt><dd>{{ preset.verified_on }}</dd>

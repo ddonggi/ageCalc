@@ -19,6 +19,8 @@ class ExamSchedulesTests(unittest.TestCase):
             (2029, 2028, '2028-11-16', '2028-08-08', '20281116')])
         self.assertTrue(all(r['source_institution'] == '교육부' for r in rows))
         self.assertTrue(all(r['can_fill'] and r['state'] == 'upcoming' for r in rows))
+        self.assertEqual([r['score_notice_date'] for r in rows],
+                         ['2026-12-11', '2027-12-10', '2028-12-08'])
 
     def test_national_grade9_official_date_and_review_boundaries(self):
         module = self.schedules()
@@ -37,6 +39,7 @@ class ExamSchedulesTests(unittest.TestCase):
                 self.assertEqual(row['kind'], 'national_grade9')
                 self.assertEqual(row['label'], '2027년 국가직 9급 공채 필기시험')
                 self.assertNotIn('academic_year', row)
+                self.assertNotIn('score_notice_date', row)
                 self.assertEqual(row['execution_year'], 2027)
                 self.assertEqual(row['exam_date'], '2027-03-27')
                 self.assertEqual(row['date_digits'], '20270327')
@@ -103,6 +106,27 @@ class ExamSchedulesTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             module.validate_exam_schedules([module.EXAM_SCHEDULES[0]] * 2)
 
+    def test_invalid_score_notice_metadata_is_rejected(self):
+        module = self.schedules()
+        csat = dict(module.EXAM_SCHEDULES[0])
+        grade9 = dict(module.EXAM_SCHEDULES[-1])
+        for changes in (
+            {'score_notice_date': '2026-11-19'},
+            {'score_notice_date': '2026-11-18'},
+            {'score_notice_date': '2027-01-01'},
+            {'score_notice_date': '2026-12-32'},
+            {'score_notice_source_url': 'javascript:alert(1)'},
+            {'score_notice_source_url': True},
+        ):
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                module.validate_exam_schedules([{**csat, **changes}])
+        with self.assertRaises(ValueError):
+            module.validate_exam_schedules([{**grade9, 'score_notice_date': '2027-04-01'}])
+        csat.pop('score_notice_date', None)
+        csat['score_notice_source_url'] = csat['source_url']
+        with self.assertRaises(ValueError):
+            module.validate_exam_schedules([csat])
+
     def test_kind_controls_academic_year_and_requires_source_institution(self):
         module = self.schedules()
         original = dict(module.EXAM_SCHEDULES[0])
@@ -147,6 +171,29 @@ class DDayIntegrationTests(unittest.TestCase):
             self.assertEqual(presets['national-grade9-written-2027']['date_digits'], '20270327')
         finally:
             template_rendered.disconnect(receive, self.module.app)
+
+    def test_score_notices_are_read_only_in_existing_csat_cards(self):
+        for day in (10, 11, 12):
+            with (self.subTest(day=day),
+                  patch.object(self.module, '_current_local_date', return_value=date(2026, 12, day))):
+                response = self.client.get('/d-day')
+                self.assertEqual(response.status_code, 200)
+                html = response.get_data(as_text=True)
+                presets = html.split('aria-labelledby="dday-presets-heading"', 1)[1].split('</section>', 1)[0]
+                cards = presets.split('<article class="section-card">')[1:]
+                self.assertEqual(len(cards), 4)
+                for card, score_notice, exam in zip(cards[:3], ('2026-12-11', '2027-12-10', '2028-12-08'),
+                                                     (None, '2027-11-18', '2028-11-16')):
+                    self.assertIn(f'<time datetime="{score_notice}">{score_notice}</time>', card)
+                    self.assertNotIn(f'#exam={score_notice}', card)
+                    if exam:
+                        self.assertIn(f'#exam={exam}', card)
+                    else:
+                        self.assertNotIn('#exam=', card)
+                self.assertIn('boardSeq=106592', cards[0])
+                self.assertIn('#exam=2027-03-27', cards[3])
+                self.assertNotIn('성적 통지일', cards[3])
+                self.assertNotIn('성적 통지일', self.client.get('/en/d-day').get_data(as_text=True))
 
     def test_korean_referrer_and_query_rejection(self):
         self.assertEqual(self.client.get('/d-day').headers.get('Referrer-Policy'), 'no-referrer')

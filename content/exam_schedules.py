@@ -13,6 +13,8 @@ EXAM_SCHEDULES = (
         'academic_year': 2027,
         'execution_year': 2026,
         'exam_date': '2026-11-19',
+        'score_notice_date': '2026-12-11',
+        'score_notice_source_url': 'https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=106592&lev=0',
         'label': '2027학년도 수능 (2026년 시행)',
         'source_institution': '교육부',
         'source_url': 'https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=100526&lev=0&m=020402&s=moe',
@@ -28,6 +30,7 @@ EXAM_SCHEDULES = (
         'academic_year': 2028,
         'execution_year': 2027,
         'exam_date': '2027-11-18',
+        'score_notice_date': '2027-12-10',
         'label': '2028학년도 수능 (2027년 시행)',
         'source_institution': '교육부',
         'source_url': 'https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=103512&lev=0&m=020402&s=moe',
@@ -43,6 +46,7 @@ EXAM_SCHEDULES = (
         'academic_year': 2029,
         'execution_year': 2028,
         'exam_date': '2028-11-16',
+        'score_notice_date': '2028-12-08',
         'label': '2029학년도 수능 (2028년 시행)',
         'source_institution': '교육부',
         'source_url': 'https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=106921&lev=0&m=020402&opType=N&s=moe&statusYN=W',
@@ -75,6 +79,17 @@ def _iso_date(value):
     return date.fromisoformat(value)
 
 
+def _validate_source_url(url):
+    if not isinstance(url, str):
+        raise ValueError('Schedule source must be an HTTPS URL')
+    try:
+        source = urlsplit(url)
+    except ValueError as exc:
+        raise ValueError('Invalid schedule source URL') from exc
+    if source.scheme != 'https' or not source.hostname or source.username or source.password:
+        raise ValueError('Schedule source must be an HTTPS URL')
+
+
 def validate_exam_schedules(records):
     """Reject malformed source records without changing them or reading the clock."""
     seen = set()
@@ -101,18 +116,19 @@ def validate_exam_schedules(records):
         exam_date = _iso_date(record.get('exam_date'))
         if exam_date.year != record['execution_year']:
             raise ValueError('Execution year must match the exam date')
+        if 'score_notice_date' in record:
+            notice_date = _iso_date(record['score_notice_date'])
+            if kind != 'csat' or notice_date <= exam_date or notice_date.year != exam_date.year:
+                raise ValueError('Score notice must follow the CSAT in its execution year')
+        if 'score_notice_source_url' in record:
+            if 'score_notice_date' not in record:
+                raise ValueError('Score notice source requires a notice date')
+            _validate_source_url(record['score_notice_source_url'])
         for field in ('published_on', 'verified_on', 'review_due'):
             _iso_date(record.get(field))
         if type(record.get('enabled')) is not bool:
             raise ValueError('Schedule enabled must be a boolean')
-        try:
-            source = urlsplit(record['source_url'])
-            valid_source = (source.scheme == 'https' and bool(source.hostname)
-                            and not source.username and not source.password)
-        except ValueError as exc:
-            raise ValueError('Invalid schedule source URL') from exc
-        if not valid_source:
-            raise ValueError('Schedule source must be an HTTPS URL')
+        _validate_source_url(record['source_url'])
 
 
 def build_exam_presets(today: date) -> list[dict]:
