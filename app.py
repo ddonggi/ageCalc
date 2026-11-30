@@ -1963,6 +1963,14 @@ def weekly_work_hours_calculator():
     return render_template('weekly-work-hours-calculator.html', navigation_language_links=())
 
 
+@app.route('/shift-calendar')
+def shift_calendar():
+    if request.query_string:
+        _mark_result_query_noindex()
+        g.private_result_query = True
+    return render_template('shift-calendar.html', today=_current_local_date().isoformat(), navigation_language_links=())
+
+
 @app.route('/world-time-converter')
 def world_time_converter():
     # No server-side parsing or restoration of private browser input.

@@ -38,6 +38,7 @@ CURATION = (
     ('weekly_work_hours_calculator', 'work_time', ('주간 근무시간', '주간 시간', '근무표')),
     ('world_time_converter', 'work_time', ('세계시간', '시차', '회의시간', 'UTC')),
     ('korean_holiday_calendar', 'anniversary', tuple(HOLIDAY_COPY['finder_aliases'])),
+    ('shift_calendar', 'work_time', ('교대근무', '교대 근무표', '교대표', '주주야야휴휴')),
 )
 
 

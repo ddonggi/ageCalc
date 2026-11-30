@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>교대근무 달력 · 날짜별 근무표 | AgeCalc</title>
+    <meta name="description" content="기준일과 주간·야간·휴무 등 반복 순서를 입력하면 원하는 날짜의 근무 형태와 월별 교대표를 확인할 수 있습니다.">
+    <link rel="canonical" href="{{ page_canonical_url }}">
+    <meta property="og:url" content="{{ page_canonical_url }}">
+    {% for sheet in ['css/style.css', 'css/editorial-luxury.css', 'css/i18n.css', 'css/shift-calendar.css'] %}
+    <link rel="stylesheet" href="{{ versioned_static(sheet) }}">
+    {% endfor %}
+    {% for schema in global_schema | default([]) %}
+    <script type="application/ld+json" nonce="{{ csp_nonce }}">{{ schema | tojson }}</script>
+    {% endfor %}
+    <script defer src="{{ versioned_static('js/date-rules.js') }}"></script>
+    <script defer src="{{ versioned_static('js/shift-calendar.js') }}"></script>
+</head>
+<body class="global-page" data-disable-clarity="true" data-disable-analytics="true">
+<div class="container">
+    {% include 'partials/header.html' %}
+    <main id="shift-calendar">
+        <header class="global-hero">
+            <h1>교대근무 달력</h1>
+            <p>근무 순서가 시작되는 날을 정하면 다음 달에도 어느 날이 야간이고 휴무인지 확인할 수 있습니다.</p>
+        </header>
+        <section class="global-panel">
+            <h2>내 근무 순서</h2>
+            <noscript><p>달력을 계산하려면 JavaScript를 켜 주세요.</p></noscript>
+            <form id="shift-form" autocomplete="off">
+                <fieldset disabled>
+                    <legend>기준일과 조회할 날짜</legend>
+                    <label>순서의 첫날 <input type="date" id="shift-start" required min="1000-01-01" max="9999-12-31" value="{{ today }}"></label>
+                    <label>조회할 날짜 <input type="date" id="shift-target" required min="1000-01-01" max="9999-12-31" value="{{ today }}"></label>
+                    <label class="shift-pattern">반복 순서 <input id="shift-pattern" required maxlength="200" value="주간, 주간, 야간, 야간, 휴무, 휴무" aria-describedby="shift-help"></label>
+                    <p id="shift-help">하루에 한 항목씩 쉼표로 구분하세요. 예를 들어 주간 이틀은 ‘주간, 주간’으로 입력합니다. 입력은 이 화면에서만 사용합니다.</p>
+                    <button class="btn btn-primary" type="submit">근무표 보기</button>
+                </fieldset>
+            </form>
+            <p id="shift-error" role="alert"></p>
+        </section>
+        <section class="global-panel" id="shift-result" hidden aria-labelledby="shift-answer">
+            <h2 id="shift-answer" tabindex="-1"></h2>
+            <div class="shift-nav">
+                <button type="button" id="shift-prev">이전 달</button>
+                <button type="button" id="shift-next">다음 달</button>
+            </div>
+            <table><caption id="shift-month" aria-live="polite"></caption>
+                <thead><tr>{% for day in '일월화수목금토' %}<th scope="col">{{ day }}</th>{% endfor %}</tr></thead>
+                <tbody id="shift-days"></tbody>
+            </table>
+        </section>
+        <section class="global-panel direct-answer">
+            <h2>근무표 읽는 법</h2>
+            <p>1일이 ‘주간, 야간, 휴무’ 순서의 첫날이라면 2일은 야간, 3일은 휴무, 4일은 다시 주간입니다. 달이 바뀌어도 순서는 이어집니다. 실제 근무가 교체되거나 연차를 쓴 날은 회사 근무표를 확인하세요.</p>
+            <details>
+                <summary>순서의 첫날은 어떻게 정하나요?</summary>
+                <p>회사 근무표에서 반복 순서가 시작되는 날짜를 하나 찾으세요. ‘주간, 주간, 야간, 야간, 휴무, 휴무’라면 주간 근무 이틀 중 첫 번째 날을 기준일로 입력합니다. 두 번째 주간 근무일을 선택하면 당일 표시만 같고 이후 야간과 휴무가 하루씩 어긋납니다. 이미 알고 있는 휴무일 하나를 조회해 순서가 맞는지 확인할 수 있습니다.</p>
+            </details>
+            <details>
+                <summary>지난달과 다음 달의 근무는 어떻게 이어지나요?</summary>
+                <p>기준일 전날에는 순서의 마지막 항목을, 그 전날에는 끝에서 두 번째 항목을 적용합니다. 여섯 날이 한 주기라면 기준일에서 6일 전이나 6일 후의 근무 유형은 같습니다. 주기가 일주일과 다르므로 같은 요일이어도 매주 근무가 달라질 수 있습니다. 예를 들어 월요일이 주기의 첫날이면 그다음 월요일은 두 번째 항목입니다.</p>
+                <p>월별 표는 실제 달력의 날짜 수를 사용합니다. 1월 31일에서 ‘다음 달’을 누르면 2월의 마지막 날을 조회합니다. 특정 날짜를 바로 찾을 때는 ‘조회할 날짜’를 바꾼 뒤 ‘근무표 보기’를 누르세요.</p>
+            </details>
+            <details>
+                <summary>야간 근무, 대체 근무, 연차는 어떻게 읽나요?</summary>
+                <p>야간 근무가 밤에 시작해 다음 날 아침에 끝난다면 회사에서 근무일을 어느 날짜로 기록하는지 먼저 확인하세요. 이 달력은 날짜마다 입력한 이름 한 개를 표시합니다. 근무 시작·종료 시각이나 실제 일한 시간은 아래 주간 근무시간 계산기에 따로 넣을 수 있습니다.</p>
+                <p>동료와 하루만 근무를 바꾼 경우에는 해당 날짜를 회사의 수정 근무표에서 확인하세요. 반복 순서 자체가 변경되면 새 순서가 시작되는 날짜로 기준일을 다시 지정합니다. ‘교육’이나 ‘비번’처럼 팀에서 쓰는 명칭도 입력할 수 있고, 공휴일에도 설정한 반복 순서가 그대로 이어집니다.</p>
+            </details>
+            <a href="{{ url_for('weekly_work_hours_calculator') }}">주간 근무시간 합계 계산하기</a>
+        </section>
+    </main>
+    {% include 'partials/footer.html' %}
+</div>
+</body>
+</html>

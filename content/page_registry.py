@@ -29,6 +29,7 @@ PRIVACY_NO_THIRD_PARTY_PATHS = frozenset({
     "/world-time-converter",
     "/time-duration-calculator",
     "/weekly-work-hours-calculator",
+    "/shift-calendar",
     "/100-day-calculator",
     "/birthday-dday-calculator",
     "/life-timeline",
@@ -412,6 +413,12 @@ STATIC_PAGE_REGISTRY = (
         related_endpoints=("time_duration_calculator", "days_between_dates"),
         lastmod="2026-10-27",
         locales=("ko",),
+    ),
+    _page(
+        "shift_calendar", "/shift-calendar", "anniversary", "교대근무 달력",
+        "반복 근무 순서로 원하는 날짜의 근무 유형과 월별 교대표 확인",
+        related_endpoints=("weekly_work_hours_calculator", "time_duration_calculator"),
+        lastmod="2026-11-30", locales=("ko",),
     ),
     _page(
         "world_time_converter", "/world-time-converter", "anniversary",
