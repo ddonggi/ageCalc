@@ -39,6 +39,9 @@ CURATION = (
     ('world_time_converter', 'work_time', ('세계시간', '시차', '회의시간', 'UTC')),
     ('korean_holiday_calendar', 'anniversary', tuple(HOLIDAY_COPY['finder_aliases'])),
     ('shift_calendar', 'work_time', ('교대근무', '교대 근무표', '교대표', '주주야야휴휴')),
+    ('study_plan_calculator', 'school', ('공부 계획', '하루 공부량', '시험 계획표')),
+    ('lecture_time_calculator', 'school', ('인강 배속', '완강 시간', '강의 시간')),
+    ('meeting_planner', 'work_time', ('회의 플래너', '해외 회의', '겹치는 시간')),
 )
 
 

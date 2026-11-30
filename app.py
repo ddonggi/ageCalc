@@ -1350,6 +1350,7 @@ def _build_dday_result(target_date, mode: str, label: str, today) -> dict[str, o
         "label": label or "기념일",
         "date": _format_calendar_date(target_date),
         "mode": mode,
+        "study_exam_date": target_date.isoformat() if diff > 0 and mode == "until" else None,
         "mode_label": "지난 날부터" if mode == "since" else "다가오는 날",
         "kicker": "경과 일수" if mode == "since" else "남은 일수",
         "status_label": status_label,
@@ -1963,12 +1964,32 @@ def weekly_work_hours_calculator():
     return render_template('weekly-work-hours-calculator.html', navigation_language_links=())
 
 
-@app.route('/shift-calendar')
-def shift_calendar():
+def _render_private_planner(template):
+    """Keep planner inputs client-side and result queries out of the index."""
     if request.query_string:
         _mark_result_query_noindex()
         g.private_result_query = True
-    return render_template('shift-calendar.html', today=_current_local_date().isoformat(), navigation_language_links=())
+    return render_template(template, today=_current_local_date().isoformat(), navigation_language_links=())
+
+
+@app.route('/study-plan-calculator')
+def study_plan_calculator():
+    return _render_private_planner('study-plan-calculator.html')
+
+
+@app.route('/lecture-time-calculator')
+def lecture_time_calculator():
+    return _render_private_planner('lecture-time-calculator.html')
+
+
+@app.route('/meeting-planner')
+def meeting_planner():
+    return _render_private_planner('meeting-planner.html')
+
+
+@app.route('/shift-calendar')
+def shift_calendar():
+    return _render_private_planner('shift-calendar.html')
 
 
 @app.route('/world-time-converter')

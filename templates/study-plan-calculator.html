@@ -1,0 +1,64 @@
+{% extends 'planner-base.html' %}
+{% block title %}시험일까지 하루 공부량 계산기{% endblock %}
+{% block description %}남은 문제 수, 쪽수, 강의 수와 공부할 요일을 선택해 시험 전날까지의 날짜별 목표와 누적 진도를 확인하세요.{% endblock %}
+{% block intro %}시험 전에 끝내려면 오늘 몇 문제를 풀어야 할까요? 공부할 요일과 마지막 복습일을 정하면 날짜별 목표가 나옵니다.{% endblock %}
+{% block scripts %}
+<script defer src="{{ versioned_static('js/date-rules.js') }}"></script>
+<script defer src="{{ versioned_static('js/study-plan-calculator.js') }}"></script>
+{% endblock %}
+{% block content %}
+<section class="global-panel">
+    <h2>공부할 기간과 분량</h2>
+    <form id="study-form" autocomplete="off">
+        <fieldset disabled>
+            <legend>시험 준비 일정</legend>
+            <div class="planner-fields">
+                <label>공부 시작일 <input id="study-start" type="date" value="{{ today }}" min="1000-01-01" max="9999-12-31" required></label>
+                <label>시험일 <input id="study-exam" type="date" min="1000-01-01" max="9999-12-31" required aria-describedby="study-exam-help"></label>
+                <label>남은 분량 <input id="study-total" type="number" min="1" step="1" inputmode="numeric" placeholder="예: 120" required></label>
+                <label>단위 <select id="study-unit"><option>문제</option><option>쪽</option><option>강</option></select></label>
+                <label>마지막에 비워 둘 복습일 수 <input id="study-review" type="number" min="0" step="1" value="0" required aria-describedby="study-exam-help"></label>
+            </div>
+            <p id="study-exam-help">시험 당일은 제외합니다. 복습일은 아래에서 선택한 요일 중 시험에 가장 가까운 날부터 확보합니다.</p>
+            <fieldset>
+                <legend>공부할 요일</legend>
+                <div class="planner-actions">
+                {% for day in '월화수목금토일' %}
+                    <label><input class="study-weekday" type="checkbox" value="{{ loop.index % 7 }}"{% if loop.index <= 5 %} checked{% endif %}> {{ day }}요일</label>
+                {% endfor %}
+                </div>
+            </fieldset>
+            <div class="planner-actions"><button type="submit" class="btn btn-primary">날짜별 계획 보기</button></div>
+        </fieldset>
+        <noscript><p>공부 계획을 계산하려면 JavaScript를 켜 주세요.</p></noscript>
+        <p id="study-error" role="alert"></p>
+    </form>
+</section>
+<section class="global-panel" id="study-result" aria-labelledby="study-summary" hidden>
+    <h2 id="study-summary" tabindex="-1"></h2>
+    <p id="study-range" tabindex="-1" aria-live="polite"></p>
+    <div class="planner-scroll">
+        <table>
+            <caption>날짜별 새 진도와 누적 목표</caption>
+            <thead><tr><th scope="col">공부일</th><th scope="col">이날 분량</th><th scope="col">누적</th></tr></thead>
+            <tbody id="study-rows"></tbody>
+        </table>
+    </div>
+    <div class="planner-actions" id="study-pages" hidden><button type="button" id="study-prev">이전 계획</button><button type="button" id="study-next">다음 계획</button></div>
+</section>
+<section class="global-panel direct-answer">
+    <h2>120문제를 8일에 끝내려면?</h2>
+    <p>공부할 수 있는 날이 8일이고 복습일을 따로 두지 않으면 하루 15문제입니다. 첫날 누적 목표는 15문제, 둘째 날은 30문제입니다. 이미 45문제를 풀었다면 남은 75문제만 입력하고 실제로 다시 시작할 날짜를 고르세요.</p>
+    <p>딱 나누어떨어지지 않을 때는 앞쪽 날짜부터 한 개씩 더 배정합니다. 10강을 3일에 들을 계획이라면 첫날 4강, 둘째 날과 셋째 날은 각각 3강입니다. 둘째 날 일정을 마치면 누적 7강입니다. 날짜별 수량과 누적 수량을 구분해서 보면 어디까지 공부할 차례인지 알 수 있습니다.</p>
+    <details><summary>복습일은 언제로 잡히나요?</summary>
+        <p>월요일부터 금요일까지 5일을 고르고 시험이 바로 다음 토요일이라면, 복습일을 2일로 입력했을 때 목요일과 금요일은 복습에 씁니다. 나머지 월·화·수요일에 새 진도가 배정됩니다. 토요일과 일요일만 공부할 수 있는 경우에도 같은 규칙을 적용합니다. 같은 기간이라도 선택한 요일을 바꾸면 마지막 복습 날짜가 달라집니다.</p>
+    </details>
+    <details><summary>목표량이 너무 많거나 하루를 쉬면 어떻게 바꾸나요?</summary>
+        <p>오늘 할 일이 밀렸다면 실제로 남은 분량과 다음 공부 시작일을 넣어 다시 계산하세요. 하루에 들을 수 있는 강의 수나 한 문제를 푸는 데 걸리는 시간은 과목마다 다릅니다. 어려운 단원이 몰려 있다면 한 과목씩 따로 계획을 만들고, 강의 길이가 다른 날은 완강 시간도 함께 확인하면 좋습니다.</p>
+    </details>
+    <details><summary>달력에서 쉬는 날과 0문제인 날은 어떻게 구분하나요?</summary>
+        <p>선택하지 않은 요일은 표에서 빠집니다. 선택한 요일 중 복습에 남겨 둔 날은 ‘복습’으로 표시됩니다. 새로 풀 문제가 2개인데 진도일이 4일이라면 앞의 이틀에 1개씩 배정되고 뒤의 이틀은 0개입니다. 공휴일을 자동으로 건너뛰지는 않으므로 표에 나온 날짜와 실제 수업 일정을 함께 살펴보세요.</p>
+    </details>
+    <p><a href="{{ url_for('d_day') }}">시험까지 남은 날짜 확인하기</a> · <a href="{{ url_for('lecture_time_calculator') }}">인강 배속·완강 시간 계산하기</a></p>
+</section>
+{% endblock %}

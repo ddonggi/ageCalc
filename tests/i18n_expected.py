@@ -27,6 +27,9 @@ KOREAN_REVIEW_PATHS = frozenset('''
 /time-duration-calculator
 /weekly-work-hours-calculator
 /shift-calendar
+/study-plan-calculator
+/lecture-time-calculator
+/meeting-planner
 /world-time-converter
 /date-add-subtract-calculator
 /lunar-birthday-calculator

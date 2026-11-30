@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}{% endblock %} | AgeCalc</title>
+    <meta name="description" content="{% block description %}{% endblock %}">
+    <link rel="canonical" href="{{ page_canonical_url }}">
+    <meta property="og:url" content="{{ page_canonical_url }}">
+    <meta property="og:title" content="{{ self.title() }}">
+    <meta property="og:description" content="{{ self.description() }}">
+    {% for sheet in ['css/style.css', 'css/editorial-luxury.css', 'css/i18n.css', 'css/planners.css'] %}
+    <link rel="stylesheet" href="{{ versioned_static(sheet) }}">
+    {% endfor %}
+    {% for schema in global_schema | default([]) %}
+    <script type="application/ld+json" nonce="{{ csp_nonce }}">{{ schema | tojson }}</script>
+    {% endfor %}
+    {% block scripts %}{% endblock %}
+</head>
+<body class="global-page" data-disable-clarity="true" data-disable-analytics="true">
+<div class="container">
+    {% include 'partials/header.html' %}
+    <main id="planner">
+        <header class="global-hero">
+            <h1>{{ self.title() }}</h1>
+            <p>{% block intro %}{% endblock %}</p>
+        </header>
+        {% block content %}{% endblock %}
+    </main>
+    {% include 'partials/footer.html' %}
+</div>
+</body>
+</html>
