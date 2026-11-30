@@ -19,7 +19,9 @@ class DDayCalculator {
     bindPresets() {
         this.presetButtons = Array.from(document.querySelectorAll('[data-dday-preset]'));
         this.presetStatus = document.getElementById('dday-preset-status');
-        const allowedIds = new Set(['csat-academic-2027', 'csat-academic-2028', 'csat-academic-2029']);
+        const allowedIds = new Set([
+            'csat-academic-2027', 'csat-academic-2028', 'csat-academic-2029', 'national-grade9-written-2027',
+        ]);
         let rows;
         try {
             rows = JSON.parse(document.getElementById('dday-exam-presets')?.textContent || '[]');

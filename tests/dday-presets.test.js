@@ -23,6 +23,13 @@ const presets = ['20261119', '20271118', '20281116'].map((date_digits, index) =>
     const year = 2027 + index;
     return {id: `csat-academic-${year}`, label: `${year} test`, date_digits, can_fill: true};
 });
+const grade9Preset = {
+    id: 'national-grade9-written-2027',
+    label: '2027년 국가직 9급 공채 필기시험',
+    date_digits: '20270327',
+    can_fill: true,
+};
+presets.push(grade9Preset);
 // Literal projection captured from build_exam_presets(date(2026, 10, 31)); no Flask/DB import.
 const serverFixture = [
   {
@@ -75,12 +82,12 @@ test('initialization preserves restored fields, results and mode; enables only k
     const {els, modes, buttons} = setup();
     assert.equal(els['dday-label'].value, 'restored'); assert.equal(els['dday-date'].value, '20240229'); assert.equal(modes[1].checked, true);
     assert.equal(els['dday-result-content'].innerHTML, 'old result');
-    assert.deepEqual(buttons.map(b => b.disabled), [false, false, false, true]);
+    assert.deepEqual(buttons.map(b => b.disabled), [false, false, false, false, true]);
 });
-for (const index of presets.keys()) test(`preset ${index + 1} fills fields, clears stale result and error, announces and focuses without submission`, () => {
+for (const [index, preset] of presets.entries()) test(`${preset.id} fills fields, clears stale result and error, announces and focuses without submission`, () => {
     const {els, modes, buttons} = setup(); els['dday-error'].textContent = 'old error';
     buttons[index].emit('click');
-    assert.equal(els['dday-label'].value, presets[index].label); assert.equal(els['dday-date'].value, presets[index].date_digits);
+    assert.equal(els['dday-label'].value, preset.label); assert.equal(els['dday-date'].value, preset.date_digits);
     assert.deepEqual(modes.map(m => m.checked), [true, false]);
     assert.equal(els['dday-result-content'].innerHTML, ''); assert.equal(els['dday-result-container'].classList.contains('show'), false);
     assert.equal(els['dday-error'].textContent, ''); assert.ok(els['dday-preset-status'].textContent); assert.equal(els['dday-date'].focused, true);
@@ -92,15 +99,16 @@ for (const can_fill of [false, 'true', null]) test(`strict can_fill ${JSON.strin
     assert.equal(els['dday-label'].value, 'restored'); assert.equal(els['dday-result-content'].innerHTML, 'old result'); assert.equal(buttons[0].disabled, true);
 });
 test('a past review deadline and an unrecognized preset ID keep dates from being filled', () => {
-    const preset = presets[2];
     const {els, buttons} = setup([
-        {...preset, state: 'needs_review', can_fill: false},
-        {...preset, id: 'unknown'},
+        {...grade9Preset, state: 'needs_review', can_fill: false},
+        {...grade9Preset, id: 'unknown'},
     ]);
-    assert.equal(buttons[2].disabled, true);
-    assert.equal(buttons[3].disabled, true);
-    buttons[2].emit('click');
-    buttons[3].emit('click');
+    const grade9Button = buttons.find(button => button.dataset.ddayPreset === grade9Preset.id);
+    const unknownButton = buttons.find(button => button.dataset.ddayPreset === 'unknown');
+    assert.equal(grade9Button.disabled, true);
+    assert.equal(unknownButton.disabled, true);
+    grade9Button.emit('click');
+    unknownButton.emit('click');
     assert.equal(els['dday-label'].value, 'restored');
     assert.equal(els['dday-date'].value, '20240229');
 });

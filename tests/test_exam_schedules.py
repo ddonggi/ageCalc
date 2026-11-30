@@ -12,12 +12,46 @@ class ExamSchedulesTests(unittest.TestCase):
         return exam_schedules
 
     def test_official_dates_and_derived_hundred_days(self):
-        rows = self.schedules().build_exam_presets(date(2026, 10, 31))
+        rows = [row for row in self.schedules().build_exam_presets(date(2026, 10, 31)) if row.get('kind') == 'csat']
         self.assertEqual([(r['academic_year'], r['execution_year'], r['exam_date'], r['d100_date'], r['date_digits']) for r in rows], [
             (2027, 2026, '2026-11-19', '2026-08-11', '20261119'),
             (2028, 2027, '2027-11-18', '2027-08-10', '20271118'),
             (2029, 2028, '2028-11-16', '2028-08-08', '20281116')])
+        self.assertTrue(all(r['source_institution'] == '교육부' for r in rows))
         self.assertTrue(all(r['can_fill'] and r['state'] == 'upcoming' for r in rows))
+
+    def test_national_grade9_official_date_and_review_boundaries(self):
+        module = self.schedules()
+        for today, state, can_fill in [
+            (date(2026, 11, 30), 'upcoming', True),
+            (date(2027, 1, 10), 'upcoming', True),
+            (date(2027, 1, 11), 'needs_review', False),
+            (date(2027, 3, 27), 'needs_review', False),
+            (date(2027, 3, 28), 'ended', False),
+        ]:
+            with self.subTest(today=today):
+                rows = {row['id']: row for row in module.build_exam_presets(today)}
+                self.assertIn('national-grade9-written-2027', rows)
+                row = rows['national-grade9-written-2027']
+                self.assertEqual((row['state'], row['can_fill']), (state, can_fill))
+                self.assertEqual(row['kind'], 'national_grade9')
+                self.assertEqual(row['label'], '2027년 국가직 9급 공채 필기시험')
+                self.assertNotIn('academic_year', row)
+                self.assertEqual(row['execution_year'], 2027)
+                self.assertEqual(row['exam_date'], '2027-03-27')
+                self.assertEqual(row['date_digits'], '20270327')
+                self.assertEqual(row['d100_date'], '2026-12-17')
+                self.assertEqual(row['source_institution'], '인사혁신처')
+                self.assertEqual(row['source_url'], 'https://www.mpm.go.kr/mpm/comm/noti/mpmNotice/?boardId=bbs_0000000000000205&cntId=1134&mode=view')
+                self.assertEqual(row['published_on'], '2026-11-05')
+                self.assertEqual(row['verified_on'], '2026-11-30')
+                self.assertEqual(row['review_due'], '2027-01-10')
+
+        record = next(dict(row) for row in module.EXAM_SCHEDULES if row['id'] == 'national-grade9-written-2027')
+        record['review_due'] = '2027-03-27'
+        with patch.object(module, 'EXAM_SCHEDULES', [record]):
+            row = module.build_exam_presets(date(2027, 3, 27))[0]
+            self.assertEqual((row['state'], row['can_fill']), ('today', True))
 
     def test_review_deadline_and_ended_priority(self):
         module = self.schedules()
@@ -69,6 +103,19 @@ class ExamSchedulesTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             module.validate_exam_schedules([module.EXAM_SCHEDULES[0]] * 2)
 
+    def test_kind_controls_academic_year_and_requires_source_institution(self):
+        module = self.schedules()
+        original = dict(module.EXAM_SCHEDULES[0])
+        for record in [
+            {**original, 'kind': 'unknown'},
+            {**original, 'kind': []},
+            {**original, 'source_institution': ' '},
+            {**original, 'kind': 'national_grade9'},
+            {key: value for key, value in original.items() if key != 'academic_year'},
+        ]:
+            with self.subTest(record=record), self.assertRaises(ValueError):
+                module.validate_exam_schedules([record])
+
 
 class DDayIntegrationTests(unittest.TestCase):
     @classmethod
@@ -97,6 +144,7 @@ class DDayIntegrationTests(unittest.TestCase):
             self.assertIn('csat-academic-2029', presets)
             self.assertEqual(presets['csat-academic-2029']['date_digits'], '20281116')
             self.assertTrue(presets['csat-academic-2029']['can_fill'])
+            self.assertEqual(presets['national-grade9-written-2027']['date_digits'], '20270327')
         finally:
             template_rendered.disconnect(receive, self.module.app)
 
