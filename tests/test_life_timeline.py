@@ -1,7 +1,7 @@
 import json
 import subprocess
 import unittest
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 from app import app
@@ -98,6 +98,7 @@ process.stdout.write(JSON.stringify(samples.map(([birthDate, asOf]) => timeline.
                         "fullAge": expected["full_age"],
                         "yearAge": expected["korean_year_age"],
                         "daysLived": expected["days_lived"],
+                        "tenThousandDay": (date.fromisoformat(birth_iso) + timedelta(days=10_000)).isoformat(),
                         "nextBirthday": expected["next_birthday"],
                         "daysUntilBirthday": expected["days_until_birthday"],
                         "zodiac": expected["zodiac"],
@@ -128,6 +129,7 @@ process.stdout.write(JSON.stringify(result));
                 "fullAge": 25,
                 "yearAge": 26,
                 "daysLived": 9495,
+                "tenThousandDay": "2028-01-10",
                 "nextBirthday": "2026-08-24",
                 "daysUntilBirthday": 1,
                 "zodiac": "용",
@@ -164,8 +166,10 @@ form.dataset.today = '2026-08-23';
 const input = element();
 const error = element();
 const result = element();
-const slots = ['fullAge', 'yearAge', 'daysLived', 'birthdayDday', 'nextBirthday', 'birthdayMessage', 'birthProfile']
+const slots = ['fullAge', 'yearAge', 'daysLived', 'birthdayDday', 'nextBirthday', 'birthdayMessage', 'birthProfile',
+  'tenThousandDay', 'tenThousandStatus']
   .map(timelineValue => ({dataset: {timelineValue}, textContent: ''}));
+const value = key => slots.find(slot => slot.dataset.timelineValue === key).textContent;
 result.querySelectorAll = () => slots;
 const elements = {
   'life-timeline-form': form,
@@ -193,13 +197,35 @@ form.listeners.submit(event);
 assert.equal(cancelled, true);
 assert.equal(result.hidden, false);
 assert.match(slots[0].textContent, /만 25세/);
+assert.equal(value('tenThousandDay'), '2028년 1월 10일');
 assert.equal(events.at(-1), 'agecalc:result-completed');
+for (const [birthDate, daysLived, status] of [
+  ['19990408', '9,999일', /1일 남/],
+  ['19990407', '10,000일', /오늘/],
+  ['19990406', '10,001일', /지났/],
+]) {
+  input.value = birthDate;
+  input.listeners.input();
+  assert.equal(result.hidden, true);
+  assert.equal(value('tenThousandDay'), '');
+  assert.equal(value('tenThousandStatus'), '');
+  form.listeners.submit(event);
+  assert.equal(result.hidden, false);
+  assert.equal(value('daysLived'), daysLived);
+  assert.match(value('tenThousandStatus'), status);
+}
+form.listeners.reset();
+assert.equal(result.hidden, true);
+assert.equal(value('tenThousandDay'), '');
+assert.equal(value('tenThousandStatus'), '');
 input.value = '20260824';
 input.listeners.input();
 form.listeners.submit(event);
 assert.equal(result.hidden, true);
 assert.equal(events.at(-1), 'agecalc:result-cleared');
 assert.match(error.textContent, /미래 날짜/);
+assert.equal(value('tenThousandDay'), '');
+assert.equal(value('tenThousandStatus'), '');
 """
         completed = subprocess.run(
             ["node", "-e", program],
@@ -227,6 +253,9 @@ class LifeTimelinePageTests(unittest.TestCase):
         self.assertNotIn('name="birth_date"', html)
         self.assertIn("life-timeline.js", html)
         self.assertIn('id="life-timeline-result"', html)
+        past_card = html.split('data-timeline-value="daysLived"', 1)[1].split("</article>", 1)[0]
+        self.assertIn('data-timeline-value="tenThousandDay"', past_card)
+        self.assertIn('data-timeline-value="tenThousandStatus"', past_card)
         self.assertIn("<noscript>", html)
         self.assertIn("noindex", html)
         self.assertEqual("no-referrer", response.headers["Referrer-Policy"])

@@ -2,6 +2,7 @@
     'use strict';
 
     const ZODIAC = ['원숭이', '닭', '개', '돼지', '쥐', '소', '호랑이', '토끼', '용', '뱀', '말', '양'];
+    const TEN_THOUSAND_DAYS = 10_000;
     const dateRules = root.AgeCalcDateRules || (typeof module !== 'undefined' && module.exports && require('./date-rules.js'));
 
     function parseIso(value) {
@@ -57,6 +58,7 @@
             fullAge: year - birthYear - (asOf < birthdayThisYear ? 1 : 0),
             yearAge: year - birthYear,
             daysLived: Math.round((asOf - birth) / dayMs),
+            tenThousandDay: iso(dateRules.addUtcDays(birth, TEN_THOUSAND_DAYS)),
             nextBirthday: iso(nextBirthday),
             daysUntilBirthday: Math.round((nextBirthday - asOf) / dayMs),
             zodiac: ZODIAC[birthYear % 12],
@@ -71,10 +73,19 @@
 
     function renderResult(slots, timeline) {
         const birthdayIsToday = timeline.daysUntilBirthday === 0;
+        const daysUntilTenThousand = TEN_THOUSAND_DAYS - timeline.daysLived;
+        let tenThousandStatus = '이미 지났습니다.';
+        if (daysUntilTenThousand > 0) {
+            tenThousandStatus = `${daysUntilTenThousand.toLocaleString('ko-KR')}일 남았습니다.`;
+        } else if (daysUntilTenThousand === 0) {
+            tenThousandStatus = '오늘입니다.';
+        }
         const values = {
             fullAge: `만 ${timeline.fullAge}세`,
             yearAge: `출생연도 기준 연 나이는 ${timeline.yearAge}세입니다.`,
             daysLived: `${timeline.daysLived.toLocaleString('ko-KR')}일`,
+            tenThousandDay: formatKoreanDate(timeline.tenThousandDay),
+            tenThousandStatus,
             birthdayDday: birthdayIsToday ? '오늘' : `D-${timeline.daysUntilBirthday}`,
             nextBirthday: formatKoreanDate(timeline.nextBirthday),
             birthdayMessage: birthdayIsToday ? '오늘이 생일입니다.' : `다음 생일까지 ${timeline.daysUntilBirthday}일 남았습니다.`,
