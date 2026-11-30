@@ -131,6 +131,7 @@
             <h2 id="holiday-related-title">{{ holiday_copy.related_title }}</h2>
             {% set holiday_related_urls = ['/d-day', '/days-between-dates', '/world-time-converter'] %}
             {% for item in holiday_copy.related %}<p><a href="{{ holiday_related_urls[loop.index0] }}">{{ item.label }}</a> — {{ item.description }}</p>{% endfor %}
+            <p><a href="https://astro.kasi.re.kr/kor/life/pageView/6" rel="noreferrer">{{ holiday_copy.sunrise_link_label }}</a><br>{{ holiday_copy.sunrise_lookup_note }}</p>
         </nav>
     </main>
     {% include 'partials/footer.html' %}
