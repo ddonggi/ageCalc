@@ -12,13 +12,13 @@ from tests.test_i18n import Markup
 
 class CalculatorCatalogTest(unittest.TestCase):
     def test_complete_ordered_catalog_and_locale_contract(self):
-        self.assertEqual([item['id'] for item in CALCULATORS], list(range(1, 301)))
+        self.assertEqual([item['id'] for item in CALCULATORS], list(range(1, 401)))
         domestic = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 14, 15, 21, 22, 28, 32,
                     33, 34, 35, 36, 37, 38, 40, 59, 79, 80, 91, 92, 93, 94,
                     111, 112, 116, 117, 118, 120, 121, 122, 128, 130,
                     131, 132, 133, 136, 140, 141, 144, 147, 191, 193}
         self.assertEqual({item['id'] for item in CALCULATORS if item['locales'] == ('ko',)}, domestic)
-        self.assertEqual(1540, sum(len(item['locales']) for item in CALCULATORS))
+        self.assertEqual(2140, sum(len(item['locales']) for item in CALCULATORS))
         for item in CALCULATORS:
             for locale in item['locales']:
                 with self.subTest(number=item['id'], locale=locale):
@@ -56,6 +56,14 @@ class CalculatorCatalogTest(unittest.TestCase):
     def test_weight_timeline_loads_calendar_math_before_its_engine(self):
         html = app.test_client().get('/weight-loss-timeline-calculator').get_data(as_text=True)
         self.assertLess(html.index('global-calculations.js'), html.index('calculator-100-dates.js'))
+
+    def test_regex_worker_is_a_versioned_local_asset(self):
+        item = next(item for item in CALCULATORS if item['id'] == 320)
+        response = app.test_client().get('/en/' + item['slug'])
+        markup = Markup(response.get_data(as_text=True))
+        form = markup.attrs('form', id='catalog-calculation')[0]
+        self.assertRegex(form['data-regex-worker'], r'^/static/js/calculator-400-regex-worker\.js\?v=[0-9a-f]+$')
+        self.assertNotIn('unsafe-eval', response.headers['Content-Security-Policy'])
 
     def test_private_input_query_and_domestic_url_policy(self):
         client = app.test_client()

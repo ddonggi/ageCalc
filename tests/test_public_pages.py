@@ -546,7 +546,7 @@ assert.strictEqual(publisherRefreshes, 0);
             "age-tools": "나이 계산기",
             "education": "교육·시험 계산기",
             "anniversary": "기념일·날짜 계산기",
-            "pets": "반려동물 계산기",
+            "pets": "반려동물·수족관 계산기",
         }
 
         for slug, title in cases.items():
@@ -3648,7 +3648,7 @@ assert.doesNotMatch(html, /birth_date=|year=|month=|day=/);
         with app.test_request_context("/"):
             html = render_template("partials/header.html", blog_public_indexable=True)
 
-        for label in ["나이", "교육·시험", "기념일·날짜", "반려동물", "금융·투자", "수학·단위 변환", "근무·시간", "직장·급여", "부동산·주거", "교통·여행", "디지털·개발", "운동·스포츠"]:
+        for label in ["나이", "교육·시험", "기념일·날짜", "반려동물·수족관", "금융·투자", "수학·단위 변환", "근무·시간", "직장·급여", "부동산·주거", "교통·여행", "디지털·개발", "운동·스포츠"]:
             self.assertIn('class="hub-nav-direct"', html)
             self.assertIn(f">{label}</a>", html)
         for hub in NAVIGATION_HUBS:
@@ -3683,10 +3683,10 @@ assert.doesNotMatch(html, /birth_date=|year=|month=|day=/);
         with app.test_request_context("/"):
             html = render_template("partials/header.html", blog_public_indexable=False)
 
-        self.assertEqual(23, html.count('class="mobile-hub-group"'))
+        self.assertEqual(29, html.count('class="mobile-hub-group"'))
         self.assertNotIn("mobile-nav-group-toggle", html)
         self.assertNotIn("mobile-nav-home", html)
-        self.assertIn("카테고리 23개", html)
+        self.assertIn("카테고리 29개", html)
         for hub in NAVIGATION_HUBS:
             key = str(hub["key"])
             block = html.split(f'id="mobile-hub-{key}"', 1)[1].split("</section>", 1)[0]
@@ -4351,8 +4351,8 @@ assert.doesNotMatch(html, /birth_date=|year=|month=|day=/);
 
         self.assertEqual(response.status_code, 200)
         html = response.get_data(as_text=True)
-        self.assertIn("23개의 계산기 카테고리", html)
-        self.assertEqual(23, html.count('class="home-life-hub-card'))
+        self.assertIn("29개의 계산기 카테고리", html)
+        self.assertEqual(29, html.count('class="home-life-hub-card'))
         for hub in NAVIGATION_HUBS:
             self.assertIn(f'href="{hub["path"]}"', html)
         self.assertNotIn("표·비교 모음", html)
@@ -4879,6 +4879,12 @@ assert.doesNotMatch(html, /birth_date=|year=|month=|day=/);
             "https://agecalc.cloud/sitemaps/cooking.xml",
             "https://agecalc.cloud/sitemaps/logistics.xml",
             "https://agecalc.cloud/sitemaps/productivity.xml",
+            "https://agecalc.cloud/sitemaps/chemistry.xml",
+            "https://agecalc.cloud/sitemaps/automotive.xml",
+            "https://agecalc.cloud/sitemaps/gardening.xml",
+            "https://agecalc.cloud/sitemaps/marketing.xml",
+            "https://agecalc.cloud/sitemaps/crafts.xml",
+            "https://agecalc.cloud/sitemaps/audio.xml",
             "https://agecalc.cloud/sitemaps/guides.xml",
         }
         self.assertEqual(expected_children, set(child_locations))

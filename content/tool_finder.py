@@ -13,7 +13,7 @@ TOOL_FINDER_GROUPS = (
     {'id': 'work_time', 'label': '근무·시간'},
     {'id': 'finance', 'label': '금융·투자'},
     {'id': 'math', 'label': '수학·단위 변환'},
-    {'id': 'pets', 'label': '반려동물'},
+    {'id': 'pets', 'label': HUB_CATALOG_TITLES['pets']['ko']},
     {'id': 'sports', 'label': HUB_CATALOG_TITLES['sports']['ko']},
     {'id': 'tax', 'label': HUB_CATALOG_TITLES['tax']['ko']},
     {'id': 'health-family', 'label': HUB_CATALOG_TITLES['health-family']['ko']},

@@ -22,7 +22,8 @@
 <section class="global-panel" aria-labelledby="catalog-input-title">
     <h2 id="catalog-input-title">{{ ui.calculate }}</h2>
     <noscript><p>{{ ui.js_required }}</p></noscript>
-    <form id="catalog-calculation" data-calculation="{{ catalog_form.id }}" data-locale="{{ locale_config.intl }}" data-invalid="{{ catalog_form.ui.invalid }}">
+    <form id="catalog-calculation" data-calculation="{{ catalog_form.id }}" data-locale="{{ locale_config.intl }}" data-invalid="{{ catalog_form.ui.invalid }}"
+        {% if catalog_form.id == 320 %}data-regex-worker="{{ versioned_static('js/calculator-400-regex-worker.js') }}"{% endif %}>
         <div class="planner-fields">
             {% for field in catalog_form.fields %}
             {% set value = today_iso if field.value is defined and field.value == 'today' else field.value | default('') %}

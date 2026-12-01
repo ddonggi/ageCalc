@@ -1,0 +1,4815 @@
+[
+  {
+    "id": 301,
+    "slug": "pressure-unit-converter",
+    "title": {
+      "ko": "압력 단위 변환기",
+      "en": "Pressure unit converter",
+      "ja": "圧力単位換算",
+      "es": "Conversor de unidades de presión",
+      "pt-BR": "Conversor de unidades de pressão",
+      "zh-CN": "压力单位换算器"
+    },
+    "note": {
+      "ko": "Pa, bar, psi, 표준대기압 등을 같은 압력 기준으로 환산합니다. 게이지압과 절대압의 기준 차이는 따로 입력에 반영하세요.",
+      "en": "Convert Pa, bar, psi and other pressure units using the same reference. Adjust separately for gauge versus absolute pressure.",
+      "ja": "同じ圧力基準のままPa、bar、psiなどを換算します。ゲージ圧と絶対圧の基準差は別途考慮してください。",
+      "es": "Convierte Pa, bar, psi y otras unidades con la misma referencia. Ajusta por separado la diferencia entre presión manométrica y absoluta.",
+      "pt-BR": "Converta Pa, bar, psi e outras unidades com a mesma referência. A diferença entre pressão manométrica e absoluta deve ser ajustada à parte.",
+      "zh-CN": "在同一压力参考基准下换算 Pa、bar、psi 等单位。表压与绝对压力的基准差需另行处理。"
+    },
+    "fields": [
+      {
+        "id": "value",
+        "label": {
+          "ko": "입력값",
+          "en": "Input value",
+          "ja": "入力値",
+          "es": "Valor de entrada",
+          "pt-BR": "Valor de entrada",
+          "zh-CN": "输入值"
+        },
+        "value": 2.4,
+        "type": "number",
+        "min": -1000000000000.0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "from",
+        "label": {
+          "ko": "기존 단위",
+          "en": "From unit",
+          "ja": "変換元",
+          "es": "Unidad de origen",
+          "pt-BR": "Unidade de origem",
+          "zh-CN": "原单位"
+        },
+        "value": "bar",
+        "type": "select",
+        "options": [
+          {
+            "value": "Pa",
+            "label": {
+              "ko": "Pa",
+              "en": "Pa",
+              "ja": "Pa",
+              "es": "Pa",
+              "pt-BR": "Pa",
+              "zh-CN": "Pa"
+            }
+          },
+          {
+            "value": "kPa",
+            "label": {
+              "ko": "kPa",
+              "en": "kPa",
+              "ja": "kPa",
+              "es": "kPa",
+              "pt-BR": "kPa",
+              "zh-CN": "kPa"
+            }
+          },
+          {
+            "value": "MPa",
+            "label": {
+              "ko": "MPa",
+              "en": "MPa",
+              "ja": "MPa",
+              "es": "MPa",
+              "pt-BR": "MPa",
+              "zh-CN": "MPa"
+            }
+          },
+          {
+            "value": "bar",
+            "label": {
+              "ko": "bar",
+              "en": "bar",
+              "ja": "bar",
+              "es": "bar",
+              "pt-BR": "bar",
+              "zh-CN": "bar"
+            }
+          },
+          {
+            "value": "atm",
+            "label": {
+              "ko": "atm",
+              "en": "atm",
+              "ja": "atm",
+              "es": "atm",
+              "pt-BR": "atm",
+              "zh-CN": "atm"
+            }
+          },
+          {
+            "value": "psi",
+            "label": {
+              "ko": "psi",
+              "en": "psi",
+              "ja": "psi",
+              "es": "psi",
+              "pt-BR": "psi",
+              "zh-CN": "psi"
+            }
+          },
+          {
+            "value": "Torr",
+            "label": {
+              "ko": "Torr",
+              "en": "Torr",
+              "ja": "Torr",
+              "es": "Torr",
+              "pt-BR": "Torr",
+              "zh-CN": "Torr"
+            }
+          }
+        ]
+      },
+      {
+        "id": "to",
+        "label": {
+          "ko": "변환 단위",
+          "en": "To unit",
+          "ja": "変換先",
+          "es": "Unidad de destino",
+          "pt-BR": "Unidade de destino",
+          "zh-CN": "目标单位"
+        },
+        "value": "psi",
+        "type": "select",
+        "options": [
+          {
+            "value": "Pa",
+            "label": {
+              "ko": "Pa",
+              "en": "Pa",
+              "ja": "Pa",
+              "es": "Pa",
+              "pt-BR": "Pa",
+              "zh-CN": "Pa"
+            }
+          },
+          {
+            "value": "kPa",
+            "label": {
+              "ko": "kPa",
+              "en": "kPa",
+              "ja": "kPa",
+              "es": "kPa",
+              "pt-BR": "kPa",
+              "zh-CN": "kPa"
+            }
+          },
+          {
+            "value": "MPa",
+            "label": {
+              "ko": "MPa",
+              "en": "MPa",
+              "ja": "MPa",
+              "es": "MPa",
+              "pt-BR": "MPa",
+              "zh-CN": "MPa"
+            }
+          },
+          {
+            "value": "bar",
+            "label": {
+              "ko": "bar",
+              "en": "bar",
+              "ja": "bar",
+              "es": "bar",
+              "pt-BR": "bar",
+              "zh-CN": "bar"
+            }
+          },
+          {
+            "value": "atm",
+            "label": {
+              "ko": "atm",
+              "en": "atm",
+              "ja": "atm",
+              "es": "atm",
+              "pt-BR": "atm",
+              "zh-CN": "atm"
+            }
+          },
+          {
+            "value": "psi",
+            "label": {
+              "ko": "psi",
+              "en": "psi",
+              "ja": "psi",
+              "es": "psi",
+              "pt-BR": "psi",
+              "zh-CN": "psi"
+            }
+          },
+          {
+            "value": "Torr",
+            "label": {
+              "ko": "Torr",
+              "en": "Torr",
+              "ja": "Torr",
+              "es": "Torr",
+              "pt-BR": "Torr",
+              "zh-CN": "Torr"
+            }
+          }
+        ]
+      }
+    ],
+    "results": [
+      {
+        "id": "answer",
+        "label": {
+          "ko": "변환값",
+          "en": "Converted value",
+          "ja": "換算値",
+          "es": "Valor convertido",
+          "pt-BR": "Valor convertido",
+          "zh-CN": "换算值"
+        }
+      },
+      {
+        "id": "unit",
+        "label": {
+          "ko": "결과 단위",
+          "en": "Output unit",
+          "ja": "結果の単位",
+          "es": "Unidad de salida",
+          "pt-BR": "Unidade de saída",
+          "zh-CN": "结果单位"
+        }
+      }
+    ],
+    "aliases": [
+      "bar psi 변환",
+      "압력 단위 변환"
+    ],
+    "sources": [
+      {
+        "label": "NIST · SI conversion factors",
+        "url": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors-nist-guide-si-appendix-b9"
+      }
+    ]
+  },
+  {
+    "id": 302,
+    "slug": "energy-unit-converter",
+    "title": {
+      "ko": "에너지 단위 변환기",
+      "en": "Energy unit converter",
+      "ja": "エネルギー単位換算",
+      "es": "Conversor de unidades de energía",
+      "pt-BR": "Conversor de unidades de energia",
+      "zh-CN": "能量单位换算器"
+    },
+    "note": {
+      "ko": "줄과 와트시, 킬로칼로리 등을 환산합니다. 열화학 kcal은 4.184 kJ이며 IT kcal은 4.1868 kJ입니다.",
+      "en": "Convert joules, watt-hours and kilocalories. A thermochemical kcal is 4.184 kJ and an IT kcal is 4.1868 kJ.",
+      "ja": "ジュール、ワット時、キロカロリーなどを換算します。熱化学kcalは4.184 kJ、IT kcalは4.1868 kJです。",
+      "es": "Convierte julios, vatios-hora y kilocalorías. Una kcal termoquímica equivale a 4,184 kJ y una kcal IT a 4,1868 kJ.",
+      "pt-BR": "Converta joules, watts-hora e quilocalorias. Uma kcal termoquímica equivale a 4,184 kJ e uma kcal IT a 4,1868 kJ.",
+      "zh-CN": "换算焦耳、瓦时和千卡等。热化学千卡为 4.184 kJ，国际蒸汽表千卡为 4.1868 kJ。"
+    },
+    "fields": [
+      {
+        "id": "value",
+        "label": {
+          "ko": "입력값",
+          "en": "Input value",
+          "ja": "入力値",
+          "es": "Valor de entrada",
+          "pt-BR": "Valor de entrada",
+          "zh-CN": "输入值"
+        },
+        "value": 100,
+        "type": "number",
+        "min": -1000000000000.0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "from",
+        "label": {
+          "ko": "기존 단위",
+          "en": "From unit",
+          "ja": "変換元",
+          "es": "Unidad de origen",
+          "pt-BR": "Unidade de origem",
+          "zh-CN": "原单位"
+        },
+        "value": "kcal (th)",
+        "type": "select",
+        "options": [
+          {
+            "value": "J",
+            "label": {
+              "ko": "J",
+              "en": "J",
+              "ja": "J",
+              "es": "J",
+              "pt-BR": "J",
+              "zh-CN": "J"
+            }
+          },
+          {
+            "value": "kJ",
+            "label": {
+              "ko": "kJ",
+              "en": "kJ",
+              "ja": "kJ",
+              "es": "kJ",
+              "pt-BR": "kJ",
+              "zh-CN": "kJ"
+            }
+          },
+          {
+            "value": "kcal (th)",
+            "label": {
+              "ko": "kcal (th)",
+              "en": "kcal (th)",
+              "ja": "kcal (th)",
+              "es": "kcal (th)",
+              "pt-BR": "kcal (th)",
+              "zh-CN": "kcal (th)"
+            }
+          },
+          {
+            "value": "kcal (IT)",
+            "label": {
+              "ko": "kcal (IT)",
+              "en": "kcal (IT)",
+              "ja": "kcal (IT)",
+              "es": "kcal (IT)",
+              "pt-BR": "kcal (IT)",
+              "zh-CN": "kcal (IT)"
+            }
+          },
+          {
+            "value": "Wh",
+            "label": {
+              "ko": "Wh",
+              "en": "Wh",
+              "ja": "Wh",
+              "es": "Wh",
+              "pt-BR": "Wh",
+              "zh-CN": "Wh"
+            }
+          },
+          {
+            "value": "kWh",
+            "label": {
+              "ko": "kWh",
+              "en": "kWh",
+              "ja": "kWh",
+              "es": "kWh",
+              "pt-BR": "kWh",
+              "zh-CN": "kWh"
+            }
+          },
+          {
+            "value": "BTU (IT)",
+            "label": {
+              "ko": "BTU (IT)",
+              "en": "BTU (IT)",
+              "ja": "BTU (IT)",
+              "es": "BTU (IT)",
+              "pt-BR": "BTU (IT)",
+              "zh-CN": "BTU (IT)"
+            }
+          }
+        ]
+      },
+      {
+        "id": "to",
+        "label": {
+          "ko": "변환 단위",
+          "en": "To unit",
+          "ja": "変換先",
+          "es": "Unidad de destino",
+          "pt-BR": "Unidade de destino",
+          "zh-CN": "目标单位"
+        },
+        "value": "kJ",
+        "type": "select",
+        "options": [
+          {
+            "value": "J",
+            "label": {
+              "ko": "J",
+              "en": "J",
+              "ja": "J",
+              "es": "J",
+              "pt-BR": "J",
+              "zh-CN": "J"
+            }
+          },
+          {
+            "value": "kJ",
+            "label": {
+              "ko": "kJ",
+              "en": "kJ",
+              "ja": "kJ",
+              "es": "kJ",
+              "pt-BR": "kJ",
+              "zh-CN": "kJ"
+            }
+          },
+          {
+            "value": "kcal (th)",
+            "label": {
+              "ko": "kcal (th)",
+              "en": "kcal (th)",
+              "ja": "kcal (th)",
+              "es": "kcal (th)",
+              "pt-BR": "kcal (th)",
+              "zh-CN": "kcal (th)"
+            }
+          },
+          {
+            "value": "kcal (IT)",
+            "label": {
+              "ko": "kcal (IT)",
+              "en": "kcal (IT)",
+              "ja": "kcal (IT)",
+              "es": "kcal (IT)",
+              "pt-BR": "kcal (IT)",
+              "zh-CN": "kcal (IT)"
+            }
+          },
+          {
+            "value": "Wh",
+            "label": {
+              "ko": "Wh",
+              "en": "Wh",
+              "ja": "Wh",
+              "es": "Wh",
+              "pt-BR": "Wh",
+              "zh-CN": "Wh"
+            }
+          },
+          {
+            "value": "kWh",
+            "label": {
+              "ko": "kWh",
+              "en": "kWh",
+              "ja": "kWh",
+              "es": "kWh",
+              "pt-BR": "kWh",
+              "zh-CN": "kWh"
+            }
+          },
+          {
+            "value": "BTU (IT)",
+            "label": {
+              "ko": "BTU (IT)",
+              "en": "BTU (IT)",
+              "ja": "BTU (IT)",
+              "es": "BTU (IT)",
+              "pt-BR": "BTU (IT)",
+              "zh-CN": "BTU (IT)"
+            }
+          }
+        ]
+      }
+    ],
+    "results": [
+      {
+        "id": "answer",
+        "label": {
+          "ko": "변환값",
+          "en": "Converted value",
+          "ja": "換算値",
+          "es": "Valor convertido",
+          "pt-BR": "Valor convertido",
+          "zh-CN": "换算值"
+        }
+      },
+      {
+        "id": "unit",
+        "label": {
+          "ko": "결과 단위",
+          "en": "Output unit",
+          "ja": "結果の単位",
+          "es": "Unidad de salida",
+          "pt-BR": "Unidade de saída",
+          "zh-CN": "结果单位"
+        }
+      }
+    ],
+    "aliases": [
+      "kcal kJ 변환",
+      "에너지 환산"
+    ],
+    "sources": [
+      {
+        "label": "NIST · SI conversion factors",
+        "url": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors-nist-guide-si-appendix-b9"
+      }
+    ]
+  },
+  {
+    "id": 303,
+    "slug": "angle-unit-converter",
+    "title": {
+      "ko": "각도 단위 변환기",
+      "en": "Angle unit converter",
+      "ja": "角度単位換算",
+      "es": "Conversor de unidades angulares",
+      "pt-BR": "Conversor de unidades de ângulo",
+      "zh-CN": "角度单位换算器"
+    },
+    "note": {
+      "ko": "각도의 도와 라디안, 곤과 회전수 사이를 환산합니다. 180°는 π 라디안에 해당합니다.",
+      "en": "Convert degrees, radians, gradians and turns. 180 degrees equal π radians.",
+      "ja": "度、ラジアン、ゴン、回転を換算します。180度はπラジアンです。",
+      "es": "Convierte entre grados, radianes, gonios y vueltas. 180 grados equivalen a π radianes.",
+      "pt-BR": "Converta graus, radianos, grados e voltas. 180 graus equivalem a π radianos.",
+      "zh-CN": "换算度、弧度、百分度和圈。180 度等于 π 弧度。"
+    },
+    "fields": [
+      {
+        "id": "value",
+        "label": {
+          "ko": "입력값",
+          "en": "Input value",
+          "ja": "入力値",
+          "es": "Valor de entrada",
+          "pt-BR": "Valor de entrada",
+          "zh-CN": "输入值"
+        },
+        "value": 180,
+        "type": "number",
+        "min": -1000000000000.0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "from",
+        "label": {
+          "ko": "기존 단위",
+          "en": "From unit",
+          "ja": "変換元",
+          "es": "Unidad de origen",
+          "pt-BR": "Unidade de origem",
+          "zh-CN": "原单位"
+        },
+        "value": "°",
+        "type": "select",
+        "options": [
+          {
+            "value": "°",
+            "label": {
+              "ko": "°",
+              "en": "°",
+              "ja": "°",
+              "es": "°",
+              "pt-BR": "°",
+              "zh-CN": "°"
+            }
+          },
+          {
+            "value": "rad",
+            "label": {
+              "ko": "rad",
+              "en": "rad",
+              "ja": "rad",
+              "es": "rad",
+              "pt-BR": "rad",
+              "zh-CN": "rad"
+            }
+          },
+          {
+            "value": "gon",
+            "label": {
+              "ko": "gon",
+              "en": "gon",
+              "ja": "gon",
+              "es": "gon",
+              "pt-BR": "gon",
+              "zh-CN": "gon"
+            }
+          },
+          {
+            "value": "turn",
+            "label": {
+              "ko": "turn",
+              "en": "turn",
+              "ja": "turn",
+              "es": "turn",
+              "pt-BR": "turn",
+              "zh-CN": "turn"
+            }
+          },
+          {
+            "value": "arcmin",
+            "label": {
+              "ko": "arcmin",
+              "en": "arcmin",
+              "ja": "arcmin",
+              "es": "arcmin",
+              "pt-BR": "arcmin",
+              "zh-CN": "arcmin"
+            }
+          }
+        ]
+      },
+      {
+        "id": "to",
+        "label": {
+          "ko": "변환 단위",
+          "en": "To unit",
+          "ja": "変換先",
+          "es": "Unidad de destino",
+          "pt-BR": "Unidade de destino",
+          "zh-CN": "目标单位"
+        },
+        "value": "rad",
+        "type": "select",
+        "options": [
+          {
+            "value": "°",
+            "label": {
+              "ko": "°",
+              "en": "°",
+              "ja": "°",
+              "es": "°",
+              "pt-BR": "°",
+              "zh-CN": "°"
+            }
+          },
+          {
+            "value": "rad",
+            "label": {
+              "ko": "rad",
+              "en": "rad",
+              "ja": "rad",
+              "es": "rad",
+              "pt-BR": "rad",
+              "zh-CN": "rad"
+            }
+          },
+          {
+            "value": "gon",
+            "label": {
+              "ko": "gon",
+              "en": "gon",
+              "ja": "gon",
+              "es": "gon",
+              "pt-BR": "gon",
+              "zh-CN": "gon"
+            }
+          },
+          {
+            "value": "turn",
+            "label": {
+              "ko": "turn",
+              "en": "turn",
+              "ja": "turn",
+              "es": "turn",
+              "pt-BR": "turn",
+              "zh-CN": "turn"
+            }
+          },
+          {
+            "value": "arcmin",
+            "label": {
+              "ko": "arcmin",
+              "en": "arcmin",
+              "ja": "arcmin",
+              "es": "arcmin",
+              "pt-BR": "arcmin",
+              "zh-CN": "arcmin"
+            }
+          }
+        ]
+      }
+    ],
+    "results": [
+      {
+        "id": "answer",
+        "label": {
+          "ko": "변환값",
+          "en": "Converted value",
+          "ja": "換算値",
+          "es": "Valor convertido",
+          "pt-BR": "Valor convertido",
+          "zh-CN": "换算值"
+        }
+      },
+      {
+        "id": "unit",
+        "label": {
+          "ko": "결과 단위",
+          "en": "Output unit",
+          "ja": "結果の単位",
+          "es": "Unidad de salida",
+          "pt-BR": "Unidade de saída",
+          "zh-CN": "结果单位"
+        }
+      }
+    ],
+    "aliases": [
+      "도 라디안 변환",
+      "라디안 도 환산"
+    ],
+    "sources": [
+      {
+        "label": "NIST · SI conversion factors",
+        "url": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors-nist-guide-si-appendix-b9"
+      }
+    ]
+  },
+  {
+    "id": 304,
+    "slug": "frequency-unit-converter",
+    "title": {
+      "ko": "주파수 단위 변환기",
+      "en": "Frequency unit converter",
+      "ja": "周波数単位換算",
+      "es": "Conversor de frecuencia",
+      "pt-BR": "Conversor de frequência",
+      "zh-CN": "频率单位换算器"
+    },
+    "note": {
+      "ko": "Hz를 기준으로 kHz, MHz, GHz, THz를 바꿉니다. 각 접두어 단계는 1,000배 차이입니다.",
+      "en": "Convert Hz, kHz, MHz, GHz and THz. Successive prefix steps differ by a factor of 1,000.",
+      "ja": "Hzを基準にkHz、MHz、GHz、THzへ換算します。隣り合う接頭語の差は1,000倍です。",
+      "es": "Convierte Hz, kHz, MHz, GHz y THz. Cada paso entre prefijos cambia en un factor de 1.000.",
+      "pt-BR": "Converta Hz, kHz, MHz, GHz e THz. Cada nível entre prefixos tem fator mil.",
+      "zh-CN": "换算 Hz、kHz、MHz、GHz 与 THz。每级相邻前缀相差 1,000 倍。"
+    },
+    "fields": [
+      {
+        "id": "value",
+        "label": {
+          "ko": "입력값",
+          "en": "Input value",
+          "ja": "入力値",
+          "es": "Valor de entrada",
+          "pt-BR": "Valor de entrada",
+          "zh-CN": "输入值"
+        },
+        "value": 2400,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "from",
+        "label": {
+          "ko": "기존 단위",
+          "en": "From unit",
+          "ja": "変換元",
+          "es": "Unidad de origen",
+          "pt-BR": "Unidade de origem",
+          "zh-CN": "原单位"
+        },
+        "value": "MHz",
+        "type": "select",
+        "options": [
+          {
+            "value": "Hz",
+            "label": {
+              "ko": "Hz",
+              "en": "Hz",
+              "ja": "Hz",
+              "es": "Hz",
+              "pt-BR": "Hz",
+              "zh-CN": "Hz"
+            }
+          },
+          {
+            "value": "kHz",
+            "label": {
+              "ko": "kHz",
+              "en": "kHz",
+              "ja": "kHz",
+              "es": "kHz",
+              "pt-BR": "kHz",
+              "zh-CN": "kHz"
+            }
+          },
+          {
+            "value": "MHz",
+            "label": {
+              "ko": "MHz",
+              "en": "MHz",
+              "ja": "MHz",
+              "es": "MHz",
+              "pt-BR": "MHz",
+              "zh-CN": "MHz"
+            }
+          },
+          {
+            "value": "GHz",
+            "label": {
+              "ko": "GHz",
+              "en": "GHz",
+              "ja": "GHz",
+              "es": "GHz",
+              "pt-BR": "GHz",
+              "zh-CN": "GHz"
+            }
+          },
+          {
+            "value": "THz",
+            "label": {
+              "ko": "THz",
+              "en": "THz",
+              "ja": "THz",
+              "es": "THz",
+              "pt-BR": "THz",
+              "zh-CN": "THz"
+            }
+          }
+        ]
+      },
+      {
+        "id": "to",
+        "label": {
+          "ko": "변환 단위",
+          "en": "To unit",
+          "ja": "変換先",
+          "es": "Unidad de destino",
+          "pt-BR": "Unidade de destino",
+          "zh-CN": "目标单位"
+        },
+        "value": "GHz",
+        "type": "select",
+        "options": [
+          {
+            "value": "Hz",
+            "label": {
+              "ko": "Hz",
+              "en": "Hz",
+              "ja": "Hz",
+              "es": "Hz",
+              "pt-BR": "Hz",
+              "zh-CN": "Hz"
+            }
+          },
+          {
+            "value": "kHz",
+            "label": {
+              "ko": "kHz",
+              "en": "kHz",
+              "ja": "kHz",
+              "es": "kHz",
+              "pt-BR": "kHz",
+              "zh-CN": "kHz"
+            }
+          },
+          {
+            "value": "MHz",
+            "label": {
+              "ko": "MHz",
+              "en": "MHz",
+              "ja": "MHz",
+              "es": "MHz",
+              "pt-BR": "MHz",
+              "zh-CN": "MHz"
+            }
+          },
+          {
+            "value": "GHz",
+            "label": {
+              "ko": "GHz",
+              "en": "GHz",
+              "ja": "GHz",
+              "es": "GHz",
+              "pt-BR": "GHz",
+              "zh-CN": "GHz"
+            }
+          },
+          {
+            "value": "THz",
+            "label": {
+              "ko": "THz",
+              "en": "THz",
+              "ja": "THz",
+              "es": "THz",
+              "pt-BR": "THz",
+              "zh-CN": "THz"
+            }
+          }
+        ]
+      }
+    ],
+    "results": [
+      {
+        "id": "answer",
+        "label": {
+          "ko": "변환값",
+          "en": "Converted value",
+          "ja": "換算値",
+          "es": "Valor convertido",
+          "pt-BR": "Valor convertido",
+          "zh-CN": "换算值"
+        }
+      },
+      {
+        "id": "unit",
+        "label": {
+          "ko": "결과 단위",
+          "en": "Output unit",
+          "ja": "結果の単位",
+          "es": "Unidad de salida",
+          "pt-BR": "Unidade de saída",
+          "zh-CN": "结果单位"
+        }
+      }
+    ],
+    "aliases": [
+      "Hz MHz GHz 변환",
+      "주파수 환산"
+    ],
+    "sources": []
+  },
+  {
+    "id": 305,
+    "slug": "torque-unit-converter",
+    "title": {
+      "ko": "토크 단위 변환기",
+      "en": "Torque unit converter",
+      "ja": "トルク単位換算",
+      "es": "Conversor de unidades de par",
+      "pt-BR": "Conversor de unidades de torque",
+      "zh-CN": "扭矩单位换算器"
+    },
+    "note": {
+      "ko": "토크를 N·m와 kgf·m, lbf·ft 및 lbf·in 사이에서 환산합니다. 1 kgf·m는 9.80665 N·m입니다.",
+      "en": "Convert torque among N·m, kgf·m, lbf·ft and lbf·in. One kgf·m equals 9.80665 N·m.",
+      "ja": "N·m、kgf·m、lbf·ft、lbf·inのトルクを換算します。1 kgf·mは9.80665 N·mです。",
+      "es": "Convierte el par entre N·m, kgf·m, lbf·ft y lbf·in. 1 kgf·m equivale a 9,80665 N·m.",
+      "pt-BR": "Converta torque entre N·m, kgf·m, lbf·ft e lbf·in. 1 kgf·m vale 9,80665 N·m.",
+      "zh-CN": "在 N·m、kgf·m、lbf·ft 和 lbf·in 间换算扭矩。1 kgf·m 等于 9.80665 N·m。"
+    },
+    "fields": [
+      {
+        "id": "value",
+        "label": {
+          "ko": "입력값",
+          "en": "Input value",
+          "ja": "入力値",
+          "es": "Valor de entrada",
+          "pt-BR": "Valor de entrada",
+          "zh-CN": "输入值"
+        },
+        "value": 75,
+        "type": "number",
+        "min": -1000000000000.0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "from",
+        "label": {
+          "ko": "기존 단위",
+          "en": "From unit",
+          "ja": "変換元",
+          "es": "Unidad de origen",
+          "pt-BR": "Unidade de origem",
+          "zh-CN": "原单位"
+        },
+        "value": "N·m",
+        "type": "select",
+        "options": [
+          {
+            "value": "N·m",
+            "label": {
+              "ko": "N·m",
+              "en": "N·m",
+              "ja": "N·m",
+              "es": "N·m",
+              "pt-BR": "N·m",
+              "zh-CN": "N·m"
+            }
+          },
+          {
+            "value": "kgf·m",
+            "label": {
+              "ko": "kgf·m",
+              "en": "kgf·m",
+              "ja": "kgf·m",
+              "es": "kgf·m",
+              "pt-BR": "kgf·m",
+              "zh-CN": "kgf·m"
+            }
+          },
+          {
+            "value": "lbf·ft",
+            "label": {
+              "ko": "lbf·ft",
+              "en": "lbf·ft",
+              "ja": "lbf·ft",
+              "es": "lbf·ft",
+              "pt-BR": "lbf·ft",
+              "zh-CN": "lbf·ft"
+            }
+          },
+          {
+            "value": "lbf·in",
+            "label": {
+              "ko": "lbf·in",
+              "en": "lbf·in",
+              "ja": "lbf·in",
+              "es": "lbf·in",
+              "pt-BR": "lbf·in",
+              "zh-CN": "lbf·in"
+            }
+          }
+        ]
+      },
+      {
+        "id": "to",
+        "label": {
+          "ko": "변환 단위",
+          "en": "To unit",
+          "ja": "変換先",
+          "es": "Unidad de destino",
+          "pt-BR": "Unidade de destino",
+          "zh-CN": "目标单位"
+        },
+        "value": "kgf·m",
+        "type": "select",
+        "options": [
+          {
+            "value": "N·m",
+            "label": {
+              "ko": "N·m",
+              "en": "N·m",
+              "ja": "N·m",
+              "es": "N·m",
+              "pt-BR": "N·m",
+              "zh-CN": "N·m"
+            }
+          },
+          {
+            "value": "kgf·m",
+            "label": {
+              "ko": "kgf·m",
+              "en": "kgf·m",
+              "ja": "kgf·m",
+              "es": "kgf·m",
+              "pt-BR": "kgf·m",
+              "zh-CN": "kgf·m"
+            }
+          },
+          {
+            "value": "lbf·ft",
+            "label": {
+              "ko": "lbf·ft",
+              "en": "lbf·ft",
+              "ja": "lbf·ft",
+              "es": "lbf·ft",
+              "pt-BR": "lbf·ft",
+              "zh-CN": "lbf·ft"
+            }
+          },
+          {
+            "value": "lbf·in",
+            "label": {
+              "ko": "lbf·in",
+              "en": "lbf·in",
+              "ja": "lbf·in",
+              "es": "lbf·in",
+              "pt-BR": "lbf·in",
+              "zh-CN": "lbf·in"
+            }
+          }
+        ]
+      }
+    ],
+    "results": [
+      {
+        "id": "answer",
+        "label": {
+          "ko": "변환값",
+          "en": "Converted value",
+          "ja": "換算値",
+          "es": "Valor convertido",
+          "pt-BR": "Valor convertido",
+          "zh-CN": "换算值"
+        }
+      },
+      {
+        "id": "unit",
+        "label": {
+          "ko": "결과 단위",
+          "en": "Output unit",
+          "ja": "結果の単位",
+          "es": "Unidad de salida",
+          "pt-BR": "Unidade de saída",
+          "zh-CN": "结果单位"
+        }
+      }
+    ],
+    "aliases": [
+      "Nm kgf m 변환",
+      "토크 환산"
+    ],
+    "sources": [
+      {
+        "label": "NIST · SI conversion factors",
+        "url": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors-nist-guide-si-appendix-b9"
+      }
+    ]
+  },
+  {
+    "id": 306,
+    "slug": "fuel-economy-unit-converter",
+    "title": {
+      "ko": "연비 단위 변환기",
+      "en": "Fuel economy unit converter",
+      "ja": "燃費単位換算",
+      "es": "Conversor de consumo de combustible",
+      "pt-BR": "Conversor de unidades de consumo de combustível",
+      "zh-CN": "油耗单位换算器"
+    },
+    "note": {
+      "ko": "km/L와 L/100 km는 거리당 연료와 연료당 거리를 서로 바꾸므로 역수 관계를 사용합니다. 미국 갤런과 영국 갤런을 구분하세요.",
+      "en": "km/L and L/100 km use a reciprocal relationship. Select US or imperial gallons when working with mpg.",
+      "ja": "km/LとL/100 kmは距離と燃料の比が逆になります。mpgは米国方式と英ガロン方式を区別します。",
+      "es": "km/L y L/100 km son medidas recíprocas. Al usar mpg, distingue entre galones estadounidenses e imperiales.",
+      "pt-BR": "km/L e L/100 km formam uma relação inversa. Ao usar mpg, escolha entre galão americano e imperial.",
+      "zh-CN": "km/L 与 L/100 km 使用倒数换算。选择 mpg 时应区分美制和英制加仑。"
+    },
+    "fields": [
+      {
+        "id": "value",
+        "label": {
+          "ko": "입력값",
+          "en": "Input value",
+          "ja": "入力値",
+          "es": "Valor de entrada",
+          "pt-BR": "Valor de entrada",
+          "zh-CN": "输入值"
+        },
+        "value": 30,
+        "type": "number",
+        "min": 1e-08,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "from",
+        "label": {
+          "ko": "기존 단위",
+          "en": "From unit",
+          "ja": "変換元",
+          "es": "Unidad de origen",
+          "pt-BR": "Unidade de origem",
+          "zh-CN": "原单位"
+        },
+        "value": "mpg (US)",
+        "type": "select",
+        "options": [
+          {
+            "value": "km/L",
+            "label": {
+              "ko": "km/L",
+              "en": "km/L",
+              "ja": "km/L",
+              "es": "km/L",
+              "pt-BR": "km/L",
+              "zh-CN": "km/L"
+            }
+          },
+          {
+            "value": "L/100 km",
+            "label": {
+              "ko": "L/100 km",
+              "en": "L/100 km",
+              "ja": "L/100 km",
+              "es": "L/100 km",
+              "pt-BR": "L/100 km",
+              "zh-CN": "L/100 km"
+            }
+          },
+          {
+            "value": "mpg (US)",
+            "label": {
+              "ko": "mpg (US)",
+              "en": "mpg (US)",
+              "ja": "mpg (US)",
+              "es": "mpg (US)",
+              "pt-BR": "mpg (US)",
+              "zh-CN": "mpg (US)"
+            }
+          },
+          {
+            "value": "mpg (Imp)",
+            "label": {
+              "ko": "mpg (Imp)",
+              "en": "mpg (Imp)",
+              "ja": "mpg (Imp)",
+              "es": "mpg (Imp)",
+              "pt-BR": "mpg (Imp)",
+              "zh-CN": "mpg (Imp)"
+            }
+          }
+        ]
+      },
+      {
+        "id": "to",
+        "label": {
+          "ko": "변환 단위",
+          "en": "To unit",
+          "ja": "変換先",
+          "es": "Unidad de destino",
+          "pt-BR": "Unidade de destino",
+          "zh-CN": "目标单位"
+        },
+        "value": "km/L",
+        "type": "select",
+        "options": [
+          {
+            "value": "km/L",
+            "label": {
+              "ko": "km/L",
+              "en": "km/L",
+              "ja": "km/L",
+              "es": "km/L",
+              "pt-BR": "km/L",
+              "zh-CN": "km/L"
+            }
+          },
+          {
+            "value": "L/100 km",
+            "label": {
+              "ko": "L/100 km",
+              "en": "L/100 km",
+              "ja": "L/100 km",
+              "es": "L/100 km",
+              "pt-BR": "L/100 km",
+              "zh-CN": "L/100 km"
+            }
+          },
+          {
+            "value": "mpg (US)",
+            "label": {
+              "ko": "mpg (US)",
+              "en": "mpg (US)",
+              "ja": "mpg (US)",
+              "es": "mpg (US)",
+              "pt-BR": "mpg (US)",
+              "zh-CN": "mpg (US)"
+            }
+          },
+          {
+            "value": "mpg (Imp)",
+            "label": {
+              "ko": "mpg (Imp)",
+              "en": "mpg (Imp)",
+              "ja": "mpg (Imp)",
+              "es": "mpg (Imp)",
+              "pt-BR": "mpg (Imp)",
+              "zh-CN": "mpg (Imp)"
+            }
+          }
+        ]
+      }
+    ],
+    "results": [
+      {
+        "id": "answer",
+        "label": {
+          "ko": "변환값",
+          "en": "Converted value",
+          "ja": "換算値",
+          "es": "Valor convertido",
+          "pt-BR": "Valor convertido",
+          "zh-CN": "换算值"
+        }
+      },
+      {
+        "id": "unit",
+        "label": {
+          "ko": "결과 단위",
+          "en": "Output unit",
+          "ja": "結果の単位",
+          "es": "Unidad de salida",
+          "pt-BR": "Unidade de saída",
+          "zh-CN": "结果单位"
+        }
+      }
+    ],
+    "aliases": [
+      "MPG km/L 변환",
+      "연비 환산"
+    ],
+    "sources": [
+      {
+        "label": "NIST · SI conversion factors",
+        "url": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors-nist-guide-si-appendix-b9"
+      }
+    ]
+  },
+  {
+    "id": 307,
+    "slug": "flow-rate-unit-converter",
+    "title": {
+      "ko": "유량 단위 변환기",
+      "en": "Flow rate unit converter",
+      "ja": "流量単位換算",
+      "es": "Conversor de caudal volumétrico",
+      "pt-BR": "Conversor de vazão volumétrica",
+      "zh-CN": "体积流量单位换算器"
+    },
+    "note": {
+      "ko": "분·초·시간당 액체 부피를 환산합니다. GPM의 미국 갤런과 영국 갤런은 부피가 다릅니다.",
+      "en": "Convert volume flow per second, minute or hour. US and imperial gallons give different GPM values.",
+      "ja": "秒・分・時間あたりの体積流量を換算します。米ガロンと英ガロンのGPMは異なります。",
+      "es": "Convierte el volumen por segundo, minuto u hora. Los galones estadounidenses e imperiales dan valores distintos.",
+      "pt-BR": "Converta volume por segundo, minuto ou hora. Galões americanos e imperiais dão valores diferentes de GPM.",
+      "zh-CN": "换算每秒、每分钟或每小时的体积流量。美制和英制加仑的 GPM 数值不同。"
+    },
+    "fields": [
+      {
+        "id": "value",
+        "label": {
+          "ko": "입력값",
+          "en": "Input value",
+          "ja": "入力値",
+          "es": "Valor de entrada",
+          "pt-BR": "Valor de entrada",
+          "zh-CN": "输入值"
+        },
+        "value": 15,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "from",
+        "label": {
+          "ko": "기존 단위",
+          "en": "From unit",
+          "ja": "変換元",
+          "es": "Unidad de origen",
+          "pt-BR": "Unidade de origem",
+          "zh-CN": "原单位"
+        },
+        "value": "L/min",
+        "type": "select",
+        "options": [
+          {
+            "value": "L/min",
+            "label": {
+              "ko": "L/min",
+              "en": "L/min",
+              "ja": "L/min",
+              "es": "L/min",
+              "pt-BR": "L/min",
+              "zh-CN": "L/min"
+            }
+          },
+          {
+            "value": "L/s",
+            "label": {
+              "ko": "L/s",
+              "en": "L/s",
+              "ja": "L/s",
+              "es": "L/s",
+              "pt-BR": "L/s",
+              "zh-CN": "L/s"
+            }
+          },
+          {
+            "value": "m³/h",
+            "label": {
+              "ko": "m³/h",
+              "en": "m³/h",
+              "ja": "m³/h",
+              "es": "m³/h",
+              "pt-BR": "m³/h",
+              "zh-CN": "m³/h"
+            }
+          },
+          {
+            "value": "US gal/min",
+            "label": {
+              "ko": "US gal/min",
+              "en": "US gal/min",
+              "ja": "US gal/min",
+              "es": "US gal/min",
+              "pt-BR": "US gal/min",
+              "zh-CN": "US gal/min"
+            }
+          },
+          {
+            "value": "Imp gal/min",
+            "label": {
+              "ko": "Imp gal/min",
+              "en": "Imp gal/min",
+              "ja": "Imp gal/min",
+              "es": "Imp gal/min",
+              "pt-BR": "Imp gal/min",
+              "zh-CN": "Imp gal/min"
+            }
+          }
+        ]
+      },
+      {
+        "id": "to",
+        "label": {
+          "ko": "변환 단위",
+          "en": "To unit",
+          "ja": "変換先",
+          "es": "Unidad de destino",
+          "pt-BR": "Unidade de destino",
+          "zh-CN": "目标单位"
+        },
+        "value": "US gal/min",
+        "type": "select",
+        "options": [
+          {
+            "value": "L/min",
+            "label": {
+              "ko": "L/min",
+              "en": "L/min",
+              "ja": "L/min",
+              "es": "L/min",
+              "pt-BR": "L/min",
+              "zh-CN": "L/min"
+            }
+          },
+          {
+            "value": "L/s",
+            "label": {
+              "ko": "L/s",
+              "en": "L/s",
+              "ja": "L/s",
+              "es": "L/s",
+              "pt-BR": "L/s",
+              "zh-CN": "L/s"
+            }
+          },
+          {
+            "value": "m³/h",
+            "label": {
+              "ko": "m³/h",
+              "en": "m³/h",
+              "ja": "m³/h",
+              "es": "m³/h",
+              "pt-BR": "m³/h",
+              "zh-CN": "m³/h"
+            }
+          },
+          {
+            "value": "US gal/min",
+            "label": {
+              "ko": "US gal/min",
+              "en": "US gal/min",
+              "ja": "US gal/min",
+              "es": "US gal/min",
+              "pt-BR": "US gal/min",
+              "zh-CN": "US gal/min"
+            }
+          },
+          {
+            "value": "Imp gal/min",
+            "label": {
+              "ko": "Imp gal/min",
+              "en": "Imp gal/min",
+              "ja": "Imp gal/min",
+              "es": "Imp gal/min",
+              "pt-BR": "Imp gal/min",
+              "zh-CN": "Imp gal/min"
+            }
+          }
+        ]
+      }
+    ],
+    "results": [
+      {
+        "id": "answer",
+        "label": {
+          "ko": "변환값",
+          "en": "Converted value",
+          "ja": "換算値",
+          "es": "Valor convertido",
+          "pt-BR": "Valor convertido",
+          "zh-CN": "换算值"
+        }
+      },
+      {
+        "id": "unit",
+        "label": {
+          "ko": "결과 단위",
+          "en": "Output unit",
+          "ja": "結果の単位",
+          "es": "Unidad de salida",
+          "pt-BR": "Unidade de saída",
+          "zh-CN": "结果单位"
+        }
+      }
+    ],
+    "aliases": [
+      "LPM GPM 변환",
+      "유량 환산"
+    ],
+    "sources": [
+      {
+        "label": "NIST · SI conversion factors",
+        "url": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors-nist-guide-si-appendix-b9"
+      }
+    ]
+  },
+  {
+    "id": 308,
+    "slug": "gold-weight-unit-converter",
+    "title": {
+      "ko": "금 무게 단위 변환기",
+      "en": "Gold weight unit converter",
+      "ja": "金の重量単位換算",
+      "es": "Conversor de peso del oro",
+      "pt-BR": "Conversor de peso de ouro",
+      "zh-CN": "黄金重量单位换算器"
+    },
+    "note": {
+      "ko": "한국 귀금속 관행의 한 돈을 3.75 g으로 계산합니다. 트로이온스(oz t)는 약 31.10348 g입니다.",
+      "en": "A Korean don of gold is 3.75 g. A troy ounce (oz t) weighs about 31.10348 g.",
+      "ja": "韓国の貴金属慣行では1ドンは3.75 gです。1トロイオンスは約31.10348 gです。",
+      "es": "Una unidad coreana don de oro equivale a 3,75 g. Una onza troy pesa aproximadamente 31,10348 g.",
+      "pt-BR": "Um don de ouro da Coreia vale 3,75 g. Uma onça troy pesa cerca de 31,10348 g.",
+      "zh-CN": "韩国贵金属传统单位 1 don 为 3.75 克。1 金衡盎司约为 31.10348 克。"
+    },
+    "fields": [
+      {
+        "id": "value",
+        "label": {
+          "ko": "입력값",
+          "en": "Input value",
+          "ja": "入力値",
+          "es": "Valor de entrada",
+          "pt-BR": "Valor de entrada",
+          "zh-CN": "输入值"
+        },
+        "value": 1,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "from",
+        "label": {
+          "ko": "기존 단위",
+          "en": "From unit",
+          "ja": "変換元",
+          "es": "Unidad de origen",
+          "pt-BR": "Unidade de origem",
+          "zh-CN": "原单位"
+        },
+        "value": "don",
+        "type": "select",
+        "options": [
+          {
+            "value": "g",
+            "label": {
+              "ko": "g",
+              "en": "g",
+              "ja": "g",
+              "es": "g",
+              "pt-BR": "g",
+              "zh-CN": "g"
+            }
+          },
+          {
+            "value": "kg",
+            "label": {
+              "ko": "kg",
+              "en": "kg",
+              "ja": "kg",
+              "es": "kg",
+              "pt-BR": "kg",
+              "zh-CN": "kg"
+            }
+          },
+          {
+            "value": "don",
+            "label": {
+              "ko": "돈 (한국)",
+              "en": "don (Korea)",
+              "ja": "ドン（韓国）",
+              "es": "don (Corea)",
+              "pt-BR": "don (Coreia)",
+              "zh-CN": "don（韩国）"
+            }
+          },
+          {
+            "value": "oz t",
+            "label": {
+              "ko": "oz t",
+              "en": "oz t",
+              "ja": "oz t",
+              "es": "oz t",
+              "pt-BR": "oz t",
+              "zh-CN": "oz t"
+            }
+          }
+        ]
+      },
+      {
+        "id": "to",
+        "label": {
+          "ko": "변환 단위",
+          "en": "To unit",
+          "ja": "変換先",
+          "es": "Unidad de destino",
+          "pt-BR": "Unidade de destino",
+          "zh-CN": "目标单位"
+        },
+        "value": "g",
+        "type": "select",
+        "options": [
+          {
+            "value": "g",
+            "label": {
+              "ko": "g",
+              "en": "g",
+              "ja": "g",
+              "es": "g",
+              "pt-BR": "g",
+              "zh-CN": "g"
+            }
+          },
+          {
+            "value": "kg",
+            "label": {
+              "ko": "kg",
+              "en": "kg",
+              "ja": "kg",
+              "es": "kg",
+              "pt-BR": "kg",
+              "zh-CN": "kg"
+            }
+          },
+          {
+            "value": "don",
+            "label": {
+              "ko": "돈 (한국)",
+              "en": "don (Korea)",
+              "ja": "ドン（韓国）",
+              "es": "don (Corea)",
+              "pt-BR": "don (Coreia)",
+              "zh-CN": "don（韩国）"
+            }
+          },
+          {
+            "value": "oz t",
+            "label": {
+              "ko": "oz t",
+              "en": "oz t",
+              "ja": "oz t",
+              "es": "oz t",
+              "pt-BR": "oz t",
+              "zh-CN": "oz t"
+            }
+          }
+        ]
+      }
+    ],
+    "results": [
+      {
+        "id": "answer",
+        "label": {
+          "ko": "변환값",
+          "en": "Converted value",
+          "ja": "換算値",
+          "es": "Valor convertido",
+          "pt-BR": "Valor convertido",
+          "zh-CN": "换算值"
+        }
+      },
+      {
+        "id": "unit",
+        "label": {
+          "ko": "결과 단위",
+          "en": "Output unit",
+          "ja": "結果の単位",
+          "es": "Unidad de salida",
+          "pt-BR": "Unidade de saída",
+          "zh-CN": "结果单位"
+        }
+      }
+    ],
+    "aliases": [
+      "금 한 돈 몇 g",
+      "트로이온스 환산"
+    ],
+    "sources": [
+      {
+        "label": "NIST · SI conversion factors",
+        "url": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors-nist-guide-si-appendix-b9"
+      },
+      {
+        "label": "Korean Ministry of Trade and Industry · Gold mass units",
+        "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/68389/view"
+      }
+    ]
+  },
+  {
+    "id": 309,
+    "slug": "concentration-unit-converter",
+    "title": {
+      "ko": "농도 단위 변환기",
+      "en": "Concentration unit converter",
+      "ja": "濃度の比率換算",
+      "es": "Conversor de unidades de concentración",
+      "pt-BR": "Conversor de unidades de concentração",
+      "zh-CN": "浓度比例单位换算器"
+    },
+    "note": {
+      "ko": "같은 질량비나 같은 부피비 안에서 %, ppm, ppb, ppt를 바꿉니다. 여기서 ppt는 1조분의 1입니다. 질량과 부피 사이에는 별도의 정보가 필요합니다.",
+      "en": "Convert %, ppm, ppb and ppt on the same mass or volume basis. Here ppt means parts per trillion. Changing between mass and volume requires extra information.",
+      "ja": "同じ質量比または体積比の中で%、ppm、ppb、pptを換算します。ここでpptは1兆分の1です。質量と体積の換算には別の情報が必要です。",
+      "es": "Convierte %, ppm, ppb y ppt con la misma base de masa o volumen. Aquí ppt significa partes por billón. Cambiar la base requiere datos adicionales.",
+      "pt-BR": "Converta %, ppm, ppb e ppt na mesma base de massa ou volume. Aqui ppt significa partes por trilhão. Para mudar a base, são necessários mais dados.",
+      "zh-CN": "按相同质量比或体积比换算 %、ppm、ppb 与 ppt。此处 ppt 是万亿分之一。质量与体积的互换需要其他信息。"
+    },
+    "fields": [
+      {
+        "id": "value",
+        "label": {
+          "ko": "입력값",
+          "en": "Input value",
+          "ja": "入力値",
+          "es": "Valor de entrada",
+          "pt-BR": "Valor de entrada",
+          "zh-CN": "输入值"
+        },
+        "value": 1000,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "from",
+        "label": {
+          "ko": "기존 단위",
+          "en": "From unit",
+          "ja": "変換元",
+          "es": "Unidad de origen",
+          "pt-BR": "Unidade de origem",
+          "zh-CN": "原单位"
+        },
+        "value": "ppm",
+        "type": "select",
+        "options": [
+          {
+            "value": "%",
+            "label": {
+              "ko": "%",
+              "en": "%",
+              "ja": "%",
+              "es": "%",
+              "pt-BR": "%",
+              "zh-CN": "%"
+            }
+          },
+          {
+            "value": "ppm",
+            "label": {
+              "ko": "ppm",
+              "en": "ppm",
+              "ja": "ppm",
+              "es": "ppm",
+              "pt-BR": "ppm",
+              "zh-CN": "ppm"
+            }
+          },
+          {
+            "value": "ppb",
+            "label": {
+              "ko": "ppb",
+              "en": "ppb",
+              "ja": "ppb",
+              "es": "ppb",
+              "pt-BR": "ppb",
+              "zh-CN": "ppb"
+            }
+          },
+          {
+            "value": "ppt",
+            "label": {
+              "ko": "ppt",
+              "en": "ppt",
+              "ja": "ppt",
+              "es": "ppt",
+              "pt-BR": "ppt",
+              "zh-CN": "ppt"
+            }
+          },
+          {
+            "value": "fraction",
+            "label": {
+              "ko": "fraction",
+              "en": "fraction",
+              "ja": "fraction",
+              "es": "fraction",
+              "pt-BR": "fraction",
+              "zh-CN": "fraction"
+            }
+          }
+        ]
+      },
+      {
+        "id": "to",
+        "label": {
+          "ko": "변환 단위",
+          "en": "To unit",
+          "ja": "変換先",
+          "es": "Unidad de destino",
+          "pt-BR": "Unidade de destino",
+          "zh-CN": "目标单位"
+        },
+        "value": "%",
+        "type": "select",
+        "options": [
+          {
+            "value": "%",
+            "label": {
+              "ko": "%",
+              "en": "%",
+              "ja": "%",
+              "es": "%",
+              "pt-BR": "%",
+              "zh-CN": "%"
+            }
+          },
+          {
+            "value": "ppm",
+            "label": {
+              "ko": "ppm",
+              "en": "ppm",
+              "ja": "ppm",
+              "es": "ppm",
+              "pt-BR": "ppm",
+              "zh-CN": "ppm"
+            }
+          },
+          {
+            "value": "ppb",
+            "label": {
+              "ko": "ppb",
+              "en": "ppb",
+              "ja": "ppb",
+              "es": "ppb",
+              "pt-BR": "ppb",
+              "zh-CN": "ppb"
+            }
+          },
+          {
+            "value": "ppt",
+            "label": {
+              "ko": "ppt",
+              "en": "ppt",
+              "ja": "ppt",
+              "es": "ppt",
+              "pt-BR": "ppt",
+              "zh-CN": "ppt"
+            }
+          },
+          {
+            "value": "fraction",
+            "label": {
+              "ko": "fraction",
+              "en": "fraction",
+              "ja": "fraction",
+              "es": "fraction",
+              "pt-BR": "fraction",
+              "zh-CN": "fraction"
+            }
+          }
+        ]
+      }
+    ],
+    "results": [
+      {
+        "id": "answer",
+        "label": {
+          "ko": "변환값",
+          "en": "Converted value",
+          "ja": "換算値",
+          "es": "Valor convertido",
+          "pt-BR": "Valor convertido",
+          "zh-CN": "换算值"
+        }
+      },
+      {
+        "id": "unit",
+        "label": {
+          "ko": "결과 단위",
+          "en": "Output unit",
+          "ja": "結果の単位",
+          "es": "Unidad de salida",
+          "pt-BR": "Unidade de saída",
+          "zh-CN": "结果单位"
+        }
+      }
+    ],
+    "aliases": [
+      "ppm ppb 퍼센트 변환",
+      "농도 비율 환산"
+    ],
+    "sources": []
+  },
+  {
+    "id": 310,
+    "slug": "illuminance-unit-converter",
+    "title": {
+      "ko": "조도 단위 변환기",
+      "en": "Illuminance unit converter",
+      "ja": "照度単位換算",
+      "es": "Conversor de unidades de iluminancia",
+      "pt-BR": "Conversor de unidades de iluminância",
+      "zh-CN": "照度单位换算器"
+    },
+    "note": {
+      "ko": "럭스와 풋캔들, 포트를 환산합니다. 1 풋캔들은 1 제곱피트당 1 루멘이며 약 10.76391 lx입니다.",
+      "en": "Convert lux, foot-candles and phots. One foot-candle is one lumen per square foot, about 10.76391 lx.",
+      "ja": "ルクス、フートキャンドル、フォトを換算します。1フートキャンドルは1平方フィートあたり1ルーメンで約10.76391 lxです。",
+      "es": "Convierte lux, pies-candela y fot. Un pie-candela es un lumen por pie cuadrado, unos 10,76391 lx.",
+      "pt-BR": "Converta lux, pé-vela e fot. Um pé-vela equivale a um lúmen por pé quadrado, cerca de 10,76391 lx.",
+      "zh-CN": "换算勒克斯、英尺烛光与辐透。1 英尺烛光等于每平方英尺 1 流明，约 10.76391 lx。"
+    },
+    "fields": [
+      {
+        "id": "value",
+        "label": {
+          "ko": "입력값",
+          "en": "Input value",
+          "ja": "入力値",
+          "es": "Valor de entrada",
+          "pt-BR": "Valor de entrada",
+          "zh-CN": "输入值"
+        },
+        "value": 500,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "from",
+        "label": {
+          "ko": "기존 단위",
+          "en": "From unit",
+          "ja": "変換元",
+          "es": "Unidad de origen",
+          "pt-BR": "Unidade de origem",
+          "zh-CN": "原单位"
+        },
+        "value": "lx",
+        "type": "select",
+        "options": [
+          {
+            "value": "lx",
+            "label": {
+              "ko": "lx",
+              "en": "lx",
+              "ja": "lx",
+              "es": "lx",
+              "pt-BR": "lx",
+              "zh-CN": "lx"
+            }
+          },
+          {
+            "value": "fc",
+            "label": {
+              "ko": "fc",
+              "en": "fc",
+              "ja": "fc",
+              "es": "fc",
+              "pt-BR": "fc",
+              "zh-CN": "fc"
+            }
+          },
+          {
+            "value": "ph",
+            "label": {
+              "ko": "ph",
+              "en": "ph",
+              "ja": "ph",
+              "es": "ph",
+              "pt-BR": "ph",
+              "zh-CN": "ph"
+            }
+          }
+        ]
+      },
+      {
+        "id": "to",
+        "label": {
+          "ko": "변환 단위",
+          "en": "To unit",
+          "ja": "変換先",
+          "es": "Unidad de destino",
+          "pt-BR": "Unidade de destino",
+          "zh-CN": "目标单位"
+        },
+        "value": "fc",
+        "type": "select",
+        "options": [
+          {
+            "value": "lx",
+            "label": {
+              "ko": "lx",
+              "en": "lx",
+              "ja": "lx",
+              "es": "lx",
+              "pt-BR": "lx",
+              "zh-CN": "lx"
+            }
+          },
+          {
+            "value": "fc",
+            "label": {
+              "ko": "fc",
+              "en": "fc",
+              "ja": "fc",
+              "es": "fc",
+              "pt-BR": "fc",
+              "zh-CN": "fc"
+            }
+          },
+          {
+            "value": "ph",
+            "label": {
+              "ko": "ph",
+              "en": "ph",
+              "ja": "ph",
+              "es": "ph",
+              "pt-BR": "ph",
+              "zh-CN": "ph"
+            }
+          }
+        ]
+      }
+    ],
+    "results": [
+      {
+        "id": "answer",
+        "label": {
+          "ko": "변환값",
+          "en": "Converted value",
+          "ja": "換算値",
+          "es": "Valor convertido",
+          "pt-BR": "Valor convertido",
+          "zh-CN": "换算值"
+        }
+      },
+      {
+        "id": "unit",
+        "label": {
+          "ko": "결과 단위",
+          "en": "Output unit",
+          "ja": "結果の単位",
+          "es": "Unidad de salida",
+          "pt-BR": "Unidade de saída",
+          "zh-CN": "结果单位"
+        }
+      }
+    ],
+    "aliases": [
+      "lux foot-candle 변환",
+      "럭스 풋캔들"
+    ],
+    "sources": [
+      {
+        "label": "NIST · SI conversion factors",
+        "url": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors-nist-guide-si-appendix-b9"
+      }
+    ]
+  },
+  {
+    "id": 381,
+    "slug": "knitting-yarn-amount-calculator",
+    "title": {
+      "ko": "뜨개질 실 소요량 계산기",
+      "en": "Knitting yarn amount calculator",
+      "ja": "編み物の毛糸量計算機",
+      "es": "Calculadora de cantidad de hilo para tejer",
+      "pt-BR": "Calculadora de quantidade de fio para tricô",
+      "zh-CN": "编织用线量计算器"
+    },
+    "note": {
+      "ko": "같은 실과 무늬로 뜬 견본의 무게를 실제로 뜰 면적에 비례해 늘립니다. 실 한 볼의 길이와 무게로 필요 미터와 볼 수를 구합니다.",
+      "en": "Use the weight of a swatch made with the same yarn and stitch pattern, then scale it by area. The ball label converts estimated weight to length and ball count.",
+      "ja": "同じ糸と編み地で作った見本の重量を面積で拡大し、1玉の重量と長さから必要な長さと玉数を見積もります。",
+      "es": "Usa una muestra del mismo hilo y punto, escálala por área y convierte el peso estimado en metros y ovillos con los datos de la etiqueta.",
+      "pt-BR": "Use uma amostra feita com o mesmo fio e ponto. Escale o peso pela área e converta em metros e novelos com os dados do rótulo.",
+      "zh-CN": "按相同纱线和针法的样片重量比例换算，再用每团重量和长度估算米数及团数。"
+    },
+    "fields": [
+      {
+        "id": "area",
+        "label": {
+          "ko": "완성 편물 전체 면적 (cm²)",
+          "en": "Total knitted area (cm²)",
+          "ja": "編み地の総面積 (cm²)",
+          "es": "Área total tejida (cm²)",
+          "pt-BR": "Área total tricotada (cm²)",
+          "zh-CN": "编织总面积（cm²）"
+        },
+        "value": 5000,
+        "type": "number",
+        "min": 0.01,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "sampleArea",
+        "label": {
+          "ko": "견본 면적 (cm²)",
+          "en": "Swatch area (cm²)",
+          "ja": "見本の面積 (cm²)",
+          "es": "Área de muestra (cm²)",
+          "pt-BR": "Área da amostra (cm²)",
+          "zh-CN": "样片面积（cm²）"
+        },
+        "value": 100,
+        "type": "number",
+        "min": 0.01,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "sampleWeight",
+        "label": {
+          "ko": "견본 무게 (g)",
+          "en": "Swatch weight (g)",
+          "ja": "見本の重量 (g)",
+          "es": "Peso de la muestra (g)",
+          "pt-BR": "Peso da amostra (g)",
+          "zh-CN": "样片重量（g）"
+        },
+        "value": 6,
+        "type": "number",
+        "min": 0.001,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "ballLength",
+        "label": {
+          "ko": "한 볼 실 길이 (m)",
+          "en": "Length per ball (m)",
+          "ja": "1玉の長さ (m)",
+          "es": "Metros por ovillo (m)",
+          "pt-BR": "Comprimento por novelo (m)",
+          "zh-CN": "每团长度（m）"
+        },
+        "value": 120,
+        "type": "number",
+        "min": 0.01,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "ballWeight",
+        "label": {
+          "ko": "한 볼 무게 (g)",
+          "en": "Weight per ball (g)",
+          "ja": "1玉の重量 (g)",
+          "es": "Peso por ovillo (g)",
+          "pt-BR": "Peso por novelo (g)",
+          "zh-CN": "每团重量（g）"
+        },
+        "value": 50,
+        "type": "number",
+        "min": 0.01,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "extra",
+        "label": {
+          "ko": "여유분 (%)",
+          "en": "Allowance (%)",
+          "ja": "余裕分 (%)",
+          "es": "Margen (%)",
+          "pt-BR": "Margem (%)",
+          "zh-CN": "余量（%）"
+        },
+        "value": 10,
+        "type": "number",
+        "min": 0,
+        "max": 100
+      }
+    ],
+    "results": [
+      {
+        "id": "weight",
+        "label": {
+          "ko": "무게",
+          "en": "Weight",
+          "ja": "重量",
+          "es": "Peso",
+          "pt-BR": "Peso",
+          "zh-CN": "重量"
+        },
+        "unit": "g"
+      },
+      {
+        "id": "length",
+        "label": {
+          "ko": "필요한 실 길이",
+          "en": "Yarn length",
+          "ja": "必要な糸の長さ",
+          "es": "Longitud de hilo",
+          "pt-BR": "Comprimento de fio",
+          "zh-CN": "所需线长度"
+        },
+        "unit": "m"
+      },
+      {
+        "id": "balls",
+        "label": {
+          "ko": "올림한 볼 수",
+          "en": "Whole balls needed",
+          "ja": "必要な玉数",
+          "es": "Ovillos enteros necesarios",
+          "pt-BR": "Novelos inteiros necessários",
+          "zh-CN": "向上取整的团数"
+        }
+      }
+    ],
+    "aliases": [
+      "뜨개질 실 몇 볼",
+      "yarn calculator"
+    ],
+    "sources": [
+      {
+        "label": "Craft Yarn Council · Gauge",
+        "url": "https://craftyarncouncil.com/top10qa.html"
+      }
+    ]
+  },
+  {
+    "id": 382,
+    "slug": "knitting-gauge-calculator",
+    "title": {
+      "ko": "뜨개질 게이지 계산기",
+      "en": "Knitting gauge calculator",
+      "ja": "編み物ゲージ計算機",
+      "es": "Calculadora de muestra de tejido",
+      "pt-BR": "Calculadora de tensão do tricô",
+      "zh-CN": "编织针数与密度计算器"
+    },
+    "note": {
+      "ko": "견본의 코와 단 밀도로 목표 크기에 필요한 코와 단 수를 구합니다. 시작과 끝에 더하는 코, 패턴 배수는 별도로 맞추세요.",
+      "en": "Scale stitch and row density from a measured swatch to your target dimensions. Adjust the result for edge stitches and pattern repeats.",
+      "ja": "見本の目数・段数から目標寸法の目数と段数を求めます。端の処理や模様の繰り返しは別途調整します。",
+      "es": "Escala la densidad de puntos y vueltas de una muestra. Ajusta el resultado por bordes y repeticiones del patrón.",
+      "pt-BR": "Calcule pontos e carreiras a partir da amostra. Ajuste o resultado às bordas e repetições do motivo.",
+      "zh-CN": "根据样片针数和行数换算目标尺寸，边针与花样循环需另行调整。"
+    },
+    "fields": [
+      {
+        "id": "stitches",
+        "label": {
+          "ko": "견본 코 수",
+          "en": "Swatch stitches",
+          "ja": "見本の目数",
+          "es": "Puntos de muestra",
+          "pt-BR": "Pontos da amostra",
+          "zh-CN": "样片针数"
+        },
+        "value": 22,
+        "type": "number",
+        "min": 1,
+        "max": 10000,
+        "step": 1
+      },
+      {
+        "id": "sampleWidth",
+        "label": {
+          "ko": "견본 가로 (cm)",
+          "en": "Swatch width (cm)",
+          "ja": "見本の幅 (cm)",
+          "es": "Ancho de muestra (cm)",
+          "pt-BR": "Largura da amostra (cm)",
+          "zh-CN": "样片宽度（cm）"
+        },
+        "value": 10,
+        "type": "number",
+        "min": 0.01,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "rows",
+        "label": {
+          "ko": "견본 단 수",
+          "en": "Swatch rows",
+          "ja": "見本の段数",
+          "es": "Vueltas de muestra",
+          "pt-BR": "Carreiras da amostra",
+          "zh-CN": "样片行数"
+        },
+        "value": 30,
+        "type": "number",
+        "min": 1,
+        "max": 10000,
+        "step": 1
+      },
+      {
+        "id": "sampleHeight",
+        "label": {
+          "ko": "견본 세로 (cm)",
+          "en": "Swatch height (cm)",
+          "ja": "見本の高さ (cm)",
+          "es": "Alto de muestra (cm)",
+          "pt-BR": "Altura da amostra (cm)",
+          "zh-CN": "样片高度（cm）"
+        },
+        "value": 10,
+        "type": "number",
+        "min": 0.01,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "targetWidth",
+        "label": {
+          "ko": "목표 가로 (cm)",
+          "en": "Target width (cm)",
+          "ja": "目標幅 (cm)",
+          "es": "Ancho deseado (cm)",
+          "pt-BR": "Largura desejada (cm)",
+          "zh-CN": "目标宽度（cm）"
+        },
+        "value": 48,
+        "type": "number",
+        "min": 0.01,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "targetHeight",
+        "label": {
+          "ko": "목표 세로 (cm)",
+          "en": "Target height (cm)",
+          "ja": "目標高さ (cm)",
+          "es": "Alto deseado (cm)",
+          "pt-BR": "Altura desejada (cm)",
+          "zh-CN": "目标高度（cm）"
+        },
+        "value": 60,
+        "type": "number",
+        "min": 0.01,
+        "max": 1000000000000.0
+      }
+    ],
+    "results": [
+      {
+        "id": "stitches",
+        "label": {
+          "ko": "필요 코 수",
+          "en": "Stitches needed",
+          "ja": "必要な目数",
+          "es": "Puntos necesarios",
+          "pt-BR": "Pontos necessários",
+          "zh-CN": "所需针数"
+        }
+      },
+      {
+        "id": "rows",
+        "label": {
+          "ko": "필요 단 수",
+          "en": "Rows needed",
+          "ja": "必要な段数",
+          "es": "Vueltas necesarias",
+          "pt-BR": "Carreiras necessárias",
+          "zh-CN": "所需行数"
+        }
+      },
+      {
+        "id": "stitches10",
+        "label": {
+          "ko": "10 cm당 코 수",
+          "en": "Stitches per 10 cm",
+          "ja": "10 cmあたりの目数",
+          "es": "Puntos por 10 cm",
+          "pt-BR": "Pontos por 10 cm",
+          "zh-CN": "每 10 cm 针数"
+        }
+      },
+      {
+        "id": "rows10",
+        "label": {
+          "ko": "10 cm당 단 수",
+          "en": "Rows per 10 cm",
+          "ja": "10 cmあたりの段数",
+          "es": "Vueltas por 10 cm",
+          "pt-BR": "Carreiras por 10 cm",
+          "zh-CN": "每 10 cm 行数"
+        }
+      }
+    ],
+    "aliases": [
+      "뜨개질 코수",
+      "게이지 환산"
+    ],
+    "sources": [
+      {
+        "label": "Craft Yarn Council · Gauge",
+        "url": "https://craftyarncouncil.com/top10qa.html"
+      }
+    ]
+  },
+  {
+    "id": 383,
+    "slug": "sewing-fabric-yardage-calculator",
+    "title": {
+      "ko": "재봉 원단 소요량 계산기",
+      "en": "Sewing fabric yardage calculator",
+      "ja": "裁縫の用尺計算機",
+      "es": "Calculadora de tela para costura",
+      "pt-BR": "Calculadora de metragem para costura",
+      "zh-CN": "缝纫布料用量计算器"
+    },
+    "note": {
+      "ko": "같은 크기의 직사각형 조각을 한 방향으로 배치하고 시접을 사방에 붙입니다. 폭에 맞는 조각 수와 전체 원단 길이를 계산합니다.",
+      "en": "Lay out identical rectangles in one orientation, adding seam allowance to all sides. Calculate pieces across the fabric and overall yardage.",
+      "ja": "同寸法の長方形を同じ向きに置き、四辺に縫い代を足して必要な用尺を計算します。",
+      "es": "Coloca rectángulos idénticos en una sola orientación, con margen de costura en los cuatro lados, para calcular el largo de tela.",
+      "pt-BR": "Disponha retângulos iguais no mesmo sentido, com margem de costura em todas as bordas, para estimar a metragem do tecido.",
+      "zh-CN": "相同矩形裁片按同一方向排版，四边加缝份，计算每排数量与总布料长度。"
+    },
+    "fields": [
+      {
+        "id": "width",
+        "label": {
+          "ko": "가로 (cm)",
+          "en": "Width (cm)",
+          "ja": "幅 (cm)",
+          "es": "Ancho (cm)",
+          "pt-BR": "Largura (cm)",
+          "zh-CN": "宽度（cm）"
+        },
+        "value": 40,
+        "type": "number",
+        "min": 0.01,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "length",
+        "label": {
+          "ko": "길이 (cm)",
+          "en": "Length (cm)",
+          "ja": "長さ (cm)",
+          "es": "Largo (cm)",
+          "pt-BR": "Comprimento (cm)",
+          "zh-CN": "长度（cm）"
+        },
+        "value": 55,
+        "type": "number",
+        "min": 0.01,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "pieces",
+        "label": {
+          "ko": "조각 수",
+          "en": "Number of pieces",
+          "ja": "裁断枚数",
+          "es": "Cantidad de piezas",
+          "pt-BR": "Quantidade de peças",
+          "zh-CN": "裁片数量"
+        },
+        "value": 7,
+        "type": "number",
+        "min": 1,
+        "max": 100000,
+        "step": 1
+      },
+      {
+        "id": "seam",
+        "label": {
+          "ko": "한쪽 시접 (cm)",
+          "en": "Seam allowance per side (cm)",
+          "ja": "片側の縫い代 (cm)",
+          "es": "Margen de costura por lado (cm)",
+          "pt-BR": "Margem de costura por lado (cm)",
+          "zh-CN": "单边缝份（cm）"
+        },
+        "value": 1.5,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "fabric",
+        "label": {
+          "ko": "사용 가능한 원단 폭 (cm)",
+          "en": "Usable fabric width (cm)",
+          "ja": "有効な生地幅 (cm)",
+          "es": "Ancho útil de tela (cm)",
+          "pt-BR": "Largura útil do tecido (cm)",
+          "zh-CN": "布料有效宽度（cm）"
+        },
+        "value": 140,
+        "type": "number",
+        "min": 0.01,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "extra",
+        "label": {
+          "ko": "여유분 (%)",
+          "en": "Allowance (%)",
+          "ja": "余裕分 (%)",
+          "es": "Margen (%)",
+          "pt-BR": "Margem (%)",
+          "zh-CN": "余量（%）"
+        },
+        "value": 5,
+        "type": "number",
+        "min": 0,
+        "max": 100
+      }
+    ],
+    "results": [
+      {
+        "id": "across",
+        "label": {
+          "ko": "한 줄에 들어가는 조각",
+          "en": "Pieces across",
+          "ja": "幅方向に並ぶ枚数",
+          "es": "Piezas de lado a lado",
+          "pt-BR": "Peças lado a lado",
+          "zh-CN": "每排裁片数"
+        }
+      },
+      {
+        "id": "rows",
+        "label": {
+          "ko": "세로 줄 수",
+          "en": "Rows along length",
+          "ja": "長さ方向の列数",
+          "es": "Filas a lo largo",
+          "pt-BR": "Fileiras no comprimento",
+          "zh-CN": "排数"
+        }
+      },
+      {
+        "id": "meters",
+        "label": {
+          "ko": "필요 원단 길이",
+          "en": "Fabric length",
+          "ja": "必要な用尺",
+          "es": "Largo de tela",
+          "pt-BR": "Metragem do tecido",
+          "zh-CN": "布料长度"
+        },
+        "unit": "m"
+      },
+      {
+        "id": "yards",
+        "label": {
+          "ko": "야드로 환산",
+          "en": "Total in yards",
+          "ja": "ヤード換算",
+          "es": "Largo en yardas",
+          "pt-BR": "Comprimento em jardas",
+          "zh-CN": "换算为码"
+        },
+        "unit": "yd"
+      }
+    ],
+    "aliases": [
+      "옷 원단 몇 마",
+      "fabric yardage"
+    ],
+    "sources": []
+  },
+  {
+    "id": 384,
+    "slug": "curtain-fabric-calculator",
+    "title": {
+      "ko": "커튼 원단 계산기",
+      "en": "Curtain fabric calculator",
+      "ja": "カーテンの用尺計算機",
+      "es": "Calculadora de tela para cortinas",
+      "pt-BR": "Calculadora de tecido para cortina",
+      "zh-CN": "窗帘布料计算器"
+    },
+    "note": {
+      "ko": "커튼 봉 폭에 주름 배수를 곱한 폭을 목표로 잡습니다. 폭 방향 겹침분을 빼고 패널 수를 올림합니다. 세로 무늬 반복이 있으면 패널 길이를 반복 배수로 올립니다.",
+      "en": "Multiply rod width by fullness. Round up the number of full-width drops using usable fabric width. Round each drop up to the pattern repeat when using patterned fabric.",
+      "ja": "レール幅にひだ倍率を掛け、有効幅から必要枚数を切り上げます。縦柄には柄リピート単位の切り上げを適用します。",
+      "es": "Multiplica el ancho de la barra por el fruncido. Redondea el número de paños según el ancho útil y ajusta cada largo al motivo repetido.",
+      "pt-BR": "Multiplique a largura do varão pelo franzimento. Arredonde a quantidade de panos pela largura útil e ajuste cada altura à repetição da estampa.",
+      "zh-CN": "杆宽乘褶皱倍数得到目标宽度，按布料有效宽度向上取整片数。存在纵向花距时，每片高度也向上取整。"
+    },
+    "fields": [
+      {
+        "id": "rod",
+        "label": {
+          "ko": "커튼 봉 전체 폭 (cm)",
+          "en": "Total rod width (cm)",
+          "ja": "レール全幅 (cm)",
+          "es": "Ancho total de la barra (cm)",
+          "pt-BR": "Largura total do varão (cm)",
+          "zh-CN": "窗帘杆总宽（cm）"
+        },
+        "value": 200,
+        "type": "number",
+        "min": 0.01,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "fullness",
+        "label": {
+          "ko": "주름 배수",
+          "en": "Fullness multiplier",
+          "ja": "ひだ倍率",
+          "es": "Multiplicador de fruncido",
+          "pt-BR": "Multiplicador de franzimento",
+          "zh-CN": "褶皱倍数"
+        },
+        "value": 2,
+        "type": "number",
+        "min": 1,
+        "max": 6
+      },
+      {
+        "id": "fabric",
+        "label": {
+          "ko": "원단 폭 (cm)",
+          "en": "Fabric width (cm)",
+          "ja": "生地幅 (cm)",
+          "es": "Ancho de tela (cm)",
+          "pt-BR": "Largura do tecido (cm)",
+          "zh-CN": "布料宽度（cm）"
+        },
+        "value": 140,
+        "type": "number",
+        "min": 0.01,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "side",
+        "label": {
+          "ko": "한 패널에서 빠지는 폭 (cm)",
+          "en": "Width allowance per drop (cm)",
+          "ja": "1枚あたりの幅のゆとり (cm)",
+          "es": "Ancho reservado por paño (cm)",
+          "pt-BR": "Desconto de largura por pano (cm)",
+          "zh-CN": "每片横向预留（cm）"
+        },
+        "value": 8,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "drop",
+        "label": {
+          "ko": "완성 높이 (cm)",
+          "en": "Finished drop (cm)",
+          "ja": "仕上がり丈 (cm)",
+          "es": "Altura terminada (cm)",
+          "pt-BR": "Altura acabada (cm)",
+          "zh-CN": "成品高度（cm）"
+        },
+        "value": 230,
+        "type": "number",
+        "min": 0.01,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "hem",
+        "label": {
+          "ko": "상하단 여유 합계 (cm)",
+          "en": "Total top and bottom allowance (cm)",
+          "ja": "上端・裾の合計 (cm)",
+          "es": "Margen superior e inferior total (cm)",
+          "pt-BR": "Margem superior e inferior total (cm)",
+          "zh-CN": "上下预留总计（cm）"
+        },
+        "value": 25,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "repeat",
+        "label": {
+          "ko": "세로 무늬 반복 (cm, 없으면 0)",
+          "en": "Vertical repeat (cm, or 0)",
+          "ja": "縦柄リピート (cm、なしは0)",
+          "es": "Repetición vertical (cm, o 0)",
+          "pt-BR": "Repetição vertical (cm, ou 0)",
+          "zh-CN": "纵向花距（cm，没有则填 0）"
+        },
+        "value": 30,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000000.0
+      }
+    ],
+    "results": [
+      {
+        "id": "panels",
+        "label": {
+          "ko": "필요 패널 수",
+          "en": "Drops needed",
+          "ja": "必要枚数",
+          "es": "Paños necesarios",
+          "pt-BR": "Panos necessários",
+          "zh-CN": "所需布片数"
+        }
+      },
+      {
+        "id": "length",
+        "label": {
+          "ko": "패널당 재단 길이",
+          "en": "Cut length per drop",
+          "ja": "1枚あたり裁断丈",
+          "es": "Largo de corte de cada paño",
+          "pt-BR": "Comprimento de corte por pano",
+          "zh-CN": "每片裁剪长度"
+        },
+        "unit": "cm"
+      },
+      {
+        "id": "meters",
+        "label": {
+          "ko": "필요 원단",
+          "en": "Fabric required",
+          "ja": "必要な用尺",
+          "es": "Tela necesaria",
+          "pt-BR": "Tecido necessário",
+          "zh-CN": "所需布料"
+        },
+        "unit": "m"
+      },
+      {
+        "id": "yards",
+        "label": {
+          "ko": "야드로 환산",
+          "en": "Total in yards",
+          "ja": "ヤード換算",
+          "es": "Tela en yardas",
+          "pt-BR": "Tecido em jardas",
+          "zh-CN": "换算为码"
+        },
+        "unit": "yd"
+      }
+    ],
+    "aliases": [
+      "커튼 가로 길이",
+      "커튼 원단"
+    ],
+    "sources": []
+  },
+  {
+    "id": 385,
+    "slug": "three-d-printing-cost-calculator",
+    "title": {
+      "ko": "3D 프린팅 비용 계산기",
+      "en": "3D printing cost calculator",
+      "ja": "3Dプリント費用計算機",
+      "es": "Calculadora de costos de impresión 3D",
+      "pt-BR": "Calculadora de custo de impressão 3D",
+      "zh-CN": "3D 打印成本计算器"
+    },
+    "note": {
+      "ko": "슬라이서가 예상한 재료와 출력시간으로 필라멘트 비용과 전기료를 계산합니다. 소모품과 실패분은 별도 비용에 포함할 수 있습니다.",
+      "en": "Use slicer estimates of filament and print time for material and electricity costs. Include supplies and failed prints in other costs if needed.",
+      "ja": "スライサーの材料量と印刷時間から材料費と電気代を計算します。消耗品や失敗分はその他費用に入れられます。",
+      "es": "Usa material y tiempo estimados por el laminador para calcular filamento y electricidad. Añade consumibles e impresiones fallidas a otros gastos.",
+      "pt-BR": "Use estimativas do fatiador para material e tempo para calcular filamento e energia. Inclua desperdícios e falhas em outros custos.",
+      "zh-CN": "用切片软件估算的耗材和时长计算耗材费与电费。耗材配件和失败打印可计入其他费用。"
+    },
+    "fields": [
+      {
+        "id": "grams",
+        "label": {
+          "ko": "사용 필라멘트 (g)",
+          "en": "Filament used (g)",
+          "ja": "使用フィラメント (g)",
+          "es": "Filamento usado (g)",
+          "pt-BR": "Filamento usado (g)",
+          "zh-CN": "耗材用量（g）"
+        },
+        "value": 120,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "kgCost",
+        "label": {
+          "ko": "필라멘트 kg당 가격",
+          "en": "Filament price per kg",
+          "ja": "フィラメントのkg単価",
+          "es": "Precio de filamento por kg",
+          "pt-BR": "Preço do filamento por kg",
+          "zh-CN": "耗材每千克价格"
+        },
+        "value": 24000,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "hours",
+        "label": {
+          "ko": "시간 (시간)",
+          "en": "Time (hours)",
+          "ja": "時間 (時間)",
+          "es": "Tiempo (horas)",
+          "pt-BR": "Tempo (horas)",
+          "zh-CN": "时长（小时）"
+        },
+        "value": 5,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "watts",
+        "label": {
+          "ko": "평균 소비전력 (W)",
+          "en": "Average printer power (W)",
+          "ja": "平均消費電力 (W)",
+          "es": "Potencia media (W)",
+          "pt-BR": "Potência média (W)",
+          "zh-CN": "平均打印功率（W）"
+        },
+        "value": 140,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "powerCost",
+        "label": {
+          "ko": "kWh당 전기 단가",
+          "en": "Electricity price per kWh",
+          "ja": "電気料金のkWh単価",
+          "es": "Precio eléctrico por kWh",
+          "pt-BR": "Preço da energia por kWh",
+          "zh-CN": "每千瓦时电价"
+        },
+        "value": 180,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "fixed",
+        "label": {
+          "ko": "기타 비용",
+          "en": "Other costs",
+          "ja": "その他費用",
+          "es": "Otros costos",
+          "pt-BR": "Outros custos",
+          "zh-CN": "其他费用"
+        },
+        "value": 500,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "pieces",
+        "label": {
+          "ko": "완성 수량",
+          "en": "Finished pieces",
+          "ja": "完成個数",
+          "es": "Piezas terminadas",
+          "pt-BR": "Peças prontas",
+          "zh-CN": "成品数量"
+        },
+        "value": 2,
+        "type": "number",
+        "min": 1,
+        "max": 10000,
+        "step": 1
+      }
+    ],
+    "results": [
+      {
+        "id": "material",
+        "label": {
+          "ko": "필라멘트 비용",
+          "en": "Filament cost",
+          "ja": "材料費",
+          "es": "Costo del filamento",
+          "pt-BR": "Custo do filamento",
+          "zh-CN": "耗材费"
+        }
+      },
+      {
+        "id": "energy",
+        "label": {
+          "ko": "전기료",
+          "en": "Electricity cost",
+          "ja": "電気代",
+          "es": "Costo eléctrico",
+          "pt-BR": "Custo de energia",
+          "zh-CN": "电费"
+        }
+      },
+      {
+        "id": "cost",
+        "label": {
+          "ko": "합계",
+          "en": "Total",
+          "ja": "合計",
+          "es": "Total",
+          "pt-BR": "Total",
+          "zh-CN": "总计"
+        }
+      },
+      {
+        "id": "each",
+        "label": {
+          "ko": "개당 비용",
+          "en": "Cost per piece",
+          "ja": "1個の費用",
+          "es": "Costo por pieza",
+          "pt-BR": "Custo por peça",
+          "zh-CN": "单件成本"
+        }
+      }
+    ],
+    "aliases": [
+      "필라멘트 원가",
+      "3D 프린팅 원가"
+    ],
+    "sources": []
+  },
+  {
+    "id": 386,
+    "slug": "filament-length-weight-calculator",
+    "title": {
+      "ko": "3D 프린터 필라멘트 길이 계산기",
+      "en": "3D printer filament length calculator",
+      "ja": "3Dプリンターフィラメント長さ換算",
+      "es": "Calculadora de longitud de filamento 3D",
+      "pt-BR": "Calculadora de comprimento de filamento 3D",
+      "zh-CN": "3D 打印耗材长度计算器"
+    },
+    "note": {
+      "ko": "필라멘트를 원형 단면으로 보고 직경과 밀도로 미터당 무게를 구합니다. 재료 라벨의 밀도 값을 사용하세요.",
+      "en": "Assume a circular filament cross-section to calculate grams per meter from diameter and density. Use the density listed for your material.",
+      "ja": "円形断面を仮定し、直径と密度から1 mあたりの重さを計算します。材料に記載された密度を入力してください。",
+      "es": "Supone una sección circular y calcula gramos por metro a partir del diámetro y la densidad. Usa la densidad de tu material.",
+      "pt-BR": "Considere seção circular e calcule gramas por metro pelo diâmetro e pela densidade. Use a densidade do seu material.",
+      "zh-CN": "按圆形截面，根据直径和密度计算每米重量。请填写实际材料的密度。"
+    },
+    "fields": [
+      {
+        "id": "mode",
+        "label": {
+          "ko": "계산 방향",
+          "en": "Calculation direction",
+          "ja": "計算方向",
+          "es": "Dirección del cálculo",
+          "pt-BR": "Direção do cálculo",
+          "zh-CN": "计算方向"
+        },
+        "value": "length",
+        "type": "select",
+        "options": [
+          {
+            "value": "length",
+            "label": {
+              "ko": "g → m",
+              "en": "g → m",
+              "ja": "g → m",
+              "es": "g → m",
+              "pt-BR": "g → m",
+              "zh-CN": "g → m"
+            }
+          },
+          {
+            "value": "weight",
+            "label": {
+              "ko": "m → g",
+              "en": "m → g",
+              "ja": "m → g",
+              "es": "m → g",
+              "pt-BR": "m → g",
+              "zh-CN": "m → g"
+            }
+          }
+        ]
+      },
+      {
+        "id": "amount",
+        "label": {
+          "ko": "입력값",
+          "en": "Input value",
+          "ja": "入力値",
+          "es": "Valor de entrada",
+          "pt-BR": "Valor de entrada",
+          "zh-CN": "输入值"
+        },
+        "value": 250,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "diameter",
+        "label": {
+          "ko": "필라멘트 지름 (mm)",
+          "en": "Filament diameter (mm)",
+          "ja": "フィラメント径 (mm)",
+          "es": "Diámetro del filamento (mm)",
+          "pt-BR": "Diâmetro do filamento (mm)",
+          "zh-CN": "耗材直径（mm）"
+        },
+        "value": 1.75,
+        "type": "number",
+        "min": 0.01,
+        "max": 10
+      },
+      {
+        "id": "density",
+        "label": {
+          "ko": "밀도 (g/cm³)",
+          "en": "Density (g/cm³)",
+          "ja": "密度 (g/cm³)",
+          "es": "Densidad (g/cm³)",
+          "pt-BR": "Densidade (g/cm³)",
+          "zh-CN": "密度（g/cm³）"
+        },
+        "value": 1.24,
+        "type": "number",
+        "min": 0.001,
+        "max": 25
+      }
+    ],
+    "results": [
+      {
+        "id": "answer",
+        "label": {
+          "ko": "변환값",
+          "en": "Converted value",
+          "ja": "換算値",
+          "es": "Valor convertido",
+          "pt-BR": "Valor convertido",
+          "zh-CN": "换算值"
+        }
+      },
+      {
+        "id": "unit",
+        "label": {
+          "ko": "결과 단위",
+          "en": "Output unit",
+          "ja": "結果の単位",
+          "es": "Unidad de salida",
+          "pt-BR": "Unidade de saída",
+          "zh-CN": "结果单位"
+        }
+      },
+      {
+        "id": "gramsPerMeter",
+        "label": {
+          "ko": "미터당 무게",
+          "en": "Weight per meter",
+          "ja": "1 mあたり重量",
+          "es": "Peso por metro",
+          "pt-BR": "Peso por metro",
+          "zh-CN": "每米重量"
+        },
+        "unit": "g/m"
+      }
+    ],
+    "aliases": [
+      "필라멘트 무게 길이",
+      "filament calculator"
+    ],
+    "sources": []
+  },
+  {
+    "id": 387,
+    "slug": "candle-wax-quantity-calculator",
+    "title": {
+      "ko": "양초 왁스 소요량 계산기",
+      "en": "Candle wax quantity calculator",
+      "ja": "キャンドル用ワックス量計算機",
+      "es": "Calculadora de cantidad de cera para velas",
+      "pt-BR": "Calculadora de quantidade de cera para velas",
+      "zh-CN": "蜡烛用蜡量计算器"
+    },
+    "note": {
+      "ko": "용기의 실제 채움 부피와 혼합물 밀도로 전체 무게를 추정합니다. 향료 비율은 왁스의 무게를 기준으로 하며 밀도는 제조사 정보나 실제 측정값을 사용하세요.",
+      "en": "Estimate total fill weight from usable fill volume and blend density. Fragrance load is relative to wax weight. Use a measured density or a supplier specification.",
+      "ja": "実際の充填容積と混合物の密度から総重量を推定します。香料はワックス重量基準で、密度は実測値やメーカー資料を使います。",
+      "es": "Estima el peso total a partir del volumen útil y la densidad de la mezcla. La fragancia se expresa respecto a la cera. Usa una densidad medida o del fabricante.",
+      "pt-BR": "Estime o peso total pelo volume útil e densidade da mistura. A fragrância é relativa ao peso da cera. Use densidade medida ou do fornecedor.",
+      "zh-CN": "按实际填充体积与混合物密度估算总重量。香料比例以蜡重为基准，密度请使用实测值或供应商规格。"
+    },
+    "fields": [
+      {
+        "id": "volume",
+        "label": {
+          "ko": "용기당 실제 채울 부피 (mL)",
+          "en": "Fill volume per container (mL)",
+          "ja": "容器ごとの充填容積 (mL)",
+          "es": "Volumen útil por recipiente (mL)",
+          "pt-BR": "Volume útil por recipiente (mL)",
+          "zh-CN": "每个容器填充量（mL）"
+        },
+        "value": 200,
+        "type": "number",
+        "min": 0.01,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "jars",
+        "label": {
+          "ko": "용기 수",
+          "en": "Containers",
+          "ja": "容器数",
+          "es": "Recipientes",
+          "pt-BR": "Recipientes",
+          "zh-CN": "容器数量"
+        },
+        "value": 4,
+        "type": "number",
+        "min": 1,
+        "max": 10000,
+        "step": 1
+      },
+      {
+        "id": "density",
+        "label": {
+          "ko": "밀도 (g/cm³)",
+          "en": "Density (g/cm³)",
+          "ja": "密度 (g/cm³)",
+          "es": "Densidad (g/cm³)",
+          "pt-BR": "Densidade (g/cm³)",
+          "zh-CN": "密度（g/cm³）"
+        },
+        "value": 0.88,
+        "type": "number",
+        "min": 0.001,
+        "max": 10
+      },
+      {
+        "id": "load",
+        "label": {
+          "ko": "왁스 무게 대비 향료 (%)",
+          "en": "Fragrance relative to wax (%)",
+          "ja": "ワックス重量に対する香料 (%)",
+          "es": "Fragancia respecto a la cera (%)",
+          "pt-BR": "Fragrância em relação à cera (%)",
+          "zh-CN": "香料占蜡重量（%）"
+        },
+        "value": 6,
+        "type": "number",
+        "min": 0,
+        "max": 50
+      },
+      {
+        "id": "extra",
+        "label": {
+          "ko": "여유분 (%)",
+          "en": "Allowance (%)",
+          "ja": "余裕分 (%)",
+          "es": "Margen (%)",
+          "pt-BR": "Margem (%)",
+          "zh-CN": "余量（%）"
+        },
+        "value": 5,
+        "type": "number",
+        "min": 0,
+        "max": 100
+      }
+    ],
+    "results": [
+      {
+        "id": "wax",
+        "label": {
+          "ko": "왁스 무게",
+          "en": "Wax weight",
+          "ja": "ワックス重量",
+          "es": "Peso de cera",
+          "pt-BR": "Peso da cera",
+          "zh-CN": "蜡重量"
+        },
+        "unit": "g"
+      },
+      {
+        "id": "fragrance",
+        "label": {
+          "ko": "향료 무게",
+          "en": "Fragrance weight",
+          "ja": "香料重量",
+          "es": "Peso de fragancia",
+          "pt-BR": "Peso de fragrância",
+          "zh-CN": "香料重量"
+        },
+        "unit": "g"
+      },
+      {
+        "id": "total",
+        "label": {
+          "ko": "전체 혼합물 무게",
+          "en": "Total blend weight",
+          "ja": "混合物総重量",
+          "es": "Peso total de mezcla",
+          "pt-BR": "Peso total da mistura",
+          "zh-CN": "混合物总重量"
+        },
+        "unit": "g"
+      }
+    ],
+    "aliases": [
+      "캔들 왁스 양",
+      "양초 왁스 용량"
+    ],
+    "sources": [
+      {
+        "label": "CandleScience · Measuring fragrance oil",
+        "url": "https://support.candlescience.com/en_us/how-do-i-weigh-fragrance-oil-r1_EzILRbe"
+      }
+    ]
+  },
+  {
+    "id": 388,
+    "slug": "candle-fragrance-ratio-calculator",
+    "title": {
+      "ko": "캔들 향료 비율 계산기",
+      "en": "Candle fragrance load calculator",
+      "ja": "キャンドル香料配合計算機",
+      "es": "Calculadora de carga aromática para velas",
+      "pt-BR": "Calculadora de concentração de fragrância para velas",
+      "zh-CN": "蜡烛香料配比计算器"
+    },
+    "note": {
+      "ko": "향료량은 왁스 무게에 입력 비율을 곱해 구합니다. 혼합물 전체 대비 비율도 표시합니다. 사용할 왁스와 향료에 맞는 최대 비율은 제품 안내에서 확인하세요.",
+      "en": "Multiply wax weight by fragrance load and see the separate share of the whole blend. Use the product instructions to check the limit for your wax and fragrance.",
+      "ja": "ワックス重量に香料割合を掛け、混合物全体に占める割合も表示します。上限は使用製品の仕様を確認してください。",
+      "es": "Multiplica el peso de la cera por la carga aromática y consulta también la proporción de la mezcla. Verifica el límite en las especificaciones del producto.",
+      "pt-BR": "Multiplique o peso da cera pela carga aromática e veja a proporção na mistura total. Confira o limite nas instruções do produto.",
+      "zh-CN": "蜡重乘香料比可得香料量，并显示其占混合物比例。用量上限请查看所用蜡和香料的产品说明。"
+    },
+    "fields": [
+      {
+        "id": "wax",
+        "label": {
+          "ko": "왁스 무게 (g)",
+          "en": "Wax weight (g)",
+          "ja": "ワックス重量 (g)",
+          "es": "Peso de cera (g)",
+          "pt-BR": "Peso da cera (g)",
+          "zh-CN": "蜡重量（g）"
+        },
+        "value": 500,
+        "type": "number",
+        "min": 0.01,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "ratio",
+        "label": {
+          "ko": "왁스 무게 대비 향료 (%)",
+          "en": "Fragrance relative to wax (%)",
+          "ja": "ワックス重量に対する香料 (%)",
+          "es": "Fragancia respecto a la cera (%)",
+          "pt-BR": "Fragrância em relação à cera (%)",
+          "zh-CN": "香料占蜡重量（%）"
+        },
+        "value": 8,
+        "type": "number",
+        "min": 0,
+        "max": 50
+      }
+    ],
+    "results": [
+      {
+        "id": "fragrance",
+        "label": {
+          "ko": "향료 무게",
+          "en": "Fragrance weight",
+          "ja": "香料重量",
+          "es": "Peso de fragancia",
+          "pt-BR": "Peso de fragrância",
+          "zh-CN": "香料重量"
+        },
+        "unit": "g"
+      },
+      {
+        "id": "total",
+        "label": {
+          "ko": "배합 전체 무게",
+          "en": "Total blend weight",
+          "ja": "混合物総重量",
+          "es": "Peso de la mezcla",
+          "pt-BR": "Peso da mistura",
+          "zh-CN": "混合物总重"
+        },
+        "unit": "g"
+      },
+      {
+        "id": "mixShare",
+        "label": {
+          "ko": "혼합물 대비 향료 비율",
+          "en": "Fragrance share of blend",
+          "ja": "混合物に占める香料",
+          "es": "Proporción aromática de la mezcla",
+          "pt-BR": "Fração de fragrância na mistura",
+          "zh-CN": "香料占混合物比例"
+        },
+        "unit": "%"
+      }
+    ],
+    "aliases": [
+      "캔들 향료 배합",
+      "fragrance load calculator"
+    ],
+    "sources": [
+      {
+        "label": "CandleScience · Measuring fragrance oil",
+        "url": "https://support.candlescience.com/en_us/how-do-i-weigh-fragrance-oil-r1_EzILRbe"
+      }
+    ]
+  },
+  {
+    "id": 389,
+    "slug": "model-scale-converter",
+    "title": {
+      "ko": "모형 축척 계산기",
+      "en": "Model scale converter",
+      "ja": "模型縮尺換算",
+      "es": "Conversor de escala para modelos",
+      "pt-BR": "Conversor de escala para modelos",
+      "zh-CN": "模型比例尺换算器"
+    },
+    "note": {
+      "ko": "1:n 모형 축척에서 실제 길이는 모형 길이의 n배입니다. 결과는 입력과 같은 길이 단위로 표시합니다.",
+      "en": "At a scale of 1:n, the real dimension is n times the model dimension. Results use the same length unit as the input.",
+      "ja": "縮尺1:nでは実寸は模型寸法のn倍です。結果は入力と同じ単位で表示します。",
+      "es": "A escala 1:n, la medida real es n veces la del modelo. Conserva la unidad de longitud de entrada.",
+      "pt-BR": "Na escala 1:n, a dimensão real é n vezes a do modelo. A unidade do resultado é a mesma da entrada.",
+      "zh-CN": "在 1:n 比例尺下，实物尺寸是模型尺寸的 n 倍。输出沿用输入的长度单位。"
+    },
+    "fields": [
+      {
+        "id": "mode",
+        "label": {
+          "ko": "계산 방향",
+          "en": "Calculation direction",
+          "ja": "計算方向",
+          "es": "Dirección del cálculo",
+          "pt-BR": "Direção do cálculo",
+          "zh-CN": "计算方向"
+        },
+        "value": "model",
+        "type": "select",
+        "options": [
+          {
+            "value": "model",
+            "label": {
+              "ko": "실물 → 모형",
+              "en": "Real → model",
+              "ja": "実寸 → 模型",
+              "es": "Real → modelo",
+              "pt-BR": "Real → modelo",
+              "zh-CN": "实物 → 模型"
+            }
+          },
+          {
+            "value": "actual",
+            "label": {
+              "ko": "모형 → 실물",
+              "en": "Model → real",
+              "ja": "模型 → 実寸",
+              "es": "Modelo → real",
+              "pt-BR": "Modelo → real",
+              "zh-CN": "模型 → 实物"
+            }
+          }
+        ]
+      },
+      {
+        "id": "scale",
+        "label": {
+          "ko": "1:n에서 n",
+          "en": "n in 1:n",
+          "ja": "1:nのn",
+          "es": "n en 1:n",
+          "pt-BR": "n em 1:n",
+          "zh-CN": "1:n 中的 n"
+        },
+        "value": 35,
+        "type": "number",
+        "min": 0.0001,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "length",
+        "label": {
+          "ko": "입력값",
+          "en": "Input value",
+          "ja": "入力値",
+          "es": "Valor de entrada",
+          "pt-BR": "Valor de entrada",
+          "zh-CN": "输入值"
+        },
+        "value": 350,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000000.0
+      }
+    ],
+    "results": [
+      {
+        "id": "answer",
+        "label": {
+          "ko": "변환값",
+          "en": "Converted value",
+          "ja": "換算値",
+          "es": "Valor convertido",
+          "pt-BR": "Valor convertido",
+          "zh-CN": "换算值"
+        }
+      }
+    ],
+    "aliases": [
+      "1:35 축척 변환",
+      "모형 길이 환산"
+    ],
+    "sources": []
+  },
+  {
+    "id": 390,
+    "slug": "puzzle-completion-time-estimator",
+    "title": {
+      "ko": "퍼즐 완료시간 추정 계산기",
+      "en": "Puzzle completion time estimator",
+      "ja": "パズル完成時間の見積もり",
+      "es": "Estimador de tiempo para armar un rompecabezas",
+      "pt-BR": "Estimador do tempo de montagem de quebra-cabeça",
+      "zh-CN": "拼图完成时间估算器"
+    },
+    "note": {
+      "ko": "평소 시간당 맞추는 조각 수에 난이도 보정을 적용하고 정리 시간을 더합니다. 예상 작업시간과 하루 목표 시간 기준의 일수를 표시합니다.",
+      "en": "Apply a difficulty multiplier to your usual pace, then add sorting time. Estimate total work and how many days your daily time allows.",
+      "ja": "普段のペースに難易度の倍率を掛け、仕分け時間を加えます。作業時間と1日の作業枠での日数を表示します。",
+      "es": "Aplica un factor de dificultad a tu ritmo y añade clasificación. Estima horas totales y días según el tiempo diario disponible.",
+      "pt-BR": "Aplique um fator de dificuldade ao seu ritmo e some a triagem. Estime horas totais e dias pelo tempo disponível por dia.",
+      "zh-CN": "用难度倍数调整平时拼图速度并加入整理用时，估算总工时及按每日时长所需天数。"
+    },
+    "fields": [
+      {
+        "id": "pieces",
+        "label": {
+          "ko": "퍼즐 조각 수",
+          "en": "Puzzle pieces",
+          "ja": "ピース数",
+          "es": "Piezas del rompecabezas",
+          "pt-BR": "Peças do quebra-cabeça",
+          "zh-CN": "拼图块数"
+        },
+        "value": 1000,
+        "type": "number",
+        "min": 1,
+        "max": 10000000.0,
+        "step": 1
+      },
+      {
+        "id": "pace",
+        "label": {
+          "ko": "평소 시간당 조각 수",
+          "en": "Usual pieces per hour",
+          "ja": "普段の1時間あたりピース数",
+          "es": "Piezas habituales por hora",
+          "pt-BR": "Peças habituais por hora",
+          "zh-CN": "平时每小时块数"
+        },
+        "value": 100,
+        "type": "number",
+        "min": 0.01,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "difficulty",
+        "label": {
+          "ko": "난이도 시간 배수",
+          "en": "Difficulty time multiplier",
+          "ja": "難易度による時間倍率",
+          "es": "Factor de tiempo por dificultad",
+          "pt-BR": "Multiplicador de tempo pela dificuldade",
+          "zh-CN": "难度时间倍数"
+        },
+        "value": 1.2,
+        "type": "number",
+        "min": 0.01,
+        "max": 100
+      },
+      {
+        "id": "sorting",
+        "label": {
+          "ko": "분류 시간 (분)",
+          "en": "Sorting time (minutes)",
+          "ja": "仕分け時間 (分)",
+          "es": "Tiempo de clasificación (minutos)",
+          "pt-BR": "Tempo de triagem (minutos)",
+          "zh-CN": "整理时间（分钟）"
+        },
+        "value": 30,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "daily",
+        "label": {
+          "ko": "하루 작업시간 (시간)",
+          "en": "Work per day (hours)",
+          "ja": "1日の作業時間 (時間)",
+          "es": "Trabajo diario (horas)",
+          "pt-BR": "Tempo diário (horas)",
+          "zh-CN": "每天投入（小时）"
+        },
+        "value": 2,
+        "type": "number",
+        "min": 0.01,
+        "max": 24
+      }
+    ],
+    "results": [
+      {
+        "id": "hours",
+        "label": {
+          "ko": "예상 작업시간",
+          "en": "Estimated hours",
+          "ja": "予想作業時間",
+          "es": "Horas estimadas",
+          "pt-BR": "Horas estimadas",
+          "zh-CN": "预计工时"
+        },
+        "unit": "h"
+      },
+      {
+        "id": "days",
+        "label": {
+          "ko": "작업일수",
+          "en": "Workdays needed",
+          "ja": "必要日数",
+          "es": "Días necesarios",
+          "pt-BR": "Dias necessários",
+          "zh-CN": "所需天数"
+        }
+      }
+    ],
+    "aliases": [
+      "1000피스 퍼즐 시간",
+      "퍼즐 소요 시간"
+    ],
+    "sources": []
+  },
+  {
+    "id": 391,
+    "slug": "bpm-milliseconds-converter",
+    "title": {
+      "ko": "BPM·밀리초 변환기",
+      "en": "BPM and milliseconds converter",
+      "ja": "BPM・ミリ秒換算",
+      "es": "Conversor de BPM y milisegundos",
+      "pt-BR": "Conversor de BPM e milissegundos",
+      "zh-CN": "BPM 与毫秒换算器"
+    },
+    "note": {
+      "ko": "1분은 60,000 ms입니다. 템포로 한 박의 길이를 구하거나, 한 박의 길이로 BPM을 역산합니다.",
+      "en": "A minute has 60,000 ms. Convert tempo to the length of one beat or calculate BPM from the length of one beat.",
+      "ja": "1分は60,000 msです。テンポから1拍の長さを、1拍の長さからBPMを求めます。",
+      "es": "Un minuto tiene 60.000 ms. Convierte el tempo en duración de un pulso o calcula BPM a partir de la duración.",
+      "pt-BR": "Um minuto tem 60.000 ms. Converta tempo em duração de uma batida ou calcule BPM pela duração.",
+      "zh-CN": "一分钟为 60,000 毫秒。可由速度计算一拍时长，也可以由一拍时长反算 BPM。"
+    },
+    "fields": [
+      {
+        "id": "mode",
+        "label": {
+          "ko": "계산 방향",
+          "en": "Calculation direction",
+          "ja": "計算方向",
+          "es": "Dirección del cálculo",
+          "pt-BR": "Direção do cálculo",
+          "zh-CN": "计算方向"
+        },
+        "value": "bpm",
+        "type": "select",
+        "options": [
+          {
+            "value": "bpm",
+            "label": {
+              "ko": "BPM → ms",
+              "en": "BPM → ms",
+              "ja": "BPM → ms",
+              "es": "BPM → ms",
+              "pt-BR": "BPM → ms",
+              "zh-CN": "BPM → ms"
+            }
+          },
+          {
+            "value": "ms",
+            "label": {
+              "ko": "ms → BPM",
+              "en": "ms → BPM",
+              "ja": "ms → BPM",
+              "es": "ms → BPM",
+              "pt-BR": "ms → BPM",
+              "zh-CN": "ms → BPM"
+            }
+          }
+        ]
+      },
+      {
+        "id": "value",
+        "label": {
+          "ko": "입력값",
+          "en": "Input value",
+          "ja": "入力値",
+          "es": "Valor de entrada",
+          "pt-BR": "Valor de entrada",
+          "zh-CN": "输入值"
+        },
+        "value": 120,
+        "type": "number",
+        "min": 0.001,
+        "max": 1000000000000.0
+      }
+    ],
+    "results": [
+      {
+        "id": "answer",
+        "label": {
+          "ko": "변환값",
+          "en": "Converted value",
+          "ja": "換算値",
+          "es": "Valor convertido",
+          "pt-BR": "Valor convertido",
+          "zh-CN": "换算值"
+        }
+      },
+      {
+        "id": "unit",
+        "label": {
+          "ko": "결과 단위",
+          "en": "Output unit",
+          "ja": "結果の単位",
+          "es": "Unidad de salida",
+          "pt-BR": "Unidade de saída",
+          "zh-CN": "结果单位"
+        }
+      }
+    ],
+    "aliases": [
+      "BPM ms 계산",
+      "BPM to milliseconds"
+    ],
+    "sources": []
+  },
+  {
+    "id": 392,
+    "slug": "playlist-duration-calculator",
+    "title": {
+      "ko": "음악 재생시간 계산기",
+      "en": "Playlist duration calculator",
+      "ja": "プレイリスト再生時間計算機",
+      "es": "Calculadora de duración de una lista",
+      "pt-BR": "Calculadora de duração de playlist",
+      "zh-CN": "播放列表总时长计算器"
+    },
+    "note": {
+      "ko": "곡 길이를 분:초 또는 시:분:초로 입력하고 공백이나 줄바꿈으로 구분하세요. 곡 사이 간격은 곡 수보다 한 번 적게 더합니다.",
+      "en": "Enter track lengths as minutes:seconds or hours:minutes:seconds and separate them with spaces or new lines. There is one less gap than track.",
+      "ja": "曲の長さを分:秒または時:分:秒で空白や改行で区切って入力します。曲間の数は曲数より1つ少なくなります。",
+      "es": "Introduce duraciones como minutos:segundos u horas:minutos:segundos separadas con espacios o saltos de línea. Hay una pausa menos que canciones.",
+      "pt-BR": "Digite durações como minutos:segundos ou horas:minutos:segundos, separadas por espaços ou linhas. Há um intervalo a menos que faixas.",
+      "zh-CN": "输入分:秒或时:分:秒形式的曲目时长，用空格或换行分隔。曲间间隔数比曲目数少一。"
+    },
+    "fields": [
+      {
+        "id": "tracks",
+        "label": {
+          "ko": "곡별 재생시간",
+          "en": "Track durations",
+          "ja": "曲ごとの長さ",
+          "es": "Duraciones de pistas",
+          "pt-BR": "Duração das faixas",
+          "zh-CN": "各曲目时长"
+        },
+        "value": "3:25\n4:40\n2:15",
+        "type": "textarea"
+      },
+      {
+        "id": "gap",
+        "label": {
+          "ko": "곡 사이 간격 (초)",
+          "en": "Gap between tracks (seconds)",
+          "ja": "曲間 (秒)",
+          "es": "Pausa entre pistas (segundos)",
+          "pt-BR": "Intervalo entre faixas (segundos)",
+          "zh-CN": "曲间间隔（秒）"
+        },
+        "value": 2,
+        "type": "number",
+        "min": 0,
+        "max": 3600,
+        "step": 1
+      }
+    ],
+    "results": [
+      {
+        "id": "clock",
+        "label": {
+          "ko": "총 재생시간",
+          "en": "Total duration",
+          "ja": "総再生時間",
+          "es": "Duración total",
+          "pt-BR": "Duração total",
+          "zh-CN": "总播放时长"
+        }
+      },
+      {
+        "id": "minutes",
+        "label": {
+          "ko": "합계 (분)",
+          "en": "Total minutes",
+          "ja": "合計 (分)",
+          "es": "Total en minutos",
+          "pt-BR": "Total em minutos",
+          "zh-CN": "总分钟数"
+        },
+        "unit": "min"
+      },
+      {
+        "id": "count",
+        "label": {
+          "ko": "곡 수",
+          "en": "Track count",
+          "ja": "曲数",
+          "es": "Cantidad de pistas",
+          "pt-BR": "Quantidade de faixas",
+          "zh-CN": "曲目数量"
+        }
+      }
+    ],
+    "aliases": [
+      "플레이리스트 총시간",
+      "음악 재생시간"
+    ],
+    "sources": []
+  },
+  {
+    "id": 393,
+    "slug": "music-note-duration-calculator",
+    "title": {
+      "ko": "음표 길이 계산기",
+      "en": "Music note duration calculator",
+      "ja": "音符の長さ計算機",
+      "es": "Calculadora de duración de notas",
+      "pt-BR": "Calculadora de duração de notas",
+      "zh-CN": "音符时值计算器"
+    },
+    "note": {
+      "ko": "BPM의 한 박을 4분음표로 둡니다. 점음표는 기본 길이의 1.5배, 셋잇단음표는 같은 분모 음표의 2/3 길이로 계산합니다.",
+      "en": "Treat one BPM beat as one quarter note. A dotted note lasts 1.5 times its plain duration, and a triplet note lasts two thirds.",
+      "ja": "BPMの1拍を四分音符とします。付点は通常の1.5倍、三連符の1音は同じ種類の音符の2/3です。",
+      "es": "Toma un pulso BPM como una negra. El puntillo multiplica por 1,5 y una nota de tresillo dura dos tercios de su valor simple.",
+      "pt-BR": "Use a semínima como uma batida do BPM. A nota pontuada dura 1,5 vez o valor simples e uma nota de tercina dura dois terços.",
+      "zh-CN": "以四分音符为 BPM 的一拍。附点音符时长为普通音符的 1.5 倍，三连音的单个时值为普通音符的 2/3。"
+    },
+    "fields": [
+      {
+        "id": "bpm",
+        "label": {
+          "ko": "템포 (BPM)",
+          "en": "Tempo (BPM)",
+          "ja": "テンポ (BPM)",
+          "es": "Tempo (BPM)",
+          "pt-BR": "Andamento (BPM)",
+          "zh-CN": "速度（BPM）"
+        },
+        "value": 120,
+        "type": "number",
+        "min": 0.01,
+        "max": 2000
+      },
+      {
+        "id": "note",
+        "label": {
+          "ko": "음표 분모",
+          "en": "Note denominator",
+          "ja": "音符の分母",
+          "es": "Denominador de la figura",
+          "pt-BR": "Denominador da figura",
+          "zh-CN": "音符分母"
+        },
+        "value": "8",
+        "type": "select",
+        "options": [
+          {
+            "value": "1",
+            "label": {
+              "ko": "1/1",
+              "en": "1/1",
+              "ja": "1/1",
+              "es": "1/1",
+              "pt-BR": "1/1",
+              "zh-CN": "1/1"
+            }
+          },
+          {
+            "value": "2",
+            "label": {
+              "ko": "1/2",
+              "en": "1/2",
+              "ja": "1/2",
+              "es": "1/2",
+              "pt-BR": "1/2",
+              "zh-CN": "1/2"
+            }
+          },
+          {
+            "value": "4",
+            "label": {
+              "ko": "1/4",
+              "en": "1/4",
+              "ja": "1/4",
+              "es": "1/4",
+              "pt-BR": "1/4",
+              "zh-CN": "1/4"
+            }
+          },
+          {
+            "value": "8",
+            "label": {
+              "ko": "1/8",
+              "en": "1/8",
+              "ja": "1/8",
+              "es": "1/8",
+              "pt-BR": "1/8",
+              "zh-CN": "1/8"
+            }
+          },
+          {
+            "value": "16",
+            "label": {
+              "ko": "1/16",
+              "en": "1/16",
+              "ja": "1/16",
+              "es": "1/16",
+              "pt-BR": "1/16",
+              "zh-CN": "1/16"
+            }
+          },
+          {
+            "value": "32",
+            "label": {
+              "ko": "1/32",
+              "en": "1/32",
+              "ja": "1/32",
+              "es": "1/32",
+              "pt-BR": "1/32",
+              "zh-CN": "1/32"
+            }
+          },
+          {
+            "value": "64",
+            "label": {
+              "ko": "1/64",
+              "en": "1/64",
+              "ja": "1/64",
+              "es": "1/64",
+              "pt-BR": "1/64",
+              "zh-CN": "1/64"
+            }
+          }
+        ]
+      },
+      {
+        "id": "style",
+        "label": {
+          "ko": "리듬",
+          "en": "Rhythm",
+          "ja": "リズム",
+          "es": "Ritmo",
+          "pt-BR": "Ritmo",
+          "zh-CN": "节奏"
+        },
+        "value": "1",
+        "type": "select",
+        "options": [
+          {
+            "value": "1",
+            "label": {
+              "ko": "기본 음표",
+              "en": "Plain note",
+              "ja": "通常",
+              "es": "Nota simple",
+              "pt-BR": "Nota simples",
+              "zh-CN": "普通音符"
+            }
+          },
+          {
+            "value": "1.5",
+            "label": {
+              "ko": "점음표",
+              "en": "Dotted",
+              "ja": "付点",
+              "es": "Con puntillo",
+              "pt-BR": "Pontuada",
+              "zh-CN": "附点"
+            }
+          },
+          {
+            "value": "0.6666666666666666",
+            "label": {
+              "ko": "셋잇단",
+              "en": "Triplet",
+              "ja": "三連符",
+              "es": "Tresillo",
+              "pt-BR": "Tercina",
+              "zh-CN": "三连音"
+            }
+          }
+        ]
+      },
+      {
+        "id": "count",
+        "label": {
+          "ko": "음표 개수",
+          "en": "Number of notes",
+          "ja": "音符数",
+          "es": "Cantidad de notas",
+          "pt-BR": "Quantidade de notas",
+          "zh-CN": "音符数量"
+        },
+        "value": 8,
+        "type": "number",
+        "min": 1,
+        "max": 100000,
+        "step": 1
+      }
+    ],
+    "results": [
+      {
+        "id": "milliseconds",
+        "label": {
+          "ko": "음표 하나의 길이",
+          "en": "Single note duration",
+          "ja": "音符1つの長さ",
+          "es": "Duración de una nota",
+          "pt-BR": "Duração de uma nota",
+          "zh-CN": "单个音符时长"
+        },
+        "unit": "ms"
+      },
+      {
+        "id": "total",
+        "label": {
+          "ko": "모든 음표의 길이",
+          "en": "Combined duration",
+          "ja": "合計の長さ",
+          "es": "Duración combinada",
+          "pt-BR": "Duração combinada",
+          "zh-CN": "合计时长"
+        },
+        "unit": "s"
+      }
+    ],
+    "aliases": [
+      "4분음표 시간",
+      "음표 밀리초"
+    ],
+    "sources": []
+  },
+  {
+    "id": 394,
+    "slug": "note-frequency-converter",
+    "title": {
+      "ko": "음정·주파수 변환기",
+      "en": "Musical note and frequency converter",
+      "ja": "音名・周波数換算",
+      "es": "Conversor de notas y frecuencias",
+      "pt-BR": "Conversor de notas e frequências",
+      "zh-CN": "音名与频率换算器"
+    },
+    "note": {
+      "ko": "12평균율과 기준 A4를 사용합니다. 음 이름에는 옥타브를 붙이세요. 주파수 입력 모드는 가장 가까운 음과 차이(센트)를 표시합니다.",
+      "en": "Use 12-tone equal temperament and your A4 reference. Include an octave with the note name. Frequency mode reports the nearest note and the cents difference.",
+      "ja": "12平均律と基準A4を使います。音名にはオクターブを付け、周波数からは最も近い音名とセント差を求めます。",
+      "es": "Usa temperamento igual de 12 tonos y una referencia A4. Escribe la octava junto a la nota. La frecuencia muestra la nota más cercana y la diferencia en cents.",
+      "pt-BR": "Use temperamento igual de 12 notas e uma referência A4. Inclua a oitava no nome da nota. A frequência mostra a nota mais próxima e a diferença em cents.",
+      "zh-CN": "采用十二平均律和 A4 参考频率。音名应带八度编号。输入频率可查看最近音名及音分偏差。"
+    },
+    "fields": [
+      {
+        "id": "mode",
+        "label": {
+          "ko": "계산 방향",
+          "en": "Calculation direction",
+          "ja": "計算方向",
+          "es": "Dirección del cálculo",
+          "pt-BR": "Direção do cálculo",
+          "zh-CN": "计算方向"
+        },
+        "value": "note",
+        "type": "select",
+        "options": [
+          {
+            "value": "note",
+            "label": {
+              "ko": "음 이름 → 주파수",
+              "en": "Note → frequency",
+              "ja": "音名 → 周波数",
+              "es": "Nota → frecuencia",
+              "pt-BR": "Nota → frequência",
+              "zh-CN": "音名 → 频率"
+            }
+          },
+          {
+            "value": "frequency",
+            "label": {
+              "ko": "주파수 → 음 이름",
+              "en": "Frequency → note",
+              "ja": "周波数 → 音名",
+              "es": "Frecuencia → nota",
+              "pt-BR": "Frequência → nota",
+              "zh-CN": "频率 → 音名"
+            }
+          }
+        ]
+      },
+      {
+        "id": "note",
+        "label": {
+          "ko": "음 이름과 옥타브 (예: A4, Bb3)",
+          "en": "Note and octave (e.g. A4, Bb3)",
+          "ja": "音名とオクターブ（例: A4、Bb3）",
+          "es": "Nota y octava (p. ej. A4, Bb3)",
+          "pt-BR": "Nota e oitava (ex.: A4, Bb3)",
+          "zh-CN": "音名及八度（如 A4、Bb3）"
+        },
+        "value": "A4",
+        "type": "text"
+      },
+      {
+        "id": "frequency",
+        "label": {
+          "ko": "주파수 (Hz)",
+          "en": "Frequency (Hz)",
+          "ja": "周波数 (Hz)",
+          "es": "Frecuencia (Hz)",
+          "pt-BR": "Frequência (Hz)",
+          "zh-CN": "频率（Hz）"
+        },
+        "value": 445,
+        "type": "number",
+        "min": 1,
+        "max": 50000
+      },
+      {
+        "id": "reference",
+        "label": {
+          "ko": "A4 기준 (Hz)",
+          "en": "A4 reference (Hz)",
+          "ja": "A4基準 (Hz)",
+          "es": "Referencia A4 (Hz)",
+          "pt-BR": "Referência A4 (Hz)",
+          "zh-CN": "A4 基准（Hz）"
+        },
+        "value": 440,
+        "type": "number",
+        "min": 200,
+        "max": 1000
+      }
+    ],
+    "results": [
+      {
+        "id": "frequency",
+        "label": {
+          "ko": "음의 주파수",
+          "en": "Note frequency",
+          "ja": "音名の周波数",
+          "es": "Frecuencia de la nota",
+          "pt-BR": "Frequência da nota",
+          "zh-CN": "音名频率"
+        },
+        "unit": "Hz"
+      },
+      {
+        "id": "midi",
+        "label": {
+          "ko": "MIDI 음 번호",
+          "en": "MIDI note number",
+          "ja": "MIDIノート番号",
+          "es": "Número de nota MIDI",
+          "pt-BR": "Número de nota MIDI",
+          "zh-CN": "MIDI 音符编号"
+        }
+      },
+      {
+        "id": "nearest",
+        "label": {
+          "ko": "가장 가까운 음",
+          "en": "Nearest note",
+          "ja": "最も近い音名",
+          "es": "Nota más cercana",
+          "pt-BR": "Nota mais próxima",
+          "zh-CN": "最近音名"
+        }
+      },
+      {
+        "id": "cents",
+        "label": {
+          "ko": "가까운 음 대비 차이",
+          "en": "Difference from nearest note",
+          "ja": "最も近い音との差",
+          "es": "Desviación de la nota más cercana",
+          "pt-BR": "Diferença da nota mais próxima",
+          "zh-CN": "相对最近音名的偏差"
+        },
+        "unit": "¢"
+      }
+    ],
+    "aliases": [
+      "A4 440Hz",
+      "음높이 주파수"
+    ],
+    "sources": []
+  },
+  {
+    "id": 395,
+    "slug": "audio-delay-calculator",
+    "title": {
+      "ko": "오디오 딜레이 계산기",
+      "en": "Audio delay calculator",
+      "ja": "オーディオディレイ計算機",
+      "es": "Calculadora de retardo de audio",
+      "pt-BR": "Calculadora de atraso de áudio",
+      "zh-CN": "音频延时计算器"
+    },
+    "note": {
+      "ko": "두 경로 길이의 차이를 기온에 따른 공기 중 음속으로 나눠 도착시간 차이를 추정합니다. 장비 지연과 반사는 따로 측정해야 합니다.",
+      "en": "Divide the difference in path lengths by the estimated speed of sound at the chosen air temperature. Measure device latency and reflections separately.",
+      "ja": "経路長の差を気温に応じた音速で割り、到達時間の差を推定します。機器遅延や反射は別途測定してください。",
+      "es": "Divide la diferencia de trayectos por la velocidad del sonido estimada a esa temperatura. Mide aparte la latencia del equipo y las reflexiones.",
+      "pt-BR": "Divida a diferença entre trajetos pela velocidade estimada do som na temperatura escolhida. Meça à parte a latência e as reflexões.",
+      "zh-CN": "用路径差除以对应气温下的估算声速，可得到达时差。设备延迟和反射需另行测量。"
+    },
+    "fields": [
+      {
+        "id": "near",
+        "label": {
+          "ko": "짧은 경로 (m)",
+          "en": "Shorter path (m)",
+          "ja": "短い経路 (m)",
+          "es": "Trayecto corto (m)",
+          "pt-BR": "Trajeto curto (m)",
+          "zh-CN": "较短路径（m）"
+        },
+        "value": 5,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "far",
+        "label": {
+          "ko": "긴 경로 (m)",
+          "en": "Longer path (m)",
+          "ja": "長い経路 (m)",
+          "es": "Trayecto largo (m)",
+          "pt-BR": "Trajeto longo (m)",
+          "zh-CN": "较长路径（m）"
+        },
+        "value": 17,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "temperature",
+        "label": {
+          "ko": "기온 (°C)",
+          "en": "Air temperature (°C)",
+          "ja": "気温 (°C)",
+          "es": "Temperatura del aire (°C)",
+          "pt-BR": "Temperatura do ar (°C)",
+          "zh-CN": "气温（°C）"
+        },
+        "value": 20,
+        "type": "number",
+        "min": -40,
+        "max": 60
+      }
+    ],
+    "results": [
+      {
+        "id": "delay",
+        "label": {
+          "ko": "도착시간 차이",
+          "en": "Arrival delay",
+          "ja": "到達時間の差",
+          "es": "Diferencia de llegada",
+          "pt-BR": "Diferença de chegada",
+          "zh-CN": "到达时差"
+        },
+        "unit": "ms"
+      },
+      {
+        "id": "speed",
+        "label": {
+          "ko": "추정 음속",
+          "en": "Estimated sound speed",
+          "ja": "推定音速",
+          "es": "Velocidad estimada del sonido",
+          "pt-BR": "Velocidade estimada do som",
+          "zh-CN": "预计声速"
+        },
+        "unit": "m/s"
+      },
+      {
+        "id": "distance",
+        "label": {
+          "ko": "경로 차이",
+          "en": "Path difference",
+          "ja": "経路長差",
+          "es": "Diferencia de trayecto",
+          "pt-BR": "Diferença de trajetos",
+          "zh-CN": "路径差"
+        },
+        "unit": "m"
+      }
+    ],
+    "aliases": [
+      "스피커 거리 딜레이",
+      "audio delay"
+    ],
+    "sources": []
+  },
+  {
+    "id": 396,
+    "slug": "pcm-audio-file-size-calculator",
+    "title": {
+      "ko": "오디오 파일 용량 계산기",
+      "en": "PCM audio file size calculator",
+      "ja": "PCM音声ファイル容量計算機",
+      "es": "Calculadora de tamaño de audio PCM",
+      "pt-BR": "Calculadora de tamanho de áudio PCM",
+      "zh-CN": "PCM 音频文件大小计算器"
+    },
+    "note": {
+      "ko": "샘플레이트, 실제 저장 비트 수, 채널 수와 시간으로 PCM 오디오 데이터 용량을 계산합니다. WAV 헤더와 메타데이터는 별도입니다.",
+      "en": "Calculate PCM audio payload from sample rate, stored bits per sample, channels and duration. WAV headers and metadata are separate.",
+      "ja": "サンプルレート、保存時のビット数、チャンネル数、長さからPCMデータ量を求めます。WAVヘッダーとメタデータは別です。",
+      "es": "Calcula los datos PCM con frecuencia de muestreo, bits almacenados por muestra, canales y duración. Cabeceras WAV y metadatos van aparte.",
+      "pt-BR": "Calcule os dados PCM pela taxa de amostragem, bits armazenados por amostra, canais e duração. Cabeçalhos WAV e metadados ficam à parte.",
+      "zh-CN": "根据采样率、每样本实际存储位数、声道数和时长计算 PCM 载荷。WAV 文件头与元数据另计。"
+    },
+    "fields": [
+      {
+        "id": "rate",
+        "label": {
+          "ko": "샘플레이트 (Hz)",
+          "en": "Sample rate (Hz)",
+          "ja": "サンプルレート (Hz)",
+          "es": "Frecuencia de muestreo (Hz)",
+          "pt-BR": "Taxa de amostragem (Hz)",
+          "zh-CN": "采样率（Hz）"
+        },
+        "value": 44100,
+        "type": "number",
+        "min": 1,
+        "max": 1000000,
+        "step": 1
+      },
+      {
+        "id": "bits",
+        "label": {
+          "ko": "샘플 저장 비트 수",
+          "en": "Stored bits per sample",
+          "ja": "保存時のサンプルビット数",
+          "es": "Bits almacenados por muestra",
+          "pt-BR": "Bits armazenados por amostra",
+          "zh-CN": "每样本存储位数"
+        },
+        "value": "16",
+        "type": "select",
+        "options": [
+          {
+            "value": "8",
+            "label": {
+              "ko": "8",
+              "en": "8",
+              "ja": "8",
+              "es": "8",
+              "pt-BR": "8",
+              "zh-CN": "8"
+            }
+          },
+          {
+            "value": "16",
+            "label": {
+              "ko": "16",
+              "en": "16",
+              "ja": "16",
+              "es": "16",
+              "pt-BR": "16",
+              "zh-CN": "16"
+            }
+          },
+          {
+            "value": "24",
+            "label": {
+              "ko": "24",
+              "en": "24",
+              "ja": "24",
+              "es": "24",
+              "pt-BR": "24",
+              "zh-CN": "24"
+            }
+          },
+          {
+            "value": "32",
+            "label": {
+              "ko": "32",
+              "en": "32",
+              "ja": "32",
+              "es": "32",
+              "pt-BR": "32",
+              "zh-CN": "32"
+            }
+          },
+          {
+            "value": "64",
+            "label": {
+              "ko": "64",
+              "en": "64",
+              "ja": "64",
+              "es": "64",
+              "pt-BR": "64",
+              "zh-CN": "64"
+            }
+          }
+        ]
+      },
+      {
+        "id": "channels",
+        "label": {
+          "ko": "채널 수",
+          "en": "Channels",
+          "ja": "チャンネル数",
+          "es": "Canales",
+          "pt-BR": "Canais",
+          "zh-CN": "声道数"
+        },
+        "value": 2,
+        "type": "number",
+        "min": 1,
+        "max": 256,
+        "step": 1
+      },
+      {
+        "id": "seconds",
+        "label": {
+          "ko": "재생 시간 (초)",
+          "en": "Duration (seconds)",
+          "ja": "再生時間 (秒)",
+          "es": "Duración (segundos)",
+          "pt-BR": "Duração (segundos)",
+          "zh-CN": "播放时长（秒）"
+        },
+        "value": 180,
+        "type": "number",
+        "min": 0,
+        "max": 100000000.0
+      }
+    ],
+    "results": [
+      {
+        "id": "bytes",
+        "label": {
+          "ko": "PCM 데이터 크기",
+          "en": "PCM payload size",
+          "ja": "PCMデータ量",
+          "es": "Tamaño de los datos PCM",
+          "pt-BR": "Tamanho dos dados PCM",
+          "zh-CN": "PCM 载荷大小"
+        },
+        "unit": "B"
+      },
+      {
+        "id": "megabytes",
+        "label": {
+          "ko": "10진 용량",
+          "en": "Decimal size",
+          "ja": "10進容量",
+          "es": "Tamaño decimal",
+          "pt-BR": "Tamanho decimal",
+          "zh-CN": "十进制大小"
+        },
+        "unit": "MB"
+      },
+      {
+        "id": "mebibytes",
+        "label": {
+          "ko": "2진 용량",
+          "en": "Binary size",
+          "ja": "2進容量",
+          "es": "Tamaño binario",
+          "pt-BR": "Tamanho binário",
+          "zh-CN": "二进制大小"
+        },
+        "unit": "MiB"
+      },
+      {
+        "id": "bitrate",
+        "label": {
+          "ko": "PCM 비트레이트",
+          "en": "PCM bitrate",
+          "ja": "PCMビットレート",
+          "es": "Tasa de bits PCM",
+          "pt-BR": "Taxa de bits PCM",
+          "zh-CN": "PCM 比特率"
+        },
+        "unit": "kb/s"
+      }
+    ],
+    "aliases": [
+      "WAV 파일 용량",
+      "audio file size"
+    ],
+    "sources": [
+      {
+        "label": "Library of Congress · PCM specifications",
+        "url": "https://www.loc.gov/nls/who-we-are/guidelines-and-specifications/contract-specifications/audiobook-mastering/"
+      }
+    ]
+  },
+  {
+    "id": 397,
+    "slug": "audio-bitrate-from-size-calculator",
+    "title": {
+      "ko": "오디오 비트레이트 계산기",
+      "en": "Audio bitrate from file size calculator",
+      "ja": "音声ビットレート逆算",
+      "es": "Calculadora de tasa de bits de audio",
+      "pt-BR": "Calculadora de taxa de bits de áudio",
+      "zh-CN": "音频比特率反算器"
+    },
+    "note": {
+      "ko": "파일 크기(MB, 십진)와 재생시간으로 평균 비트레이트를 역산합니다. 파일 전체 크기를 쓰면 태그와 컨테이너 데이터도 계산에 포함됩니다.",
+      "en": "Use decimal MB and playback time to calculate the average bitrate. The full file size includes tags and container overhead.",
+      "ja": "ファイルサイズ（10進MB）と再生時間から平均ビットレートを逆算します。総ファイルサイズにはタグとコンテナも含まれます。",
+      "es": "Usa MB decimales y duración para calcular la tasa de bits media. El archivo completo incluye etiquetas y contenedor.",
+      "pt-BR": "Use MB decimais e duração para calcular a taxa média de bits. O tamanho total do arquivo inclui tags e o contêiner.",
+      "zh-CN": "用十进制 MB 和播放时长反算平均比特率。若填整个文件大小，则标签和封装数据也计入。"
+    },
+    "fields": [
+      {
+        "id": "megabytes",
+        "label": {
+          "ko": "파일 용량 (MB)",
+          "en": "File size (MB)",
+          "ja": "ファイル容量 (MB)",
+          "es": "Tamaño del archivo (MB)",
+          "pt-BR": "Tamanho do arquivo (MB)",
+          "zh-CN": "文件大小（MB）"
+        },
+        "value": 7.2,
+        "type": "number",
+        "min": 0,
+        "max": 100000000.0
+      },
+      {
+        "id": "seconds",
+        "label": {
+          "ko": "재생 시간 (초)",
+          "en": "Duration (seconds)",
+          "ja": "再生時間 (秒)",
+          "es": "Duración (segundos)",
+          "pt-BR": "Duração (segundos)",
+          "zh-CN": "播放时长（秒）"
+        },
+        "value": 180,
+        "type": "number",
+        "min": 0.001,
+        "max": 100000000.0
+      }
+    ],
+    "results": [
+      {
+        "id": "average",
+        "label": {
+          "ko": "평균 비트레이트",
+          "en": "Average bitrate",
+          "ja": "平均ビットレート",
+          "es": "Tasa de bits media",
+          "pt-BR": "Taxa média de bits",
+          "zh-CN": "平均比特率"
+        },
+        "unit": "kb/s"
+      }
+    ],
+    "aliases": [
+      "MP3 비트레이트 계산",
+      "파일 크기 비트레이트"
+    ],
+    "sources": []
+  },
+  {
+    "id": 398,
+    "slug": "music-pitch-shift-calculator",
+    "title": {
+      "ko": "음악 피치 변환 계산기",
+      "en": "Music pitch shift calculator",
+      "ja": "移調・ピッチ変換計算機",
+      "es": "Calculadora de cambio de tono musical",
+      "pt-BR": "Calculadora de mudança de afinação",
+      "zh-CN": "音乐移调计算器"
+    },
+    "note": {
+      "ko": "12평균율에서 반음과 센트 이동을 주파수 배율로 변환합니다. 12반음 상승은 주파수 2배이며, 이 도구는 주파수 값만 계산합니다.",
+      "en": "Convert semitone and cent shifts to a frequency multiplier in 12-tone equal temperament. Twelve semitones up doubles the frequency.",
+      "ja": "12平均律の半音とセントの移動量を周波数倍率に換算します。12半音上では周波数は2倍になります。",
+      "es": "Convierte semitonos y cents en un multiplicador de frecuencia según temperamento igual. Subir doce semitonos duplica la frecuencia.",
+      "pt-BR": "Converta semitons e cents em fator de frequência no temperamento igual. Subir doze semitons dobra a frequência.",
+      "zh-CN": "按十二平均律将半音与音分偏移换算为频率倍率。升高十二个半音时频率翻倍。"
+    },
+    "fields": [
+      {
+        "id": "original",
+        "label": {
+          "ko": "원래 주파수 (Hz)",
+          "en": "Original frequency (Hz)",
+          "ja": "元の周波数 (Hz)",
+          "es": "Frecuencia original (Hz)",
+          "pt-BR": "Frequência original (Hz)",
+          "zh-CN": "原始频率（Hz）"
+        },
+        "value": 440,
+        "type": "number",
+        "min": 0.001,
+        "max": 1000000.0
+      },
+      {
+        "id": "semitones",
+        "label": {
+          "ko": "이동할 반음 수",
+          "en": "Semitone shift",
+          "ja": "半音の移動数",
+          "es": "Desplazamiento en semitonos",
+          "pt-BR": "Mudança em semitons",
+          "zh-CN": "半音偏移"
+        },
+        "value": 7,
+        "type": "number",
+        "min": -120,
+        "max": 120,
+        "step": 1
+      },
+      {
+        "id": "cents",
+        "label": {
+          "ko": "추가 센트",
+          "en": "Additional cents",
+          "ja": "追加セント",
+          "es": "Cents adicionales",
+          "pt-BR": "Cents adicionais",
+          "zh-CN": "附加音分"
+        },
+        "value": 0,
+        "type": "number",
+        "min": -1200,
+        "max": 1200
+      }
+    ],
+    "results": [
+      {
+        "id": "frequency",
+        "label": {
+          "ko": "이동한 주파수",
+          "en": "Shifted frequency",
+          "ja": "移調後の周波数",
+          "es": "Frecuencia desplazada",
+          "pt-BR": "Frequência alterada",
+          "zh-CN": "移调后频率"
+        },
+        "unit": "Hz"
+      },
+      {
+        "id": "factor",
+        "label": {
+          "ko": "주파수 배율",
+          "en": "Frequency multiplier",
+          "ja": "周波数倍率",
+          "es": "Multiplicador de frecuencia",
+          "pt-BR": "Multiplicador de frequência",
+          "zh-CN": "频率倍率"
+        }
+      },
+      {
+        "id": "change",
+        "label": {
+          "ko": "주파수 변화율",
+          "en": "Frequency change",
+          "ja": "周波数変化率",
+          "es": "Variación de frecuencia",
+          "pt-BR": "Variação da frequência",
+          "zh-CN": "频率变化率"
+        },
+        "unit": "%"
+      }
+    ],
+    "aliases": [
+      "반음 주파수 변환",
+      "피치 시프트 계산"
+    ],
+    "sources": []
+  },
+  {
+    "id": 399,
+    "slug": "guitar-string-tension-calculator",
+    "title": {
+      "ko": "기타 현 장력 계산기",
+      "en": "Guitar string tension calculator",
+      "ja": "ギター弦の張力計算機",
+      "es": "Calculadora de tensión de cuerdas de guitarra",
+      "pt-BR": "Calculadora de tensão de cordas de guitarra",
+      "zh-CN": "吉他弦张力计算器"
+    },
+    "note": {
+      "ko": "현의 길이와 선밀도, 목표 주파수로 장력을 추정합니다. 굵기만으로 감긴 현의 선밀도를 알 수 없으므로 제조사 자료나 실측 값을 입력하세요.",
+      "en": "Estimate tension using vibrating length, mass per unit length and frequency. Use measured or manufacturer linear density, especially for wound strings.",
+      "ja": "振動する長さ、線密度、周波数から張力を推定します。特に巻弦は実測またはメーカーの線密度を使ってください。",
+      "es": "Estima la tensión con longitud vibrante, densidad lineal y frecuencia. Para cuerdas entorchadas, usa datos medidos o del fabricante.",
+      "pt-BR": "Estime a tensão pelo comprimento vibrante, densidade linear e frequência. Em cordas enroladas, use densidade medida ou do fabricante.",
+      "zh-CN": "用有效振动长度、线密度与目标频率估算张力。绕弦的线密度请使用制造商资料或实测值。"
+    },
+    "fields": [
+      {
+        "id": "length",
+        "label": {
+          "ko": "진동하는 현 길이 (cm)",
+          "en": "Vibrating string length (cm)",
+          "ja": "振動する弦長 (cm)",
+          "es": "Longitud vibrante (cm)",
+          "pt-BR": "Comprimento vibrante (cm)",
+          "zh-CN": "有效振动长度（cm）"
+        },
+        "value": 64.77,
+        "type": "number",
+        "min": 0.001,
+        "max": 1000
+      },
+      {
+        "id": "mass",
+        "label": {
+          "ko": "현의 선밀도 (g/m)",
+          "en": "String linear density (g/m)",
+          "ja": "弦の線密度 (g/m)",
+          "es": "Densidad lineal (g/m)",
+          "pt-BR": "Densidade linear (g/m)",
+          "zh-CN": "琴弦线密度（g/m）"
+        },
+        "value": 0.48,
+        "type": "number",
+        "min": 0.0001,
+        "max": 1000
+      },
+      {
+        "id": "frequency",
+        "label": {
+          "ko": "목표 주파수 (Hz)",
+          "en": "Target frequency (Hz)",
+          "ja": "目標周波数 (Hz)",
+          "es": "Frecuencia deseada (Hz)",
+          "pt-BR": "Frequência desejada (Hz)",
+          "zh-CN": "目标频率（Hz）"
+        },
+        "value": 329.63,
+        "type": "number",
+        "min": 0.001,
+        "max": 30000
+      }
+    ],
+    "results": [
+      {
+        "id": "force",
+        "label": {
+          "ko": "현 장력",
+          "en": "String tension",
+          "ja": "弦の張力",
+          "es": "Tensión de la cuerda",
+          "pt-BR": "Tensão da corda",
+          "zh-CN": "琴弦张力"
+        },
+        "unit": "N"
+      },
+      {
+        "id": "pounds",
+        "label": {
+          "ko": "파운드힘 환산",
+          "en": "Tension in pound-force",
+          "ja": "ポンド力換算",
+          "es": "Tensión en libras-fuerza",
+          "pt-BR": "Tensão em libra-força",
+          "zh-CN": "换算为磅力"
+        },
+        "unit": "lbf"
+      },
+      {
+        "id": "kilograms",
+        "label": {
+          "ko": "킬로그램힘 환산",
+          "en": "Tension in kilogram-force",
+          "ja": "キログラム力換算",
+          "es": "Tensión en kilogramos-fuerza",
+          "pt-BR": "Tensão em quilograma-força",
+          "zh-CN": "换算为千克力"
+        },
+        "unit": "kgf"
+      }
+    ],
+    "aliases": [
+      "기타 줄 장력",
+      "string tension calculator"
+    ],
+    "sources": [
+      {
+        "label": "D’Addario · String tension specifications",
+        "url": "https://daddario.com/upload/tension_chart_13934.pdf#page=3"
+      }
+    ]
+  },
+  {
+    "id": 400,
+    "slug": "speaker-impedance-calculator",
+    "title": {
+      "ko": "스피커 임피던스 계산기",
+      "en": "Speaker impedance calculator",
+      "ja": "スピーカーインピーダンス計算機",
+      "es": "Calculadora de impedancia de altavoces",
+      "pt-BR": "Calculadora de impedância de alto-falantes",
+      "zh-CN": "扬声器阻抗计算器"
+    },
+    "note": {
+      "ko": "각 스피커의 공칭 임피던스를 공백이나 세미콜론으로 나눠 입력하세요. 직렬 합과 병렬 등가값을 표시합니다. 실제 연결 전 앰프의 허용 부하는 제품 설명서를 확인하세요.",
+      "en": "Separate nominal impedances with spaces or semicolons. See the series sum and parallel equivalent. Check the amplifier’s specified minimum load before connecting equipment.",
+      "ja": "公称インピーダンスを空白やセミコロンで区切ります。直列の合計と並列の等価値を表示します。接続前にアンプの許容負荷を確認してください。",
+      "es": "Separa las impedancias nominales con espacios o punto y coma. Obtén el valor en serie y paralelo. Comprueba la carga mínima indicada por el amplificador.",
+      "pt-BR": "Separe impedâncias nominais com espaços ou ponto e vírgula. Veja os valores em série e paralelo. Confira a carga mínima indicada para o amplificador.",
+      "zh-CN": "用空格或分号分隔各标称阻抗。显示串联总和与并联等效阻抗。连接前请核对功放允许的最小负载。"
+    },
+    "fields": [
+      {
+        "id": "values",
+        "label": {
+          "ko": "공칭 임피던스 목록 (Ω)",
+          "en": "Nominal impedances (Ω)",
+          "ja": "公称インピーダンスの一覧 (Ω)",
+          "es": "Impedancias nominales (Ω)",
+          "pt-BR": "Impedâncias nominais (Ω)",
+          "zh-CN": "标称阻抗列表（Ω）"
+        },
+        "value": "8; 8; 4",
+        "type": "text"
+      }
+    ],
+    "results": [
+      {
+        "id": "series",
+        "label": {
+          "ko": "직렬 등가 임피던스",
+          "en": "Series equivalent impedance",
+          "ja": "直列等価インピーダンス",
+          "es": "Impedancia equivalente en serie",
+          "pt-BR": "Impedância equivalente em série",
+          "zh-CN": "串联等效阻抗"
+        },
+        "unit": "Ω"
+      },
+      {
+        "id": "parallel",
+        "label": {
+          "ko": "병렬 등가 임피던스",
+          "en": "Parallel equivalent impedance",
+          "ja": "並列等価インピーダンス",
+          "es": "Impedancia equivalente en paralelo",
+          "pt-BR": "Impedância equivalente em paralelo",
+          "zh-CN": "并联等效阻抗"
+        },
+        "unit": "Ω"
+      }
+    ],
+    "aliases": [
+      "스피커 직렬 병렬 옴",
+      "speaker impedance"
+    ],
+    "sources": [
+      {
+        "label": "Yamaha · Speaker impedance",
+        "url": "https://europe.yamaha.com/en/audio/portable-pa/explore/pa-beginners-guide/equipments/speaker.html"
+      }
+    ]
+  }
+]

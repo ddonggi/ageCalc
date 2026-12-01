@@ -43,6 +43,16 @@ SECTIONS = (
     (271, 280, 'logistics', 'supply3'),
     (281, 290, 'productivity', 'worktravel3'),
     (291, 300, 'transport', 'worktravel3'),
+    (301, 310, 'math', 'unitcraft4'),
+    (311, 320, 'digital', 'itmath4'),
+    (321, 330, 'math', 'itmath4'),
+    (331, 340, 'chemistry', 'scienceauto4'),
+    (341, 350, 'automotive', 'scienceauto4'),
+    (351, 360, 'gardening', 'gardenmarket4'),
+    (361, 370, 'pets', 'gardenmarket4'),
+    (371, 380, 'marketing', 'gardenmarket4'),
+    (381, 390, 'crafts', 'unitcraft4'),
+    (391, 400, 'audio', 'unitcraft4'),
 )
 KOREA_ONLY = frozenset((1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 14, 15, 21, 22, 28, 32,
                        33, 34, 35, 36, 37, 38, 40, 59, 79, 80, 91, 92, 93, 94,
@@ -62,6 +72,12 @@ NEW_HUB_TITLES = {
     'cooking': _locale_text('요리·베이킹', 'Cooking & baking', '料理・製パン', 'Cocina y panadería', 'Culinária e panificação', '烹饪与烘焙'),
     'logistics': _locale_text('물류·배송', 'Logistics & shipping', '物流・配送', 'Logística y envíos', 'Logística e frete', '物流与配送'),
     'productivity': _locale_text('생산성·업무', 'Work & productivity', '仕事・生産性', 'Trabajo y productividad', 'Trabalho e produtividade', '工作与生产率'),
+    'chemistry': _locale_text('화학·과학', 'Chemistry & science', '化学・科学', 'Química y ciencia', 'Química e ciência', '化学与科学'),
+    'automotive': _locale_text('자동차·정비', 'Cars & maintenance', '自動車・整備', 'Autos y mantenimiento', 'Carros e manutenção', '汽车与保养'),
+    'gardening': _locale_text('원예·농업', 'Gardening & farming', '園芸・農業', 'Jardinería y agricultura', 'Jardinagem e agricultura', '园艺与农业'),
+    'marketing': _locale_text('마케팅·광고', 'Marketing & advertising', 'マーケティング・広告', 'Marketing y publicidad', 'Marketing e publicidade', '营销与广告'),
+    'crafts': _locale_text('생활·취미', 'Crafts & hobbies', '暮らし・趣味', 'Manualidades y aficiones', 'Artesanato e hobbies', '手工与爱好'),
+    'audio': _locale_text('음악·오디오', 'Music & audio', '音楽・音響', 'Música y audio', 'Música e áudio', '音乐与音频'),
 }
 NEW_HUB_DESCRIPTIONS = {
     'pay-work': _locale_text('급여와 수당, 근속연수와 휴가를 확인합니다.', 'Calculate pay, allowances, and length of service.', '給与や手当、勤続期間を計算します。', 'Calcula el salario, los complementos y la antigüedad.', 'Calcule salário, adicionais e tempo de serviço.', '计算工资、津贴和工龄。'),
@@ -76,13 +92,19 @@ NEW_HUB_DESCRIPTIONS = {
     'cooking': _locale_text('반죽과 커피의 배합 비율, 소금 농도와 요리 원가를 계산합니다.', 'Calculate dough and coffee ratios, salt concentration and recipe costs.', '生地やコーヒーの比率、塩分濃度、レシピ原価を計算します。', 'Calcula proporciones de masa y café, concentración de sal y costos de recetas.', 'Calcule proporções de massa e café, concentração de sal e custos de receitas.', '计算面团与咖啡配比、盐浓度和菜谱成本。'),
     'logistics': _locale_text('상자와 팔레트 적재량, 재고 기준과 운송비를 계산합니다.', 'Calculate carton volume, pallet capacity, inventory targets and freight costs.', '箱・パレットの積載量、在庫基準、運賃を計算します。', 'Calcula volumen de cajas, capacidad de palés, inventario y costos de transporte.', 'Calcule volume de caixas, capacidade de paletes, estoque e frete.', '计算纸箱体积、托盘容量、库存指标和运输成本。'),
     'productivity': _locale_text('업무 시간과 회의 비용, 프로젝트 일정과 진행률을 계산합니다.', 'Calculate work allocation, meeting costs, project dates and progress.', '作業時間配分、会議コスト、完了予定日、進捗率を計算します。', 'Calcula horas de trabajo, costo de reuniones, fechas y avance de proyectos.', 'Calcule distribuição de tempo, custo de reuniões, prazos e progresso.', '计算工作时间分配、会议成本、项目日期和进度。'),
+    'chemistry': _locale_text('몰농도와 분자량, 기체 상태, 열량을 일반 과학 공식으로 계산합니다.', 'Calculate concentration, molecular mass, ideal-gas properties and heat with classroom formulas.', 'モル濃度や分子量、気体の状態、熱量を標準式で計算します。', 'Calcula concentración, masa molecular, gases ideales y calor con fórmulas educativas.', 'Calcule concentração, massa molecular, gases ideais e calor com fórmulas didáticas.', '用基础科学公式计算浓度、分子量、理想气体状态与热量。'),
+    'automotive': _locale_text('타이어와 휠 치수를 비교하고 엔진 제원과 자동차 유지비를 계산합니다.', 'Compare tire and wheel dimensions and estimate engine figures and vehicle ownership costs.', 'タイヤとホイールの寸法を比較し、エンジン諸元や維持費を計算します。', 'Compara neumáticos y ruedas y calcula datos del motor y costos del vehículo.', 'Compare pneus e rodas e estime dados do motor e custos do carro.', '比较轮胎和车轮尺寸，估算发动机参数及养车成本。'),
+    'gardening': _locale_text('화분과 텃밭의 흙, 씨앗, 관수량과 예상 수확량을 계산합니다.', 'Calculate soil, seed, irrigation water and estimated harvest for gardens.', '鉢や菜園の用土、種、かん水量、推定収穫量を計算します。', 'Calcula tierra, semilla, riego y cosecha estimada para huertos.', 'Calcule solo, sementes, irrigação e colheita estimada para hortas.', '计算园艺用土、种子、灌溉量与预计产量。'),
+    'marketing': _locale_text('광고비와 매출을 비교하고 클릭, 전환, 고객 획득 비용을 계산합니다.', 'Compare advertising cost and revenue and calculate click, conversion and acquisition metrics.', '広告費と売上を比較し、クリック、コンバージョン、顧客獲得費を計算します。', 'Compara gastos e ingresos publicitarios y calcula clics, conversiones y adquisición.', 'Compare gastos e receitas de publicidade e calcule cliques, conversões e aquisição.', '比较广告成本和收入，计算点击、转化及获客指标。'),
+    'crafts': _locale_text('뜨개질 실과 원단, 3D 프린팅 재료와 왁스 용량을 계산합니다.', 'Estimate yarn, fabric, 3D-printing material and candle wax for a project.', '毛糸、生地、3Dプリント材料、キャンドル用ワックス量を計算します。', 'Calcula hilo, tela, material de impresión 3D y cera para proyectos.', 'Calcule fio, tecido, material de impressão 3D e cera para seus projetos.', '估算手工项目的毛线、布料、3D 打印耗材与蜡用量。'),
+    'audio': _locale_text('템포와 음표 길이, 피치, 오디오 딜레이와 파일 용량을 계산합니다.', 'Calculate tempo, note duration, pitch, audio delay and file sizes.', 'テンポ、音符の長さ、音程、音響遅延、ファイル容量を計算します。', 'Calcula tempo, duración de notas, tono, retardo y tamaño de audio.', 'Calcule andamento, duração de notas, afinação, atraso e tamanho de áudio.', '计算速度、音符时值、音高、音频延时与文件大小。'),
 }
 
 
 HUB_CATALOG_TITLES = {
     **NEW_HUB_TITLES,
     'education': _locale_text('교육·시험', 'Education & exams', '教育・試験', 'Educación y exámenes', 'Educação e provas', '教育与考试'),
-    'pets': _locale_text('반려동물', 'Pets', 'ペット', 'Mascotas', 'Animais de estimação', '宠物'),
+    'pets': _locale_text('반려동물·수족관', 'Pets & aquariums', 'ペット・水槽', 'Mascotas y acuarios', 'Animais e aquários', '宠物与水族'),
     'sports': _locale_text('운동·스포츠', 'Sports & training', 'スポーツ・トレーニング', 'Deporte y entrenamiento', 'Esportes e treino', '运动与训练'),
     'tax': _locale_text('세금·사업', 'Tax & business', '税金・事業', 'Impuestos y negocios', 'Impostos e negócios', '税务与经营'),
     'finance': _locale_text('금융·투자', 'Finance & investing', '金融・投資', 'Finanzas e inversión', 'Finanças e investimentos', '金融与投资'),
@@ -93,7 +115,7 @@ HUB_CATALOG_TITLES = {
 HUB_CATALOG_DESCRIPTIONS = {
     **NEW_HUB_DESCRIPTIONS,
     'education': _locale_text('학점과 시험 점수, 합격 목표와 학습 시간을 계산합니다.', 'Calculate grades, exam scores, target marks, and study time.', '成績、試験の点数、目標点、学習時間を計算します。', 'Calcula calificaciones, puntajes de exámenes, metas y tiempo de estudio.', 'Calcule notas, pontos em provas, metas e tempo de estudo.', '计算成绩、考试分数、目标分数和学习时间。'),
-    'pets': _locale_text('강아지와 고양이의 나이와 기념일, 사료 급여량과 체중을 계산합니다.', 'Calculate feeding amounts and target weight for dogs and cats.', '犬や猫の給餌量と目標体重を計算します。', 'Calcula las raciones y el peso objetivo de perros y gatos.', 'Calcule porções de ração e peso-alvo de cães e gatos.', '计算猫狗建议的喂食量和目标体重。'),
+    'pets': _locale_text('반려동물의 나이·사료비와 수족관 용량·환수량을 계산합니다.', 'Calculate pet feeding costs and aquarium capacity or water changes.', 'ペットの餌代や水槽の容量・換水量を計算します。', 'Calcula el gasto en alimento y la capacidad o recambio de un acuario.', 'Calcule gastos com ração e capacidade ou troca de água do aquário.', '计算宠物饲料费用、鱼缸容量与换水量。'),
     'sports': _locale_text('러닝·수영 페이스, 자전거 기어비와 근력 훈련 중량을 계산합니다.', 'Calculate running and swimming pace, bike gearing, and strength training loads.', 'ランニング・水泳のペース、自転車のギア比、筋力トレーニングの重量を計算します。', 'Calcula ritmos de carrera y natación, relaciones de marchas y cargas de fuerza.', 'Calcule ritmos de corrida e natação, relações de marcha e cargas de treino.', '计算跑步和游泳配速、自行车齿比及力量训练重量。'),
     'tax': _locale_text('세금과 사업 비용을 계산하고 마진, 판매가와 손익분기점을 비교합니다.', 'Calculate business costs, margins, selling prices, and break-even points.', '事業費、利益率、販売価格、損益分岐点を計算します。', 'Calcula costos, márgenes, precios de venta y puntos de equilibrio.', 'Calcule custos, margens, preços de venda e pontos de equilíbrio.', '计算经营成本、利润率、售价和盈亏平衡点。'),
     'finance': _locale_text('예·적금 이자, 대출 상환액, 복리와 투자 수익률을 계산합니다.', 'Calculate savings interest, loan repayments, compound growth, and investment returns.', '預貯金の利息、ローン返済、複利と投資利回りを計算します。', 'Calcula intereses de ahorro, cuotas de préstamos, interés compuesto y rendimiento de inversiones.', 'Calcule juros da poupança, parcelas de empréstimos, juros compostos e rentabilidade.', '计算存款利息、贷款还款额、复利和投资回报。'),

@@ -1,0 +1,3721 @@
+[
+  {
+    "id": 351,
+    "slug": "potting-soil-volume-calculator",
+    "title": {
+      "ko": "화분 흙 용량 계산기",
+      "en": "Potting soil volume calculator",
+      "ja": "鉢の土量計算機",
+      "es": "Calculadora de sustrato para macetas",
+      "pt-BR": "Calculadora de substrato para vasos",
+      "zh-CN": "花盆土壤容量计算器"
+    },
+    "note": {
+      "ko": "흙을 채울 높이에서의 안쪽 윗지름과 밑지름을 기준으로 원뿔대의 부피를 구합니다. 화분 수와 여유분을 반영해 필요한 포대를 올림합니다.",
+      "en": "Use the inside top and bottom diameters of the filled section to estimate a tapered pot as a frustum. Pot count and reserve determine the bags needed.",
+      "ja": "土を入れる範囲の上端と底の内径から円すい台の体積を求めます。鉢数と予備分を含め、必要袋数は切り上げます。",
+      "es": "Usa los diámetros interiores de la parte que se llena para aproximarla a un tronco de cono. Incluye el número de macetas y el margen, y redondea los sacos hacia arriba.",
+      "pt-BR": "Use os diâmetros internos da parte preenchida para aproximá-la por um tronco de cone. Inclua o número de vasos e a margem e arredonde os sacos para cima.",
+      "zh-CN": "用填土段的内上口直径和内底直径按圆台估算；计入花盆数和余量，袋数向上取整。"
+    },
+    "fields": [
+      {
+        "id": "upper",
+        "label": {
+          "ko": "흙 표면의 안쪽 지름 (cm)",
+          "en": "Inside diameter at soil surface (cm)",
+          "ja": "土表面の内径 (cm)",
+          "es": "Diámetro interior en la superficie (cm)",
+          "pt-BR": "Diâmetro interno na superfície (cm)",
+          "zh-CN": "土面内径（cm）"
+        },
+        "value": 30,
+        "type": "number",
+        "min": 0.001,
+        "max": 1000000000.0
+      },
+      {
+        "id": "lower",
+        "label": {
+          "ko": "안쪽 밑지름 (cm)",
+          "en": "Inside bottom diameter (cm)",
+          "ja": "底の内径 (cm)",
+          "es": "Diámetro interior de la base (cm)",
+          "pt-BR": "Diâmetro interno da base (cm)",
+          "zh-CN": "底部内径（cm）"
+        },
+        "value": 22,
+        "type": "number",
+        "min": 0.001,
+        "max": 1000000000.0
+      },
+      {
+        "id": "fillHeight",
+        "label": {
+          "ko": "흙 채움 높이 (cm)",
+          "en": "Soil fill height (cm)",
+          "ja": "土を入れる高さ (cm)",
+          "es": "Altura de relleno (cm)",
+          "pt-BR": "Altura de enchimento (cm)",
+          "zh-CN": "填土高度（cm）"
+        },
+        "value": 25,
+        "type": "number",
+        "min": 0.001,
+        "max": 1000000000.0
+      },
+      {
+        "id": "count",
+        "label": {
+          "ko": "화분 수",
+          "en": "Number of pots",
+          "ja": "鉢数",
+          "es": "Número de macetas",
+          "pt-BR": "Número de vasos",
+          "zh-CN": "花盆数"
+        },
+        "value": 3,
+        "type": "number",
+        "min": 1,
+        "max": 1000000000,
+        "step": 1
+      },
+      {
+        "id": "extra",
+        "label": {
+          "ko": "여유분 (%)",
+          "en": "Extra allowance (%)",
+          "ja": "予備分 (%)",
+          "es": "Margen extra (%)",
+          "pt-BR": "Margem extra (%)",
+          "zh-CN": "预留量（%）"
+        },
+        "value": 10,
+        "type": "number",
+        "min": 0,
+        "max": 100
+      },
+      {
+        "id": "bagVolume",
+        "label": {
+          "ko": "포대당 용량 (L)",
+          "en": "Volume per bag (L)",
+          "ja": "1袋の容量 (L)",
+          "es": "Volumen por saco (L)",
+          "pt-BR": "Volume por saco (L)",
+          "zh-CN": "每袋容量（L）"
+        },
+        "value": 20,
+        "type": "number",
+        "min": 0.001,
+        "max": 1000000000.0
+      }
+    ],
+    "results": [
+      {
+        "id": "volume",
+        "label": {
+          "ko": "화분 한 개 용량",
+          "en": "Volume per pot",
+          "ja": "鉢1個分の容量",
+          "es": "Volumen por maceta",
+          "pt-BR": "Volume por vaso",
+          "zh-CN": "单盆容量"
+        },
+        "unit": "L"
+      },
+      {
+        "id": "soil",
+        "label": {
+          "ko": "총 흙 용량",
+          "en": "Total soil volume",
+          "ja": "土の合計量",
+          "es": "Volumen total de sustrato",
+          "pt-BR": "Volume total de substrato",
+          "zh-CN": "总土量"
+        },
+        "unit": "L"
+      },
+      {
+        "id": "bags",
+        "label": {
+          "ko": "필요 포대 수",
+          "en": "Bags needed",
+          "ja": "必要な袋数",
+          "es": "Sacos necesarios",
+          "pt-BR": "Sacos necessários",
+          "zh-CN": "所需袋数"
+        }
+      }
+    ],
+    "aliases": [
+      "화분 흙 몇 리터",
+      "potting soil calculator"
+    ],
+    "sources": []
+  },
+  {
+    "id": 352,
+    "slug": "raised-bed-soil-volume-calculator",
+    "title": {
+      "ko": "텃밭 흙 필요량 계산기",
+      "en": "Raised bed soil volume calculator",
+      "ja": "菜園の土量計算機",
+      "es": "Calculadora de tierra para bancales",
+      "pt-BR": "Calculadora de terra para canteiros",
+      "zh-CN": "菜地土壤用量计算器"
+    },
+    "note": {
+      "ko": "같은 크기의 직사각형 텃밭을 가정합니다. 가로와 세로, 추가로 채울 깊이를 곱하고 여유분을 반영합니다.",
+      "en": "Assumes identical rectangular beds. Multiply length, width and depth to fill, then add a reserve.",
+      "ja": "同じ大きさの長方形の区画を想定します。縦・横・追加する深さを掛け、予備分を加えます。",
+      "es": "Supone bancales rectangulares iguales. Multiplica largo, ancho y profundidad a rellenar y añade el margen.",
+      "pt-BR": "Supõe canteiros retangulares iguais. Multiplique comprimento, largura e profundidade a preencher e some a margem.",
+      "zh-CN": "按同尺寸矩形菜地计算；长、宽乘需填深度，再计入余量。"
+    },
+    "fields": [
+      {
+        "id": "length",
+        "label": {
+          "ko": "길이 (m)",
+          "en": "Length (m)",
+          "ja": "長さ (m)",
+          "es": "Largo (m)",
+          "pt-BR": "Comprimento (m)",
+          "zh-CN": "长度（m）"
+        },
+        "value": 2.4,
+        "type": "number",
+        "min": 0.001,
+        "max": 1000000000.0
+      },
+      {
+        "id": "width",
+        "label": {
+          "ko": "너비 (m)",
+          "en": "Width (m)",
+          "ja": "幅 (m)",
+          "es": "Ancho (m)",
+          "pt-BR": "Largura (m)",
+          "zh-CN": "宽度（m）"
+        },
+        "value": 1.2,
+        "type": "number",
+        "min": 0.001,
+        "max": 1000000000.0
+      },
+      {
+        "id": "depth",
+        "label": {
+          "ko": "채울 깊이 (cm)",
+          "en": "Depth to fill (cm)",
+          "ja": "追加する深さ (cm)",
+          "es": "Profundidad a rellenar (cm)",
+          "pt-BR": "Profundidade a preencher (cm)",
+          "zh-CN": "需填深度（cm）"
+        },
+        "value": 25,
+        "type": "number",
+        "min": 0.001,
+        "max": 1000000000.0
+      },
+      {
+        "id": "count",
+        "label": {
+          "ko": "텃밭 수",
+          "en": "Number of beds",
+          "ja": "区画数",
+          "es": "Número de bancales",
+          "pt-BR": "Número de canteiros",
+          "zh-CN": "地块数"
+        },
+        "value": 1,
+        "type": "number",
+        "min": 1,
+        "max": 1000000000,
+        "step": 1
+      },
+      {
+        "id": "extra",
+        "label": {
+          "ko": "여유분 (%)",
+          "en": "Extra allowance (%)",
+          "ja": "予備分 (%)",
+          "es": "Margen extra (%)",
+          "pt-BR": "Margem extra (%)",
+          "zh-CN": "预留量（%）"
+        },
+        "value": 10,
+        "type": "number",
+        "min": 0,
+        "max": 100
+      },
+      {
+        "id": "bagVolume",
+        "label": {
+          "ko": "포대당 용량 (L)",
+          "en": "Volume per bag (L)",
+          "ja": "1袋の容量 (L)",
+          "es": "Volumen por saco (L)",
+          "pt-BR": "Volume por saco (L)",
+          "zh-CN": "每袋容量（L）"
+        },
+        "value": 50,
+        "type": "number",
+        "min": 0.001,
+        "max": 1000000000.0
+      }
+    ],
+    "results": [
+      {
+        "id": "area",
+        "label": {
+          "ko": "텃밭 한 개 면적",
+          "en": "Area per bed",
+          "ja": "区画1つの面積",
+          "es": "Área por bancal",
+          "pt-BR": "Área por canteiro",
+          "zh-CN": "单块面积"
+        },
+        "unit": "m²"
+      },
+      {
+        "id": "volume",
+        "label": {
+          "ko": "여유분 전 흙 부피",
+          "en": "Soil volume before reserve",
+          "ja": "予備分を含む前の体積",
+          "es": "Volumen de tierra antes del margen",
+          "pt-BR": "Volume da terra antes da margem",
+          "zh-CN": "预留前土量"
+        },
+        "unit": "m³"
+      },
+      {
+        "id": "liters",
+        "label": {
+          "ko": "여유분 포함 필요량",
+          "en": "Soil needed with reserve",
+          "ja": "予備分込みの必要量",
+          "es": "Tierra necesaria con margen",
+          "pt-BR": "Terra necessária com margem",
+          "zh-CN": "计入预留后的用量"
+        },
+        "unit": "L"
+      },
+      {
+        "id": "bags",
+        "label": {
+          "ko": "필요 포대 수",
+          "en": "Bags needed",
+          "ja": "必要な袋数",
+          "es": "Sacos necesarios",
+          "pt-BR": "Sacos necessários",
+          "zh-CN": "所需袋数"
+        }
+      }
+    ],
+    "aliases": [
+      "텃밭 상토 양",
+      "soil volume calculator"
+    ],
+    "sources": []
+  },
+  {
+    "id": 353,
+    "slug": "mulch-volume-calculator",
+    "title": {
+      "ko": "멀칭재 소요량 계산기",
+      "en": "Mulch volume calculator",
+      "ja": "マルチ材必要量計算機",
+      "es": "Calculadora de volumen de mantillo",
+      "pt-BR": "Calculadora de volume de cobertura morta",
+      "zh-CN": "覆盖物用量计算器"
+    },
+    "note": {
+      "ko": "기존 멀칭 두께에서 목표 두께까지 보충할 양을 구합니다. 기존 두께가 목표 이상이면 추가량은 0입니다.",
+      "en": "Calculate what is needed to top up the existing mulch to a target depth. A layer already at the target needs zero additional volume.",
+      "ja": "既存の被覆層を目標厚さまで補う量を求めます。既存の厚さが目標以上なら補充量は0です。",
+      "es": "Calcula cuánto mantillo añadir hasta el espesor objetivo. Si la capa existente ya lo alcanza, el volumen adicional es cero.",
+      "pt-BR": "Calcule quanto material adicionar até a espessura desejada. Se a camada existente já atingir a meta, o volume extra é zero.",
+      "zh-CN": "计算从现有厚度补至目标厚度所需用量。现有厚度达到目标时追加量为零。"
+    },
+    "fields": [
+      {
+        "id": "area",
+        "label": {
+          "ko": "면적 (m²)",
+          "en": "Area (m²)",
+          "ja": "面積 (m²)",
+          "es": "Superficie (m²)",
+          "pt-BR": "Área (m²)",
+          "zh-CN": "面积（m²）"
+        },
+        "value": 12,
+        "type": "number",
+        "min": 0.001,
+        "max": 1000000000.0
+      },
+      {
+        "id": "depth",
+        "label": {
+          "ko": "목표 두께 (cm)",
+          "en": "Target depth (cm)",
+          "ja": "目標の厚さ (cm)",
+          "es": "Espesor deseado (cm)",
+          "pt-BR": "Espessura desejada (cm)",
+          "zh-CN": "目标厚度（cm）"
+        },
+        "value": 5,
+        "type": "number",
+        "min": 0.001,
+        "max": 1000000000.0
+      },
+      {
+        "id": "existing",
+        "label": {
+          "ko": "기존 두께 (cm)",
+          "en": "Existing depth (cm)",
+          "ja": "既存の厚さ (cm)",
+          "es": "Espesor actual (cm)",
+          "pt-BR": "Espessura atual (cm)",
+          "zh-CN": "现有厚度（cm）"
+        },
+        "value": 2,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000.0
+      },
+      {
+        "id": "extra",
+        "label": {
+          "ko": "여유분 (%)",
+          "en": "Extra allowance (%)",
+          "ja": "予備分 (%)",
+          "es": "Margen extra (%)",
+          "pt-BR": "Margem extra (%)",
+          "zh-CN": "预留量（%）"
+        },
+        "value": 10,
+        "type": "number",
+        "min": 0,
+        "max": 100
+      },
+      {
+        "id": "bagVolume",
+        "label": {
+          "ko": "포대당 용량 (L)",
+          "en": "Volume per bag (L)",
+          "ja": "1袋の容量 (L)",
+          "es": "Volumen por saco (L)",
+          "pt-BR": "Volume por saco (L)",
+          "zh-CN": "每袋容量（L）"
+        },
+        "value": 50,
+        "type": "number",
+        "min": 0.001,
+        "max": 1000000000.0
+      }
+    ],
+    "results": [
+      {
+        "id": "volume",
+        "label": {
+          "ko": "보충 부피",
+          "en": "Top-up volume",
+          "ja": "補充体積",
+          "es": "Volumen de reposición",
+          "pt-BR": "Volume de reposição",
+          "zh-CN": "补充体积"
+        },
+        "unit": "L"
+      },
+      {
+        "id": "liters",
+        "label": {
+          "ko": "여유분 포함 부피",
+          "en": "Volume with reserve",
+          "ja": "予備分込みの体積",
+          "es": "Volumen con margen",
+          "pt-BR": "Volume com margem",
+          "zh-CN": "含预留体积"
+        },
+        "unit": "L"
+      },
+      {
+        "id": "cubic",
+        "label": {
+          "ko": "부피",
+          "en": "Volume",
+          "ja": "体積",
+          "es": "Volumen",
+          "pt-BR": "Volume",
+          "zh-CN": "体积"
+        },
+        "unit": "m³"
+      },
+      {
+        "id": "bags",
+        "label": {
+          "ko": "필요 포대 수",
+          "en": "Bags needed",
+          "ja": "必要な袋数",
+          "es": "Sacos necesarios",
+          "pt-BR": "Sacos necessários",
+          "zh-CN": "所需袋数"
+        }
+      }
+    ],
+    "aliases": [
+      "멀칭 양 계산",
+      "mulch calculator"
+    ],
+    "sources": []
+  },
+  {
+    "id": 354,
+    "slug": "plant-spacing-calculator",
+    "title": {
+      "ko": "식물 식재 간격 계산기",
+      "en": "Plant spacing calculator",
+      "ja": "植え付け間隔計算機",
+      "es": "Calculadora de espaciamiento de plantas",
+      "pt-BR": "Calculadora de espaçamento de plantas",
+      "zh-CN": "种植间距计算器"
+    },
+    "note": {
+      "ko": "직사각형 구역을 동일한 줄 간격과 포기 간격의 격자로 나눕니다. 가장자리에도 반 간격을 남기며 통로 면적은 미리 빼세요.",
+      "en": "Use rectangular rows with equal spacing along and between rows. Allow half a spacing at the edges and exclude paths from the dimensions.",
+      "ja": "同じ条間・株間の長方形格子を使います。端に半間隔を確保し、通路は寸法から除きます。",
+      "es": "Usa filas rectangulares con separación uniforme. Deja medio intervalo en los bordes y excluye los pasillos de las medidas.",
+      "pt-BR": "Use fileiras retangulares com espaçamento uniforme. Deixe metade de um intervalo nas bordas e exclua passagens das medidas.",
+      "zh-CN": "采用等行距、等株距的矩形网格；边缘留半个间距，输入尺寸时排除过道。"
+    },
+    "fields": [
+      {
+        "id": "length",
+        "label": {
+          "ko": "길이 (m)",
+          "en": "Length (m)",
+          "ja": "長さ (m)",
+          "es": "Largo (m)",
+          "pt-BR": "Comprimento (m)",
+          "zh-CN": "长度（m）"
+        },
+        "value": 4,
+        "type": "number",
+        "min": 0.001,
+        "max": 1000000000.0
+      },
+      {
+        "id": "width",
+        "label": {
+          "ko": "너비 (m)",
+          "en": "Width (m)",
+          "ja": "幅 (m)",
+          "es": "Ancho (m)",
+          "pt-BR": "Largura (m)",
+          "zh-CN": "宽度（m）"
+        },
+        "value": 2.4,
+        "type": "number",
+        "min": 0.001,
+        "max": 1000000000.0
+      },
+      {
+        "id": "rowGap",
+        "label": {
+          "ko": "줄 사이 간격 (cm)",
+          "en": "Row spacing (cm)",
+          "ja": "条間 (cm)",
+          "es": "Separación entre filas (cm)",
+          "pt-BR": "Espaçamento entre linhas (cm)",
+          "zh-CN": "行距（cm）"
+        },
+        "value": 60,
+        "type": "number",
+        "min": 0.001,
+        "max": 1000000000.0
+      },
+      {
+        "id": "plantGap",
+        "label": {
+          "ko": "같은 줄의 포기 간격 (cm)",
+          "en": "In-row spacing (cm)",
+          "ja": "株間 (cm)",
+          "es": "Separación dentro de la fila (cm)",
+          "pt-BR": "Espaçamento na linha (cm)",
+          "zh-CN": "株距（cm）"
+        },
+        "value": 40,
+        "type": "number",
+        "min": 0.001,
+        "max": 1000000000.0
+      }
+    ],
+    "results": [
+      {
+        "id": "rows",
+        "label": {
+          "ko": "줄 수",
+          "en": "Rows",
+          "ja": "条数",
+          "es": "Filas",
+          "pt-BR": "Linhas",
+          "zh-CN": "行数"
+        }
+      },
+      {
+        "id": "plantsPerRow",
+        "label": {
+          "ko": "한 줄의 식물 수",
+          "en": "Plants per row",
+          "ja": "1条の株数",
+          "es": "Plantas por fila",
+          "pt-BR": "Plantas por linha",
+          "zh-CN": "每行株数"
+        }
+      },
+      {
+        "id": "total",
+        "label": {
+          "ko": "총 식물 수",
+          "en": "Total plants",
+          "ja": "合計株数",
+          "es": "Plantas totales",
+          "pt-BR": "Total de plantas",
+          "zh-CN": "总株数"
+        }
+      }
+    ],
+    "aliases": [
+      "식물 심는 간격",
+      "plant spacing calculator"
+    ],
+    "sources": []
+  },
+  {
+    "id": 355,
+    "slug": "grass-seed-quantity-calculator",
+    "title": {
+      "ko": "잔디 씨앗 소요량 계산기",
+      "en": "Grass seed quantity calculator",
+      "ja": "芝の種必要量計算機",
+      "es": "Calculadora de semillas de césped",
+      "pt-BR": "Calculadora de sementes de grama",
+      "zh-CN": "草籽用量计算器"
+    },
+    "note": {
+      "ko": "제품에 표시된 제곱미터당 파종량을 면적에 곱합니다. 잔디 품종과 새로 파종하는지 여부에 맞는 표기량을 입력하세요.",
+      "en": "Multiply the labeled seeding rate per square metre by your area. Use the rate for your grass mix and for new lawn or overseeding as appropriate.",
+      "ja": "製品表示の1 m²当たりの播種量を面積に掛けます。芝の品種や新規播種・追い播きに合った量を入力します。",
+      "es": "Multiplica la dosis de siembra por metro cuadrado indicada en el envase por la superficie. Elige la dosis correspondiente a nueva siembra o resiembra.",
+      "pt-BR": "Multiplique a taxa do rótulo por metro quadrado pela área. Informe a taxa para a mistura de grama e o tipo de semeadura.",
+      "zh-CN": "用产品标注的每平方米播种量乘面积。请按草种以及新播或补播选填适用用量。"
+    },
+    "fields": [
+      {
+        "id": "area",
+        "label": {
+          "ko": "면적 (m²)",
+          "en": "Area (m²)",
+          "ja": "面積 (m²)",
+          "es": "Superficie (m²)",
+          "pt-BR": "Área (m²)",
+          "zh-CN": "面积（m²）"
+        },
+        "value": 80,
+        "type": "number",
+        "min": 0.001,
+        "max": 1000000000.0
+      },
+      {
+        "id": "rate",
+        "label": {
+          "ko": "표기 파종량 (g/m²)",
+          "en": "Label rate (g/m²)",
+          "ja": "表示播種量 (g/m²)",
+          "es": "Dosis de etiqueta (g/m²)",
+          "pt-BR": "Taxa do rótulo (g/m²)",
+          "zh-CN": "标注播种量（g/m²）"
+        },
+        "value": 30,
+        "type": "number",
+        "min": 0.001,
+        "max": 1000000000.0
+      },
+      {
+        "id": "extra",
+        "label": {
+          "ko": "여유분 (%)",
+          "en": "Extra allowance (%)",
+          "ja": "予備分 (%)",
+          "es": "Margen extra (%)",
+          "pt-BR": "Margem extra (%)",
+          "zh-CN": "预留量（%）"
+        },
+        "value": 5,
+        "type": "number",
+        "min": 0,
+        "max": 100
+      },
+      {
+        "id": "bagWeight",
+        "label": {
+          "ko": "포대당 무게 (kg)",
+          "en": "Bag weight (kg)",
+          "ja": "1袋の重量 (kg)",
+          "es": "Peso por saco (kg)",
+          "pt-BR": "Peso por saco (kg)",
+          "zh-CN": "每袋重量（kg）"
+        },
+        "value": 2,
+        "type": "number",
+        "min": 0.001,
+        "max": 1000000000.0
+      }
+    ],
+    "results": [
+      {
+        "id": "seed",
+        "label": {
+          "ko": "기본 씨앗 무게",
+          "en": "Base seed weight",
+          "ja": "基本の種重量",
+          "es": "Peso base de semilla",
+          "pt-BR": "Peso base de sementes",
+          "zh-CN": "基础种子重量"
+        },
+        "unit": "kg"
+      },
+      {
+        "id": "order",
+        "label": {
+          "ko": "여유분 포함 무게",
+          "en": "Weight with reserve",
+          "ja": "予備分込み重量",
+          "es": "Peso con margen",
+          "pt-BR": "Peso com margem",
+          "zh-CN": "含预留重量"
+        },
+        "unit": "kg"
+      },
+      {
+        "id": "bags",
+        "label": {
+          "ko": "필요 포대 수",
+          "en": "Bags needed",
+          "ja": "必要な袋数",
+          "es": "Sacos necesarios",
+          "pt-BR": "Sacos necessários",
+          "zh-CN": "所需袋数"
+        }
+      }
+    ],
+    "aliases": [
+      "잔디씨 뿌리는 양",
+      "grass seed calculator"
+    ],
+    "sources": []
+  },
+  {
+    "id": 356,
+    "slug": "fertilizer-npk-content-calculator",
+    "title": {
+      "ko": "비료 NPK 성분량 계산기",
+      "en": "Fertilizer NPK content calculator",
+      "ja": "肥料NPK成分量計算機",
+      "es": "Calculadora de contenido NPK del fertilizante",
+      "pt-BR": "Calculadora de teor NPK do fertilizante",
+      "zh-CN": "肥料 NPK 成分含量计算器"
+    },
+    "note": {
+      "ko": "제품 무게에 라벨의 중량 백분율을 곱합니다. 인과 칼륨은 라벨의 인산(P₂O₅)·칼리(K₂O) 환산값 그대로 표시합니다. 작물에 필요한 살포량은 별도의 토양·재배 기준을 따릅니다.",
+      "en": "Multiply product mass by the label percentages. Phosphorus and potassium are shown as labeled P₂O₅ and K₂O equivalents. Application rates depend on soil and crop guidance.",
+      "ja": "製品重量にラベルの重量百分率を掛けます。リンとカリウムは表示のP₂O₅・K₂O換算値です。施肥量は土壌・作物の基準を参照します。",
+      "es": "Multiplica la masa del producto por los porcentajes de la etiqueta. Se mantienen los equivalentes de P₂O₅ y K₂O. La dosis de aplicación depende del suelo y del cultivo.",
+      "pt-BR": "Multiplique a massa do produto pelos percentuais do rótulo. Os valores de fósforo e potássio mantêm os equivalentes P₂O₅ e K₂O. A aplicação segue critérios de solo e cultura.",
+      "zh-CN": "用产品重量乘标签质量百分比。磷和钾按标签的 P₂O₅、K₂O 当量显示。实际施用量依据土壤与作物指南。"
+    },
+    "fields": [
+      {
+        "id": "mass",
+        "label": {
+          "ko": "비료 제품 무게 (kg)",
+          "en": "Fertilizer product weight (kg)",
+          "ja": "肥料製品重量 (kg)",
+          "es": "Peso del producto (kg)",
+          "pt-BR": "Peso do produto (kg)",
+          "zh-CN": "肥料重量（kg）"
+        },
+        "value": 20,
+        "type": "number",
+        "min": 0.001,
+        "max": 1000000000.0
+      },
+      {
+        "id": "nitrogen",
+        "label": {
+          "ko": "질소 N (%)",
+          "en": "Nitrogen N (%)",
+          "ja": "窒素 N (%)",
+          "es": "Nitrógeno N (%)",
+          "pt-BR": "Nitrogênio N (%)",
+          "zh-CN": "氮 N（%）"
+        },
+        "value": 10,
+        "type": "number",
+        "min": 0,
+        "max": 100
+      },
+      {
+        "id": "phosphate",
+        "label": {
+          "ko": "인산 P₂O₅ (%)",
+          "en": "Phosphate P₂O₅ (%)",
+          "ja": "リン酸 P₂O₅ (%)",
+          "es": "Fosfato P₂O₅ (%)",
+          "pt-BR": "Fosfato P₂O₅ (%)",
+          "zh-CN": "磷酸酐 P₂O₅（%）"
+        },
+        "value": 5,
+        "type": "number",
+        "min": 0,
+        "max": 100
+      },
+      {
+        "id": "potash",
+        "label": {
+          "ko": "칼리 K₂O (%)",
+          "en": "Potash K₂O (%)",
+          "ja": "カリ K₂O (%)",
+          "es": "Potasa K₂O (%)",
+          "pt-BR": "Potássio K₂O (%)",
+          "zh-CN": "氧化钾 K₂O（%）"
+        },
+        "value": 8,
+        "type": "number",
+        "min": 0,
+        "max": 100
+      }
+    ],
+    "results": [
+      {
+        "id": "nitrogen",
+        "label": {
+          "ko": "질소 N",
+          "en": "Nitrogen N",
+          "ja": "窒素 N",
+          "es": "Nitrógeno N",
+          "pt-BR": "Nitrogênio N",
+          "zh-CN": "氮 N"
+        },
+        "unit": "kg"
+      },
+      {
+        "id": "phosphate",
+        "label": {
+          "ko": "인산 환산량 P₂O₅",
+          "en": "Phosphate equivalent P₂O₅",
+          "ja": "リン酸換算量 P₂O₅",
+          "es": "Equivalente de fosfato P₂O₅",
+          "pt-BR": "Equivalente de fosfato P₂O₅",
+          "zh-CN": "P₂O₅ 当量"
+        },
+        "unit": "kg"
+      },
+      {
+        "id": "potash",
+        "label": {
+          "ko": "칼리 환산량 K₂O",
+          "en": "Potash equivalent K₂O",
+          "ja": "カリ換算量 K₂O",
+          "es": "Equivalente de potasa K₂O",
+          "pt-BR": "Equivalente de potássio K₂O",
+          "zh-CN": "K₂O 当量"
+        },
+        "unit": "kg"
+      }
+    ],
+    "aliases": [
+      "비료 성분 계산",
+      "NPK calculator"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "University of Minnesota Extension",
+          "en": "University of Minnesota Extension",
+          "ja": "University of Minnesota Extension",
+          "es": "University of Minnesota Extension",
+          "pt-BR": "University of Minnesota Extension",
+          "zh-CN": "University of Minnesota Extension"
+        },
+        "url": "https://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/quick-guide-to-fertilizing-plants"
+      }
+    ]
+  },
+  {
+    "id": 357,
+    "slug": "irrigation-water-use-calculator",
+    "title": {
+      "ko": "농업용 관수 물 사용량 계산기",
+      "en": "Irrigation water use calculator",
+      "ja": "農業用かん水量計算機",
+      "es": "Calculadora de agua de riego",
+      "pt-BR": "Calculadora de água para irrigação",
+      "zh-CN": "农业灌溉用水计算器"
+    },
+    "note": {
+      "ko": "목표 물 깊이에서 유효 강우를 빼 순관수량을 구합니다. 관수 효율과 전체 유량을 반영해 사용량과 작동 시간을 계산합니다. 1 m²의 물 깊이 1 mm는 1 L입니다.",
+      "en": "Subtract effective rain from target depth to find net irrigation. Apply system efficiency and total flow to estimate water and run time. One millimetre over one square metre is one litre.",
+      "ja": "目標水深から有効降雨を差し引き、正味かん水量を求めます。効率と全体流量から使用水量と運転時間を計算します。1 m²の水深1 mmは1 Lです。",
+      "es": "Resta la lluvia efectiva de la lámina objetivo. Usa la eficiencia y el caudal total para estimar el volumen y el tiempo. Un milímetro sobre un metro cuadrado equivale a un litro.",
+      "pt-BR": "Subtraia a chuva efetiva da lâmina desejada. Use a eficiência e a vazão total para estimar volume e tempo. Um milímetro sobre um metro quadrado equivale a um litro.",
+      "zh-CN": "从目标水深减去有效降雨，再按系统效率和总流量估算用水量及时间。每平方米 1 毫米等于 1 升。"
+    },
+    "fields": [
+      {
+        "id": "area",
+        "label": {
+          "ko": "면적 (m²)",
+          "en": "Area (m²)",
+          "ja": "面積 (m²)",
+          "es": "Superficie (m²)",
+          "pt-BR": "Área (m²)",
+          "zh-CN": "面积（m²）"
+        },
+        "value": 200,
+        "type": "number",
+        "min": 0.001,
+        "max": 1000000000.0
+      },
+      {
+        "id": "depth",
+        "label": {
+          "ko": "목표 물 깊이 (mm)",
+          "en": "Target water depth (mm)",
+          "ja": "目標水深 (mm)",
+          "es": "Lámina objetivo (mm)",
+          "pt-BR": "Lâmina desejada (mm)",
+          "zh-CN": "目标水深（mm）"
+        },
+        "value": 8,
+        "type": "number",
+        "min": 0.001,
+        "max": 1000000000.0
+      },
+      {
+        "id": "rain",
+        "label": {
+          "ko": "유효 강우 (mm)",
+          "en": "Effective rainfall (mm)",
+          "ja": "有効降雨 (mm)",
+          "es": "Lluvia efectiva (mm)",
+          "pt-BR": "Chuva efetiva (mm)",
+          "zh-CN": "有效降雨（mm）"
+        },
+        "value": 2,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000.0
+      },
+      {
+        "id": "efficiency",
+        "label": {
+          "ko": "관수 효율 (%)",
+          "en": "Application efficiency (%)",
+          "ja": "かん水効率 (%)",
+          "es": "Eficiencia del riego (%)",
+          "pt-BR": "Eficiência da aplicação (%)",
+          "zh-CN": "灌溉效率（%）"
+        },
+        "value": 80,
+        "type": "number",
+        "min": 0.1,
+        "max": 100
+      },
+      {
+        "id": "flow",
+        "label": {
+          "ko": "전체 유량 (L/min)",
+          "en": "Total flow (L/min)",
+          "ja": "全体流量 (L/min)",
+          "es": "Caudal total (L/min)",
+          "pt-BR": "Vazão total (L/min)",
+          "zh-CN": "总流量（L/min）"
+        },
+        "value": 25,
+        "type": "number",
+        "min": 0.001,
+        "max": 1000000000.0
+      }
+    ],
+    "results": [
+      {
+        "id": "net",
+        "label": {
+          "ko": "순관수량",
+          "en": "Net irrigation volume",
+          "ja": "正味かん水量",
+          "es": "Volumen neto de riego",
+          "pt-BR": "Volume líquido de irrigação",
+          "zh-CN": "净灌溉量"
+        },
+        "unit": "L"
+      },
+      {
+        "id": "gross",
+        "label": {
+          "ko": "예상 사용량",
+          "en": "Estimated water use",
+          "ja": "推定使用水量",
+          "es": "Consumo estimado",
+          "pt-BR": "Consumo estimado",
+          "zh-CN": "预计用水量"
+        },
+        "unit": "L"
+      },
+      {
+        "id": "runtime",
+        "label": {
+          "ko": "작동 시간",
+          "en": "Run time",
+          "ja": "運転時間",
+          "es": "Tiempo de riego",
+          "pt-BR": "Tempo de irrigação",
+          "zh-CN": "运行时间"
+        },
+        "unit": "min"
+      }
+    ],
+    "aliases": [
+      "관수량 계산",
+      "irrigation water calculator"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "FAO · Irrigation efficiency",
+          "en": "FAO · Irrigation efficiency",
+          "ja": "FAO · Irrigation efficiency",
+          "es": "FAO · Irrigation efficiency",
+          "pt-BR": "FAO · Irrigation efficiency",
+          "zh-CN": "FAO · Irrigation efficiency"
+        },
+        "url": "https://www.fao.org/4/a1336e/a1336e06.pdf"
+      }
+    ]
+  },
+  {
+    "id": 358,
+    "slug": "crop-yield-estimate-calculator",
+    "title": {
+      "ko": "수확 예상량 계산기",
+      "en": "Crop yield estimate calculator",
+      "ja": "収穫量見積もり計算機",
+      "es": "Calculadora de rendimiento agrícola",
+      "pt-BR": "Calculadora de estimativa de colheita",
+      "zh-CN": "收成估算计算器"
+    },
+    "note": {
+      "ko": "면적에 직접 입력한 제곱미터당 수확량을 곱합니다. 판매 가능 비율을 적용해 선별 후 예상량도 표시합니다.",
+      "en": "Multiply area by your expected crop yield per square metre. Apply a marketable percentage to estimate usable harvest.",
+      "ja": "面積に入力した1 m²当たり収量を掛けます。選別後の推定量には出荷可能割合を使います。",
+      "es": "Multiplica la superficie por el rendimiento por metro cuadrado que estimes. Aplica el porcentaje comercializable para obtener la cosecha útil.",
+      "pt-BR": "Multiplique a área pela produtividade esperada por metro quadrado. Aplique a porcentagem comercializável para estimar a colheita útil.",
+      "zh-CN": "用面积乘输入的每平方米产量，再按可销售比例估算分选后的收成。"
+    },
+    "fields": [
+      {
+        "id": "area",
+        "label": {
+          "ko": "면적 (m²)",
+          "en": "Area (m²)",
+          "ja": "面積 (m²)",
+          "es": "Superficie (m²)",
+          "pt-BR": "Área (m²)",
+          "zh-CN": "面积（m²）"
+        },
+        "value": 120,
+        "type": "number",
+        "min": 0.001,
+        "max": 1000000000.0
+      },
+      {
+        "id": "rate",
+        "label": {
+          "ko": "예상 수확량 (kg/m²)",
+          "en": "Estimated yield (kg/m²)",
+          "ja": "想定収量 (kg/m²)",
+          "es": "Rendimiento estimado (kg/m²)",
+          "pt-BR": "Produtividade prevista (kg/m²)",
+          "zh-CN": "预计产量（kg/m²）"
+        },
+        "value": 3,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000.0
+      },
+      {
+        "id": "saleable",
+        "label": {
+          "ko": "판매 가능 비율 (%)",
+          "en": "Marketable share (%)",
+          "ja": "出荷可能割合 (%)",
+          "es": "Porción comercializable (%)",
+          "pt-BR": "Parcela comercializável (%)",
+          "zh-CN": "可销售比例（%）"
+        },
+        "value": 85,
+        "type": "number",
+        "min": 0,
+        "max": 100
+      }
+    ],
+    "results": [
+      {
+        "id": "gross",
+        "label": {
+          "ko": "전체 수확 예상량",
+          "en": "Estimated total harvest",
+          "ja": "総収量の見込み",
+          "es": "Cosecha total estimada",
+          "pt-BR": "Colheita total estimada",
+          "zh-CN": "预计总收成"
+        },
+        "unit": "kg"
+      },
+      {
+        "id": "saleable",
+        "label": {
+          "ko": "판매 가능 예상량",
+          "en": "Estimated marketable harvest",
+          "ja": "出荷可能な見込み量",
+          "es": "Cosecha comercializable estimada",
+          "pt-BR": "Colheita comercializável estimada",
+          "zh-CN": "预计可销售收成"
+        },
+        "unit": "kg"
+      },
+      {
+        "id": "loss",
+        "label": {
+          "ko": "선별 제외 예상량",
+          "en": "Estimated cull weight",
+          "ja": "選別除外の見込み量",
+          "es": "Peso descartado estimado",
+          "pt-BR": "Peso descartado estimado",
+          "zh-CN": "预计分选剔除量"
+        },
+        "unit": "kg"
+      }
+    ],
+    "aliases": [
+      "면적당 수확량",
+      "crop yield calculator"
+    ],
+    "sources": []
+  },
+  {
+    "id": 359,
+    "slug": "sowing-harvest-date-calculator",
+    "title": {
+      "ko": "파종·수확 예정일 계산기",
+      "en": "Sowing and harvest date calculator",
+      "ja": "播種・収穫予定日計算機",
+      "es": "Calculadora de fecha de siembra y cosecha",
+      "pt-BR": "Calculadora de data de semeadura e colheita",
+      "zh-CN": "播种与采收日期计算器"
+    },
+    "note": {
+      "ko": "파종일을 0일째로 두고 최소·최대 재배 일수를 더합니다. 품종 표기가 정식일 기준이면 그 날짜와 일수를 함께 사용하세요.",
+      "en": "Count the starting date as day zero and add the entered minimum and maximum days. If the variety lists days from transplanting, use that date as the starting point.",
+      "ja": "開始日を0日目とし、最短・最長日数を加えます。品種の表示が定植からの日数なら、定植日を開始日に使います。",
+      "es": "Cuenta el día inicial como cero y suma el mínimo y el máximo indicados. Si la variedad cuenta desde el trasplante, usa esa fecha como inicio.",
+      "pt-BR": "Conte a data inicial como dia zero e some os prazos mínimo e máximo. Se a variedade contar desde o transplante, use essa data como início.",
+      "zh-CN": "将开始日视为第 0 天，分别加上最短和最长天数。若品种说明从移栽日起算，请使用移栽日作为起点。"
+    },
+    "fields": [
+      {
+        "id": "sown",
+        "label": {
+          "ko": "파종일 또는 정식일",
+          "en": "Sowing or transplant date",
+          "ja": "播種日または定植日",
+          "es": "Fecha de siembra o trasplante",
+          "pt-BR": "Data da semeadura ou transplante",
+          "zh-CN": "播种日或移栽日"
+        },
+        "value": "2026-12-01",
+        "type": "date",
+        "min": "1900-01-01",
+        "max": "2099-12-31"
+      },
+      {
+        "id": "minDays",
+        "label": {
+          "ko": "최소 재배 일수",
+          "en": "Minimum days to harvest",
+          "ja": "最短の収穫日数",
+          "es": "Días mínimos hasta cosechar",
+          "pt-BR": "Dias mínimos até a colheita",
+          "zh-CN": "最短采收天数"
+        },
+        "value": 55,
+        "type": "number",
+        "min": 0,
+        "max": 3650,
+        "step": 1
+      },
+      {
+        "id": "maxDays",
+        "label": {
+          "ko": "최대 재배 일수",
+          "en": "Maximum days to harvest",
+          "ja": "最長の収穫日数",
+          "es": "Días máximos hasta cosechar",
+          "pt-BR": "Dias máximos até a colheita",
+          "zh-CN": "最长采收天数"
+        },
+        "value": 70,
+        "type": "number",
+        "min": 0,
+        "max": 3650,
+        "step": 1
+      }
+    ],
+    "results": [
+      {
+        "id": "earliest",
+        "label": {
+          "ko": "빠른 수확 예정일",
+          "en": "Earliest harvest estimate",
+          "ja": "早い収穫予定日",
+          "es": "Fecha más temprana estimada",
+          "pt-BR": "Data mais cedo estimada",
+          "zh-CN": "最早预计采收日"
+        }
+      },
+      {
+        "id": "latest",
+        "label": {
+          "ko": "늦은 수확 예정일",
+          "en": "Latest harvest estimate",
+          "ja": "遅い収穫予定日",
+          "es": "Fecha más tardía estimada",
+          "pt-BR": "Data mais tarde estimada",
+          "zh-CN": "最晚预计采收日"
+        }
+      }
+    ],
+    "aliases": [
+      "파종 후 수확일",
+      "harvest date calculator"
+    ],
+    "sources": []
+  },
+  {
+    "id": 360,
+    "slug": "greenhouse-volume-calculator",
+    "title": {
+      "ko": "온실 용적 계산기",
+      "en": "Greenhouse volume calculator",
+      "ja": "温室容積計算機",
+      "es": "Calculadora de volumen de invernadero",
+      "pt-BR": "Calculadora de volume de estufa",
+      "zh-CN": "温室容积计算器"
+    },
+    "note": {
+      "ko": "길이 방향으로 단면이 같은 맞배지붕 온실을 기준으로 계산합니다. 벽 높이 위쪽을 삼각형으로 처리하고 용마루 높이는 바닥에서 재세요.",
+      "en": "Assumes a gable greenhouse with a constant cross-section. The roof above the walls is triangular, and the ridge height is measured from the floor.",
+      "ja": "長さ方向に断面が同じ切妻屋根の温室を想定します。壁より上は三角形とし、棟高は床から測ります。",
+      "es": "Supone un invernadero a dos aguas con sección constante. La parte sobre las paredes es triangular y la cumbrera se mide desde el suelo.",
+      "pt-BR": "Supõe uma estufa de duas águas com seção constante. A parte acima das paredes é triangular e a altura da cumeeira parte do piso.",
+      "zh-CN": "按纵向截面一致的双坡温室计算，墙顶以上按三角形，屋脊高度从地面量起。"
+    },
+    "fields": [
+      {
+        "id": "length",
+        "label": {
+          "ko": "길이 (m)",
+          "en": "Length (m)",
+          "ja": "長さ (m)",
+          "es": "Largo (m)",
+          "pt-BR": "Comprimento (m)",
+          "zh-CN": "长度（m）"
+        },
+        "value": 10,
+        "type": "number",
+        "min": 0.001,
+        "max": 1000000000.0
+      },
+      {
+        "id": "width",
+        "label": {
+          "ko": "너비 (m)",
+          "en": "Width (m)",
+          "ja": "幅 (m)",
+          "es": "Ancho (m)",
+          "pt-BR": "Largura (m)",
+          "zh-CN": "宽度（m）"
+        },
+        "value": 6,
+        "type": "number",
+        "min": 0.001,
+        "max": 1000000000.0
+      },
+      {
+        "id": "wallHeight",
+        "label": {
+          "ko": "측벽 높이 (m)",
+          "en": "Sidewall height (m)",
+          "ja": "側壁高 (m)",
+          "es": "Altura lateral (m)",
+          "pt-BR": "Altura lateral (m)",
+          "zh-CN": "侧墙高（m）"
+        },
+        "value": 2,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000.0
+      },
+      {
+        "id": "ridgeHeight",
+        "label": {
+          "ko": "바닥부터 용마루 높이 (m)",
+          "en": "Ridge height from floor (m)",
+          "ja": "床から棟までの高さ (m)",
+          "es": "Altura de cumbrera desde el suelo (m)",
+          "pt-BR": "Altura da cumeeira desde o piso (m)",
+          "zh-CN": "地面至屋脊高度（m）"
+        },
+        "value": 3.5,
+        "type": "number",
+        "min": 0.001,
+        "max": 1000000000.0
+      }
+    ],
+    "results": [
+      {
+        "id": "floor",
+        "label": {
+          "ko": "바닥 면적",
+          "en": "Floor area",
+          "ja": "床面積",
+          "es": "Superficie de suelo",
+          "pt-BR": "Área do piso",
+          "zh-CN": "地面面积"
+        },
+        "unit": "m²"
+      },
+      {
+        "id": "crossSection",
+        "label": {
+          "ko": "단면적",
+          "en": "Cross-section area",
+          "ja": "断面積",
+          "es": "Área transversal",
+          "pt-BR": "Área da seção",
+          "zh-CN": "截面积"
+        },
+        "unit": "m²"
+      },
+      {
+        "id": "volume",
+        "label": {
+          "ko": "부피",
+          "en": "Volume",
+          "ja": "体積",
+          "es": "Volumen",
+          "pt-BR": "Volume",
+          "zh-CN": "体积"
+        },
+        "unit": "m³"
+      }
+    ],
+    "aliases": [
+      "온실 부피",
+      "greenhouse volume calculator"
+    ],
+    "sources": []
+  },
+  {
+    "id": 361,
+    "slug": "aquarium-water-volume-calculator",
+    "title": {
+      "ko": "어항 물 용량 계산기",
+      "en": "Aquarium water volume calculator",
+      "ja": "水槽の水量計算機",
+      "es": "Calculadora de volumen de agua del acuario",
+      "pt-BR": "Calculadora de volume de água do aquário",
+      "zh-CN": "鱼缸水量计算器"
+    },
+    "note": {
+      "ko": "직사각형 어항의 안쪽 가로·세로와 실제 수위를 곱합니다. 돌과 바닥재 등이 밀어낸 물의 부피를 빼면 실제 물 용량을 추정할 수 있습니다.",
+      "en": "Multiply inside tank dimensions by the filled water depth. Subtract water displaced by substrate and decorations for a net estimate.",
+      "ja": "長方形水槽の内寸と実際の水深を使います。底床材や飾りが押しのける水量を引いて実水量を推定します。",
+      "es": "Multiplica las dimensiones interiores por la altura real del agua. Resta el volumen desplazado por el sustrato y los adornos para estimar el agua neta.",
+      "pt-BR": "Multiplique as dimensões internas pela altura real da água. Desconte a água deslocada pelo substrato e pela decoração para estimar o volume líquido.",
+      "zh-CN": "用矩形鱼缸内长、内宽乘实际水深；扣除底材和装饰物排水量，得到净水量估算。"
+    },
+    "fields": [
+      {
+        "id": "length",
+        "label": {
+          "ko": "안쪽 길이 (cm)",
+          "en": "Inside length (cm)",
+          "ja": "内寸の長さ (cm)",
+          "es": "Largo interior (cm)",
+          "pt-BR": "Comprimento interno (cm)",
+          "zh-CN": "内长（cm）"
+        },
+        "value": 60,
+        "type": "number",
+        "min": 0.001,
+        "max": 1000000000.0
+      },
+      {
+        "id": "width",
+        "label": {
+          "ko": "안쪽 너비 (cm)",
+          "en": "Inside width (cm)",
+          "ja": "内寸の幅 (cm)",
+          "es": "Ancho interior (cm)",
+          "pt-BR": "Largura interna (cm)",
+          "zh-CN": "内宽（cm）"
+        },
+        "value": 30,
+        "type": "number",
+        "min": 0.001,
+        "max": 1000000000.0
+      },
+      {
+        "id": "waterHeight",
+        "label": {
+          "ko": "실제 수위 높이 (cm)",
+          "en": "Filled water height (cm)",
+          "ja": "実際の水深 (cm)",
+          "es": "Altura real del agua (cm)",
+          "pt-BR": "Altura real da água (cm)",
+          "zh-CN": "实际水深（cm）"
+        },
+        "value": 32,
+        "type": "number",
+        "min": 0.001,
+        "max": 1000000000.0
+      },
+      {
+        "id": "displacement",
+        "label": {
+          "ko": "장식과 바닥재의 배수 부피 (L)",
+          "en": "Volume displaced by decor and substrate (L)",
+          "ja": "飾り・底床材の排水体積 (L)",
+          "es": "Volumen desplazado por adornos y sustrato (L)",
+          "pt-BR": "Volume deslocado pela decoração e substrato (L)",
+          "zh-CN": "装饰与底材排水体积（L）"
+        },
+        "value": 5,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000.0
+      }
+    ],
+    "results": [
+      {
+        "id": "gross",
+        "label": {
+          "ko": "수위 기준 부피",
+          "en": "Volume at waterline",
+          "ja": "水面までの容量",
+          "es": "Volumen hasta el nivel de agua",
+          "pt-BR": "Volume até a linha d’água",
+          "zh-CN": "按水深计算体积"
+        },
+        "unit": "L"
+      },
+      {
+        "id": "net",
+        "label": {
+          "ko": "예상 실제 물 용량",
+          "en": "Estimated net water volume",
+          "ja": "推定実水量",
+          "es": "Volumen neto estimado",
+          "pt-BR": "Volume líquido estimado",
+          "zh-CN": "预计净水量"
+        },
+        "unit": "L"
+      },
+      {
+        "id": "gallons",
+        "label": {
+          "ko": "실제 물 용량 (미국 갤런)",
+          "en": "Net water volume (US gallons)",
+          "ja": "実水量 (米ガロン)",
+          "es": "Volumen neto (galones de EE. UU.)",
+          "pt-BR": "Volume líquido (galões dos EUA)",
+          "zh-CN": "净水量（美制加仑）"
+        },
+        "unit": "US gal"
+      }
+    ],
+    "aliases": [
+      "어항 몇 리터",
+      "aquarium volume calculator"
+    ],
+    "sources": []
+  },
+  {
+    "id": 362,
+    "slug": "aquarium-water-change-calculator",
+    "title": {
+      "ko": "어항 환수량 계산기",
+      "en": "Aquarium water change calculator",
+      "ja": "水槽の換水量計算機",
+      "es": "Calculadora de cambio de agua del acuario",
+      "pt-BR": "Calculadora de troca de água do aquário",
+      "zh-CN": "鱼缸换水量计算器"
+    },
+    "note": {
+      "ko": "장식과 바닥재를 제외한 실제 물 용량에 선택한 환수 비율을 곱합니다. 환수 비율은 어종과 수질 상태에 맞는 관리 기준을 확인하세요.",
+      "en": "Multiply net water volume by your chosen water change percentage. Use an appropriate care guideline for the species and water conditions.",
+      "ja": "実水量に指定した換水率を掛けます。魚種や水質に合う飼育基準を確認して割合を決めます。",
+      "es": "Multiplica el volumen neto por el porcentaje de renovación elegido. Consulta la pauta adecuada a la especie y a la calidad del agua.",
+      "pt-BR": "Multiplique o volume líquido pela porcentagem escolhida de troca. Use uma orientação adequada à espécie e às condições da água.",
+      "zh-CN": "用净水量乘输入的换水比例。比例须根据物种和水质对应的饲养指南确定。"
+    },
+    "fields": [
+      {
+        "id": "capacity",
+        "label": {
+          "ko": "실제 물 용량 (L)",
+          "en": "Actual water volume (L)",
+          "ja": "実水量 (L)",
+          "es": "Volumen real de agua (L)",
+          "pt-BR": "Volume real de água (L)",
+          "zh-CN": "实际水量（L）"
+        },
+        "value": 100,
+        "type": "number",
+        "min": 0.001,
+        "max": 1000000000.0
+      },
+      {
+        "id": "change",
+        "label": {
+          "ko": "환수 비율 (%)",
+          "en": "Water change (%)",
+          "ja": "換水率 (%)",
+          "es": "Cambio de agua (%)",
+          "pt-BR": "Troca de água (%)",
+          "zh-CN": "换水比例（%）"
+        },
+        "value": 30,
+        "type": "number",
+        "min": 0,
+        "max": 100
+      }
+    ],
+    "results": [
+      {
+        "id": "replacement",
+        "label": {
+          "ko": "교체할 물",
+          "en": "Water to replace",
+          "ja": "交換する水量",
+          "es": "Agua para reemplazar",
+          "pt-BR": "Água a substituir",
+          "zh-CN": "换水量"
+        },
+        "unit": "L"
+      },
+      {
+        "id": "remaining",
+        "label": {
+          "ko": "남겨 둘 물",
+          "en": "Water remaining",
+          "ja": "残る水量",
+          "es": "Agua que queda",
+          "pt-BR": "Água restante",
+          "zh-CN": "剩余水量"
+        },
+        "unit": "L"
+      },
+      {
+        "id": "gallons",
+        "label": {
+          "ko": "교체할 물 (미국 갤런)",
+          "en": "Replacement (US gallons)",
+          "ja": "交換量 (米ガロン)",
+          "es": "Agua de recambio (galones de EE. UU.)",
+          "pt-BR": "Troca (galões dos EUA)",
+          "zh-CN": "换水量（美制加仑）"
+        },
+        "unit": "US gal"
+      }
+    ],
+    "aliases": [
+      "어항 30% 환수",
+      "aquarium water change calculator"
+    ],
+    "sources": []
+  },
+  {
+    "id": 363,
+    "slug": "aquarium-filter-turnover-calculator",
+    "title": {
+      "ko": "어항 여과기 순환량 계산기",
+      "en": "Aquarium filter turnover calculator",
+      "ja": "水槽フィルター循環量計算機",
+      "es": "Calculadora de circulación del filtro de acuario",
+      "pt-BR": "Calculadora de circulação do filtro de aquário",
+      "zh-CN": "鱼缸过滤器循环量计算器"
+    },
+    "note": {
+      "ko": "표기 유량에서 예상 손실을 뺀 뒤 실제 물 용량으로 나눠 시간당 순환 횟수를 추정합니다. 목표 순환 수치는 사용자가 정하고 실제 유량은 수두와 여과재 상태에 따라 달라집니다.",
+      "en": "Reduce the rated flow by your estimated loss and divide by net water volume to estimate hourly turnover. Choose the target yourself; actual flow depends on head height and filter media.",
+      "ja": "定格流量から入力した損失を引き、実水量で割って毎時の循環回数を見積もります。目標は入力値であり、実流量は揚程やろ材の状態によって変わります。",
+      "es": "Reduce el caudal nominal por la pérdida estimada y divide por el volumen neto para hallar renovaciones por hora. El caudal real depende de la altura y del material filtrante.",
+      "pt-BR": "Reduza a vazão nominal pela perda indicada e divida pelo volume líquido para estimar as renovações por hora. A vazão real depende da altura e da mídia filtrante.",
+      "zh-CN": "从额定流量扣除预计损失并除以净水量，估算每小时循环次数。目标自行设定，实际流量随扬程和滤材状态而变。"
+    },
+    "fields": [
+      {
+        "id": "capacity",
+        "label": {
+          "ko": "실제 물 용량 (L)",
+          "en": "Actual water volume (L)",
+          "ja": "実水量 (L)",
+          "es": "Volumen real de agua (L)",
+          "pt-BR": "Volume real de água (L)",
+          "zh-CN": "实际水量（L）"
+        },
+        "value": 100,
+        "type": "number",
+        "min": 0.001,
+        "max": 1000000000.0
+      },
+      {
+        "id": "flow",
+        "label": {
+          "ko": "정격 유량 (L/h)",
+          "en": "Rated flow (L/h)",
+          "ja": "定格流量 (L/h)",
+          "es": "Caudal nominal (L/h)",
+          "pt-BR": "Vazão nominal (L/h)",
+          "zh-CN": "额定流量（L/h）"
+        },
+        "value": 600,
+        "type": "number",
+        "min": 0.001,
+        "max": 1000000000.0
+      },
+      {
+        "id": "loss",
+        "label": {
+          "ko": "예상 유량 손실 (%)",
+          "en": "Estimated flow loss (%)",
+          "ja": "推定流量損失 (%)",
+          "es": "Pérdida estimada de caudal (%)",
+          "pt-BR": "Perda estimada de vazão (%)",
+          "zh-CN": "预计流量损失（%）"
+        },
+        "value": 25,
+        "type": "number",
+        "min": 0,
+        "max": 100
+      },
+      {
+        "id": "target",
+        "label": {
+          "ko": "목표 순환 횟수 (회/h)",
+          "en": "Target turns per hour",
+          "ja": "目標循環回数 (回/h)",
+          "es": "Recambios objetivo por hora",
+          "pt-BR": "Renovações alvo por hora",
+          "zh-CN": "目标每小时循环次数"
+        },
+        "value": 5,
+        "type": "number",
+        "min": 0.001,
+        "max": 1000000000.0
+      }
+    ],
+    "results": [
+      {
+        "id": "measured",
+        "label": {
+          "ko": "예상 실제 유량",
+          "en": "Estimated actual flow",
+          "ja": "推定実流量",
+          "es": "Caudal real estimado",
+          "pt-BR": "Vazão real estimada",
+          "zh-CN": "预计实际流量"
+        },
+        "unit": "L/h"
+      },
+      {
+        "id": "turns",
+        "label": {
+          "ko": "예상 순환 횟수",
+          "en": "Estimated hourly turns",
+          "ja": "毎時の推定循環回数",
+          "es": "Recambios estimados por hora",
+          "pt-BR": "Renovações estimadas por hora",
+          "zh-CN": "预计每小时循环次数"
+        },
+        "unit": "h⁻¹"
+      },
+      {
+        "id": "desired",
+        "label": {
+          "ko": "목표에 필요한 실제 유량",
+          "en": "Actual flow needed for the target",
+          "ja": "目標に必要な実流量",
+          "es": "Caudal necesario para la meta",
+          "pt-BR": "Vazão necessária para a meta",
+          "zh-CN": "达到目标所需实际流量"
+        },
+        "unit": "L/h"
+      }
+    ],
+    "aliases": [
+      "여과기 유량",
+      "aquarium filter flow calculator"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "Fluval · Filter circulation specifications",
+          "en": "Fluval · Filter circulation specifications",
+          "ja": "Fluval · Filter circulation specifications",
+          "es": "Fluval · Filter circulation specifications",
+          "pt-BR": "Fluval · Filter circulation specifications",
+          "zh-CN": "Fluval · Filter circulation specifications"
+        },
+        "url": "https://fluvalaquatics.com/uk/wp-content/uploads/2025/02/Fluval-FX-Series-Canister-Filter-Instruction-Manual-INT-1.pdf#page=10"
+      }
+    ]
+  },
+  {
+    "id": 364,
+    "slug": "marine-aquarium-salt-quantity-calculator",
+    "title": {
+      "ko": "해수어항 염분량 계산기",
+      "en": "Marine aquarium salt mix calculator",
+      "ja": "海水水槽用の人工海水塩量計算機",
+      "es": "Calculadora de sal marina para acuario",
+      "pt-BR": "Calculadora de sal marinho para aquário",
+      "zh-CN": "海水鱼缸海盐用量计算器"
+    },
+    "note": {
+      "ko": "새 해수를 준비할 때 완성 용량에 제품이 안내한 리터당 해수염 무게를 곱합니다. 제품마다 배합량이 달라 실제 염도는 따로 측정하세요. 생물이 든 어항에 직접 섞는 용도로 사용하지 않습니다.",
+      "en": "For a separate batch of new saltwater, multiply the finished volume by the product’s stated grams per litre. Mix rates vary by product, so measure the result separately. Do not mix it in an occupied tank.",
+      "ja": "新しく作る海水の完成量に製品表示のg/Lを掛けます。製品ごとに配合が異なるため実際の塩分を測定します。生体のいる水槽で直接混ぜません。",
+      "es": "Para preparar agua nueva aparte, multiplica el volumen final por los gramos por litro indicados por el producto. La proporción varía por producto; mide la salinidad. No mezcles en un acuario con animales.",
+      "pt-BR": "Para preparar água nova separadamente, multiplique o volume final pelos gramas por litro indicados no produto. A proporção varia; meça a salinidade. Não misture em um aquário com animais.",
+      "zh-CN": "在独立容器中配制新海水时，用成品体积乘产品标注的每升海盐量。不同产品配方有别，请实测盐度；勿直接在有生物的鱼缸内配盐。"
+    },
+    "fields": [
+      {
+        "id": "batch",
+        "label": {
+          "ko": "만들 새 해수의 최종 부피 (L)",
+          "en": "Final new saltwater volume (L)",
+          "ja": "新規海水の完成量 (L)",
+          "es": "Volumen final de agua salada nueva (L)",
+          "pt-BR": "Volume final da água salgada nova (L)",
+          "zh-CN": "新海水成品体积（L）"
+        },
+        "value": 40,
+        "type": "number",
+        "min": 0.001,
+        "max": 1000000000.0
+      },
+      {
+        "id": "productRate",
+        "label": {
+          "ko": "제품 표기 배합량 (g/L)",
+          "en": "Product label mixing rate (g/L)",
+          "ja": "製品表示の混合量 (g/L)",
+          "es": "Dosis indicada por el producto (g/L)",
+          "pt-BR": "Proporção indicada pelo produto (g/L)",
+          "zh-CN": "产品标注用量（g/L）"
+        },
+        "value": 38.2,
+        "type": "number",
+        "min": 0.001,
+        "max": 1000000000.0
+      }
+    ],
+    "results": [
+      {
+        "id": "grams",
+        "label": {
+          "ko": "필요한 해수염 무게",
+          "en": "Salt mix needed",
+          "ja": "必要な人工海水塩量",
+          "es": "Sal marina necesaria",
+          "pt-BR": "Quantidade de sal marinho",
+          "zh-CN": "所需海盐重量"
+        },
+        "unit": "g"
+      },
+      {
+        "id": "kilograms",
+        "label": {
+          "ko": "해수염 무게 환산",
+          "en": "Salt mix weight in kilograms",
+          "ja": "人工海水塩の重量換算",
+          "es": "Mezcla de sal en kilogramos",
+          "pt-BR": "Mistura de sal em quilogramas",
+          "zh-CN": "海盐重量换算"
+        },
+        "unit": "kg"
+      }
+    ],
+    "aliases": [
+      "해수염 양",
+      "aquarium salt calculator"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "Red Sea · Salt product manual",
+          "en": "Red Sea · Salt product manual",
+          "ja": "Red Sea · Salt product manual",
+          "es": "Red Sea · Salt product manual",
+          "pt-BR": "Red Sea · Salt product manual",
+          "zh-CN": "Red Sea · Salt product manual"
+        },
+        "url": "https://g1.redseafish.com/wp-content/uploads/2013/12/10031-Red-Sea-Salt-manual.pdf"
+      }
+    ]
+  },
+  {
+    "id": 365,
+    "slug": "aquarium-substrate-quantity-calculator",
+    "title": {
+      "ko": "어항 바닥재 소요량 계산기",
+      "en": "Aquarium substrate quantity calculator",
+      "ja": "水槽の底床材必要量計算機",
+      "es": "Calculadora de sustrato para acuarios",
+      "pt-BR": "Calculadora de substrato de aquário",
+      "zh-CN": "鱼缸底材用量计算器"
+    },
+    "note": {
+      "ko": "앞쪽과 뒤쪽 두께의 평균으로 완만한 경사층을 계산합니다. 무게 환산에는 사용하는 바닥재의 부피당 무게를 입력하세요.",
+      "en": "For a uniform slope, use the average of front and back depths. Enter the product’s bulk density to convert volume to weight.",
+      "ja": "均一な傾斜の層として前後の厚さの平均を使います。重量換算には製品のかさ密度を入力します。",
+      "es": "Para una pendiente uniforme, usa el promedio de los espesores delantero y trasero. Introduce la densidad aparente del producto para convertir a peso.",
+      "pt-BR": "Para uma inclinação uniforme, use a média das profundidades dianteira e traseira. Informe a densidade aparente do produto para converter em peso.",
+      "zh-CN": "用前后厚度的平均值估算均匀斜坡。按产品堆积密度把体积换算成重量。"
+    },
+    "fields": [
+      {
+        "id": "length",
+        "label": {
+          "ko": "안쪽 길이 (cm)",
+          "en": "Inside length (cm)",
+          "ja": "内寸の長さ (cm)",
+          "es": "Largo interior (cm)",
+          "pt-BR": "Comprimento interno (cm)",
+          "zh-CN": "内长（cm）"
+        },
+        "value": 60,
+        "type": "number",
+        "min": 0.001,
+        "max": 1000000000.0
+      },
+      {
+        "id": "width",
+        "label": {
+          "ko": "안쪽 너비 (cm)",
+          "en": "Inside width (cm)",
+          "ja": "内寸の幅 (cm)",
+          "es": "Ancho interior (cm)",
+          "pt-BR": "Largura interna (cm)",
+          "zh-CN": "内宽（cm）"
+        },
+        "value": 30,
+        "type": "number",
+        "min": 0.001,
+        "max": 1000000000.0
+      },
+      {
+        "id": "frontDepth",
+        "label": {
+          "ko": "앞쪽 두께 (cm)",
+          "en": "Front depth (cm)",
+          "ja": "手前の厚さ (cm)",
+          "es": "Espesor delantero (cm)",
+          "pt-BR": "Espessura dianteira (cm)",
+          "zh-CN": "前缘厚度（cm）"
+        },
+        "value": 3,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000.0
+      },
+      {
+        "id": "backDepth",
+        "label": {
+          "ko": "뒤쪽 두께 (cm)",
+          "en": "Back depth (cm)",
+          "ja": "奥の厚さ (cm)",
+          "es": "Espesor trasero (cm)",
+          "pt-BR": "Espessura traseira (cm)",
+          "zh-CN": "后缘厚度（cm）"
+        },
+        "value": 7,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000.0
+      },
+      {
+        "id": "density",
+        "label": {
+          "ko": "부피당 무게 (kg/L)",
+          "en": "Bulk density (kg/L)",
+          "ja": "かさ密度 (kg/L)",
+          "es": "Densidad aparente (kg/L)",
+          "pt-BR": "Densidade aparente (kg/L)",
+          "zh-CN": "堆积密度（kg/L）"
+        },
+        "value": 1.3,
+        "type": "number",
+        "min": 0.001,
+        "max": 1000000000.0
+      },
+      {
+        "id": "bagWeight",
+        "label": {
+          "ko": "포대당 무게 (kg)",
+          "en": "Bag weight (kg)",
+          "ja": "1袋の重量 (kg)",
+          "es": "Peso por saco (kg)",
+          "pt-BR": "Peso por saco (kg)",
+          "zh-CN": "每袋重量（kg）"
+        },
+        "value": 5,
+        "type": "number",
+        "min": 0.001,
+        "max": 1000000000.0
+      }
+    ],
+    "results": [
+      {
+        "id": "liters",
+        "label": {
+          "ko": "바닥재 부피",
+          "en": "Substrate volume",
+          "ja": "底床材体積",
+          "es": "Volumen de sustrato",
+          "pt-BR": "Volume do substrato",
+          "zh-CN": "底材体积"
+        },
+        "unit": "L"
+      },
+      {
+        "id": "kilograms",
+        "label": {
+          "ko": "예상 무게",
+          "en": "Estimated weight",
+          "ja": "概算重量",
+          "es": "Peso estimado",
+          "pt-BR": "Peso estimado",
+          "zh-CN": "预计重量"
+        },
+        "unit": "kg"
+      },
+      {
+        "id": "bags",
+        "label": {
+          "ko": "필요 포대 수",
+          "en": "Bags needed",
+          "ja": "必要な袋数",
+          "es": "Sacos necesarios",
+          "pt-BR": "Sacos necessários",
+          "zh-CN": "所需袋数"
+        }
+      }
+    ],
+    "aliases": [
+      "어항 바닥재 몇 kg",
+      "substrate calculator"
+    ],
+    "sources": []
+  },
+  {
+    "id": 366,
+    "slug": "pet-food-cost-calculator",
+    "title": {
+      "ko": "반려동물 사료 비용 계산기",
+      "en": "Pet food cost calculator",
+      "ja": "ペットフード費用計算機",
+      "es": "Calculadora de costo del alimento para mascotas",
+      "pt-BR": "Calculadora de custo da ração",
+      "zh-CN": "宠物粮费用计算器"
+    },
+    "note": {
+      "ko": "포장 가격과 무게, 현재 하루 급여량으로 월 사료비를 추정합니다. 급여량이 같은 반려동물만 합산하고 통화는 모두 동일하게 입력하세요.",
+      "en": "Estimate food cost from the bag price, weight and current daily ration. Group pets with the same ration and keep amounts in one currency.",
+      "ja": "袋の価格と重さ、現在の1日給餌量で食費を見積もります。同じ量を食べるペットをまとめ、通貨は統一します。",
+      "es": "Estima el costo con el precio, peso de la bolsa y la ración diaria actual. Agrupa mascotas con la misma ración y usa una sola moneda.",
+      "pt-BR": "Estime o custo com o preço, o peso da embalagem e a porção diária atual. Agrupe animais com a mesma porção e use uma só moeda.",
+      "zh-CN": "根据包装价格、重量和当前日喂食量估算费用。仅合并喂食量相同的宠物，并统一货币。"
+    },
+    "fields": [
+      {
+        "id": "bagWeight",
+        "label": {
+          "ko": "포대당 무게 (kg)",
+          "en": "Bag weight (kg)",
+          "ja": "1袋の重量 (kg)",
+          "es": "Peso por saco (kg)",
+          "pt-BR": "Peso por saco (kg)",
+          "zh-CN": "每袋重量（kg）"
+        },
+        "value": 8,
+        "type": "number",
+        "min": 0.001,
+        "max": 1000000000.0
+      },
+      {
+        "id": "bagPrice",
+        "label": {
+          "ko": "한 포장 가격",
+          "en": "Price per bag",
+          "ja": "1袋の価格",
+          "es": "Precio por bolsa",
+          "pt-BR": "Preço por pacote",
+          "zh-CN": "每袋价格"
+        },
+        "value": 70000,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000.0
+      },
+      {
+        "id": "grams",
+        "label": {
+          "ko": "한 마리 하루 급여량 (g)",
+          "en": "Daily portion per pet (g)",
+          "ja": "1匹の1日給餌量 (g)",
+          "es": "Ración diaria por mascota (g)",
+          "pt-BR": "Porção diária por animal (g)",
+          "zh-CN": "每只每日喂食量（g）"
+        },
+        "value": 170,
+        "type": "number",
+        "min": 0.001,
+        "max": 1000000000.0
+      },
+      {
+        "id": "count",
+        "label": {
+          "ko": "반려동물 수",
+          "en": "Number of pets",
+          "ja": "ペットの頭数",
+          "es": "Número de mascotas",
+          "pt-BR": "Número de animais",
+          "zh-CN": "宠物数量"
+        },
+        "value": 1,
+        "type": "number",
+        "min": 1,
+        "max": 1000,
+        "step": 1
+      },
+      {
+        "id": "days",
+        "label": {
+          "ko": "계산할 기간 (일)",
+          "en": "Period length (days)",
+          "ja": "計算期間 (日)",
+          "es": "Duración del periodo (días)",
+          "pt-BR": "Duração do período (dias)",
+          "zh-CN": "计算期间（天）"
+        },
+        "value": 30,
+        "type": "number",
+        "min": 1,
+        "max": 366,
+        "step": 1
+      }
+    ],
+    "results": [
+      {
+        "id": "dailyCost",
+        "label": {
+          "ko": "하루 사료비",
+          "en": "Daily food cost",
+          "ja": "1日の餌代",
+          "es": "Costo diario",
+          "pt-BR": "Custo diário",
+          "zh-CN": "每日粮食费用"
+        }
+      },
+      {
+        "id": "monthlyCost",
+        "label": {
+          "ko": "기간 사료비",
+          "en": "Food cost for the period",
+          "ja": "期間の餌代",
+          "es": "Costo del periodo",
+          "pt-BR": "Custo do período",
+          "zh-CN": "期间粮食费用"
+        }
+      },
+      {
+        "id": "monthlyKg",
+        "label": {
+          "ko": "기간 사용량",
+          "en": "Food used in the period",
+          "ja": "期間の使用量",
+          "es": "Consumo del periodo",
+          "pt-BR": "Consumo do período",
+          "zh-CN": "期间使用量"
+        },
+        "unit": "kg"
+      }
+    ],
+    "aliases": [
+      "강아지 월 사료비",
+      "pet food cost calculator"
+    ],
+    "sources": []
+  },
+  {
+    "id": 367,
+    "slug": "lifetime-pet-cost-calculator",
+    "title": {
+      "ko": "반려동물 평생 양육비 계산기",
+      "en": "Lifetime pet cost calculator",
+      "ja": "ペットの生涯飼育費計算機",
+      "es": "Calculadora del costo de por vida de una mascota",
+      "pt-BR": "Calculadora do custo vitalício de um animal",
+      "zh-CN": "宠物终身养育费用计算器"
+    },
+    "note": {
+      "ko": "첫 비용과 같은 금액이 매년 든다고 가정한 경상 비용을 더합니다. 양육 연수와 비용은 직접 설정하며 물가 상승은 반영하지 않습니다.",
+      "en": "Add one-time costs to recurring expenses that stay flat each year. You choose the planning years and costs; inflation is excluded.",
+      "ja": "初期費用に、毎年同額と想定した経常費用を足します。計画年数と費用は入力値で、物価上昇は含みません。",
+      "es": "Suma los costos iniciales y los gastos anuales constantes. Tú eliges los años y costos; el cálculo no ajusta por inflación.",
+      "pt-BR": "Some custos iniciais e gastos anuais constantes. Você informa o período e os valores; o cálculo não ajusta pela inflação.",
+      "zh-CN": "将一次性开销与按年不变的经常性开销相加。养育年数和费用由用户输入，模型采用不变价格。"
+    },
+    "fields": [
+      {
+        "id": "initial",
+        "label": {
+          "ko": "첫해 일회성 비용",
+          "en": "One-time setup costs",
+          "ja": "初期の一時費用",
+          "es": "Costos iniciales únicos",
+          "pt-BR": "Custos iniciais únicos",
+          "zh-CN": "一次性初始费用"
+        },
+        "value": 300000,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000.0
+      },
+      {
+        "id": "food",
+        "label": {
+          "ko": "연간 사료비",
+          "en": "Annual food cost",
+          "ja": "年間の餌代",
+          "es": "Alimento por año",
+          "pt-BR": "Alimentação por ano",
+          "zh-CN": "年度粮食费"
+        },
+        "value": 720000,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000.0
+      },
+      {
+        "id": "medical",
+        "label": {
+          "ko": "연간 진료·돌봄비",
+          "en": "Annual veterinary and care costs",
+          "ja": "年間の診療・ケア費",
+          "es": "Atención veterinaria y cuidados anuales",
+          "pt-BR": "Veterinário e cuidados anuais",
+          "zh-CN": "年度兽医与照护费"
+        },
+        "value": 480000,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000.0
+      },
+      {
+        "id": "other",
+        "label": {
+          "ko": "연간 기타 비용",
+          "en": "Other annual costs",
+          "ja": "その他の年間費用",
+          "es": "Otros costos anuales",
+          "pt-BR": "Outros custos anuais",
+          "zh-CN": "其他年度费用"
+        },
+        "value": 300000,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000.0
+      },
+      {
+        "id": "years",
+        "label": {
+          "ko": "계획 양육 기간 (년)",
+          "en": "Planning period (years)",
+          "ja": "計画飼育期間 (年)",
+          "es": "Periodo planificado (años)",
+          "pt-BR": "Período planejado (anos)",
+          "zh-CN": "计划养育年限（年）"
+        },
+        "value": 12,
+        "type": "number",
+        "min": 0.01,
+        "max": 100
+      }
+    ],
+    "results": [
+      {
+        "id": "annual",
+        "label": {
+          "ko": "연간 비용",
+          "en": "Annual cost",
+          "ja": "年間費用",
+          "es": "Costo anual",
+          "pt-BR": "Custo anual",
+          "zh-CN": "年度费用"
+        }
+      },
+      {
+        "id": "recurring",
+        "label": {
+          "ko": "계획 기간 경상 비용",
+          "en": "Recurring expenses over the period",
+          "ja": "計画期間の経常費用",
+          "es": "Gastos recurrentes del periodo",
+          "pt-BR": "Gastos recorrentes do período",
+          "zh-CN": "计划期经常性开销"
+        }
+      },
+      {
+        "id": "total",
+        "label": {
+          "ko": "총 양육비",
+          "en": "Total care cost",
+          "ja": "飼育費の合計",
+          "es": "Costo total de cuidados",
+          "pt-BR": "Custo total de cuidados",
+          "zh-CN": "总养育费用"
+        }
+      }
+    ],
+    "aliases": [
+      "강아지 키우는 비용",
+      "lifetime pet cost"
+    ],
+    "sources": []
+  },
+  {
+    "id": 368,
+    "slug": "pet-food-runout-date-calculator",
+    "title": {
+      "ko": "사료 소진 예정일 계산기",
+      "en": "Pet food runout date calculator",
+      "ja": "ペットフード消費予定日計算機",
+      "es": "Calculadora de cuándo se acabará el alimento para mascotas",
+      "pt-BR": "Calculadora da data em que a ração acaba",
+      "zh-CN": "宠物粮耗尽日期计算器"
+    },
+    "note": {
+      "ko": "남은 사료를 하루 총 급여량으로 나눕니다. 시작일에 첫 급여를 한다고 보고, 기존 사료만으로 하루치가 부족해지는 첫 날짜를 표시합니다.",
+      "en": "Divide remaining food by the total daily portion. Starting on the first feeding date, see the first day the stock cannot cover a full ration.",
+      "ja": "残量を1日の総給餌量で割ります。開始日に最初の給餌をするとして、初めて1日分を賄えない日を示します。",
+      "es": "Divide el alimento restante por la ración diaria total. Para una primera ración en la fecha inicial, muestra el primer día sin una ración completa.",
+      "pt-BR": "Divida o estoque pela porção diária total. A partir da primeira refeição, mostra o primeiro dia em que o estoque não cobre a porção inteira.",
+      "zh-CN": "剩余宠物粮除以每日总喂食量。以开始日喂第一天为准，显示首次无法供足一天用量的日期。"
+    },
+    "fields": [
+      {
+        "id": "stock",
+        "label": {
+          "ko": "남은 사료 (kg)",
+          "en": "Food remaining (kg)",
+          "ja": "フードの残量 (kg)",
+          "es": "Alimento restante (kg)",
+          "pt-BR": "Ração restante (kg)",
+          "zh-CN": "剩余宠物粮（kg）"
+        },
+        "value": 10,
+        "type": "number",
+        "min": 0,
+        "max": 10000.0
+      },
+      {
+        "id": "grams",
+        "label": {
+          "ko": "한 마리 하루 급여량 (g)",
+          "en": "Daily portion per pet (g)",
+          "ja": "1匹の1日給餌量 (g)",
+          "es": "Ración diaria por mascota (g)",
+          "pt-BR": "Porção diária por animal (g)",
+          "zh-CN": "每只每日喂食量（g）"
+        },
+        "value": 180,
+        "type": "number",
+        "min": 1,
+        "max": 100000.0
+      },
+      {
+        "id": "count",
+        "label": {
+          "ko": "반려동물 수",
+          "en": "Number of pets",
+          "ja": "ペットの頭数",
+          "es": "Número de mascotas",
+          "pt-BR": "Número de animais",
+          "zh-CN": "宠物数量"
+        },
+        "value": 1,
+        "type": "number",
+        "min": 1,
+        "max": 1000,
+        "step": 1
+      },
+      {
+        "id": "start",
+        "label": {
+          "ko": "급여 시작일",
+          "en": "First feeding date",
+          "ja": "最初の給餌日",
+          "es": "Primera fecha de alimentación",
+          "pt-BR": "Data da primeira refeição",
+          "zh-CN": "首次喂食日期"
+        },
+        "value": "2026-12-01",
+        "type": "date",
+        "min": "1900-01-01",
+        "max": "2099-12-31"
+      }
+    ],
+    "results": [
+      {
+        "id": "days",
+        "label": {
+          "ko": "계산상 사료 일수",
+          "en": "Estimated food duration",
+          "ja": "計算上の日数",
+          "es": "Duración estimada",
+          "pt-BR": "Duração estimada",
+          "zh-CN": "预计可用天数"
+        },
+        "unit": "d"
+      },
+      {
+        "id": "completeDays",
+        "label": {
+          "ko": "하루치 확보 일수",
+          "en": "Days with a full ration",
+          "ja": "1日分を賄える日数",
+          "es": "Días con ración completa",
+          "pt-BR": "Dias com porção completa",
+          "zh-CN": "可供全天用量的天数"
+        },
+        "unit": "d"
+      },
+      {
+        "id": "date",
+        "label": {
+          "ko": "첫 부족일",
+          "en": "First day with too little food",
+          "ja": "最初に不足する日",
+          "es": "Primer día sin ración suficiente",
+          "pt-BR": "Primeiro dia com ração insuficiente",
+          "zh-CN": "首个不足日"
+        }
+      }
+    ],
+    "aliases": [
+      "사료 10kg 며칠",
+      "pet food duration calculator"
+    ],
+    "sources": []
+  },
+  {
+    "id": 369,
+    "slug": "cat-litter-quantity-calculator",
+    "title": {
+      "ko": "고양이 모래 소요량 계산기",
+      "en": "Cat litter quantity calculator",
+      "ja": "猫砂の必要量計算機",
+      "es": "Calculadora de cantidad de arena para gatos",
+      "pt-BR": "Calculadora de quantidade de areia para gatos",
+      "zh-CN": "猫砂用量计算器"
+    },
+    "note": {
+      "ko": "첫 채움과 기간 중 전체 교체, 주간 보충분을 더합니다. 전체 교체 간격과 주간 총 보충량은 실제 관리 계획에 맞춰 입력하세요.",
+      "en": "Add the first fill, full replacements during the period and weekly top-ups. Enter your planned replacement interval and combined weekly top-up volume.",
+      "ja": "初回投入、期間中の全交換、毎週の補充分を足します。交換間隔と週あたりの全補充量は実際の管理予定を入力します。",
+      "es": "Suma el primer llenado, los recambios completos y las reposiciones semanales. Indica la frecuencia y el volumen semanal de reposición de todos los areneros.",
+      "pt-BR": "Some o primeiro enchimento, as trocas completas e as reposições semanais. Informe o intervalo e o volume semanal de reposição de todas as caixas.",
+      "zh-CN": "合计首次铺砂、期间整箱更换以及每周补砂量。按实际计划填写更换间隔及所有猫砂盆每周补充量。"
+    },
+    "fields": [
+      {
+        "id": "length",
+        "label": {
+          "ko": "안쪽 길이 (cm)",
+          "en": "Inside length (cm)",
+          "ja": "内寸の長さ (cm)",
+          "es": "Largo interior (cm)",
+          "pt-BR": "Comprimento interno (cm)",
+          "zh-CN": "内长（cm）"
+        },
+        "value": 45,
+        "type": "number",
+        "min": 0.001,
+        "max": 1000000000.0
+      },
+      {
+        "id": "width",
+        "label": {
+          "ko": "안쪽 너비 (cm)",
+          "en": "Inside width (cm)",
+          "ja": "内寸の幅 (cm)",
+          "es": "Ancho interior (cm)",
+          "pt-BR": "Largura interna (cm)",
+          "zh-CN": "内宽（cm）"
+        },
+        "value": 35,
+        "type": "number",
+        "min": 0.001,
+        "max": 1000000000.0
+      },
+      {
+        "id": "depth",
+        "label": {
+          "ko": "채움 깊이 (cm)",
+          "en": "Fill depth (cm)",
+          "ja": "猫砂の深さ (cm)",
+          "es": "Profundidad de relleno (cm)",
+          "pt-BR": "Profundidade de enchimento (cm)",
+          "zh-CN": "铺砂深度（cm）"
+        },
+        "value": 5,
+        "type": "number",
+        "min": 0.001,
+        "max": 1000000000.0
+      },
+      {
+        "id": "boxes",
+        "label": {
+          "ko": "모래 상자 수",
+          "en": "Number of litter boxes",
+          "ja": "トイレの個数",
+          "es": "Número de areneros",
+          "pt-BR": "Número de caixas",
+          "zh-CN": "猫砂盆数量"
+        },
+        "value": 1,
+        "type": "number",
+        "min": 1,
+        "max": 1000,
+        "step": 1
+      },
+      {
+        "id": "days",
+        "label": {
+          "ko": "계획 기간 (일)",
+          "en": "Planning period (days)",
+          "ja": "計画期間 (日)",
+          "es": "Periodo de cálculo (días)",
+          "pt-BR": "Período planejado (dias)",
+          "zh-CN": "计划期间（天）"
+        },
+        "value": 30,
+        "type": "number",
+        "min": 1,
+        "max": 366,
+        "step": 1
+      },
+      {
+        "id": "interval",
+        "label": {
+          "ko": "전체 교체 간격 (일)",
+          "en": "Full replacement interval (days)",
+          "ja": "全交換の間隔 (日)",
+          "es": "Intervalo de cambio completo (días)",
+          "pt-BR": "Intervalo entre trocas completas (dias)",
+          "zh-CN": "整箱换砂间隔（天）"
+        },
+        "value": 21,
+        "type": "number",
+        "min": 1,
+        "max": 366,
+        "step": 1
+      },
+      {
+        "id": "weekly",
+        "label": {
+          "ko": "모든 상자의 주간 보충량 (L)",
+          "en": "Weekly top-up for all boxes (L)",
+          "ja": "全トイレの週あたり補充量 (L)",
+          "es": "Reposición semanal total (L)",
+          "pt-BR": "Reposição semanal total (L)",
+          "zh-CN": "全部砂盆每周补充量（L）"
+        },
+        "value": 2,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000.0
+      },
+      {
+        "id": "packVolume",
+        "label": {
+          "ko": "포대당 용량 (L)",
+          "en": "Volume per bag (L)",
+          "ja": "1袋の容量 (L)",
+          "es": "Volumen por saco (L)",
+          "pt-BR": "Volume por saco (L)",
+          "zh-CN": "每袋容量（L）"
+        },
+        "value": 10,
+        "type": "number",
+        "min": 0.001,
+        "max": 1000000000.0
+      }
+    ],
+    "results": [
+      {
+        "id": "initialFill",
+        "label": {
+          "ko": "첫 채움량",
+          "en": "Initial fill",
+          "ja": "初回投入量",
+          "es": "Llenado inicial",
+          "pt-BR": "Volume inicial",
+          "zh-CN": "首次铺砂量"
+        },
+        "unit": "L"
+      },
+      {
+        "id": "fills",
+        "label": {
+          "ko": "전체 채움 횟수",
+          "en": "Number of full fills",
+          "ja": "全量投入の回数",
+          "es": "Número de llenados completos",
+          "pt-BR": "Número de enchimentos completos",
+          "zh-CN": "整盆铺砂次数"
+        }
+      },
+      {
+        "id": "total",
+        "label": {
+          "ko": "총 모래 소요량",
+          "en": "Total litter needed",
+          "ja": "猫砂の合計必要量",
+          "es": "Arena necesaria en total",
+          "pt-BR": "Areia necessária no total",
+          "zh-CN": "所需猫砂总量"
+        },
+        "unit": "L"
+      },
+      {
+        "id": "packs",
+        "label": {
+          "ko": "필요 포대 수",
+          "en": "Bags needed",
+          "ja": "必要な袋数",
+          "es": "Sacos necesarios",
+          "pt-BR": "Sacos necessários",
+          "zh-CN": "所需袋数"
+        }
+      }
+    ],
+    "aliases": [
+      "고양이 모래 사용량",
+      "cat litter calculator"
+    ],
+    "sources": []
+  },
+  {
+    "id": 370,
+    "slug": "pet-gestation-date-estimator",
+    "title": {
+      "ko": "반려동물 출산 예정일 계산기",
+      "en": "Pet gestation date estimator",
+      "ja": "犬・猫の出産予定日の目安",
+      "es": "Estimador de fecha de parto de mascotas",
+      "pt-BR": "Estimador da data de parto de cães e gatos",
+      "zh-CN": "犬猫分娩日期估算器"
+    },
+    "note": {
+      "ko": "교배일과 수의사가 확인한 개의 배란일은 서로 다른 기준입니다. 개의 교배일은 58–72일, 확인된 배란일은 자연 분만 연구의 59–67일을 적용합니다. 고양이는 영국 품종묘 연구의 흔한 교배 기준 63–67일을 표시합니다. 특정 동물의 임신 여부나 진료 시점을 판단하는 용도가 아닙니다.",
+      "en": "Mating and a veterinarian-confirmed canine ovulation are different anchors. The dog mating range is 58–72 days; 59–67 after confirmed ovulation comes from naturally delivered cases. The cat range of 63–67 days is common in one UK pedigree survey. Consult a vet for individual care or dates.",
+      "ja": "交配日と、獣医師が確認した犬の排卵日は別の起点です。犬の交配日起算は58～72日、確認した排卵日起算は自然分娩研究の59～67日です。猫には英国の純血種調査で多かった交配日から63～67日を示します。個別の判断は獣医師にご相談ください。",
+      "es": "La monta y la ovulación canina confirmada son puntos de partida distintos. En perros se muestran 58–72 días desde la monta y 59–67 desde la ovulación confirmada, observados en partos naturales. En gatos, 63–67 días fue habitual en un estudio británico de raza. Consulta cualquier caso individual con veterinaria.",
+      "pt-BR": "A cobertura e a ovulação canina confirmada são referências diferentes. Para cães, use 58–72 dias após a cobertura ou 59–67 após a ovulação confirmada em partos naturais. Em gatos, 63–67 dias foi comum em um estudo britânico de gatos de raça. Consulte um veterinário para o caso individual.",
+      "zh-CN": "犬交配日与兽医确认的排卵日是不同起点。犬交配后参考 58–72 天，确认排卵后参考自然分娩研究的 59–67 天。猫交配后 63–67 天在英国纯种猫研究中较常见。个体日期与护理请咨询兽医。"
+    },
+    "fields": [
+      {
+        "id": "basis",
+        "label": {
+          "ko": "동물과 기준일",
+          "en": "Animal and date anchor",
+          "ja": "動物と起点",
+          "es": "Animal y fecha de referencia",
+          "pt-BR": "Animal e data de referência",
+          "zh-CN": "动物与起算日期"
+        },
+        "value": "dog_mating",
+        "type": "select",
+        "options": [
+          {
+            "value": "dog_mating",
+            "label": {
+              "ko": "개 · 교배일",
+              "en": "Dog · mating date",
+              "ja": "犬・交配日",
+              "es": "Perro · fecha de monta",
+              "pt-BR": "Cão · data da cobertura",
+              "zh-CN": "犬 · 交配日期"
+            }
+          },
+          {
+            "value": "dog_ovulation",
+            "label": {
+              "ko": "개 · 수의사가 확인한 배란일",
+              "en": "Dog · vet-confirmed ovulation",
+              "ja": "犬・獣医師が確認した排卵日",
+              "es": "Perro · ovulación confirmada",
+              "pt-BR": "Cão · ovulação confirmada",
+              "zh-CN": "犬 · 兽医确认的排卵日"
+            }
+          },
+          {
+            "value": "cat_mating",
+            "label": {
+              "ko": "고양이 · 교배일",
+              "en": "Cat · mating date",
+              "ja": "猫・交配日",
+              "es": "Gato · fecha de monta",
+              "pt-BR": "Gato · data da cobertura",
+              "zh-CN": "猫 · 交配日期"
+            }
+          }
+        ]
+      },
+      {
+        "id": "reference",
+        "label": {
+          "ko": "선택한 기준일",
+          "en": "Date of the chosen event",
+          "ja": "選択した起点の日付",
+          "es": "Fecha del evento elegido",
+          "pt-BR": "Data do evento selecionado",
+          "zh-CN": "所选起算日期"
+        },
+        "value": "2026-12-01",
+        "type": "date",
+        "min": "1900-01-01",
+        "max": "2099-12-31"
+      }
+    ],
+    "results": [
+      {
+        "id": "start",
+        "label": {
+          "ko": "참고 기간 시작일",
+          "en": "Reference window start",
+          "ja": "参考期間の開始日",
+          "es": "Inicio del intervalo orientativo",
+          "pt-BR": "Início da janela de referência",
+          "zh-CN": "参考区间开始日"
+        }
+      },
+      {
+        "id": "end",
+        "label": {
+          "ko": "참고 기간 종료일",
+          "en": "Reference window end",
+          "ja": "参考期間の終了日",
+          "es": "Fin del intervalo orientativo",
+          "pt-BR": "Fim da janela de referência",
+          "zh-CN": "参考区间结束日"
+        }
+      },
+      {
+        "id": "minimum",
+        "label": {
+          "ko": "기준일부터 최소 일수",
+          "en": "Minimum days from anchor",
+          "ja": "起点からの最短日数",
+          "es": "Días mínimos desde la fecha",
+          "pt-BR": "Dias mínimos desde a referência",
+          "zh-CN": "自起点最少天数"
+        },
+        "unit": "d"
+      },
+      {
+        "id": "maximum",
+        "label": {
+          "ko": "기준일부터 최대 일수",
+          "en": "Maximum days from anchor",
+          "ja": "起点からの最長日数",
+          "es": "Días máximos desde la fecha",
+          "pt-BR": "Dias máximos desde a referência",
+          "zh-CN": "自起点最多天数"
+        },
+        "unit": "d"
+      }
+    ],
+    "aliases": [
+      "강아지 임신 기간",
+      "고양이 출산 예정일",
+      "dog cat gestation calculator"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "Canine mating · MSD Veterinary Manual",
+          "en": "Canine mating · MSD Veterinary Manual",
+          "ja": "Canine mating · MSD Veterinary Manual",
+          "es": "Canine mating · MSD Veterinary Manual",
+          "pt-BR": "Canine mating · MSD Veterinary Manual",
+          "zh-CN": "Canine mating · MSD Veterinary Manual"
+        },
+        "url": "https://www.msdvetmanual.com/reproductive-system/reproductive-system-introduction/the-reproductive-system-in-animals"
+      },
+      {
+        "label": {
+          "ko": "Canine ovulation · naturally delivered cases",
+          "en": "Canine ovulation · naturally delivered cases",
+          "ja": "Canine ovulation · naturally delivered cases",
+          "es": "Canine ovulation · naturally delivered cases",
+          "pt-BR": "Canine ovulation · naturally delivered cases",
+          "zh-CN": "Canine ovulation · naturally delivered cases"
+        },
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8697939/"
+      },
+      {
+        "label": {
+          "ko": "UK feline gestation survey",
+          "en": "UK feline gestation survey",
+          "ja": "UK feline gestation survey",
+          "es": "UK feline gestation survey",
+          "pt-BR": "UK feline gestation survey",
+          "zh-CN": "UK feline gestation survey"
+        },
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10832861/"
+      }
+    ]
+  },
+  {
+    "id": 371,
+    "slug": "advertising-roas-calculator",
+    "title": {
+      "ko": "ROAS 계산기",
+      "en": "ROAS calculator",
+      "ja": "ROAS計算機",
+      "es": "Calculadora de ROAS",
+      "pt-BR": "Calculadora de ROAS",
+      "zh-CN": "广告支出回报率计算器"
+    },
+    "note": {
+      "ko": "같은 기간과 귀속 기준의 광고 기여 매출을 광고비로 나누어 배수와 백분율로 표시합니다. 매출 기준이므로 제품 원가나 기타 비용은 포함하지 않습니다.",
+      "en": "Divide attributed revenue by ad spend for the same period and attribution basis, and see the result as a multiple and percentage. This is a revenue metric before product and other costs.",
+      "ja": "同じ期間・帰属基準の広告経由売上を広告費で割り、倍率と百分率で表示します。商品原価などを差し引く前の売上指標です。",
+      "es": "Divide los ingresos atribuidos por el gasto publicitario del mismo periodo y criterio de atribución. Muestra el múltiplo y el porcentaje sobre ingresos antes de otros costos.",
+      "pt-BR": "Divida a receita atribuída pelo gasto do mesmo período e critério de atribuição. Veja a razão e o percentual antes dos demais custos.",
+      "zh-CN": "用同期间、同归因口径的广告收入除以广告支出，显示倍数与百分比。该指标基于收入，尚未扣除商品及其他成本。"
+    },
+    "fields": [
+      {
+        "id": "revenue",
+        "label": {
+          "ko": "광고 기여 매출",
+          "en": "Attributed revenue",
+          "ja": "広告経由の売上",
+          "es": "Ingresos atribuidos",
+          "pt-BR": "Receita atribuída",
+          "zh-CN": "广告归因收入"
+        },
+        "value": 450000,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000.0
+      },
+      {
+        "id": "spend",
+        "label": {
+          "ko": "광고비",
+          "en": "Ad spend",
+          "ja": "広告費",
+          "es": "Gasto publicitario",
+          "pt-BR": "Gasto com anúncios",
+          "zh-CN": "广告支出"
+        },
+        "value": 100000,
+        "type": "number",
+        "min": 0.001,
+        "max": 1000000000.0
+      }
+    ],
+    "results": [
+      {
+        "id": "multiple",
+        "label": {
+          "ko": "ROAS 배수",
+          "en": "ROAS multiple",
+          "ja": "ROAS倍率",
+          "es": "Múltiplo ROAS",
+          "pt-BR": "Múltiplo ROAS",
+          "zh-CN": "ROAS 倍数"
+        },
+        "unit": "×"
+      },
+      {
+        "id": "percent",
+        "label": {
+          "ko": "ROAS 백분율",
+          "en": "ROAS percentage",
+          "ja": "ROAS百分率",
+          "es": "Porcentaje ROAS",
+          "pt-BR": "Percentual ROAS",
+          "zh-CN": "ROAS 百分比"
+        },
+        "unit": "%"
+      }
+    ],
+    "aliases": [
+      "광고비 대비 매출",
+      "ROAS calculator"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "Google Ads · Target ROAS",
+          "en": "Google Ads · Target ROAS",
+          "ja": "Google Ads · Target ROAS",
+          "es": "Google Ads · Target ROAS",
+          "pt-BR": "Google Ads · Target ROAS",
+          "zh-CN": "Google Ads · Target ROAS"
+        },
+        "url": "https://support.google.com/google-ads/answer/6268637"
+      }
+    ]
+  },
+  {
+    "id": 372,
+    "slug": "marketing-campaign-roi-calculator",
+    "title": {
+      "ko": "마케팅 ROI 계산기",
+      "en": "Marketing ROI calculator",
+      "ja": "マーケティングROI計算機",
+      "es": "Calculadora de ROI de marketing",
+      "pt-BR": "Calculadora de ROI de marketing",
+      "zh-CN": "营销投资回报率计算器"
+    },
+    "note": {
+      "ko": "마케팅 추가 매출에 공헌이익률을 적용한 뒤 캠페인 비용을 뺍니다. 이 계산기의 ROI 분모는 캠페인 비용이며, 공헌이익률에는 이 캠페인 비용을 넣지 않습니다.",
+      "en": "Apply the contribution margin to incremental revenue, then subtract campaign cost. This model divides the result by campaign cost; exclude that outlay from the margin itself.",
+      "ja": "増分売上に限界利益率を掛け、施策費を引きます。本計算ではROIの分母に施策費を使います。限界利益率にはその施策費を含めません。",
+      "es": "Aplica el margen de contribución a los ingresos incrementales y resta el costo de campaña. Este modelo divide el resultado por el costo de campaña, que debe excluirse del margen introducido.",
+      "pt-BR": "Aplique a margem de contribuição à receita incremental e subtraia o custo da campanha. Este modelo usa o custo de campanha como denominador; deixe-o fora da margem aplicada.",
+      "zh-CN": "用新增收入乘贡献利润率再扣除营销活动成本。此模型以活动成本作分母，输入的贡献利润率应排除同一活动成本。"
+    },
+    "fields": [
+      {
+        "id": "revenue",
+        "label": {
+          "ko": "캠페인 추가 매출",
+          "en": "Incremental campaign revenue",
+          "ja": "施策による増分売上",
+          "es": "Ingresos incrementales de la campaña",
+          "pt-BR": "Receita incremental da campanha",
+          "zh-CN": "活动新增收入"
+        },
+        "value": 500000,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000.0
+      },
+      {
+        "id": "margin",
+        "label": {
+          "ko": "공헌이익률 (%)",
+          "en": "Contribution margin (%)",
+          "ja": "限界利益率 (%)",
+          "es": "Margen de contribución (%)",
+          "pt-BR": "Margem de contribuição (%)",
+          "zh-CN": "贡献利润率（%）"
+        },
+        "value": 45,
+        "type": "number",
+        "min": 0,
+        "max": 100
+      },
+      {
+        "id": "cost",
+        "label": {
+          "ko": "캠페인 비용",
+          "en": "Campaign cost",
+          "ja": "施策費",
+          "es": "Costo de la campaña",
+          "pt-BR": "Custo da campanha",
+          "zh-CN": "活动成本"
+        },
+        "value": 120000,
+        "type": "number",
+        "min": 0.001,
+        "max": 1000000000.0
+      }
+    ],
+    "results": [
+      {
+        "id": "contribution",
+        "label": {
+          "ko": "비용 차감 전 공헌이익",
+          "en": "Contribution before campaign cost",
+          "ja": "施策費控除前の限界利益",
+          "es": "Contribución antes del costo de campaña",
+          "pt-BR": "Contribuição antes do custo da campanha",
+          "zh-CN": "扣除活动成本前的贡献利润"
+        }
+      },
+      {
+        "id": "profit",
+        "label": {
+          "ko": "캠페인 순기여",
+          "en": "Net campaign contribution",
+          "ja": "施策の純貢献額",
+          "es": "Contribución neta de campaña",
+          "pt-BR": "Contribuição líquida da campanha",
+          "zh-CN": "活动净贡献"
+        }
+      },
+      {
+        "id": "roi",
+        "label": {
+          "ko": "캠페인 ROI",
+          "en": "Campaign ROI",
+          "ja": "施策ROI",
+          "es": "ROI de campaña",
+          "pt-BR": "ROI de campanha",
+          "zh-CN": "活动 ROI"
+        },
+        "unit": "%"
+      }
+    ],
+    "aliases": [
+      "마케팅 투자수익률",
+      "marketing ROI calculator"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "Google Ads · ROI methods",
+          "en": "Google Ads · ROI methods",
+          "ja": "Google Ads · ROI methods",
+          "es": "Google Ads · ROI methods",
+          "pt-BR": "Google Ads · ROI methods",
+          "zh-CN": "Google Ads · ROI methods"
+        },
+        "url": "https://support.google.com/google-ads/answer/1722066"
+      }
+    ]
+  },
+  {
+    "id": 373,
+    "slug": "average-cpc-calculator",
+    "title": {
+      "ko": "CPC 계산기",
+      "en": "CPC calculator",
+      "ja": "CPC計算機",
+      "es": "Calculadora de CPC",
+      "pt-BR": "Calculadora de CPC",
+      "zh-CN": "平均单次点击费用计算器"
+    },
+    "note": {
+      "ko": "같은 캠페인·기간의 클릭 비용 합계를 클릭 수로 나눠 평균 CPC를 구합니다. 실제 평균값을 확인하는 도구입니다.",
+      "en": "Divide total click cost by the number of clicks for the same campaign and period to get actual average CPC.",
+      "ja": "同じ施策・期間のクリック費用の合計をクリック数で割り、実績の平均CPCを求めます。",
+      "es": "Divide el costo total de clics por el número de clics de la misma campaña y periodo para hallar el CPC medio real.",
+      "pt-BR": "Divida o custo total de cliques pela quantidade de cliques da mesma campanha e período para obter o CPC médio real.",
+      "zh-CN": "按同一活动、同一期间用点击支出除以点击次数，得到实际平均 CPC。"
+    },
+    "fields": [
+      {
+        "id": "spend",
+        "label": {
+          "ko": "클릭 비용 합계",
+          "en": "Total click cost",
+          "ja": "クリック費用の合計",
+          "es": "Costo total de clics",
+          "pt-BR": "Custo total de cliques",
+          "zh-CN": "点击费用总额"
+        },
+        "value": 50000,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000.0
+      },
+      {
+        "id": "clicks",
+        "label": {
+          "ko": "클릭 수",
+          "en": "Clicks",
+          "ja": "クリック数",
+          "es": "Clics",
+          "pt-BR": "Cliques",
+          "zh-CN": "点击数"
+        },
+        "value": 800,
+        "type": "number",
+        "min": 1,
+        "max": 1000000000,
+        "step": 1
+      }
+    ],
+    "results": [
+      {
+        "id": "cpc",
+        "label": {
+          "ko": "평균 CPC",
+          "en": "Average CPC",
+          "ja": "平均CPC",
+          "es": "CPC medio",
+          "pt-BR": "CPC médio",
+          "zh-CN": "平均 CPC"
+        }
+      }
+    ],
+    "aliases": [
+      "클릭당 광고비",
+      "CPC calculator"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "Google Ads · Average CPC",
+          "en": "Google Ads · Average CPC",
+          "ja": "Google Ads · Average CPC",
+          "es": "Google Ads · Average CPC",
+          "pt-BR": "Google Ads · Average CPC",
+          "zh-CN": "Google Ads · Average CPC"
+        },
+        "url": "https://support.google.com/google-ads/answer/14074"
+      }
+    ]
+  },
+  {
+    "id": 374,
+    "slug": "advertising-cpm-calculator",
+    "title": {
+      "ko": "CPM 계산기",
+      "en": "CPM calculator",
+      "ja": "CPM計算機",
+      "es": "Calculadora de CPM",
+      "pt-BR": "Calculadora de CPM",
+      "zh-CN": "千次展示费用计算器"
+    },
+    "note": {
+      "ko": "광고비를 전체 노출 수로 나누고 1,000을 곱합니다. 조회 가능 노출 기준이 필요하면 해당 노출 수와 그 비용을 함께 넣으세요.",
+      "en": "Divide ad spend by counted impressions and multiply by 1,000. To calculate a viewable CPM, use viewable impressions and their corresponding spend.",
+      "ja": "広告費を表示回数で割り、1,000を掛けます。ビューアブルCPMの場合は対象の表示回数と費用を一緒に入力します。",
+      "es": "Divide el gasto por las impresiones y multiplica por 1.000. Para CPM visible, introduce las impresiones visibles junto con su gasto correspondiente.",
+      "pt-BR": "Divida o gasto pelas impressões e multiplique por 1.000. Para CPM visível, informe as impressões visíveis e o gasto correspondente.",
+      "zh-CN": "用广告支出除以展示次数再乘 1,000。若计算可见 CPM，请输入对应的可见展示次数及支出。"
+    },
+    "fields": [
+      {
+        "id": "spend",
+        "label": {
+          "ko": "광고비",
+          "en": "Ad spend",
+          "ja": "広告費",
+          "es": "Gasto publicitario",
+          "pt-BR": "Gasto com anúncios",
+          "zh-CN": "广告支出"
+        },
+        "value": 50000,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000.0
+      },
+      {
+        "id": "impressions",
+        "label": {
+          "ko": "노출 수",
+          "en": "Impressions",
+          "ja": "表示回数",
+          "es": "Impresiones",
+          "pt-BR": "Impressões",
+          "zh-CN": "展示次数"
+        },
+        "value": 20000,
+        "type": "number",
+        "min": 1,
+        "max": 1000000000,
+        "step": 1
+      }
+    ],
+    "results": [
+      {
+        "id": "cpm",
+        "label": {
+          "ko": "노출 1,000회당 비용",
+          "en": "Cost per 1,000 impressions",
+          "ja": "表示1,000回あたりの費用",
+          "es": "Costo por 1.000 impresiones",
+          "pt-BR": "Custo por 1.000 impressões",
+          "zh-CN": "每千次展示费用"
+        }
+      }
+    ],
+    "aliases": [
+      "1000회 노출당 비용",
+      "CPM calculator"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "Google Ads metrics",
+          "en": "Google Ads metrics",
+          "ja": "Google Ads metrics",
+          "es": "Google Ads metrics",
+          "pt-BR": "Google Ads metrics",
+          "zh-CN": "Google Ads metrics"
+        },
+        "url": "https://support.google.com/google-ads/answer/2454071"
+      }
+    ]
+  },
+  {
+    "id": 375,
+    "slug": "advertising-ctr-calculator",
+    "title": {
+      "ko": "CTR 계산기",
+      "en": "CTR calculator",
+      "ja": "CTR計算機",
+      "es": "Calculadora de CTR",
+      "pt-BR": "Calculadora de CTR",
+      "zh-CN": "点击率计算器"
+    },
+    "note": {
+      "ko": "같은 광고의 클릭 수를 노출 수로 나누어 백분율로 표시합니다. 기간과 매체를 맞춰 입력하면 비교하기 쉽습니다.",
+      "en": "Divide clicks by impressions for the same ad and display the percentage. Match the period and channel for comparisons.",
+      "ja": "同じ広告のクリック数を表示回数で割って百分率にします。比較では期間と媒体をそろえます。",
+      "es": "Divide los clics por las impresiones del mismo anuncio y muestra el porcentaje. Para comparar, empareja el periodo y el canal.",
+      "pt-BR": "Divida os cliques pelas impressões do mesmo anúncio e veja o percentual. Compare períodos e canais equivalentes.",
+      "zh-CN": "用同一广告的点击数除以展示数并显示百分比。比较时请匹配期间和渠道。"
+    },
+    "fields": [
+      {
+        "id": "clicks",
+        "label": {
+          "ko": "클릭 수",
+          "en": "Clicks",
+          "ja": "クリック数",
+          "es": "Clics",
+          "pt-BR": "Cliques",
+          "zh-CN": "点击数"
+        },
+        "value": 300,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000,
+        "step": 1
+      },
+      {
+        "id": "impressions",
+        "label": {
+          "ko": "노출 수",
+          "en": "Impressions",
+          "ja": "表示回数",
+          "es": "Impresiones",
+          "pt-BR": "Impressões",
+          "zh-CN": "展示次数"
+        },
+        "value": 10000,
+        "type": "number",
+        "min": 1,
+        "max": 1000000000,
+        "step": 1
+      }
+    ],
+    "results": [
+      {
+        "id": "ctr",
+        "label": {
+          "ko": "클릭률 CTR",
+          "en": "Click-through rate CTR",
+          "ja": "クリック率 CTR",
+          "es": "Porcentaje de clics CTR",
+          "pt-BR": "Taxa de cliques CTR",
+          "zh-CN": "点击率 CTR"
+        },
+        "unit": "%"
+      }
+    ],
+    "aliases": [
+      "광고 클릭률",
+      "CTR calculator"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "Google Ads · CTR",
+          "en": "Google Ads · CTR",
+          "ja": "Google Ads · CTR",
+          "es": "Google Ads · CTR",
+          "pt-BR": "Google Ads · CTR",
+          "zh-CN": "Google Ads · CTR"
+        },
+        "url": "https://support.google.com/google-ads/answer/2615875"
+      }
+    ]
+  },
+  {
+    "id": 376,
+    "slug": "advertising-cpa-calculator",
+    "title": {
+      "ko": "CPA 계산기",
+      "en": "CPA calculator",
+      "ja": "CPA計算機",
+      "es": "Calculadora de CPA",
+      "pt-BR": "Calculadora de CPA",
+      "zh-CN": "每次转化费用计算器"
+    },
+    "note": {
+      "ko": "해당 전환에 귀속된 광고비를 전환 수로 나누어 평균 CPA를 구합니다. 광고 플랫폼에서 분할 귀속된 전환 수에는 소수도 입력할 수 있습니다.",
+      "en": "Divide attributed ad spend by the reported conversions to get average CPA. Fractional conversions are accepted for attribution models that split credit.",
+      "ja": "対応する広告費を計測されたコンバージョン数で割り、平均CPAを求めます。割り当てられた小数のコンバージョン数も入力できます。",
+      "es": "Divide el gasto atribuido por las conversiones reportadas para hallar el CPA medio. Admite conversiones fraccionarias por atribución repartida.",
+      "pt-BR": "Divida o gasto atribuído pelas conversões reportadas para obter o CPA médio. Aceita conversões fracionárias de atribuição dividida.",
+      "zh-CN": "用归因广告支出除以报告的转化数，得到平均 CPA。接受归因分配产生的小数转化数。"
+    },
+    "fields": [
+      {
+        "id": "spend",
+        "label": {
+          "ko": "광고비",
+          "en": "Ad spend",
+          "ja": "広告費",
+          "es": "Gasto publicitario",
+          "pt-BR": "Gasto com anúncios",
+          "zh-CN": "广告支出"
+        },
+        "value": 50000,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000.0
+      },
+      {
+        "id": "conversions",
+        "label": {
+          "ko": "귀속 전환 수",
+          "en": "Attributed conversions",
+          "ja": "帰属コンバージョン数",
+          "es": "Conversiones atribuidas",
+          "pt-BR": "Conversões atribuídas",
+          "zh-CN": "归因转化数"
+        },
+        "value": 25,
+        "type": "number",
+        "min": 0.001,
+        "max": 1000000000.0
+      }
+    ],
+    "results": [
+      {
+        "id": "cpa",
+        "label": {
+          "ko": "전환당 광고비",
+          "en": "Ad cost per conversion",
+          "ja": "コンバージョン1件あたりの費用",
+          "es": "Costo publicitario por conversión",
+          "pt-BR": "Custo publicitário por conversão",
+          "zh-CN": "每次转化广告费用"
+        }
+      }
+    ],
+    "aliases": [
+      "전환당 광고비",
+      "CPA calculator"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "Google Ads · Average CPA",
+          "en": "Google Ads · Average CPA",
+          "ja": "Google Ads · Average CPA",
+          "es": "Google Ads · Average CPA",
+          "pt-BR": "Google Ads · Average CPA",
+          "zh-CN": "Google Ads · Average CPA"
+        },
+        "url": "https://support.google.com/google-ads/answer/6396841"
+      }
+    ]
+  },
+  {
+    "id": 377,
+    "slug": "customer-acquisition-cost-calculator",
+    "title": {
+      "ko": "CAC 계산기",
+      "en": "Customer acquisition cost calculator",
+      "ja": "顧客獲得費用CAC計算機",
+      "es": "Calculadora del costo de adquisición de clientes",
+      "pt-BR": "Calculadora de custo de aquisição de clientes",
+      "zh-CN": "客户获取成本 CAC 计算器"
+    },
+    "note": {
+      "ko": "같은 기간에 신규 고객 확보에 사용한 마케팅과 영업 비용을 합산한 뒤, 확보한 신규 고객 수로 나눕니다.",
+      "en": "Add marketing and sales costs for acquisition, then divide by new customers acquired in the same period.",
+      "ja": "同じ期間に新規顧客獲得に使ったマーケティング費と営業費を合計し、新規獲得顧客数で割ります。",
+      "es": "Suma los costos de marketing y ventas destinados a adquisición y divide por los clientes nuevos del mismo periodo.",
+      "pt-BR": "Some os custos de marketing e vendas para aquisição e divida pelos clientes novos do mesmo período.",
+      "zh-CN": "将同期间用于获客的营销和销售成本相加，再除以新增客户数。"
+    },
+    "fields": [
+      {
+        "id": "marketing",
+        "label": {
+          "ko": "신규 고객 확보용 마케팅 비용",
+          "en": "Acquisition marketing costs",
+          "ja": "獲得用マーケティング費",
+          "es": "Marketing de adquisición",
+          "pt-BR": "Marketing para aquisição",
+          "zh-CN": "获客营销费用"
+        },
+        "value": 300000,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000.0
+      },
+      {
+        "id": "sales",
+        "label": {
+          "ko": "신규 고객 확보용 영업 비용",
+          "en": "Acquisition sales costs",
+          "ja": "獲得用営業費",
+          "es": "Ventas para adquisición",
+          "pt-BR": "Vendas para aquisição",
+          "zh-CN": "获客销售费用"
+        },
+        "value": 100000,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000.0
+      },
+      {
+        "id": "newCustomers",
+        "label": {
+          "ko": "새로 확보한 고객 수",
+          "en": "New customers acquired",
+          "ja": "新規獲得顧客数",
+          "es": "Clientes nuevos adquiridos",
+          "pt-BR": "Novos clientes adquiridos",
+          "zh-CN": "新增客户数"
+        },
+        "value": 30,
+        "type": "number",
+        "min": 1,
+        "max": 1000000000,
+        "step": 1
+      }
+    ],
+    "results": [
+      {
+        "id": "total",
+        "label": {
+          "ko": "획득 비용 합계",
+          "en": "Total acquisition cost",
+          "ja": "獲得費の合計",
+          "es": "Costo total de adquisición",
+          "pt-BR": "Custo total de aquisição",
+          "zh-CN": "获客成本合计"
+        }
+      },
+      {
+        "id": "cac",
+        "label": {
+          "ko": "신규 고객당 획득비",
+          "en": "Cost per new customer",
+          "ja": "新規顧客1人の獲得費",
+          "es": "Costo por cliente nuevo",
+          "pt-BR": "Custo por novo cliente",
+          "zh-CN": "每位新客获客成本"
+        }
+      }
+    ],
+    "aliases": [
+      "고객 획득 비용",
+      "customer acquisition cost"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "OpenStax · Marketing metrics",
+          "en": "OpenStax · Marketing metrics",
+          "ja": "OpenStax · Marketing metrics",
+          "es": "OpenStax · Marketing metrics",
+          "pt-BR": "OpenStax · Marketing metrics",
+          "zh-CN": "OpenStax · Marketing metrics"
+        },
+        "url": "https://openstax.org/books/principles-marketing/pages/2-4-marketing-plan-progress-using-metrics"
+      }
+    ]
+  },
+  {
+    "id": 378,
+    "slug": "customer-lifetime-value-calculator",
+    "title": {
+      "ko": "고객 생애가치 LTV 계산기",
+      "en": "Customer lifetime value calculator",
+      "ja": "顧客生涯価値LTV計算機",
+      "es": "Calculadora del valor de vida del cliente",
+      "pt-BR": "Calculadora do valor do cliente ao longo do tempo",
+      "zh-CN": "客户终身价值 LTV 计算器"
+    },
+    "note": {
+      "ko": "주문 금액과 연간 주문 횟수, 유지 기간이 일정한 모델입니다. 예상 매출에 공헌이익률을 적용하고 신규 고객당 획득비 차감 전후를 보여줍니다. 할인율과 이탈 확률은 반영하지 않습니다.",
+      "en": "Uses constant order value, purchase frequency and lifetime. Apply a contribution margin and see the value before and after acquisition cost. The model excludes discounting and churn probabilities.",
+      "ja": "注文金額・年間注文回数・継続期間を一定とします。限界利益率を掛け、獲得費の控除前後を表示します。割引現在価値や解約確率は反映しません。",
+      "es": "Usa un valor de pedido, frecuencia y duración constantes. Aplica el margen y compara antes y después del costo de adquisición. No descuenta flujos ni estima bajas.",
+      "pt-BR": "Usa valor do pedido, frequência e duração constantes. Aplique a margem e compare antes e depois do custo de aquisição, sem desconto financeiro ou probabilidade de perda de clientes.",
+      "zh-CN": "模型假定客单价、购买频率和关系持续时间恒定。应用贡献利润率，展示扣除获客成本前后的价值，不计折现和流失概率。"
+    },
+    "fields": [
+      {
+        "id": "order",
+        "label": {
+          "ko": "평균 주문 금액",
+          "en": "Average order value",
+          "ja": "平均注文金額",
+          "es": "Valor medio por pedido",
+          "pt-BR": "Valor médio de pedido",
+          "zh-CN": "平均订单金额"
+        },
+        "value": 50000,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000.0
+      },
+      {
+        "id": "frequency",
+        "label": {
+          "ko": "고객당 연간 주문 횟수",
+          "en": "Annual orders per customer",
+          "ja": "顧客あたり年間注文回数",
+          "es": "Pedidos anuales por cliente",
+          "pt-BR": "Pedidos anuais por cliente",
+          "zh-CN": "每位客户年订单数"
+        },
+        "value": 4,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000.0
+      },
+      {
+        "id": "years",
+        "label": {
+          "ko": "예상 고객 유지 기간 (년)",
+          "en": "Expected customer lifetime (years)",
+          "ja": "想定継続年数 (年)",
+          "es": "Duración esperada (años)",
+          "pt-BR": "Duração esperada (anos)",
+          "zh-CN": "预计客户维系期（年）"
+        },
+        "value": 3,
+        "type": "number",
+        "min": 0.01,
+        "max": 100
+      },
+      {
+        "id": "margin",
+        "label": {
+          "ko": "공헌이익률 (%)",
+          "en": "Contribution margin (%)",
+          "ja": "限界利益率 (%)",
+          "es": "Margen de contribución (%)",
+          "pt-BR": "Margem de contribuição (%)",
+          "zh-CN": "贡献利润率（%）"
+        },
+        "value": 40,
+        "type": "number",
+        "min": 0,
+        "max": 100
+      },
+      {
+        "id": "cac",
+        "label": {
+          "ko": "신규 고객당 획득비",
+          "en": "Cost per new customer",
+          "ja": "新規顧客1人の獲得費",
+          "es": "Costo por cliente nuevo",
+          "pt-BR": "Custo por novo cliente",
+          "zh-CN": "每位新客获客成本"
+        },
+        "value": 35000,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000.0
+      }
+    ],
+    "results": [
+      {
+        "id": "revenue",
+        "label": {
+          "ko": "고객당 예상 누적 매출",
+          "en": "Expected lifetime revenue per customer",
+          "ja": "顧客あたりの見込累積売上",
+          "es": "Ingresos acumulados esperados por cliente",
+          "pt-BR": "Receita acumulada esperada por cliente",
+          "zh-CN": "每位客户预计累计收入"
+        }
+      },
+      {
+        "id": "contribution",
+        "label": {
+          "ko": "획득비 전 LTV",
+          "en": "LTV before acquisition cost",
+          "ja": "獲得費控除前のLTV",
+          "es": "LTV antes del costo de adquisición",
+          "pt-BR": "LTV antes do custo de aquisição",
+          "zh-CN": "扣除获客成本前 LTV"
+        }
+      },
+      {
+        "id": "net",
+        "label": {
+          "ko": "획득비 차감 후 가치",
+          "en": "Value after acquisition cost",
+          "ja": "獲得費控除後の価値",
+          "es": "Valor neto de adquisición",
+          "pt-BR": "Valor após custo de aquisição",
+          "zh-CN": "扣除获客成本后价值"
+        }
+      }
+    ],
+    "aliases": [
+      "고객 LTV 계산",
+      "lifetime value calculator"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "OpenStax · Marketing metrics",
+          "en": "OpenStax · Marketing metrics",
+          "ja": "OpenStax · Marketing metrics",
+          "es": "OpenStax · Marketing metrics",
+          "pt-BR": "OpenStax · Marketing metrics",
+          "zh-CN": "OpenStax · Marketing metrics"
+        },
+        "url": "https://openstax.org/books/principles-marketing/pages/2-4-marketing-plan-progress-using-metrics"
+      }
+    ]
+  },
+  {
+    "id": 379,
+    "slug": "visit-conversion-rate-calculator",
+    "title": {
+      "ko": "전환율 계산기",
+      "en": "Visit conversion rate calculator",
+      "ja": "訪問コンバージョン率計算機",
+      "es": "Calculadora de tasa de conversión por visita",
+      "pt-BR": "Calculadora da taxa de conversão por visita",
+      "zh-CN": "访问转化率计算器"
+    },
+    "note": {
+      "ko": "같은 기간의 전체 방문 세션 중 한 번 이상 목표 행동이 일어난 세션의 비율을 계산합니다. 같은 방문에서 여러 번 구매해도 전환 세션은 한 번으로 셉니다.",
+      "en": "Find the share of visits with at least one target action in the same period. A visit with multiple purchases counts as one converted visit.",
+      "ja": "同じ期間に目標行動が1回以上起きた訪問セッションの割合を求めます。同じ訪問で複数回購入しても1件と数えます。",
+      "es": "Calcula la proporción de visitas con al menos una acción objetivo en el mismo periodo. Una visita con varias compras cuenta una vez.",
+      "pt-BR": "Calcule a proporção de visitas com pelo menos uma ação no mesmo período. Várias compras na mesma visita contam como uma visita convertida.",
+      "zh-CN": "计算同期间至少发生一次目标行为的访问会话占比。一次访问中多次购买仍只计一个转化会话。"
+    },
+    "fields": [
+      {
+        "id": "visits",
+        "label": {
+          "ko": "전체 방문 세션",
+          "en": "All visits (sessions)",
+          "ja": "全訪問セッション数",
+          "es": "Todas las visitas (sesiones)",
+          "pt-BR": "Todas as visitas (sessões)",
+          "zh-CN": "全部访问会话"
+        },
+        "value": 12000,
+        "type": "number",
+        "min": 1,
+        "max": 1000000000,
+        "step": 1
+      },
+      {
+        "id": "converted",
+        "label": {
+          "ko": "목표 행동이 발생한 세션",
+          "en": "Visits with a target action",
+          "ja": "目標行動が起きたセッション",
+          "es": "Visitas con una acción objetivo",
+          "pt-BR": "Visitas com ação desejada",
+          "zh-CN": "有目标行为的会话"
+        },
+        "value": 360,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000,
+        "step": 1
+      }
+    ],
+    "results": [
+      {
+        "id": "rate",
+        "label": {
+          "ko": "방문 전환율",
+          "en": "Visit conversion rate",
+          "ja": "訪問コンバージョン率",
+          "es": "Tasa de conversión por visita",
+          "pt-BR": "Taxa de conversão por visita",
+          "zh-CN": "访问转化率"
+        },
+        "unit": "%"
+      }
+    ],
+    "aliases": [
+      "구매 전환율",
+      "conversion rate calculator"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "Google Analytics · Session key event rate",
+          "en": "Google Analytics · Session key event rate",
+          "ja": "Google Analytics · Session key event rate",
+          "es": "Google Analytics · Session key event rate",
+          "pt-BR": "Google Analytics · Session key event rate",
+          "zh-CN": "Google Analytics · Session key event rate"
+        },
+        "url": "https://support.google.com/analytics/table/13948007"
+      }
+    ]
+  },
+  {
+    "id": 380,
+    "slug": "target-revenue-traffic-calculator",
+    "title": {
+      "ko": "목표 매출 방문자 수 계산기",
+      "en": "Target revenue traffic calculator",
+      "ja": "目標売上に必要な訪問数計算機",
+      "es": "Calculadora de visitas para una meta de ingresos",
+      "pt-BR": "Calculadora de visitas para meta de receita",
+      "zh-CN": "目标收入所需流量计算器"
+    },
+    "note": {
+      "ko": "목표 매출을 평균 주문 금액으로 나눠 필요 주문 수를 올림합니다. 주문 수를 예상 주문율로 나눠 필요한 방문 세션 수도 올림합니다. 입력한 주문율이 유지된다는 가정입니다.",
+      "en": "Round up target revenue divided by average order value. Divide required orders by the assumed order rate and round up to estimate visits. The model holds the order rate constant.",
+      "ja": "目標売上を平均注文金額で割って切り上げ、必要な注文数を求めます。注文数を想定注文率で割って再度切り上げます。注文率は一定と仮定します。",
+      "es": "Redondea hacia arriba los ingresos objetivo divididos por el valor medio del pedido. Divide los pedidos necesarios por la tasa supuesta y redondea las visitas hacia arriba. La tasa se considera constante.",
+      "pt-BR": "Divida a receita-meta pelo valor médio de pedido e arredonde para cima. Depois, divida os pedidos pela taxa estimada e arredonde as visitas. O modelo mantém a taxa constante.",
+      "zh-CN": "目标收入除以平均订单金额后向上取整，再用所需订单数除以预期下单率并向上取整得到所需访问会话。模型假定下单率不变。"
+    },
+    "fields": [
+      {
+        "id": "target",
+        "label": {
+          "ko": "목표 매출",
+          "en": "Revenue target",
+          "ja": "目標売上",
+          "es": "Meta de ingresos",
+          "pt-BR": "Meta de receita",
+          "zh-CN": "目标收入"
+        },
+        "value": 10000000,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000.0
+      },
+      {
+        "id": "order",
+        "label": {
+          "ko": "평균 주문 금액",
+          "en": "Average order value",
+          "ja": "平均注文金額",
+          "es": "Valor medio por pedido",
+          "pt-BR": "Valor médio de pedido",
+          "zh-CN": "平均订单金额"
+        },
+        "value": 43000,
+        "type": "number",
+        "min": 0.001,
+        "max": 1000000000.0
+      },
+      {
+        "id": "rate",
+        "label": {
+          "ko": "예상 주문율 (방문당 주문, %)",
+          "en": "Assumed order rate (% of visits)",
+          "ja": "想定注文率 (注文数 ÷ 訪問数, %)",
+          "es": "Tasa esperada de pedidos (% de visitas)",
+          "pt-BR": "Taxa esperada de pedidos (% de visitas)",
+          "zh-CN": "预期下单率（订单数 ÷ 访问数，%）"
+        },
+        "value": 2.2,
+        "type": "number",
+        "min": 0.001,
+        "max": 100
+      }
+    ],
+    "results": [
+      {
+        "id": "orders",
+        "label": {
+          "ko": "필요 주문 수",
+          "en": "Orders needed",
+          "ja": "必要注文数",
+          "es": "Pedidos necesarios",
+          "pt-BR": "Pedidos necessários",
+          "zh-CN": "所需订单数"
+        }
+      },
+      {
+        "id": "visits",
+        "label": {
+          "ko": "예상 필요 방문 세션",
+          "en": "Estimated visits needed",
+          "ja": "必要訪問数の目安",
+          "es": "Visitas estimadas necesarias",
+          "pt-BR": "Estimativa de visitas necessárias",
+          "zh-CN": "预计所需访问会话"
+        }
+      }
+    ],
+    "aliases": [
+      "목표 매출 유입량",
+      "website traffic revenue calculator"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "Google Ads · Revenue estimation",
+          "en": "Google Ads · Revenue estimation",
+          "ja": "Google Ads · Revenue estimation",
+          "es": "Google Ads · Revenue estimation",
+          "pt-BR": "Google Ads · Revenue estimation",
+          "zh-CN": "Google Ads · Revenue estimation"
+        },
+        "url": "https://support.google.com/google-ads/answer/10040034"
+      }
+    ]
+  }
+]

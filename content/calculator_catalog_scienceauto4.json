@@ -1,0 +1,2790 @@
+[
+  {
+    "id": 331,
+    "slug": "molarity-calculator",
+    "title": {
+      "ko": "몰농도 계산기",
+      "en": "Molarity calculator",
+      "ja": "モル濃度計算機",
+      "es": "Calculadora de molaridad",
+      "pt-BR": "Calculadora de molaridade",
+      "zh-CN": "摩尔浓度计算器"
+    },
+    "note": {
+      "ko": "용질 질량을 몰 질량으로 나누고 최종 용액 부피를 적용합니다. 용매가 아닌 용액 전체의 부피를 리터로 넣으세요.",
+      "en": "Divide the solute mass by its molar mass, then divide by the final solution volume in liters.",
+      "ja": "溶質の質量をモル質量で割り、得られた物質量を溶液全体の体積（L）で割ります。",
+      "es": "Divide la masa del soluto por su masa molar y luego por el volumen final de la solución en litros.",
+      "pt-BR": "Divida a massa do soluto pela massa molar e depois pelo volume final da solução em litros.",
+      "zh-CN": "用溶质质量除以摩尔质量求出溶质的物质的量，再除以最终溶液体积（升），得到摩尔浓度。"
+    },
+    "fields": [
+      {
+        "id": "mass",
+        "label": {
+          "ko": "용질 질량 (g)",
+          "en": "Solute mass (g)",
+          "ja": "溶質の質量 (g)",
+          "es": "Masa del soluto (g)",
+          "pt-BR": "Massa de soluto (g)",
+          "zh-CN": "溶质质量（g）"
+        },
+        "type": "number",
+        "value": 5.844,
+        "min": 0,
+        "max": 1000000.0
+      },
+      {
+        "id": "molarMass",
+        "label": {
+          "ko": "몰 질량 (g/mol)",
+          "en": "Molar mass (g/mol)",
+          "ja": "モル質量 (g/mol)",
+          "es": "Masa molar (g/mol)",
+          "pt-BR": "Massa molar (g/mol)",
+          "zh-CN": "摩尔质量（g/mol）"
+        },
+        "type": "number",
+        "value": 58.44,
+        "min": 1e-06,
+        "max": 1000000.0
+      },
+      {
+        "id": "volume",
+        "label": {
+          "ko": "최종 용액 부피 (L)",
+          "en": "Final solution volume (L)",
+          "ja": "溶液全体の体積 (L)",
+          "es": "Volumen final de solución (L)",
+          "pt-BR": "Volume final da solução (L)",
+          "zh-CN": "最终溶液体积（L）"
+        },
+        "type": "number",
+        "value": 0.5,
+        "min": 1e-06,
+        "max": 1000000.0
+      }
+    ],
+    "results": [
+      {
+        "id": "moles",
+        "label": {
+          "ko": "물질량",
+          "en": "Amount of substance",
+          "ja": "物質量",
+          "es": "Cantidad de sustancia",
+          "pt-BR": "Quantidade de matéria",
+          "zh-CN": "物质的量"
+        },
+        "unit": "mol"
+      },
+      {
+        "id": "molarity",
+        "label": {
+          "ko": "몰농도",
+          "en": "Molar concentration",
+          "ja": "モル濃度",
+          "es": "Concentración molar",
+          "pt-BR": "Concentração molar",
+          "zh-CN": "摩尔浓度"
+        },
+        "unit": "mol/L"
+      }
+    ],
+    "aliases": [
+      "몰농도 계산",
+      "molarity calculator"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "OpenStax · Molarity",
+          "en": "OpenStax · Molarity",
+          "ja": "OpenStax · Molarity",
+          "es": "OpenStax · Molarity",
+          "pt-BR": "OpenStax · Molarity",
+          "zh-CN": "OpenStax · Molarity"
+        },
+        "url": "https://openstax.org/books/chemistry-2e/pages/3-3-molarity"
+      }
+    ]
+  },
+  {
+    "id": 332,
+    "slug": "solution-dilution-calculator",
+    "title": {
+      "ko": "용액 희석 계산기",
+      "en": "Solution dilution calculator",
+      "ja": "希釈計算機",
+      "es": "Calculadora de dilución de soluciones",
+      "pt-BR": "Calculadora de diluição de soluções",
+      "zh-CN": "溶液稀释计算器"
+    },
+    "note": {
+      "ko": "용질량이 일정한 교과서 모델 C₁V₁ = C₂V₂를 사용합니다. 두 농도에는 같은 단위를 쓰고, 용매 부피는 부피가 더해진다고 가정한 차이입니다.",
+      "en": "Use the conservation model C₁V₁ = C₂V₂. Keep concentration units consistent. The volume difference assumes additive volumes.",
+      "ja": "溶質量が一定のモデル C₁V₁ = C₂V₂ を使います。濃度の単位を揃え、体積差は加算できると仮定します。",
+      "es": "Usa el modelo C₁V₁ = C₂V₂. Mantén la misma unidad de concentración. La diferencia supone volúmenes aditivos.",
+      "pt-BR": "Use o modelo C₁V₁ = C₂V₂. Use a mesma unidade de concentração. A diferença supõe volumes aditivos.",
+      "zh-CN": "采用溶质量守恒模型 C₁V₁ = C₂V₂。浓度单位须一致，体积差按体积可加计算。"
+    },
+    "fields": [
+      {
+        "id": "initial",
+        "label": {
+          "ko": "초기 농도",
+          "en": "Initial concentration",
+          "ja": "初期濃度",
+          "es": "Concentración inicial",
+          "pt-BR": "Concentração inicial",
+          "zh-CN": "初始浓度"
+        },
+        "type": "number",
+        "value": 1,
+        "min": 1e-09,
+        "max": 1000000000.0
+      },
+      {
+        "id": "target",
+        "label": {
+          "ko": "목표 농도",
+          "en": "Target concentration",
+          "ja": "目標濃度",
+          "es": "Concentración deseada",
+          "pt-BR": "Concentração desejada",
+          "zh-CN": "目标浓度"
+        },
+        "type": "number",
+        "value": 0.2,
+        "min": 1e-09,
+        "max": 1000000000.0
+      },
+      {
+        "id": "volume",
+        "label": {
+          "ko": "최종 부피 (mL)",
+          "en": "Final volume (mL)",
+          "ja": "最終体積 (mL)",
+          "es": "Volumen final (mL)",
+          "pt-BR": "Volume final (mL)",
+          "zh-CN": "最终体积（mL）"
+        },
+        "type": "number",
+        "value": 250,
+        "min": 1e-06,
+        "max": 1000000.0
+      }
+    ],
+    "results": [
+      {
+        "id": "factor",
+        "label": {
+          "ko": "희석 배수",
+          "en": "Dilution factor",
+          "ja": "希釈倍率",
+          "es": "Factor de dilución",
+          "pt-BR": "Fator de diluição",
+          "zh-CN": "稀释倍数"
+        }
+      },
+      {
+        "id": "stock",
+        "label": {
+          "ko": "초기 용액 부피",
+          "en": "Initial solution volume",
+          "ja": "原液の体積",
+          "es": "Volumen de solución inicial",
+          "pt-BR": "Volume da solução inicial",
+          "zh-CN": "原液体积"
+        },
+        "unit": "mL"
+      },
+      {
+        "id": "added",
+        "label": {
+          "ko": "최종 부피와의 차이",
+          "en": "Difference from final volume",
+          "ja": "最終体積との差",
+          "es": "Diferencia hasta el volumen final",
+          "pt-BR": "Diferença para o volume final",
+          "zh-CN": "距最终体积的差值"
+        },
+        "unit": "mL"
+      }
+    ],
+    "aliases": [
+      "희석 배수",
+      "dilution calculator"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "OpenStax · Molarity",
+          "en": "OpenStax · Molarity",
+          "ja": "OpenStax · Molarity",
+          "es": "OpenStax · Molarity",
+          "pt-BR": "OpenStax · Molarity",
+          "zh-CN": "OpenStax · Molarity"
+        },
+        "url": "https://openstax.org/books/chemistry-2e/pages/3-3-molarity"
+      }
+    ]
+  },
+  {
+    "id": 333,
+    "slug": "molecular-weight-calculator",
+    "title": {
+      "ko": "분자량 계산기",
+      "en": "Molecular weight calculator",
+      "ja": "分子量計算機",
+      "es": "Calculadora de peso molecular",
+      "pt-BR": "Calculadora de massa molecular",
+      "zh-CN": "分子量计算器"
+    },
+    "note": {
+      "ko": "일반 원소의 CIAAW 2024 표준 원자량을 더합니다. H2O, Ca(OH)2와 같이 기호의 대소문자를 구분하고 동위원소·전하 표기는 생략하세요.",
+      "en": "Add the CIAAW 2024 standard atomic weights. Use case-sensitive formulas such as H2O or Ca(OH)2, without isotope or charge notation.",
+      "ja": "CIAAW 2024 の標準原子量を加算します。H2O や Ca(OH)2 のように大文字・小文字を区別し、同位体や電荷は省きます。",
+      "es": "Suma los pesos atómicos estándar CIAAW 2024. Respeta mayúsculas y minúsculas en H2O o Ca(OH)2 y omite isótopos y cargas.",
+      "pt-BR": "Some os pesos atômicos padrão CIAAW 2024. Respeite maiúsculas e minúsculas em H2O ou Ca(OH)2 e omita isótopos e cargas.",
+      "zh-CN": "加总 CIAAW 2024 标准原子量。按大小写输入 H2O、Ca(OH)2 等化学式，省略同位素与电荷。"
+    },
+    "fields": [
+      {
+        "id": "formula",
+        "label": {
+          "ko": "화학식",
+          "en": "Chemical formula",
+          "ja": "化学式",
+          "es": "Fórmula química",
+          "pt-BR": "Fórmula química",
+          "zh-CN": "化学式"
+        },
+        "type": "text",
+        "value": "Ca(OH)2",
+        "maxlength": 96
+      }
+    ],
+    "results": [
+      {
+        "id": "mass",
+        "label": {
+          "ko": "몰 질량",
+          "en": "Molar mass",
+          "ja": "モル質量",
+          "es": "Masa molar",
+          "pt-BR": "Massa molar",
+          "zh-CN": "摩尔质量"
+        },
+        "unit": "g/mol"
+      },
+      {
+        "id": "composition",
+        "label": {
+          "ko": "원소별 원자 수",
+          "en": "Atoms by element",
+          "ja": "元素別原子数",
+          "es": "Átomos por elemento",
+          "pt-BR": "Átomos por elemento",
+          "zh-CN": "各元素原子数"
+        }
+      }
+    ],
+    "aliases": [
+      "분자량 구하기",
+      "molecular weight calculator"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "CIAAW · Abridged Standard Atomic Weights 2024",
+          "en": "CIAAW · Abridged Standard Atomic Weights 2024",
+          "ja": "CIAAW · Abridged Standard Atomic Weights 2024",
+          "es": "CIAAW · Abridged Standard Atomic Weights 2024",
+          "pt-BR": "CIAAW · Abridged Standard Atomic Weights 2024",
+          "zh-CN": "CIAAW · Abridged Standard Atomic Weights 2024"
+        },
+        "url": "https://ciaaw.org/abridged-atomic-weights.htm"
+      }
+    ]
+  },
+  {
+    "id": 334,
+    "slug": "moles-mass-converter",
+    "title": {
+      "ko": "몰·질량 변환기",
+      "en": "Moles and mass converter",
+      "ja": "モル・質量変換機",
+      "es": "Conversor de moles y masa",
+      "pt-BR": "Conversor entre mol e massa",
+      "zh-CN": "摩尔与质量转换器"
+    },
+    "note": {
+      "ko": "물질량에 몰 질량을 곱하면 g, 질량을 몰 질량으로 나누면 mol이 나옵니다. 바꿀 방향을 먼저 고르세요.",
+      "en": "Choose a direction. Multiply moles by molar mass to obtain grams, or divide grams by molar mass to obtain moles.",
+      "ja": "方向を選びます。モルにモル質量を掛けると g、gをモル質量で割ると mol になります。",
+      "es": "Elige la dirección. Multiplica los moles por la masa molar para obtener gramos o divide los gramos para obtener moles.",
+      "pt-BR": "Escolha a direção. Multiplique mol pela massa molar para obter gramas ou divida gramas pela massa molar para obter mol.",
+      "zh-CN": "先选择方向。摩尔数乘以摩尔质量得克，克数除以摩尔质量得摩尔。"
+    },
+    "fields": [
+      {
+        "id": "direction",
+        "label": {
+          "ko": "변환 방향",
+          "en": "Conversion direction",
+          "ja": "変換方向",
+          "es": "Dirección de conversión",
+          "pt-BR": "Direção da conversão",
+          "zh-CN": "转换方向"
+        },
+        "type": "select",
+        "value": "mass",
+        "options": [
+          {
+            "value": "mass",
+            "label": {
+              "ko": "mol → g",
+              "en": "mol → g",
+              "ja": "mol → g",
+              "es": "mol → g",
+              "pt-BR": "mol → g",
+              "zh-CN": "mol → g"
+            }
+          },
+          {
+            "value": "mole",
+            "label": {
+              "ko": "g → mol",
+              "en": "g → mol",
+              "ja": "g → mol",
+              "es": "g → mol",
+              "pt-BR": "g → mol",
+              "zh-CN": "g → mol"
+            }
+          }
+        ]
+      },
+      {
+        "id": "amount",
+        "label": {
+          "ko": "변환할 값 (선택한 입력 단위)",
+          "en": "Value to convert (selected input unit)",
+          "ja": "変換する値（選択した入力単位）",
+          "es": "Valor a convertir (unidad de entrada elegida)",
+          "pt-BR": "Valor a converter (unidade de entrada escolhida)",
+          "zh-CN": "待转换值（所选输入单位）"
+        },
+        "type": "number",
+        "value": 2,
+        "min": 0,
+        "max": 1000000000.0
+      },
+      {
+        "id": "molarMass",
+        "label": {
+          "ko": "몰 질량 (g/mol)",
+          "en": "Molar mass (g/mol)",
+          "ja": "モル質量 (g/mol)",
+          "es": "Masa molar (g/mol)",
+          "pt-BR": "Massa molar (g/mol)",
+          "zh-CN": "摩尔质量（g/mol）"
+        },
+        "type": "number",
+        "value": 18.015,
+        "min": 1e-06,
+        "max": 1000000.0
+      }
+    ],
+    "results": [
+      {
+        "id": "grams",
+        "label": {
+          "ko": "질량",
+          "en": "Mass",
+          "ja": "質量",
+          "es": "Masa",
+          "pt-BR": "Massa",
+          "zh-CN": "质量"
+        },
+        "unit": "g"
+      },
+      {
+        "id": "moles",
+        "label": {
+          "ko": "물질량",
+          "en": "Amount of substance",
+          "ja": "物質量",
+          "es": "Cantidad de sustancia",
+          "pt-BR": "Quantidade de matéria",
+          "zh-CN": "物质的量"
+        },
+        "unit": "mol"
+      }
+    ],
+    "aliases": [
+      "mol g 변환",
+      "mole to gram calculator"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "OpenStax · Molarity",
+          "en": "OpenStax · Molarity",
+          "ja": "OpenStax · Molarity",
+          "es": "OpenStax · Molarity",
+          "pt-BR": "OpenStax · Molarity",
+          "zh-CN": "OpenStax · Molarity"
+        },
+        "url": "https://openstax.org/books/chemistry-2e/pages/3-3-molarity"
+      }
+    ]
+  },
+  {
+    "id": 335,
+    "slug": "ideal-gas-law-calculator",
+    "title": {
+      "ko": "이상기체 상태방정식 계산기",
+      "en": "Ideal gas law calculator",
+      "ja": "理想気体の状態方程式計算機",
+      "es": "Calculadora de la ley de los gases ideales",
+      "pt-BR": "Calculadora de gás ideal",
+      "zh-CN": "理想气体状态方程计算器"
+    },
+    "note": {
+      "ko": "PV = nRT에서 네 가지 값 중 하나를 구합니다. 선택한 결과 칸의 입력은 계산에서 제외되며 절대 압력과 켈빈 온도를 씁니다.",
+      "en": "Solve PV = nRT for one variable. The chosen variable’s input is ignored. Use absolute pressure and temperature in kelvin.",
+      "ja": "PV = nRT から選択した変数を求めます。その変数の入力値は無視されます。絶対圧力とケルビン温度を使います。",
+      "es": "Resuelve PV = nRT para una variable. Se ignora el campo de esa variable. Usa presión absoluta y temperatura en kelvin.",
+      "pt-BR": "Resolva PV = nRT para uma variável. O valor da variável escolhida é ignorado. Use pressão absoluta e temperatura em kelvin.",
+      "zh-CN": "求解 PV = nRT 中的一个变量，忽略该变量的输入值。使用绝对压力和开尔文温度。"
+    },
+    "fields": [
+      {
+        "id": "solve",
+        "label": {
+          "ko": "구할 값",
+          "en": "Variable to calculate",
+          "ja": "求める値",
+          "es": "Variable a calcular",
+          "pt-BR": "Variável a calcular",
+          "zh-CN": "待求变量"
+        },
+        "type": "select",
+        "value": "p",
+        "options": [
+          {
+            "value": "p",
+            "label": {
+              "ko": "P",
+              "en": "P",
+              "ja": "P",
+              "es": "P",
+              "pt-BR": "P",
+              "zh-CN": "P"
+            }
+          },
+          {
+            "value": "v",
+            "label": {
+              "ko": "V",
+              "en": "V",
+              "ja": "V",
+              "es": "V",
+              "pt-BR": "V",
+              "zh-CN": "V"
+            }
+          },
+          {
+            "value": "n",
+            "label": {
+              "ko": "n",
+              "en": "n",
+              "ja": "n",
+              "es": "n",
+              "pt-BR": "n",
+              "zh-CN": "n"
+            }
+          },
+          {
+            "value": "t",
+            "label": {
+              "ko": "T",
+              "en": "T",
+              "ja": "T",
+              "es": "T",
+              "pt-BR": "T",
+              "zh-CN": "T"
+            }
+          }
+        ]
+      },
+      {
+        "id": "pressure",
+        "label": {
+          "ko": "절대 압력 (kPa)",
+          "en": "Absolute pressure (kPa)",
+          "ja": "絶対圧力 (kPa)",
+          "es": "Presión absoluta (kPa)",
+          "pt-BR": "Pressão absoluta (kPa)",
+          "zh-CN": "绝对压力 (kPa)"
+        },
+        "type": "number",
+        "value": 101.325,
+        "min": 1e-06,
+        "max": 100000000.0,
+        "required": false
+      },
+      {
+        "id": "volume",
+        "label": {
+          "ko": "기체 부피 (L)",
+          "en": "Gas volume (L)",
+          "ja": "気体の体積 (L)",
+          "es": "Volumen del gas (L)",
+          "pt-BR": "Volume do gás (L)",
+          "zh-CN": "气体体积（L）"
+        },
+        "type": "number",
+        "value": 22.4,
+        "min": 1e-06,
+        "max": 100000000.0,
+        "required": false
+      },
+      {
+        "id": "amount",
+        "label": {
+          "ko": "물질량 (mol)",
+          "en": "Amount (mol)",
+          "ja": "物質量 (mol)",
+          "es": "Cantidad (mol)",
+          "pt-BR": "Quantidade (mol)",
+          "zh-CN": "物质的量（mol）"
+        },
+        "type": "number",
+        "value": 1,
+        "min": 1e-06,
+        "max": 100000000.0,
+        "required": false
+      },
+      {
+        "id": "temperature",
+        "label": {
+          "ko": "절대 온도 (K)",
+          "en": "Absolute temperature (K)",
+          "ja": "絶対温度 (K)",
+          "es": "Temperatura absoluta (K)",
+          "pt-BR": "Temperatura absoluta (K)",
+          "zh-CN": "绝对温度（K）"
+        },
+        "type": "number",
+        "value": 273.15,
+        "min": 1e-06,
+        "max": 100000000.0,
+        "required": false
+      }
+    ],
+    "results": [
+      {
+        "id": "pressure",
+        "label": {
+          "ko": "절대 압력",
+          "en": "Absolute pressure",
+          "ja": "絶対圧力",
+          "es": "Presión absoluta",
+          "pt-BR": "Pressão absoluta",
+          "zh-CN": "绝对压力"
+        },
+        "unit": "kPa"
+      },
+      {
+        "id": "volume",
+        "label": {
+          "ko": "부피",
+          "en": "Volume",
+          "ja": "体積",
+          "es": "Volumen",
+          "pt-BR": "Volume",
+          "zh-CN": "体积"
+        },
+        "unit": "L"
+      },
+      {
+        "id": "amount",
+        "label": {
+          "ko": "물질량",
+          "en": "Amount of substance",
+          "ja": "物質量",
+          "es": "Cantidad de sustancia",
+          "pt-BR": "Quantidade de matéria",
+          "zh-CN": "物质的量"
+        },
+        "unit": "mol"
+      },
+      {
+        "id": "temperature",
+        "label": {
+          "ko": "절대 온도",
+          "en": "Absolute temperature",
+          "ja": "絶対温度",
+          "es": "Temperatura absoluta",
+          "pt-BR": "Temperatura absoluta",
+          "zh-CN": "绝对温度"
+        },
+        "unit": "K"
+      }
+    ],
+    "aliases": [
+      "PV=nRT 계산",
+      "ideal gas law calculator"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "OpenStax · The Ideal Gas Law",
+          "en": "OpenStax · The Ideal Gas Law",
+          "ja": "OpenStax · The Ideal Gas Law",
+          "es": "OpenStax · The Ideal Gas Law",
+          "pt-BR": "OpenStax · The Ideal Gas Law",
+          "zh-CN": "OpenStax · The Ideal Gas Law"
+        },
+        "url": "https://openstax.org/books/chemistry-2e/pages/9-2-relating-pressure-volume-amount-and-temperature-the-ideal-gas-law"
+      }
+    ]
+  },
+  {
+    "id": 336,
+    "slug": "ph-calculator",
+    "title": {
+      "ko": "pH 계산기",
+      "en": "pH calculator",
+      "ja": "pH計算機",
+      "es": "Calculadora de pH",
+      "pt-BR": "Calculadora de pH",
+      "zh-CN": "pH 计算器"
+    },
+    "note": {
+      "ko": "희석 수용액에서 하이드로늄 또는 수산화 이온 농도를 입력해 pH와 pOH를 구합니다. 농도로 활동도를 근사하며 25°C에서 pH + pOH = 14를 적용합니다.",
+      "en": "Use hydronium or hydroxide concentration for a dilute aqueous solution. Concentration approximates activity and pH + pOH = 14 at 25 °C.",
+      "ja": "希薄水溶液のヒドロニウムイオン濃度または水酸化物イオン濃度を入力します。活量を濃度で近似し、25 ℃で pH + pOH = 14 を用います。",
+      "es": "Introduce la concentración de hidronio u OH⁻ en una solución acuosa diluida. La concentración aproxima la actividad y a 25 °C pH + pOH = 14.",
+      "pt-BR": "Informe a concentração de hidrônio ou hidróxido em solução aquosa diluída. A concentração aproxima a atividade e pH + pOH = 14 a 25 °C.",
+      "zh-CN": "输入稀水溶液中水合氢离子或氢氧根离子的浓度。用浓度近似活度，并按 25 °C 时 pH + pOH = 14 计算。"
+    },
+    "fields": [
+      {
+        "id": "ion",
+        "label": {
+          "ko": "입력할 이온",
+          "en": "Input ion",
+          "ja": "入力イオン",
+          "es": "Ion de entrada",
+          "pt-BR": "Íon informado",
+          "zh-CN": "输入离子"
+        },
+        "type": "select",
+        "value": "h",
+        "options": [
+          {
+            "value": "h",
+            "label": {
+              "ko": "H₃O⁺",
+              "en": "H₃O⁺",
+              "ja": "H₃O⁺",
+              "es": "H₃O⁺",
+              "pt-BR": "H₃O⁺",
+              "zh-CN": "H₃O⁺"
+            }
+          },
+          {
+            "value": "oh",
+            "label": {
+              "ko": "OH⁻",
+              "en": "OH⁻",
+              "ja": "OH⁻",
+              "es": "OH⁻",
+              "pt-BR": "OH⁻",
+              "zh-CN": "OH⁻"
+            }
+          }
+        ]
+      },
+      {
+        "id": "concentration",
+        "label": {
+          "ko": "이온 농도 (mol/L)",
+          "en": "Ion concentration (mol/L)",
+          "ja": "イオン濃度 (mol/L)",
+          "es": "Concentración iónica (mol/L)",
+          "pt-BR": "Concentração iônica (mol/L)",
+          "zh-CN": "离子浓度（mol/L）"
+        },
+        "type": "number",
+        "value": 1e-05,
+        "min": 1e-14,
+        "max": 1
+      }
+    ],
+    "results": [
+      {
+        "id": "ph",
+        "label": {
+          "ko": "pH",
+          "en": "pH",
+          "ja": "pH",
+          "es": "pH",
+          "pt-BR": "pH",
+          "zh-CN": "pH"
+        }
+      },
+      {
+        "id": "poh",
+        "label": {
+          "ko": "pOH",
+          "en": "pOH",
+          "ja": "pOH",
+          "es": "pOH",
+          "pt-BR": "pOH",
+          "zh-CN": "pOH"
+        }
+      },
+      {
+        "id": "h",
+        "label": {
+          "ko": "H₃O⁺",
+          "en": "H₃O⁺",
+          "ja": "H₃O⁺",
+          "es": "H₃O⁺",
+          "pt-BR": "H₃O⁺",
+          "zh-CN": "H₃O⁺"
+        },
+        "unit": "mol/L"
+      },
+      {
+        "id": "oh",
+        "label": {
+          "ko": "OH⁻",
+          "en": "OH⁻",
+          "ja": "OH⁻",
+          "es": "OH⁻",
+          "pt-BR": "OH⁻",
+          "zh-CN": "OH⁻"
+        },
+        "unit": "mol/L"
+      }
+    ],
+    "aliases": [
+      "수소이온농도",
+      "pH calculator"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "OpenStax · pH and pOH",
+          "en": "OpenStax · pH and pOH",
+          "ja": "OpenStax · pH and pOH",
+          "es": "OpenStax · pH and pOH",
+          "pt-BR": "OpenStax · pH and pOH",
+          "zh-CN": "OpenStax · pH and pOH"
+        },
+        "url": "https://openstax.org/books/chemistry-2e/pages/14-2-ph-and-poh"
+      }
+    ]
+  },
+  {
+    "id": 337,
+    "slug": "chemical-equation-balancer",
+    "title": {
+      "ko": "화학반응식 계수 맞추기",
+      "en": "Chemical equation balancer",
+      "ja": "化学反応式の係数計算",
+      "es": "Balanceador de ecuaciones químicas",
+      "pt-BR": "Balanceador de equações químicas",
+      "zh-CN": "化学方程式配平器"
+    },
+    "note": {
+      "ko": "계수 없는 중성 화학식들을 +와 →로 연결하세요. 원자 수를 보존하는 최소 정수 계수 한 가지가 정해지는 교과서 반응식에 적용합니다.",
+      "en": "Use neutral formulas without coefficients, separated by + and →. The tool returns the smallest integer coefficients when an atom-balanced teaching equation has a unique ratio.",
+      "ja": "係数を付けない中性化学式を + と → でつなぎます。原子数が保存され、係数比が一意の反応式を最小整数にします。",
+      "es": "Usa fórmulas neutras sin coeficientes, separadas por + y →. Devuelve los enteros mínimos cuando existe una proporción única que conserva los átomos.",
+      "pt-BR": "Use fórmulas neutras sem coeficientes, separadas por + e →. O resultado usa os menores inteiros quando a proporção que conserva os átomos é única.",
+      "zh-CN": "用 + 与 → 连接不带系数的中性化学式。在守恒配比唯一时，计算最小整数系数。"
+    },
+    "fields": [
+      {
+        "id": "equation",
+        "label": {
+          "ko": "반응식",
+          "en": "Equation",
+          "ja": "反応式",
+          "es": "Ecuación",
+          "pt-BR": "Equação",
+          "zh-CN": "方程式"
+        },
+        "type": "text",
+        "value": "Fe + O2 → Fe2O3",
+        "maxlength": 200
+      }
+    ],
+    "results": [
+      {
+        "id": "equation",
+        "label": {
+          "ko": "계수를 맞춘 반응식",
+          "en": "Balanced equation",
+          "ja": "係数をそろえた反応式",
+          "es": "Ecuación balanceada",
+          "pt-BR": "Equação balanceada",
+          "zh-CN": "配平后的方程式"
+        }
+      },
+      {
+        "id": "coefficients",
+        "label": {
+          "ko": "최소 정수 계수",
+          "en": "Smallest integer coefficients",
+          "ja": "最小整数係数",
+          "es": "Coeficientes enteros mínimos",
+          "pt-BR": "Menores coeficientes inteiros",
+          "zh-CN": "最小整数系数"
+        }
+      }
+    ],
+    "aliases": [
+      "화학반응식 균형",
+      "chemical equation balancer"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "OpenStax · Balancing equations",
+          "en": "OpenStax · Balancing equations",
+          "ja": "OpenStax · Balancing equations",
+          "es": "OpenStax · Balancing equations",
+          "pt-BR": "OpenStax · Balancing equations",
+          "zh-CN": "OpenStax · Balancing equations"
+        },
+        "url": "https://openstax.org/books/chemistry-2e/pages/4-1-writing-and-balancing-chemical-equations"
+      }
+    ]
+  },
+  {
+    "id": 338,
+    "slug": "half-life-calculator",
+    "title": {
+      "ko": "반감기 계산기",
+      "en": "Half-life calculator",
+      "ja": "半減期計算機",
+      "es": "Calculadora de vida media",
+      "pt-BR": "Calculadora de meia-vida",
+      "zh-CN": "半衰期计算器"
+    },
+    "note": {
+      "ko": "일정한 반감기의 지수 감소 모델입니다. 반감기와 경과 시간은 같은 단위로 넣고, 남은 양의 단위는 초기 양을 따릅니다.",
+      "en": "Use an exponential decay model with a constant half-life. Enter half-life and elapsed time in the same units. Remaining amount uses the initial amount’s unit.",
+      "ja": "半減期が一定の指数減衰モデルです。半減期と経過時間は同じ単位で入力します。残量は初期量と同じ単位です。",
+      "es": "Usa un decaimiento exponencial con semivida constante. Introduce ambos tiempos en la misma unidad. La cantidad restante conserva la unidad inicial.",
+      "pt-BR": "Use decaimento exponencial com meia-vida constante. Informe os tempos na mesma unidade. A quantidade restante conserva a unidade inicial.",
+      "zh-CN": "使用固定半衰期的指数衰减模型。半衰期与经过时间须使用相同单位，剩余量沿用初始量的单位。"
+    },
+    "fields": [
+      {
+        "id": "initial",
+        "label": {
+          "ko": "초기 양",
+          "en": "Initial amount",
+          "ja": "初期量",
+          "es": "Cantidad inicial",
+          "pt-BR": "Quantidade inicial",
+          "zh-CN": "初始量"
+        },
+        "type": "number",
+        "value": 100,
+        "min": 0,
+        "max": 1000000000000000.0
+      },
+      {
+        "id": "halfLife",
+        "label": {
+          "ko": "반감기 (같은 시간 단위)",
+          "en": "Half-life (same time unit)",
+          "ja": "半減期（同じ時間単位）",
+          "es": "Semivida (misma unidad de tiempo)",
+          "pt-BR": "Meia-vida (mesma unidade de tempo)",
+          "zh-CN": "半衰期（同一时间单位）"
+        },
+        "type": "number",
+        "value": 8,
+        "min": 1e-09,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "elapsed",
+        "label": {
+          "ko": "경과 시간",
+          "en": "Elapsed time",
+          "ja": "経過時間",
+          "es": "Tiempo transcurrido",
+          "pt-BR": "Tempo decorrido",
+          "zh-CN": "经过时间"
+        },
+        "type": "number",
+        "value": 24,
+        "min": 0,
+        "max": 1000000000000.0
+      }
+    ],
+    "results": [
+      {
+        "id": "remaining",
+        "label": {
+          "ko": "남은 양",
+          "en": "Remaining amount",
+          "ja": "残量",
+          "es": "Cantidad restante",
+          "pt-BR": "Quantidade restante",
+          "zh-CN": "剩余量"
+        }
+      },
+      {
+        "id": "percent",
+        "label": {
+          "ko": "남은 비율",
+          "en": "Remaining share",
+          "ja": "残存率",
+          "es": "Porcentaje restante",
+          "pt-BR": "Proporção restante",
+          "zh-CN": "剩余比例"
+        },
+        "unit": "%"
+      },
+      {
+        "id": "halfLives",
+        "label": {
+          "ko": "경과 반감기 수",
+          "en": "Elapsed half-lives",
+          "ja": "経過した半減期数",
+          "es": "Semividas transcurridas",
+          "pt-BR": "Meias-vidas decorridas",
+          "zh-CN": "经过的半衰期数"
+        }
+      }
+    ],
+    "aliases": [
+      "반감기 공식",
+      "half-life calculator"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "OpenStax · First-order decay",
+          "en": "OpenStax · First-order decay",
+          "ja": "OpenStax · First-order decay",
+          "es": "OpenStax · First-order decay",
+          "pt-BR": "OpenStax · First-order decay",
+          "zh-CN": "OpenStax · First-order decay"
+        },
+        "url": "https://openstax.org/books/chemistry-2e/pages/12-4-integrated-rate-laws"
+      }
+    ]
+  },
+  {
+    "id": 339,
+    "slug": "osmotic-pressure-calculator",
+    "title": {
+      "ko": "삼투압 계산기",
+      "en": "Osmotic pressure calculator",
+      "ja": "浸透圧計算機",
+      "es": "Calculadora de presión osmótica",
+      "pt-BR": "Calculadora de pressão osmótica",
+      "zh-CN": "渗透压计算器"
+    },
+    "note": {
+      "ko": "이상적인 희석 용액에서 π = iMRT를 적용합니다. i는 용해 후 입자 수를 반영하는 반트호프 계수이며 농축 용액에서는 모델의 정확도가 낮아집니다.",
+      "en": "Use π = iMRT for an ideal dilute solution. The van ’t Hoff factor i accounts for the number of solute particles. The model is less accurate for concentrated solutions.",
+      "ja": "理想希薄溶液で π = iMRT を使います。i は溶質粒子数を表すファントホッフ係数です。濃厚溶液では精度が低下します。",
+      "es": "Usa π = iMRT para una solución diluida ideal. El factor de van ’t Hoff i representa las partículas del soluto. El modelo pierde precisión en soluciones concentradas.",
+      "pt-BR": "Use π = iMRT para solução diluída ideal. O fator de van ’t Hoff i representa as partículas do soluto. Soluções concentradas reduzem a precisão do modelo.",
+      "zh-CN": "理想稀溶液使用 π = iMRT。范特霍夫因子 i 反映溶质粒子数，浓溶液中模型精度降低。"
+    },
+    "fields": [
+      {
+        "id": "factor",
+        "label": {
+          "ko": "반트호프 계수 i",
+          "en": "Van ’t Hoff factor i",
+          "ja": "ファントホッフ係数 i",
+          "es": "Factor de van ’t Hoff i",
+          "pt-BR": "Fator de van ’t Hoff i",
+          "zh-CN": "范特霍夫因子 i"
+        },
+        "type": "number",
+        "value": 1,
+        "min": 0.001,
+        "max": 20
+      },
+      {
+        "id": "concentration",
+        "label": {
+          "ko": "용질 몰농도 (mol/L)",
+          "en": "Solute molarity (mol/L)",
+          "ja": "溶質のモル濃度 (mol/L)",
+          "es": "Molaridad del soluto (mol/L)",
+          "pt-BR": "Molaridade do soluto (mol/L)",
+          "zh-CN": "溶质摩尔浓度（mol/L）"
+        },
+        "type": "number",
+        "value": 0.1,
+        "min": 0,
+        "max": 5
+      },
+      {
+        "id": "temperature",
+        "label": {
+          "ko": "절대 온도 (K)",
+          "en": "Temperature (K)",
+          "ja": "絶対温度 (K)",
+          "es": "Temperatura (K)",
+          "pt-BR": "Temperatura (K)",
+          "zh-CN": "绝对温度（K）"
+        },
+        "type": "number",
+        "value": 298.15,
+        "min": 0.01,
+        "max": 1000
+      }
+    ],
+    "results": [
+      {
+        "id": "pressure",
+        "label": {
+          "ko": "삼투압",
+          "en": "Osmotic pressure",
+          "ja": "浸透圧",
+          "es": "Presión osmótica",
+          "pt-BR": "Pressão osmótica",
+          "zh-CN": "渗透压"
+        },
+        "unit": "kPa"
+      },
+      {
+        "id": "atmosphere",
+        "label": {
+          "ko": "기압 단위 환산",
+          "en": "Pressure in atmospheres",
+          "ja": "標準気圧換算",
+          "es": "Presión en atmósferas",
+          "pt-BR": "Pressão em atmosferas",
+          "zh-CN": "换算为标准大气压"
+        },
+        "unit": "atm"
+      }
+    ],
+    "aliases": [
+      "삼투압 공식",
+      "osmotic pressure calculator"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "OpenStax · Colligative properties",
+          "en": "OpenStax · Colligative properties",
+          "ja": "OpenStax · Colligative properties",
+          "es": "OpenStax · Colligative properties",
+          "pt-BR": "OpenStax · Colligative properties",
+          "zh-CN": "OpenStax · Colligative properties"
+        },
+        "url": "https://openstax.org/books/chemistry-2e/pages/11-4-colligative-properties"
+      }
+    ]
+  },
+  {
+    "id": 340,
+    "slug": "specific-heat-energy-calculator",
+    "title": {
+      "ko": "비열·열량 계산기",
+      "en": "Specific heat and energy calculator",
+      "ja": "比熱・熱量計算機",
+      "es": "Calculadora de calor específico y energía",
+      "pt-BR": "Calculadora de calor específico e energia",
+      "zh-CN": "比热与热量计算器"
+    },
+    "note": {
+      "ko": "일정한 비열에서 q = mcΔT를 적용합니다. 냉각이면 열량이 음수가 됩니다. 상변화나 주변으로 빠져나가는 열을 계산에 포함하지 않습니다.",
+      "en": "Use q = mcΔT with constant specific heat. Cooling gives a negative result. This model leaves out phase changes and heat lost to the surroundings.",
+      "ja": "比熱が一定として q = mcΔT を使います。冷却の熱量は負です。相変化や周囲への熱損失は計算に含みません。",
+      "es": "Usa q = mcΔT con calor específico constante. El enfriamiento da un valor negativo. El modelo excluye cambios de fase y pérdidas de calor.",
+      "pt-BR": "Use q = mcΔT com calor específico constante. O resfriamento dá valor negativo. O modelo exclui mudanças de fase e perdas de calor.",
+      "zh-CN": "按恒定比热使用 q = mcΔT，冷却时热量为负。模型不计相变和对环境的热损失。"
+    },
+    "fields": [
+      {
+        "id": "mass",
+        "label": {
+          "ko": "질량 (g)",
+          "en": "Mass (g)",
+          "ja": "質量 (g)",
+          "es": "Masa (g)",
+          "pt-BR": "Massa (g)",
+          "zh-CN": "质量（g）"
+        },
+        "type": "number",
+        "value": 100,
+        "min": 0,
+        "max": 1000000000.0
+      },
+      {
+        "id": "specific",
+        "label": {
+          "ko": "비열 (J/(g·K))",
+          "en": "Specific heat (J/(g·K))",
+          "ja": "比熱 (J/(g·K))",
+          "es": "Calor específico (J/(g·K))",
+          "pt-BR": "Calor específico (J/(g·K))",
+          "zh-CN": "比热（J/(g·K)）"
+        },
+        "type": "number",
+        "value": 4.184,
+        "min": 1e-06,
+        "max": 1000000.0
+      },
+      {
+        "id": "initial",
+        "label": {
+          "ko": "처음 온도 (°C)",
+          "en": "Initial temperature (°C)",
+          "ja": "初期温度 (°C)",
+          "es": "Temperatura inicial (°C)",
+          "pt-BR": "Temperatura inicial (°C)",
+          "zh-CN": "初始温度（°C）"
+        },
+        "type": "number",
+        "value": 20,
+        "min": -273.15,
+        "max": 10000
+      },
+      {
+        "id": "final",
+        "label": {
+          "ko": "나중 온도 (°C)",
+          "en": "Final temperature (°C)",
+          "ja": "最終温度 (°C)",
+          "es": "Temperatura final (°C)",
+          "pt-BR": "Temperatura final (°C)",
+          "zh-CN": "最终温度（°C）"
+        },
+        "type": "number",
+        "value": 70,
+        "min": -273.15,
+        "max": 10000
+      }
+    ],
+    "results": [
+      {
+        "id": "heat",
+        "label": {
+          "ko": "열량",
+          "en": "Heat",
+          "ja": "熱量",
+          "es": "Calor",
+          "pt-BR": "Calor",
+          "zh-CN": "热量"
+        },
+        "unit": "J"
+      },
+      {
+        "id": "kilojoules",
+        "label": {
+          "ko": "열량 (킬로줄)",
+          "en": "Heat (kilojoules)",
+          "ja": "熱量（キロジュール）",
+          "es": "Calor (kilojulios)",
+          "pt-BR": "Calor (quilojoules)",
+          "zh-CN": "热量（千焦）"
+        },
+        "unit": "kJ"
+      },
+      {
+        "id": "change",
+        "label": {
+          "ko": "온도 변화",
+          "en": "Temperature change",
+          "ja": "温度変化",
+          "es": "Cambio de temperatura",
+          "pt-BR": "Variação de temperatura",
+          "zh-CN": "温度变化"
+        },
+        "unit": "K"
+      }
+    ],
+    "aliases": [
+      "비열 열량 공식",
+      "specific heat calculator"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "OpenStax · Calorimetry",
+          "en": "OpenStax · Calorimetry",
+          "ja": "OpenStax · Calorimetry",
+          "es": "OpenStax · Calorimetry",
+          "pt-BR": "OpenStax · Calorimetry",
+          "zh-CN": "OpenStax · Calorimetry"
+        },
+        "url": "https://openstax.org/books/chemistry-2e/pages/5-2-calorimetry"
+      }
+    ]
+  },
+  {
+    "id": 341,
+    "slug": "tire-size-comparison-calculator",
+    "title": {
+      "ko": "타이어 사이즈 비교 계산기",
+      "en": "Tire size comparison calculator",
+      "ja": "タイヤ外径比較計算機",
+      "es": "Calculadora comparativa de neumáticos",
+      "pt-BR": "Calculadora de comparação de pneus",
+      "zh-CN": "轮胎规格对比计算器"
+    },
+    "note": {
+      "ko": "205/55R16 형식의 폭·편평비·휠 지름으로 공칭 외경을 구합니다. 실제 회전 둘레와 속도계 오차, 간섭 여부는 차량과 타이어 제조사 자료로 확인하세요.",
+      "en": "Compare nominal diameters from width, aspect ratio and rim diameter, such as 205/55R16. Check manufacturers’ information for rolling distance, speedometer accuracy and clearance.",
+      "ja": "205/55R16 のような幅・偏平率・リム径から公称外径を求めます。実際の転がり周長、速度計の誤差、干渉は車両・タイヤの資料を確認します。",
+      "es": "Compara diámetros nominales con ancho, perfil y diámetro de llanta, como 205/55R16. Comprueba con el fabricante la rodadura, el velocímetro y la holgura reales.",
+      "pt-BR": "Compare diâmetros nominais a partir da largura, perfil e aro, como 205/55R16. Confira a rodagem, o velocímetro e a folga reais na documentação do fabricante.",
+      "zh-CN": "按 205/55R16 等标称宽度、扁平比和轮辋直径比较外径。实际滚动周长、速度表精度和间隙请核对厂家资料。"
+    },
+    "fields": [
+      {
+        "id": "before",
+        "label": {
+          "ko": "기존 타이어 규격",
+          "en": "Current tire size",
+          "ja": "現在のタイヤサイズ",
+          "es": "Medida del neumático actual",
+          "pt-BR": "Medida do pneu atual",
+          "zh-CN": "现用轮胎规格"
+        },
+        "type": "text",
+        "value": "205/55R16",
+        "maxlength": 32
+      },
+      {
+        "id": "after",
+        "label": {
+          "ko": "비교 타이어 규격",
+          "en": "Comparison tire size",
+          "ja": "比較するタイヤサイズ",
+          "es": "Medida del neumático de comparación",
+          "pt-BR": "Medida para comparação",
+          "zh-CN": "比较轮胎规格"
+        },
+        "type": "text",
+        "value": "225/45R17",
+        "maxlength": 32
+      },
+      {
+        "id": "speed",
+        "label": {
+          "ko": "기존 계기판 기준 속도 (km/h)",
+          "en": "Indicated speed on original tires (km/h)",
+          "ja": "元のタイヤでの表示速度 (km/h)",
+          "es": "Velocidad indicada con neumáticos originales (km/h)",
+          "pt-BR": "Velocidade indicada com pneus originais (km/h)",
+          "zh-CN": "原轮胎的仪表速度（km/h）"
+        },
+        "type": "number",
+        "value": 100,
+        "min": 0,
+        "max": 500
+      }
+    ],
+    "results": [
+      {
+        "id": "before",
+        "label": {
+          "ko": "기존 외경",
+          "en": "Current diameter",
+          "ja": "現在の外径",
+          "es": "Diámetro actual",
+          "pt-BR": "Diâmetro atual",
+          "zh-CN": "原外径"
+        },
+        "unit": "mm"
+      },
+      {
+        "id": "after",
+        "label": {
+          "ko": "비교 외경",
+          "en": "Comparison diameter",
+          "ja": "比較外径",
+          "es": "Diámetro comparado",
+          "pt-BR": "Diâmetro comparado",
+          "zh-CN": "比较外径"
+        },
+        "unit": "mm"
+      },
+      {
+        "id": "change",
+        "label": {
+          "ko": "외경 변화율",
+          "en": "Diameter change",
+          "ja": "外径変化率",
+          "es": "Variación del diámetro",
+          "pt-BR": "Variação do diâmetro",
+          "zh-CN": "外径变化率"
+        },
+        "unit": "%"
+      },
+      {
+        "id": "circumference",
+        "label": {
+          "ko": "비교 타이어의 공칭 둘레",
+          "en": "Comparison nominal circumference",
+          "ja": "比較タイヤの公称周長",
+          "es": "Circunferencia nominal de comparación",
+          "pt-BR": "Circunferência nominal comparada",
+          "zh-CN": "比较轮胎标称周长"
+        },
+        "unit": "mm"
+      },
+      {
+        "id": "trueSpeed",
+        "label": {
+          "ko": "외경 비율로 환산한 속도",
+          "en": "Speed scaled by diameter ratio",
+          "ja": "外径比から換算した速度",
+          "es": "Velocidad según la razón de diámetros",
+          "pt-BR": "Velocidade pela razão de diâmetros",
+          "zh-CN": "按外径比换算速度"
+        },
+        "unit": "km/h"
+      }
+    ],
+    "aliases": [
+      "타이어 인치업",
+      "tire size calculator"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "NHTSA · Tire safety",
+          "en": "NHTSA · Tire safety",
+          "ja": "NHTSA · Tire safety",
+          "es": "NHTSA · Tire safety",
+          "pt-BR": "NHTSA · Tire safety",
+          "zh-CN": "NHTSA · Tire safety"
+        },
+        "url": "https://www.nhtsa.gov/vehicle-safety/tires"
+      }
+    ]
+  },
+  {
+    "id": 342,
+    "slug": "wheel-offset-calculator",
+    "title": {
+      "ko": "휠 옵셋 계산기",
+      "en": "Wheel offset calculator",
+      "ja": "ホイールオフセット計算機",
+      "es": "Calculadora de desplazamiento de llanta",
+      "pt-BR": "Calculadora de offset da roda",
+      "zh-CN": "车轮偏距计算器"
+    },
+    "note": {
+      "ko": "휠 폭과 ET 옵셋으로 림 가장자리 이동을 비교합니다. 바깥쪽 양수는 더 돌출됨, 안쪽 양수는 안쪽 여유 감소를 뜻합니다. 타이어·브레이크 간섭이나 장착 적합 여부는 제조사에서 확인하세요.",
+      "en": "Compare rim-edge movement from width and ET offset. Positive outer change means more poke. Positive inner change means less inner clearance. Verify tire and brake clearance and fitment with the manufacturer.",
+      "ja": "リム幅と ET からリム端の移動量を求めます。外側の正値は張り出し、内側の正値は余裕の減少です。タイヤ・ブレーキの干渉と装着適合はメーカーに確認します。",
+      "es": "Compara los bordes con el ancho de la llanta y el ET. Un cambio exterior positivo sobresale más, y uno interior positivo reduce la holgura. Confirma el montaje y las interferencias con el fabricante.",
+      "pt-BR": "Compare a posição das bordas pela largura e pelo ET. Valor externo positivo avança para fora, e valor interno positivo reduz a folga. Confirme o encaixe e possíveis interferências com o fabricante.",
+      "zh-CN": "按轮辋宽度和 ET 比较轮辋边缘位移。外侧正值表示更突出，内侧正值表示内侧间隙减小。安装匹配及轮胎、制动器干涉请核对厂家。"
+    },
+    "fields": [
+      {
+        "id": "oldWidth",
+        "label": {
+          "ko": "기존 휠 폭 (in)",
+          "en": "Current wheel width (in)",
+          "ja": "現在のリム幅 (in)",
+          "es": "Ancho actual de llanta (in)",
+          "pt-BR": "Largura atual da roda (in)",
+          "zh-CN": "原轮辋宽度（in）"
+        },
+        "type": "number",
+        "value": 7,
+        "min": 2,
+        "max": 20
+      },
+      {
+        "id": "oldOffset",
+        "label": {
+          "ko": "기존 ET (mm)",
+          "en": "Current ET (mm)",
+          "ja": "現在の ET (mm)",
+          "es": "ET actual (mm)",
+          "pt-BR": "ET atual (mm)",
+          "zh-CN": "原 ET（mm）"
+        },
+        "type": "number",
+        "value": 45,
+        "min": -150,
+        "max": 150
+      },
+      {
+        "id": "newWidth",
+        "label": {
+          "ko": "비교 휠 폭 (in)",
+          "en": "Comparison wheel width (in)",
+          "ja": "比較するリム幅 (in)",
+          "es": "Ancho de comparación (in)",
+          "pt-BR": "Largura para comparação (in)",
+          "zh-CN": "比较轮辋宽度（in）"
+        },
+        "type": "number",
+        "value": 8,
+        "min": 2,
+        "max": 20
+      },
+      {
+        "id": "newOffset",
+        "label": {
+          "ko": "비교 ET (mm)",
+          "en": "Comparison ET (mm)",
+          "ja": "比較する ET (mm)",
+          "es": "ET de comparación (mm)",
+          "pt-BR": "ET de comparação (mm)",
+          "zh-CN": "比较 ET（mm）"
+        },
+        "type": "number",
+        "value": 40,
+        "min": -150,
+        "max": 150
+      },
+      {
+        "id": "spacer",
+        "label": {
+          "ko": "비교 휠 스페이서 두께 (mm)",
+          "en": "Comparison spacer thickness (mm)",
+          "ja": "比較するスペーサーの厚さ (mm)",
+          "es": "Espesor del separador comparado (mm)",
+          "pt-BR": "Espessura do espaçador comparado (mm)",
+          "zh-CN": "比较轮辋垫片厚度（mm）"
+        },
+        "type": "number",
+        "value": 0,
+        "min": 0,
+        "max": 100
+      }
+    ],
+    "results": [
+      {
+        "id": "offset",
+        "label": {
+          "ko": "비교 유효 ET",
+          "en": "Effective comparison ET",
+          "ja": "比較有効 ET",
+          "es": "ET efectivo comparado",
+          "pt-BR": "ET efetivo comparado",
+          "zh-CN": "比较有效 ET"
+        },
+        "unit": "mm"
+      },
+      {
+        "id": "outward",
+        "label": {
+          "ko": "바깥쪽 돌출 변화",
+          "en": "Change in outward extension",
+          "ja": "外側の張り出し変化",
+          "es": "Cambio de saliente exterior",
+          "pt-BR": "Mudança de avanço externo",
+          "zh-CN": "外侧突出变化"
+        },
+        "unit": "mm"
+      },
+      {
+        "id": "inward",
+        "label": {
+          "ko": "안쪽 여유 감소량",
+          "en": "Decrease in inner clearance",
+          "ja": "内側クリアランスの減少",
+          "es": "Reducción de holgura interior",
+          "pt-BR": "Redução da folga interna",
+          "zh-CN": "内侧间隙减少量"
+        },
+        "unit": "mm"
+      }
+    ],
+    "aliases": [
+      "휠 돌출 계산",
+      "wheel offset calculator"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "NHTSA · Tire safety",
+          "en": "NHTSA · Tire safety",
+          "ja": "NHTSA · Tire safety",
+          "es": "NHTSA · Tire safety",
+          "pt-BR": "NHTSA · Tire safety",
+          "zh-CN": "NHTSA · Tire safety"
+        },
+        "url": "https://www.nhtsa.gov/vehicle-safety/tires"
+      },
+      {
+        "label": {
+          "ko": "Bridgestone · Wheel offset terminology",
+          "en": "Bridgestone · Wheel offset terminology",
+          "ja": "Bridgestone · Wheel offset terminology",
+          "es": "Bridgestone · Wheel offset terminology",
+          "pt-BR": "Bridgestone · Wheel offset terminology",
+          "zh-CN": "Bridgestone · Wheel offset terminology"
+        },
+        "url": "https://www.bridgestoneamericas.com/en/company/safety/tires-101/tire-terminology"
+      }
+    ]
+  },
+  {
+    "id": 343,
+    "slug": "vehicle-rpm-speed-calculator",
+    "title": {
+      "ko": "자동차 RPM·속도 계산기",
+      "en": "Vehicle RPM and speed calculator",
+      "ja": "エンジン回転数・速度計算機",
+      "es": "Calculadora de RPM y velocidad",
+      "pt-BR": "Calculadora de RPM e velocidade",
+      "zh-CN": "发动机转速与车速计算器"
+    },
+    "note": {
+      "ko": "엔진 회전수를 단 기어비와 종감속비로 나누고 타이어 둘레를 반영합니다. 공칭 지름과 미끄럼이 없는 상황을 가정하며 실제 계기판 값을 보장하지 않습니다.",
+      "en": "Divide engine RPM by gear and final drive ratios and apply tire circumference. This ideal calculation uses nominal diameter and assumes no slip.",
+      "ja": "エンジン回転数をギア比と最終減速比で割り、タイヤ周長を反映します。公称外径で滑りのない理想状態の計算です。",
+      "es": "Divide las RPM del motor por las relaciones de marcha y final, y aplica la circunferencia. El modelo ideal usa el diámetro nominal y supone que no hay deslizamiento.",
+      "pt-BR": "Divida o giro do motor pelas relações da marcha e final e aplique a circunferência. O modelo ideal usa o diâmetro nominal e supõe ausência de deslizamento.",
+      "zh-CN": "发动机转速除以挡位与主减速比，再计入轮胎周长。按标称直径且无滑移的理想条件计算。"
+    },
+    "fields": [
+      {
+        "id": "rpm",
+        "label": {
+          "ko": "엔진 회전수 (RPM)",
+          "en": "Engine speed (RPM)",
+          "ja": "エンジン回転数 (RPM)",
+          "es": "Régimen del motor (RPM)",
+          "pt-BR": "Rotação do motor (RPM)",
+          "zh-CN": "发动机转速（RPM）"
+        },
+        "type": "number",
+        "value": 2500,
+        "min": 0,
+        "max": 50000
+      },
+      {
+        "id": "speed",
+        "label": {
+          "ko": "역산할 속도 (km/h)",
+          "en": "Speed for inverse calculation (km/h)",
+          "ja": "逆算する速度 (km/h)",
+          "es": "Velocidad para el cálculo inverso (km/h)",
+          "pt-BR": "Velocidade para cálculo inverso (km/h)",
+          "zh-CN": "反算用车速（km/h）"
+        },
+        "type": "number",
+        "value": 100,
+        "min": 0,
+        "max": 500
+      },
+      {
+        "id": "gear",
+        "label": {
+          "ko": "선택 단 기어비",
+          "en": "Selected gear ratio",
+          "ja": "選択ギア比",
+          "es": "Relación de marcha elegida",
+          "pt-BR": "Relação da marcha escolhida",
+          "zh-CN": "所选挡位传动比"
+        },
+        "type": "number",
+        "value": 0.8,
+        "min": 0.05,
+        "max": 100
+      },
+      {
+        "id": "final",
+        "label": {
+          "ko": "종감속비",
+          "en": "Final drive ratio",
+          "ja": "最終減速比",
+          "es": "Relación final",
+          "pt-BR": "Relação final",
+          "zh-CN": "主减速比"
+        },
+        "type": "number",
+        "value": 4.1,
+        "min": 0.05,
+        "max": 100
+      },
+      {
+        "id": "diameter",
+        "label": {
+          "ko": "타이어 외경 (mm)",
+          "en": "Tire outer diameter (mm)",
+          "ja": "タイヤ外径 (mm)",
+          "es": "Diámetro exterior del neumático (mm)",
+          "pt-BR": "Diâmetro externo do pneu (mm)",
+          "zh-CN": "轮胎外径（mm）"
+        },
+        "type": "number",
+        "value": 630,
+        "min": 100,
+        "max": 2500
+      }
+    ],
+    "results": [
+      {
+        "id": "speed",
+        "label": {
+          "ko": "입력 회전수에서 예상 속도",
+          "en": "Speed at input RPM",
+          "ja": "入力回転数での速度",
+          "es": "Velocidad a las RPM de entrada",
+          "pt-BR": "Velocidade na rotação inserida",
+          "zh-CN": "输入转速下的车速"
+        },
+        "unit": "km/h"
+      },
+      {
+        "id": "rpm",
+        "label": {
+          "ko": "입력 속도에서 엔진 회전수",
+          "en": "Engine RPM at input speed",
+          "ja": "入力速度でのエンジン回転数",
+          "es": "RPM del motor a la velocidad ingresada",
+          "pt-BR": "RPM do motor na velocidade inserida",
+          "zh-CN": "输入车速下的发动机转速"
+        },
+        "unit": "RPM"
+      },
+      {
+        "id": "wheelRpm",
+        "label": {
+          "ko": "입력 회전수에서 휠 회전수",
+          "en": "Wheel RPM at input RPM",
+          "ja": "入力回転数でのホイール回転数",
+          "es": "RPM de rueda con las RPM de entrada",
+          "pt-BR": "RPM da roda na rotação inserida",
+          "zh-CN": "输入转速下的车轮转速"
+        },
+        "unit": "RPM"
+      }
+    ],
+    "aliases": [
+      "기어별 속도",
+      "RPM speed calculator"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "NHTSA · Tire safety",
+          "en": "NHTSA · Tire safety",
+          "ja": "NHTSA · Tire safety",
+          "es": "NHTSA · Tire safety",
+          "pt-BR": "NHTSA · Tire safety",
+          "zh-CN": "NHTSA · Tire safety"
+        },
+        "url": "https://www.nhtsa.gov/vehicle-safety/tires"
+      }
+    ]
+  },
+  {
+    "id": 344,
+    "slug": "vehicle-gear-ratio-calculator",
+    "title": {
+      "ko": "자동차 기어비 계산기",
+      "en": "Vehicle gear ratio calculator",
+      "ja": "車のギア比計算機",
+      "es": "Calculadora de relación de transmisión",
+      "pt-BR": "Calculadora de relação de transmissão",
+      "zh-CN": "汽车齿轮传动比计算器"
+    },
+    "note": {
+      "ko": "피동 기어 잇수를 구동 기어 잇수로 나눕니다. 링기어와 피니언으로 계산한 종감속비를 곱하면 두 단계의 전체 감속비가 됩니다.",
+      "en": "Divide driven gear teeth by driving gear teeth. Multiply by the final drive, calculated from ring and pinion teeth, to get the combined reduction.",
+      "ja": "従動ギアの歯数を駆動ギアの歯数で割ります。リングギアとピニオンから求める最終減速比を掛けると全体の減速比になります。",
+      "es": "Divide los dientes del engranaje conducido por los del impulsor. Multiplica por la relación del diferencial, calculada con corona y piñón.",
+      "pt-BR": "Divida os dentes da engrenagem movida pelos da motora. Multiplique pela relação final entre coroa e pinhão para obter a redução total.",
+      "zh-CN": "从动齿轮齿数除以主动齿轮齿数，再乘主减速器齿圈与小齿轮齿数之比，得到总减速比。"
+    },
+    "fields": [
+      {
+        "id": "drive",
+        "label": {
+          "ko": "구동 기어 잇수",
+          "en": "Driving gear teeth",
+          "ja": "駆動ギア歯数",
+          "es": "Dientes del engranaje impulsor",
+          "pt-BR": "Dentes da engrenagem motora",
+          "zh-CN": "主动齿轮齿数"
+        },
+        "type": "number",
+        "value": 30,
+        "min": 1,
+        "max": 500,
+        "step": 1
+      },
+      {
+        "id": "driven",
+        "label": {
+          "ko": "피동 기어 잇수",
+          "en": "Driven gear teeth",
+          "ja": "従動ギア歯数",
+          "es": "Dientes del engranaje conducido",
+          "pt-BR": "Dentes da engrenagem movida",
+          "zh-CN": "从动齿轮齿数"
+        },
+        "type": "number",
+        "value": 45,
+        "min": 1,
+        "max": 500,
+        "step": 1
+      },
+      {
+        "id": "ring",
+        "label": {
+          "ko": "링기어 잇수",
+          "en": "Ring gear teeth",
+          "ja": "リングギア歯数",
+          "es": "Dientes de la corona",
+          "pt-BR": "Dentes da coroa",
+          "zh-CN": "齿圈齿数"
+        },
+        "type": "number",
+        "value": 41,
+        "min": 1,
+        "max": 500,
+        "step": 1
+      },
+      {
+        "id": "pinion",
+        "label": {
+          "ko": "피니언 잇수",
+          "en": "Pinion teeth",
+          "ja": "ピニオン歯数",
+          "es": "Dientes del piñón",
+          "pt-BR": "Dentes do pinhão",
+          "zh-CN": "小齿轮齿数"
+        },
+        "type": "number",
+        "value": 10,
+        "min": 1,
+        "max": 500,
+        "step": 1
+      }
+    ],
+    "results": [
+      {
+        "id": "gear",
+        "label": {
+          "ko": "단 기어비",
+          "en": "Gear ratio",
+          "ja": "ギア比",
+          "es": "Relación de marcha",
+          "pt-BR": "Relação da marcha",
+          "zh-CN": "挡位传动比"
+        }
+      },
+      {
+        "id": "final",
+        "label": {
+          "ko": "종감속비",
+          "en": "Final drive ratio",
+          "ja": "最終減速比",
+          "es": "Relación final",
+          "pt-BR": "Relação final",
+          "zh-CN": "主减速比"
+        }
+      },
+      {
+        "id": "overall",
+        "label": {
+          "ko": "전체 감속비",
+          "en": "Overall reduction",
+          "ja": "総減速比",
+          "es": "Reducción total",
+          "pt-BR": "Redução total",
+          "zh-CN": "总减速比"
+        }
+      }
+    ],
+    "aliases": [
+      "종감속비 계산",
+      "gear ratio calculator"
+    ],
+    "sources": []
+  },
+  {
+    "id": 345,
+    "slug": "engine-displacement-calculator",
+    "title": {
+      "ko": "엔진 배기량 계산기",
+      "en": "Engine displacement calculator",
+      "ja": "エンジン排気量計算機",
+      "es": "Calculadora de cilindrada",
+      "pt-BR": "Calculadora de cilindrada",
+      "zh-CN": "发动机排量计算器"
+    },
+    "note": {
+      "ko": "보어로 실린더 단면적을 구한 다음 스트로크와 실린더 수를 곱합니다. 보어와 스트로크는 제조사 제원의 mm 값을 사용하세요.",
+      "en": "Compute cylinder area from the bore, then multiply by stroke and cylinder count. Enter bore and stroke in millimeters from the engine specifications.",
+      "ja": "ボアから断面積を求め、ストロークと気筒数を掛けます。ボアとストロークはメーカー仕様の mm 値を入力します。",
+      "es": "Calcula el área a partir del diámetro y multiplícala por la carrera y el número de cilindros. Usa las medidas en mm de las especificaciones del motor.",
+      "pt-BR": "Calcule a área pelo diâmetro e multiplique pelo curso e pelo número de cilindros. Use as dimensões em mm na ficha do motor.",
+      "zh-CN": "由缸径计算横截面积，再乘行程和气缸数。缸径和行程使用厂家规格中的毫米值。"
+    },
+    "fields": [
+      {
+        "id": "bore",
+        "label": {
+          "ko": "보어·실린더 지름 (mm)",
+          "en": "Bore (mm)",
+          "ja": "ボア・内径 (mm)",
+          "es": "Diámetro del cilindro (mm)",
+          "pt-BR": "Diâmetro do cilindro (mm)",
+          "zh-CN": "缸径（mm）"
+        },
+        "type": "number",
+        "value": 78,
+        "min": 1,
+        "max": 2000
+      },
+      {
+        "id": "stroke",
+        "label": {
+          "ko": "스트로크·피스톤 행정 (mm)",
+          "en": "Stroke (mm)",
+          "ja": "ストローク・行程 (mm)",
+          "es": "Carrera (mm)",
+          "pt-BR": "Curso (mm)",
+          "zh-CN": "行程（mm）"
+        },
+        "type": "number",
+        "value": 62.1,
+        "min": 1,
+        "max": 2000
+      },
+      {
+        "id": "count",
+        "label": {
+          "ko": "실린더 수",
+          "en": "Cylinder count",
+          "ja": "気筒数",
+          "es": "Número de cilindros",
+          "pt-BR": "Número de cilindros",
+          "zh-CN": "气缸数"
+        },
+        "type": "number",
+        "value": 3,
+        "min": 1,
+        "max": 48,
+        "step": 1
+      }
+    ],
+    "results": [
+      {
+        "id": "cylinder",
+        "label": {
+          "ko": "실린더 하나의 배기량",
+          "en": "Displacement per cylinder",
+          "ja": "1気筒あたりの排気量",
+          "es": "Cilindrada por cilindro",
+          "pt-BR": "Cilindrada por cilindro",
+          "zh-CN": "单缸排量"
+        },
+        "unit": "cm³"
+      },
+      {
+        "id": "total",
+        "label": {
+          "ko": "전체 배기량",
+          "en": "Total displacement",
+          "ja": "総排気量",
+          "es": "Cilindrada total",
+          "pt-BR": "Cilindrada total",
+          "zh-CN": "总排量"
+        },
+        "unit": "cm³"
+      },
+      {
+        "id": "litres",
+        "label": {
+          "ko": "리터 환산",
+          "en": "Displacement in liters",
+          "ja": "リットル換算",
+          "es": "Cilindrada en litros",
+          "pt-BR": "Cilindrada em litros",
+          "zh-CN": "换算为升"
+        },
+        "unit": "L"
+      }
+    ],
+    "aliases": [
+      "보어 스트로크 배기량",
+      "engine displacement calculator"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "Yamaha · Bore and stroke specifications",
+          "en": "Yamaha · Bore and stroke specifications",
+          "ja": "Yamaha · Bore and stroke specifications",
+          "es": "Yamaha · Bore and stroke specifications",
+          "pt-BR": "Yamaha · Bore and stroke specifications",
+          "zh-CN": "Yamaha · Bore and stroke specifications"
+        },
+        "url": "https://www.yamaha-motor.eu/content/dam/yme/language-masters/en/EICMA-2026/brochures/2027_DL1_MC_SHOW_EU-EN_WEB.pdf#page=40"
+      }
+    ]
+  },
+  {
+    "id": 346,
+    "slug": "engine-compression-ratio-calculator",
+    "title": {
+      "ko": "엔진 압축비 계산기",
+      "en": "Engine compression ratio calculator",
+      "ja": "エンジン圧縮比計算機",
+      "es": "Calculadora de relación de compresión",
+      "pt-BR": "Calculadora de taxa de compressão",
+      "zh-CN": "发动机压缩比计算器"
+    },
+    "note": {
+      "ko": "한 실린더에서 행정 체적과 상사점의 잔류 체적을 합한 뒤 잔류 체적으로 나눕니다. 결과는 기하학적 정적 압축비입니다.",
+      "en": "For one cylinder, add swept volume to clearance volume at top dead center, then divide by clearance volume. This gives the geometric static compression ratio.",
+      "ja": "1気筒で行程容積と上死点のすきま容積を足し、すきま容積で割ります。幾何学的な静的圧縮比が得られます。",
+      "es": "Para un cilindro, suma el volumen desplazado y el volumen residual en el punto muerto superior y divide entre el volumen residual. El resultado es la relación estática.",
+      "pt-BR": "Para um cilindro, some o volume deslocado e o volume residual no ponto morto superior e divida pelo volume residual. O resultado é a taxa estática.",
+      "zh-CN": "单缸行程容积加上止点余隙容积，再除以余隙容积，得到几何静态压缩比。"
+    },
+    "fields": [
+      {
+        "id": "displacement",
+        "label": {
+          "ko": "한 실린더의 행정 체적 (cm³)",
+          "en": "Single-cylinder swept volume (cm³)",
+          "ja": "1気筒の行程容積 (cm³)",
+          "es": "Volumen desplazado de un cilindro (cm³)",
+          "pt-BR": "Volume deslocado de um cilindro (cm³)",
+          "zh-CN": "单缸行程容积（cm³）"
+        },
+        "type": "number",
+        "value": 450,
+        "min": 0,
+        "max": 1000000.0
+      },
+      {
+        "id": "clearance",
+        "label": {
+          "ko": "상사점 잔류 체적 (cm³)",
+          "en": "Top dead center clearance volume (cm³)",
+          "ja": "上死点すきま容積 (cm³)",
+          "es": "Volumen residual en el punto muerto superior (cm³)",
+          "pt-BR": "Volume residual no ponto morto superior (cm³)",
+          "zh-CN": "上止点余隙容积（cm³）"
+        },
+        "type": "number",
+        "value": 50,
+        "min": 0.001,
+        "max": 1000000.0
+      }
+    ],
+    "results": [
+      {
+        "id": "ratio",
+        "label": {
+          "ko": "정적 압축비 (x : 1)",
+          "en": "Static compression ratio (x : 1)",
+          "ja": "静的圧縮比 (x : 1)",
+          "es": "Relación de compresión estática (x : 1)",
+          "pt-BR": "Taxa de compressão estática (x : 1)",
+          "zh-CN": "静态压缩比（x : 1）"
+        }
+      },
+      {
+        "id": "total",
+        "label": {
+          "ko": "하사점 총 체적",
+          "en": "Total volume at bottom dead center",
+          "ja": "下死点総容積",
+          "es": "Volumen total en punto muerto inferior",
+          "pt-BR": "Volume total no ponto morto inferior",
+          "zh-CN": "下止点总容积"
+        },
+        "unit": "cm³"
+      }
+    ],
+    "aliases": [
+      "엔진 압축비",
+      "compression ratio calculator"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "Yamaha · Bore and stroke specifications",
+          "en": "Yamaha · Bore and stroke specifications",
+          "ja": "Yamaha · Bore and stroke specifications",
+          "es": "Yamaha · Bore and stroke specifications",
+          "pt-BR": "Yamaha · Bore and stroke specifications",
+          "zh-CN": "Yamaha · Bore and stroke specifications"
+        },
+        "url": "https://www.yamaha-motor.eu/content/dam/yme/language-masters/en/EICMA-2026/brochures/2027_DL1_MC_SHOW_EU-EN_WEB.pdf#page=40"
+      }
+    ]
+  },
+  {
+    "id": 347,
+    "slug": "vehicle-power-to-weight-calculator",
+    "title": {
+      "ko": "자동차 출력대중량비 계산기",
+      "en": "Vehicle power-to-weight ratio calculator",
+      "ja": "車のパワーウェイトレシオ計算機",
+      "es": "Calculadora de relación potencia-peso",
+      "pt-BR": "Calculadora de relação peso-potência",
+      "zh-CN": "汽车功率重量比计算器"
+    },
+    "note": {
+      "ko": "선택한 출력 단위와 차량 질량으로 1톤당 출력을 비교합니다. 입력에서 영국식 기계 마력 hp와 미터법 제조사 표기 PS를 구분합니다.",
+      "en": "Compare power per metric tonne using the selected power unit and vehicle mass. Input mechanical horsepower (hp) and metric horsepower (PS) as distinct units.",
+      "ja": "出力単位と車両質量を用いて1トン当たりの出力を比較します。機械馬力 hp とメートル法馬力 PS を区別します。",
+      "es": "Compara la potencia por tonelada métrica. Distingue entre el caballo mecánico hp y el caballo métrico PS al introducir la potencia.",
+      "pt-BR": "Compare a potência por tonelada métrica. Diferencie o cavalo mecânico hp do cavalo métrico PS ao informar a potência.",
+      "zh-CN": "按所选功率单位与车辆质量计算每公吨功率。输入时区分机械马力 hp 与公制马力 PS。"
+    },
+    "fields": [
+      {
+        "id": "power",
+        "label": {
+          "ko": "출력",
+          "en": "Power",
+          "ja": "出力",
+          "es": "Potencia",
+          "pt-BR": "Potência",
+          "zh-CN": "功率"
+        },
+        "type": "number",
+        "value": 120,
+        "min": 0,
+        "max": 100000000.0
+      },
+      {
+        "id": "unit",
+        "label": {
+          "ko": "출력 단위",
+          "en": "Power unit",
+          "ja": "出力単位",
+          "es": "Unidad de potencia",
+          "pt-BR": "Unidade de potência",
+          "zh-CN": "功率单位"
+        },
+        "type": "select",
+        "value": "kw",
+        "options": [
+          {
+            "value": "kw",
+            "label": {
+              "ko": "kW",
+              "en": "kW",
+              "ja": "kW",
+              "es": "kW",
+              "pt-BR": "kW",
+              "zh-CN": "kW"
+            }
+          },
+          {
+            "value": "hp",
+            "label": {
+              "ko": "hp",
+              "en": "hp",
+              "ja": "hp",
+              "es": "hp",
+              "pt-BR": "hp",
+              "zh-CN": "hp"
+            }
+          },
+          {
+            "value": "ps",
+            "label": {
+              "ko": "PS",
+              "en": "PS",
+              "ja": "PS",
+              "es": "PS",
+              "pt-BR": "PS",
+              "zh-CN": "PS"
+            }
+          }
+        ]
+      },
+      {
+        "id": "mass",
+        "label": {
+          "ko": "차량 질량 (kg)",
+          "en": "Vehicle mass (kg)",
+          "ja": "車両質量 (kg)",
+          "es": "Masa del vehículo (kg)",
+          "pt-BR": "Massa do veículo (kg)",
+          "zh-CN": "车辆质量（kg）"
+        },
+        "type": "number",
+        "value": 1500,
+        "min": 1,
+        "max": 10000000.0
+      }
+    ],
+    "results": [
+      {
+        "id": "kwPerTonne",
+        "label": {
+          "ko": "1톤당 킬로와트",
+          "en": "Kilowatts per tonne",
+          "ja": "1 tあたりのキロワット",
+          "es": "Kilovatios por tonelada",
+          "pt-BR": "Quilowatts por tonelada",
+          "zh-CN": "每公吨千瓦"
+        },
+        "unit": "kW/t"
+      },
+      {
+        "id": "hpPerTonne",
+        "label": {
+          "ko": "1톤당 기계 마력",
+          "en": "Mechanical horsepower per tonne",
+          "ja": "1 tあたりの機械馬力",
+          "es": "Caballos mecánicos por tonelada",
+          "pt-BR": "Cavalos mecânicos por tonelada",
+          "zh-CN": "每公吨机械马力"
+        },
+        "unit": "hp/t"
+      },
+      {
+        "id": "kilogramsPerKw",
+        "label": {
+          "ko": "1 kW당 질량",
+          "en": "Mass per kilowatt",
+          "ja": "1 kWあたりの質量",
+          "es": "Masa por kilovatio",
+          "pt-BR": "Massa por quilowatt",
+          "zh-CN": "每千瓦对应质量"
+        },
+        "unit": "kg/kW"
+      }
+    ],
+    "aliases": [
+      "마력 대비 중량",
+      "power to weight ratio"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "NIST · SI conversion factors",
+          "en": "NIST · SI conversion factors",
+          "ja": "NIST · SI conversion factors",
+          "es": "NIST · SI conversion factors",
+          "pt-BR": "NIST · SI conversion factors",
+          "zh-CN": "NIST · SI conversion factors"
+        },
+        "url": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b9"
+      }
+    ]
+  },
+  {
+    "id": 348,
+    "slug": "vehicle-total-ownership-cost-calculator",
+    "title": {
+      "ko": "자동차 총유지비 계산기",
+      "en": "Vehicle ownership cost calculator",
+      "ja": "自動車の総保有コスト計算機",
+      "es": "Calculadora de costo total de un vehículo",
+      "pt-BR": "Calculadora de custo total de um veículo",
+      "zh-CN": "汽车总持有成本计算器"
+    },
+    "note": {
+      "ko": "예상 처분가를 뺀 구입비를 보유기간으로 나눠 연간 감가를 계산합니다. 연료비와 보험·정비·세금·기타 비용을 더하되 모두 같은 통화를 사용하세요.",
+      "en": "Spread purchase cost minus expected resale value over the ownership period. Add fuel, insurance, service, tax and other annual expenses using one currency.",
+      "ja": "購入額と売却見込み額の差を保有年数で割り、燃料、保険、整備、税、その他の年額を加えます。通貨は揃えて入力します。",
+      "es": "Reparte el precio de compra menos la reventa prevista en los años de uso. Suma combustible, seguro, mantenimiento, impuestos y otros gastos en una sola moneda.",
+      "pt-BR": "Distribua a compra menos a revenda estimada pelos anos de uso. Some combustível, seguro, manutenção, impostos e outras despesas na mesma moeda.",
+      "zh-CN": "购买价减预计转售价后按持有年数分摊，再加上燃油、保险、保养、税费及其他年度支出，统一使用同一币种。"
+    },
+    "fields": [
+      {
+        "id": "purchase",
+        "label": {
+          "ko": "구입비",
+          "en": "Purchase price",
+          "ja": "購入額",
+          "es": "Precio de compra",
+          "pt-BR": "Preço de compra",
+          "zh-CN": "购车价"
+        },
+        "type": "number",
+        "value": 28000000,
+        "min": 0,
+        "max": 1000000000.0
+      },
+      {
+        "id": "resale",
+        "label": {
+          "ko": "예상 처분가",
+          "en": "Expected resale value",
+          "ja": "売却見込み額",
+          "es": "Valor de reventa esperado",
+          "pt-BR": "Valor de revenda estimado",
+          "zh-CN": "预计转售价"
+        },
+        "type": "number",
+        "value": 12000000,
+        "min": 0,
+        "max": 1000000000.0
+      },
+      {
+        "id": "years",
+        "label": {
+          "ko": "보유기간 (년)",
+          "en": "Years of ownership",
+          "ja": "保有年数 (年)",
+          "es": "Años de uso",
+          "pt-BR": "Anos de uso",
+          "zh-CN": "持有年数"
+        },
+        "type": "number",
+        "value": 5,
+        "min": 0.1,
+        "max": 100
+      },
+      {
+        "id": "distance",
+        "label": {
+          "ko": "연간 주행거리 (km)",
+          "en": "Annual distance (km)",
+          "ja": "年間走行距離 (km)",
+          "es": "Distancia anual (km)",
+          "pt-BR": "Distância anual (km)",
+          "zh-CN": "年行驶距离（km）"
+        },
+        "type": "number",
+        "value": 15000,
+        "min": 0,
+        "max": 10000000.0
+      },
+      {
+        "id": "economy",
+        "label": {
+          "ko": "연비 (km/L)",
+          "en": "Fuel economy (km/L)",
+          "ja": "燃費 (km/L)",
+          "es": "Rendimiento de combustible (km/L)",
+          "pt-BR": "Rendimento de combustível (km/L)",
+          "zh-CN": "燃油经济性（km/L）"
+        },
+        "type": "number",
+        "value": 12,
+        "min": 0.01,
+        "max": 100000.0
+      },
+      {
+        "id": "fuelPrice",
+        "label": {
+          "ko": "연료 단가 (통화/L)",
+          "en": "Fuel price (currency/L)",
+          "ja": "燃料単価（通貨/L）",
+          "es": "Precio del combustible (moneda/L)",
+          "pt-BR": "Preço do combustível (moeda/L)",
+          "zh-CN": "燃油单价（货币/L）"
+        },
+        "type": "number",
+        "value": 1700,
+        "min": 0,
+        "max": 1000000000.0
+      },
+      {
+        "id": "insurance",
+        "label": {
+          "ko": "연간 보험료",
+          "en": "Annual insurance",
+          "ja": "年間保険料",
+          "es": "Seguro anual",
+          "pt-BR": "Seguro anual",
+          "zh-CN": "年度保险费"
+        },
+        "type": "number",
+        "value": 850000,
+        "min": 0,
+        "max": 1000000000.0
+      },
+      {
+        "id": "maintenance",
+        "label": {
+          "ko": "연간 정비비",
+          "en": "Annual maintenance",
+          "ja": "年間整備費",
+          "es": "Mantenimiento anual",
+          "pt-BR": "Manutenção anual",
+          "zh-CN": "年度保养费"
+        },
+        "type": "number",
+        "value": 650000,
+        "min": 0,
+        "max": 1000000000.0
+      },
+      {
+        "id": "tax",
+        "label": {
+          "ko": "연간 세금",
+          "en": "Annual tax",
+          "ja": "年間税額",
+          "es": "Impuestos anuales",
+          "pt-BR": "Impostos anuais",
+          "zh-CN": "年度税费"
+        },
+        "type": "number",
+        "value": 300000,
+        "min": 0,
+        "max": 1000000000.0
+      },
+      {
+        "id": "other",
+        "label": {
+          "ko": "연간 기타 비용 (금융·주차 등)",
+          "en": "Other annual costs (financing, parking, etc.)",
+          "ja": "年間その他の費用（利息・駐車など）",
+          "es": "Otros gastos anuales (financiación, estacionamiento, etc.)",
+          "pt-BR": "Outros gastos anuais (financiamento, estacionamento etc.)",
+          "zh-CN": "其他年度费用（融资、停车等）"
+        },
+        "type": "number",
+        "value": 600000,
+        "min": 0,
+        "max": 1000000000.0
+      }
+    ],
+    "results": [
+      {
+        "id": "running",
+        "label": {
+          "ko": "연간 연료비",
+          "en": "Annual fuel cost",
+          "ja": "年間燃料費",
+          "es": "Costo anual de combustible",
+          "pt-BR": "Custo anual de combustível",
+          "zh-CN": "年度燃油费"
+        }
+      },
+      {
+        "id": "depreciation",
+        "label": {
+          "ko": "연간 감가",
+          "en": "Annual depreciation",
+          "ja": "年間減価額",
+          "es": "Depreciación anual",
+          "pt-BR": "Depreciação anual",
+          "zh-CN": "年度折旧"
+        }
+      },
+      {
+        "id": "annual",
+        "label": {
+          "ko": "연간 총유지비",
+          "en": "Total annual ownership cost",
+          "ja": "年間保有コスト合計",
+          "es": "Costo anual total",
+          "pt-BR": "Custo anual total",
+          "zh-CN": "年度总持有成本"
+        }
+      },
+      {
+        "id": "total",
+        "label": {
+          "ko": "보유기간 총비용",
+          "en": "Total for the ownership period",
+          "ja": "保有期間の総コスト",
+          "es": "Costo total del periodo",
+          "pt-BR": "Custo total do período",
+          "zh-CN": "持有期总成本"
+        }
+      },
+      {
+        "id": "perKm",
+        "label": {
+          "ko": "1 km당 비용",
+          "en": "Cost per km",
+          "ja": "1 kmあたりの費用",
+          "es": "Costo por km",
+          "pt-BR": "Custo por km",
+          "zh-CN": "每公里成本"
+        }
+      }
+    ],
+    "aliases": [
+      "자동차 연간 유지비",
+      "car ownership cost"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "US DOE · Vehicle cost methodology",
+          "en": "US DOE · Vehicle cost methodology",
+          "ja": "US DOE · Vehicle cost methodology",
+          "es": "US DOE · Vehicle cost methodology",
+          "pt-BR": "US DOE · Vehicle cost methodology",
+          "zh-CN": "US DOE · Vehicle cost methodology"
+        },
+        "url": "https://afdc.energy.gov/calc/cost_calculator_methodology.html"
+      }
+    ]
+  },
+  {
+    "id": 349,
+    "slug": "ev-vs-combustion-cost-calculator",
+    "title": {
+      "ko": "전기차·내연기관 비용 비교 계산기",
+      "en": "Electric vs combustion vehicle cost calculator",
+      "ja": "EV・内燃車コスト比較計算機",
+      "es": "Comparador de costos entre eléctrico y combustión",
+      "pt-BR": "Comparador de custos entre elétrico e combustão",
+      "zh-CN": "电动车与燃油车成本比较计算器"
+    },
+    "note": {
+      "ko": "같은 연간 주행거리에서 충전·연료·기타 운행비를 비교합니다. 전기차 구입비가 더 높고 연간 비용을 절감할 때만 단순 회수기간을 표시합니다. 가격과 효율은 직접 입력하세요.",
+      "en": "Compare charging, fuel and other running costs at the same annual distance. Simple payback is shown when the EV costs more upfront and saves money annually. Enter your own rates.",
+      "ja": "同じ年間距離で電気・燃料・その他の費用を比較します。EV購入額が高く年間費用が安い場合に単純回収年数を表示します。価格と効率は入力してください。",
+      "es": "Compara electricidad, combustible y otros gastos con la misma distancia anual. La amortización simple aparece si el eléctrico cuesta más al principio y ahorra cada año. Introduce tus datos.",
+      "pt-BR": "Compare eletricidade, combustível e outros gastos com a mesma quilometragem anual. O retorno simples aparece se o elétrico custa mais na compra e economiza por ano. Informe seus valores.",
+      "zh-CN": "按相同的年行驶里程比较充电、燃油和其他用车费用。电动车购入成本更高且每年节省时，显示简单回收期。请自行输入价格与能耗。"
+    },
+    "fields": [
+      {
+        "id": "distance",
+        "label": {
+          "ko": "연간 주행거리 (km)",
+          "en": "Annual distance (km)",
+          "ja": "年間走行距離 (km)",
+          "es": "Distancia anual (km)",
+          "pt-BR": "Distância anual (km)",
+          "zh-CN": "年行驶距离（km）"
+        },
+        "type": "number",
+        "value": 15000,
+        "min": 0,
+        "max": 10000000.0
+      },
+      {
+        "id": "evEconomy",
+        "label": {
+          "ko": "전기차 전비 (km/kWh, 충전기 기준)",
+          "en": "EV efficiency at the charger (km/kWh)",
+          "ja": "EV電費 (充電器基準 km/kWh)",
+          "es": "Eficiencia del eléctrico en el cargador (km/kWh)",
+          "pt-BR": "Eficiência do elétrico no carregador (km/kWh)",
+          "zh-CN": "电动车充电端效率（km/kWh）"
+        },
+        "type": "number",
+        "value": 5,
+        "min": 0.01,
+        "max": 10000.0
+      },
+      {
+        "id": "electricity",
+        "label": {
+          "ko": "충전 단가 (통화/kWh)",
+          "en": "Electricity price (currency/kWh)",
+          "ja": "充電単価（通貨/kWh）",
+          "es": "Precio eléctrico (moneda/kWh)",
+          "pt-BR": "Preço da eletricidade (moeda/kWh)",
+          "zh-CN": "充电单价（货币/kWh）"
+        },
+        "type": "number",
+        "value": 330,
+        "min": 0,
+        "max": 1000000000.0
+      },
+      {
+        "id": "iceEconomy",
+        "label": {
+          "ko": "연비 (km/L)",
+          "en": "Fuel economy (km/L)",
+          "ja": "燃費 (km/L)",
+          "es": "Rendimiento de combustible (km/L)",
+          "pt-BR": "Rendimento de combustível (km/L)",
+          "zh-CN": "燃油经济性（km/L）"
+        },
+        "type": "number",
+        "value": 12,
+        "min": 0.01,
+        "max": 100000.0
+      },
+      {
+        "id": "fuel",
+        "label": {
+          "ko": "연료 단가 (통화/L)",
+          "en": "Fuel price (currency/L)",
+          "ja": "燃料単価（通貨/L）",
+          "es": "Precio del combustible (moneda/L)",
+          "pt-BR": "Preço do combustível (moeda/L)",
+          "zh-CN": "燃油单价（货币/L）"
+        },
+        "type": "number",
+        "value": 1700,
+        "min": 0,
+        "max": 1000000000.0
+      },
+      {
+        "id": "evOther",
+        "label": {
+          "ko": "전기차 기타 연간 비용",
+          "en": "Other annual EV costs",
+          "ja": "EVのその他の年間費用",
+          "es": "Otros costos anuales del eléctrico",
+          "pt-BR": "Outros custos anuais do elétrico",
+          "zh-CN": "电动车其他年度费用"
+        },
+        "type": "number",
+        "value": 800000,
+        "min": 0,
+        "max": 1000000000.0
+      },
+      {
+        "id": "iceOther",
+        "label": {
+          "ko": "내연기관차 기타 연간 비용",
+          "en": "Other annual combustion vehicle costs",
+          "ja": "内燃車のその他の年間費用",
+          "es": "Otros costos anuales del vehículo de combustión",
+          "pt-BR": "Outros custos anuais do veículo a combustão",
+          "zh-CN": "燃油车其他年度费用"
+        },
+        "type": "number",
+        "value": 1050000,
+        "min": 0,
+        "max": 1000000000.0
+      },
+      {
+        "id": "premium",
+        "label": {
+          "ko": "전기차 구입 추가비 (전기차 − 내연기관차)",
+          "en": "EV price difference (EV − combustion)",
+          "ja": "購入価格差（EV − 内燃車）",
+          "es": "Diferencia de compra (eléctrico − combustión)",
+          "pt-BR": "Diferença de compra (elétrico − combustão)",
+          "zh-CN": "购车价差（电动车 − 燃油车）"
+        },
+        "type": "number",
+        "value": 5000000,
+        "min": -1000000000.0,
+        "max": 1000000000.0
+      }
+    ],
+    "results": [
+      {
+        "id": "evEnergy",
+        "label": {
+          "ko": "연간 충전비",
+          "en": "Annual charging cost",
+          "ja": "年間充電費",
+          "es": "Costo anual de recarga",
+          "pt-BR": "Custo anual de recarga",
+          "zh-CN": "年度充电费"
+        }
+      },
+      {
+        "id": "fuel",
+        "label": {
+          "ko": "연간 연료비",
+          "en": "Annual fuel cost",
+          "ja": "年間燃料費",
+          "es": "Costo anual de combustible",
+          "pt-BR": "Custo anual de combustível",
+          "zh-CN": "年度燃油费"
+        }
+      },
+      {
+        "id": "ev",
+        "label": {
+          "ko": "전기차 연간 운행비",
+          "en": "Annual EV running costs",
+          "ja": "EV年間運行費",
+          "es": "Costos anuales del eléctrico",
+          "pt-BR": "Custos anuais do elétrico",
+          "zh-CN": "电动车年度运行费"
+        }
+      },
+      {
+        "id": "ice",
+        "label": {
+          "ko": "내연기관차 연간 운행비",
+          "en": "Annual combustion vehicle running costs",
+          "ja": "内燃車年間運行費",
+          "es": "Costos anuales del vehículo de combustión",
+          "pt-BR": "Custos anuais da combustão",
+          "zh-CN": "燃油车年度运行费"
+        }
+      },
+      {
+        "id": "savings",
+        "label": {
+          "ko": "전기차 연간 절감액",
+          "en": "Annual EV savings",
+          "ja": "EVの年間節約額",
+          "es": "Ahorro anual del eléctrico",
+          "pt-BR": "Economia anual do elétrico",
+          "zh-CN": "电动车年度节省额"
+        }
+      },
+      {
+        "id": "years",
+        "label": {
+          "ko": "단순 회수기간 (년)",
+          "en": "Simple payback (years)",
+          "ja": "単純回収年数 (年)",
+          "es": "Amortización simple (años)",
+          "pt-BR": "Retorno simples (anos)",
+          "zh-CN": "简单回收期（年）"
+        }
+      }
+    ],
+    "aliases": [
+      "전기차 유지비 비교",
+      "EV vs gas calculator"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "US DOE · Vehicle cost methodology",
+          "en": "US DOE · Vehicle cost methodology",
+          "ja": "US DOE · Vehicle cost methodology",
+          "es": "US DOE · Vehicle cost methodology",
+          "pt-BR": "US DOE · Vehicle cost methodology",
+          "zh-CN": "US DOE · Vehicle cost methodology"
+        },
+        "url": "https://afdc.energy.gov/calc/cost_calculator_methodology.html"
+      }
+    ]
+  },
+  {
+    "id": 350,
+    "slug": "vehicle-stopping-distance-estimator",
+    "title": {
+      "ko": "속도별 제동거리 추정 계산기",
+      "en": "Vehicle stopping distance estimator",
+      "ja": "速度別の停止距離推定計算機",
+      "es": "Estimador de distancia de frenado",
+      "pt-BR": "Estimador de distância de frenagem",
+      "zh-CN": "车速与制动距离估算器"
+    },
+    "note": {
+      "ko": "평탄한 도로와 제동 중 일정한 감속을 가정해 반응거리와 제동거리를 더합니다. 노면, 경사, 타이어 상태에 따라 실제 거리는 달라지므로 안전거리 판단에 사용하지 마세요.",
+      "en": "Add reaction distance and braking distance assuming level ground and constant deceleration. Road, grade and tire conditions affect actual stopping; do not use the estimate to choose a safe following distance.",
+      "ja": "平坦な路面で一定の減速度を仮定し、空走距離と制動距離を加えます。路面、勾配、タイヤ状態で実距離は変わるため、安全車間の判断には使わないでください。",
+      "es": "Suma la distancia de reacción y frenado con terreno nivelado y desaceleración constante. Pavimento, pendiente y neumáticos cambian la distancia real; no lo uses para decidir la distancia de seguridad.",
+      "pt-BR": "Some as distâncias de reação e frenagem supondo via plana e desaceleração constante. Piso, inclinação e pneus mudam a distância real; não use a estimativa para escolher uma distância segura.",
+      "zh-CN": "按平坦路面和恒定减速度求反应距离及制动距离之和。路况、坡度和轮胎会影响实际距离，请勿用来决定安全跟车距离。"
+    },
+    "fields": [
+      {
+        "id": "speed",
+        "label": {
+          "ko": "주행 속도 (km/h)",
+          "en": "Travel speed (km/h)",
+          "ja": "走行速度 (km/h)",
+          "es": "Velocidad (km/h)",
+          "pt-BR": "Velocidade (km/h)",
+          "zh-CN": "车速（km/h）"
+        },
+        "type": "number",
+        "value": 80,
+        "min": 0,
+        "max": 300
+      },
+      {
+        "id": "reaction",
+        "label": {
+          "ko": "반응시간 (초)",
+          "en": "Reaction time (s)",
+          "ja": "反応時間 (秒)",
+          "es": "Tiempo de reacción (s)",
+          "pt-BR": "Tempo de reação (s)",
+          "zh-CN": "反应时间（s）"
+        },
+        "type": "number",
+        "value": 2.5,
+        "min": 0,
+        "max": 15
+      },
+      {
+        "id": "deceleration",
+        "label": {
+          "ko": "제동 감속도 크기 (m/s²)",
+          "en": "Braking deceleration (m/s²)",
+          "ja": "減速度の大きさ (m/s²)",
+          "es": "Desaceleración de frenado (m/s²)",
+          "pt-BR": "Desaceleração de frenagem (m/s²)",
+          "zh-CN": "制动减速度（m/s²）"
+        },
+        "type": "number",
+        "value": 3.4,
+        "min": 0.05,
+        "max": 20
+      }
+    ],
+    "results": [
+      {
+        "id": "reaction",
+        "label": {
+          "ko": "반응거리",
+          "en": "Reaction distance",
+          "ja": "空走距離",
+          "es": "Distancia de reacción",
+          "pt-BR": "Distância de reação",
+          "zh-CN": "反应距离"
+        },
+        "unit": "m"
+      },
+      {
+        "id": "braking",
+        "label": {
+          "ko": "제동거리",
+          "en": "Braking distance",
+          "ja": "制動距離",
+          "es": "Distancia de frenado",
+          "pt-BR": "Distância de frenagem",
+          "zh-CN": "制动距离"
+        },
+        "unit": "m"
+      },
+      {
+        "id": "total",
+        "label": {
+          "ko": "총 정지거리 추정",
+          "en": "Estimated total stopping distance",
+          "ja": "推定総停止距離",
+          "es": "Distancia total estimada de detención",
+          "pt-BR": "Distância total estimada de parada",
+          "zh-CN": "估算总停车距离"
+        },
+        "unit": "m"
+      }
+    ],
+    "aliases": [
+      "자동차 제동거리",
+      "stopping distance calculator"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "FHWA · Stopping sight distance",
+          "en": "FHWA · Stopping sight distance",
+          "ja": "FHWA · Stopping sight distance",
+          "es": "FHWA · Stopping sight distance",
+          "pt-BR": "FHWA · Stopping sight distance",
+          "zh-CN": "FHWA · Stopping sight distance"
+        },
+        "url": "https://highways.dot.gov/safety/speed-management/speed-concepts-informational-guide/chapter-4-engineering-and-technical"
+      }
+    ]
+  }
+]

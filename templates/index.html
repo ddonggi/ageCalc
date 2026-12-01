@@ -135,7 +135,7 @@
                 {% for hub in life_hubs %}
                 <a class="home-life-hub-card" href="{{ hub.path }}" data-hub-key="{{ hub.key }}">
                     <article>
-                        <h3>{{ icon({'age':'cal', 'education':'school', 'anniversary':'cake', 'pets':'paw', 'finance':'grid', 'math':'calc', 'work-time':'clock', 'sports':'sun', 'tax':'calc', 'health-family':'paw', 'daily-tools':'pencil', 'construction':'grid', 'statistics':'calc', 'physics':'school', 'energy':'sun', 'photo-video':'grid', 'cooking':'cake', 'logistics':'globe', 'productivity':'clock'}.get(hub.key, 'grid'), 'tool-list-icon') }}{{ hub.title }}</h3>
+                        <h3>{{ icon({'age':'cal', 'education':'school', 'anniversary':'cake', 'pets':'paw', 'finance':'grid', 'math':'calc', 'work-time':'clock', 'sports':'sun', 'tax':'calc', 'health-family':'paw', 'daily-tools':'pencil', 'construction':'grid', 'statistics':'calc', 'physics':'school', 'energy':'sun', 'photo-video':'grid', 'cooking':'cake', 'logistics':'globe', 'productivity':'clock', 'chemistry':'school', 'automotive':'grid', 'gardening':'sun', 'marketing':'calc', 'crafts':'pencil', 'audio':'clock'}.get(hub.key, 'grid'), 'tool-list-icon') }}{{ hub.title }}</h3>
                         <p>{{ hub.description }}</p>
                         <span class="home-life-hub-action">계산하러 가기</span>
                     </article>

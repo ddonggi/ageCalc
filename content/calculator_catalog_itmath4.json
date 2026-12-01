@@ -1,0 +1,2378 @@
+[
+  {
+    "id": 311,
+    "slug": "number-base-converter",
+    "title": {
+      "ko": "진법 변환기",
+      "en": "Number base converter",
+      "ja": "進数変換ツール",
+      "es": "Conversor de bases numéricas",
+      "pt-BR": "Conversor de bases numéricas",
+      "zh-CN": "进制转换器"
+    },
+    "note": {
+      "ko": "2~36진법 정수를 변환합니다. 부호를 붙일 수 있으며 0x 같은 접두어는 제외하세요. 11 이상의 자릿값은 A부터 Z까지 씁니다.",
+      "en": "Convert signed integers between bases 2 and 36. Leave out prefixes such as 0x. Digits above 9 use letters A–Z.",
+      "ja": "2〜36進法の符号付き整数を変換します。0x などの接頭辞を省き、10以上の数字には A〜Z を使います。",
+      "es": "Convierte enteros con signo entre las bases 2 y 36. Omite prefijos como 0x. Para los dígitos mayores que 9, usa A–Z.",
+      "pt-BR": "Converta inteiros com sinal entre as bases 2 e 36. Omita prefixos como 0x. Para dígitos maiores que 9, use A–Z.",
+      "zh-CN": "在二至三十六进制之间转换有符号整数。请省略 0x 等前缀，超过 9 的数码使用 A 至 Z。"
+    },
+    "fields": [
+      {
+        "id": "value",
+        "label": {
+          "ko": "입력값",
+          "en": "Input value",
+          "ja": "入力値",
+          "es": "Valor de entrada",
+          "pt-BR": "Valor de entrada",
+          "zh-CN": "输入值"
+        },
+        "value": "ff",
+        "type": "text",
+        "maxlength": 257
+      },
+      {
+        "id": "radix",
+        "label": {
+          "ko": "입력 진법",
+          "en": "Input base",
+          "ja": "入力の基数",
+          "es": "Base de origen",
+          "pt-BR": "Base de origem",
+          "zh-CN": "原进制"
+        },
+        "value": 16,
+        "type": "number",
+        "min": 2,
+        "max": 36,
+        "step": 1
+      },
+      {
+        "id": "target",
+        "label": {
+          "ko": "변환 진법",
+          "en": "Target base",
+          "ja": "変換先の基数",
+          "es": "Base de destino",
+          "pt-BR": "Base de destino",
+          "zh-CN": "目标进制"
+        },
+        "value": 10,
+        "type": "number",
+        "min": 2,
+        "max": 36,
+        "step": 1
+      }
+    ],
+    "results": [
+      {
+        "id": "converted",
+        "label": {
+          "ko": "변환값",
+          "en": "Converted value",
+          "ja": "変換値",
+          "es": "Valor convertido",
+          "pt-BR": "Valor convertido",
+          "zh-CN": "转换值"
+        }
+      },
+      {
+        "id": "binary",
+        "label": {
+          "ko": "2진수",
+          "en": "Binary",
+          "ja": "2進数",
+          "es": "Binario",
+          "pt-BR": "Binário",
+          "zh-CN": "二进制"
+        }
+      },
+      {
+        "id": "decimal",
+        "label": {
+          "ko": "10진수",
+          "en": "Decimal",
+          "ja": "10進数",
+          "es": "Decimal",
+          "pt-BR": "Decimal",
+          "zh-CN": "十进制"
+        }
+      },
+      {
+        "id": "hex",
+        "label": {
+          "ko": "16진수",
+          "en": "Hexadecimal",
+          "ja": "16進数",
+          "es": "Hexadecimal",
+          "pt-BR": "Hexadecimal",
+          "zh-CN": "十六进制"
+        }
+      }
+    ],
+    "aliases": [
+      "2진수 10진수 16진수 변환",
+      "base converter"
+    ],
+    "sources": []
+  },
+  {
+    "id": 312,
+    "slug": "bitwise-operation-calculator",
+    "title": {
+      "ko": "비트 연산 계산기",
+      "en": "Bitwise calculator",
+      "ja": "ビット演算計算機",
+      "es": "Calculadora de operaciones de bits",
+      "pt-BR": "Calculadora de operações bit a bit",
+      "zh-CN": "位运算计算器"
+    },
+    "note": {
+      "ko": "고정 길이 2의 보수로 계산합니다. 오른쪽 시프트는 0을 채우며 NOT과 시프트에는 두 번째 수를 쓰지 않습니다. 비트 폭을 넘는 상위 비트는 잘립니다.",
+      "en": "Calculate with a fixed-width two’s-complement word. Right shifts fill with zero. NOT and shifts ignore the second operand. Bits above the selected width are discarded.",
+      "ja": "固定幅の2の補数で計算します。右シフトはゼロ埋めされ、NOT とシフトでは第2オペランドを使いません。幅を超えた上位ビットは切り捨てます。",
+      "es": "Calcula con complemento a dos de ancho fijo. El desplazamiento a la derecha rellena con ceros. NOT y los desplazamientos ignoran el segundo operando. Se descartan bits fuera del ancho.",
+      "pt-BR": "Calcule em complemento de dois com largura fixa. O deslocamento à direita preenche com zero. NOT e deslocamentos ignoram o segundo operando. Bits acima da largura são descartados.",
+      "zh-CN": "使用固定位宽的二进制补码计算。右移用零填充，取反与移位不使用第二个操作数。超过位宽的高位会被截断。"
+    },
+    "fields": [
+      {
+        "id": "a",
+        "label": {
+          "ko": "첫 번째 수",
+          "en": "First operand",
+          "ja": "第1オペランド",
+          "es": "Primer operando",
+          "pt-BR": "Primeiro operando",
+          "zh-CN": "第一个操作数"
+        },
+        "value": "12",
+        "type": "text",
+        "maxlength": 257
+      },
+      {
+        "id": "b",
+        "label": {
+          "ko": "두 번째 수",
+          "en": "Second operand",
+          "ja": "第2オペランド",
+          "es": "Segundo operando",
+          "pt-BR": "Segundo operando",
+          "zh-CN": "第二个操作数"
+        },
+        "value": "10",
+        "type": "text",
+        "maxlength": 257,
+        "required": false
+      },
+      {
+        "id": "op",
+        "label": {
+          "ko": "연산",
+          "en": "Operation",
+          "ja": "演算",
+          "es": "Operación",
+          "pt-BR": "Operação",
+          "zh-CN": "运算"
+        },
+        "value": "xor",
+        "type": "select",
+        "options": [
+          {
+            "value": "and",
+            "label": {
+              "ko": "AND",
+              "en": "AND",
+              "ja": "AND",
+              "es": "AND",
+              "pt-BR": "AND",
+              "zh-CN": "AND"
+            }
+          },
+          {
+            "value": "or",
+            "label": {
+              "ko": "OR",
+              "en": "OR",
+              "ja": "OR",
+              "es": "OR",
+              "pt-BR": "OR",
+              "zh-CN": "OR"
+            }
+          },
+          {
+            "value": "xor",
+            "label": {
+              "ko": "XOR",
+              "en": "XOR",
+              "ja": "XOR",
+              "es": "XOR",
+              "pt-BR": "XOR",
+              "zh-CN": "XOR"
+            }
+          },
+          {
+            "value": "not",
+            "label": {
+              "ko": "NOT",
+              "en": "NOT",
+              "ja": "NOT",
+              "es": "NOT",
+              "pt-BR": "NOT",
+              "zh-CN": "NOT"
+            }
+          },
+          {
+            "value": "left",
+            "label": {
+              "ko": "왼쪽 시프트",
+              "en": "Left shift",
+              "ja": "左シフト",
+              "es": "Desplazamiento a la izquierda",
+              "pt-BR": "Deslocamento à esquerda",
+              "zh-CN": "左移"
+            }
+          },
+          {
+            "value": "right",
+            "label": {
+              "ko": "오른쪽 시프트",
+              "en": "Right shift",
+              "ja": "右シフト",
+              "es": "Desplazamiento a la derecha",
+              "pt-BR": "Deslocamento à direita",
+              "zh-CN": "右移"
+            }
+          }
+        ]
+      },
+      {
+        "id": "radix",
+        "label": {
+          "ko": "입력 진법",
+          "en": "Input base",
+          "ja": "入力の基数",
+          "es": "Base de origen",
+          "pt-BR": "Base de origem",
+          "zh-CN": "原进制"
+        },
+        "value": 10,
+        "type": "number",
+        "min": 2,
+        "max": 36,
+        "step": 1
+      },
+      {
+        "id": "width",
+        "label": {
+          "ko": "비트 폭",
+          "en": "Bit width",
+          "ja": "ビット幅",
+          "es": "Ancho en bits",
+          "pt-BR": "Largura em bits",
+          "zh-CN": "位宽"
+        },
+        "value": "8",
+        "type": "select",
+        "options": [
+          {
+            "value": "8",
+            "label": {
+              "ko": "8",
+              "en": "8",
+              "ja": "8",
+              "es": "8",
+              "pt-BR": "8",
+              "zh-CN": "8"
+            }
+          },
+          {
+            "value": "16",
+            "label": {
+              "ko": "16",
+              "en": "16",
+              "ja": "16",
+              "es": "16",
+              "pt-BR": "16",
+              "zh-CN": "16"
+            }
+          },
+          {
+            "value": "32",
+            "label": {
+              "ko": "32",
+              "en": "32",
+              "ja": "32",
+              "es": "32",
+              "pt-BR": "32",
+              "zh-CN": "32"
+            }
+          },
+          {
+            "value": "64",
+            "label": {
+              "ko": "64",
+              "en": "64",
+              "ja": "64",
+              "es": "64",
+              "pt-BR": "64",
+              "zh-CN": "64"
+            }
+          }
+        ]
+      },
+      {
+        "id": "shift",
+        "label": {
+          "ko": "시프트 비트 수",
+          "en": "Shift distance in bits",
+          "ja": "シフトのビット数",
+          "es": "Bits de desplazamiento",
+          "pt-BR": "Bits de deslocamento",
+          "zh-CN": "移位位数"
+        },
+        "value": 1,
+        "type": "number",
+        "min": 0,
+        "max": 64,
+        "step": 1
+      }
+    ],
+    "results": [
+      {
+        "id": "binary",
+        "label": {
+          "ko": "2진수",
+          "en": "Binary",
+          "ja": "2進数",
+          "es": "Binario",
+          "pt-BR": "Binário",
+          "zh-CN": "二进制"
+        }
+      },
+      {
+        "id": "hex",
+        "label": {
+          "ko": "16진수",
+          "en": "Hexadecimal",
+          "ja": "16進数",
+          "es": "Hexadecimal",
+          "pt-BR": "Hexadecimal",
+          "zh-CN": "十六进制"
+        }
+      },
+      {
+        "id": "unsigned",
+        "label": {
+          "ko": "부호 없는 10진수",
+          "en": "Unsigned decimal",
+          "ja": "符号なし10進数",
+          "es": "Decimal sin signo",
+          "pt-BR": "Decimal sem sinal",
+          "zh-CN": "无符号十进制"
+        }
+      },
+      {
+        "id": "signed",
+        "label": {
+          "ko": "부호 있는 10진수",
+          "en": "Signed decimal",
+          "ja": "符号付き10進数",
+          "es": "Decimal con signo",
+          "pt-BR": "Decimal com sinal",
+          "zh-CN": "有符号十进制"
+        }
+      }
+    ],
+    "aliases": [
+      "AND OR XOR 계산",
+      "bitwise calculator"
+    ],
+    "sources": []
+  },
+  {
+    "id": 313,
+    "slug": "ip-subnet-cidr-calculator",
+    "title": {
+      "ko": "IP 서브넷 계산기",
+      "en": "IP subnet calculator",
+      "ja": "IP サブネット計算機",
+      "es": "Calculadora de subred IP",
+      "pt-BR": "Calculadora de sub-rede IP",
+      "zh-CN": "IP 子网计算器"
+    },
+    "note": {
+      "ko": "IPv4 또는 IPv6 주소와 CIDR 접두 길이를 입력하세요. IPv4 /31은 점대점 기준으로 두 주소를 표시합니다. IPv6에는 브로드캐스트 주소가 없습니다.",
+      "en": "Enter an IPv4 or IPv6 address and a CIDR prefix length. IPv4 /31 lists both point-to-point addresses. IPv6 has no broadcast address.",
+      "ja": "IPv4 または IPv6 アドレスと CIDR プレフィックス長を入力します。IPv4 の /31 はポイントツーポイントの2アドレスを表示します。IPv6 にブロードキャストアドレスはありません。",
+      "es": "Introduce una dirección IPv4 o IPv6 y la longitud del prefijo CIDR. En IPv4, /31 muestra las dos direcciones punto a punto. IPv6 carece de difusión.",
+      "pt-BR": "Informe um endereço IPv4 ou IPv6 e o tamanho do prefixo CIDR. Em IPv4, /31 mostra os dois endereços ponto a ponto. IPv6 não tem broadcast.",
+      "zh-CN": "输入 IPv4 或 IPv6 地址与 CIDR 前缀长度。IPv4 的 /31 显示点对点的两个地址。IPv6 没有广播地址。"
+    },
+    "fields": [
+      {
+        "id": "cidr",
+        "label": {
+          "ko": "주소와 CIDR 접두 길이",
+          "en": "Address and CIDR prefix",
+          "ja": "アドレスと CIDR プレフィックス長",
+          "es": "Dirección y prefijo CIDR",
+          "pt-BR": "Endereço e prefixo CIDR",
+          "zh-CN": "地址和 CIDR 前缀"
+        },
+        "value": "192.0.2.130/26",
+        "type": "text",
+        "maxlength": 55
+      }
+    ],
+    "results": [
+      {
+        "id": "network",
+        "label": {
+          "ko": "네트워크 CIDR",
+          "en": "Network CIDR",
+          "ja": "ネットワーク CIDR",
+          "es": "CIDR de red",
+          "pt-BR": "CIDR da rede",
+          "zh-CN": "网络 CIDR"
+        }
+      },
+      {
+        "id": "mask",
+        "label": {
+          "ko": "서브넷 마스크",
+          "en": "Subnet mask",
+          "ja": "サブネットマスク",
+          "es": "Máscara de subred",
+          "pt-BR": "Máscara de sub-rede",
+          "zh-CN": "子网掩码"
+        }
+      },
+      {
+        "id": "first",
+        "label": {
+          "ko": "첫 주소",
+          "en": "First address",
+          "ja": "最初のアドレス",
+          "es": "Primera dirección",
+          "pt-BR": "Primeiro endereço",
+          "zh-CN": "起始地址"
+        }
+      },
+      {
+        "id": "last",
+        "label": {
+          "ko": "마지막 주소",
+          "en": "Last address",
+          "ja": "最後のアドレス",
+          "es": "Última dirección",
+          "pt-BR": "Último endereço",
+          "zh-CN": "结束地址"
+        }
+      },
+      {
+        "id": "broadcast",
+        "label": {
+          "ko": "브로드캐스트 주소",
+          "en": "Broadcast address",
+          "ja": "ブロードキャストアドレス",
+          "es": "Dirección de difusión",
+          "pt-BR": "Endereço de broadcast",
+          "zh-CN": "广播地址"
+        }
+      },
+      {
+        "id": "usable",
+        "label": {
+          "ko": "호스트 주소 범위",
+          "en": "Host address range",
+          "ja": "ホストアドレス範囲",
+          "es": "Rango de hosts",
+          "pt-BR": "Faixa de hosts",
+          "zh-CN": "主机地址范围"
+        }
+      },
+      {
+        "id": "hosts",
+        "label": {
+          "ko": "IPv4 호스트 주소 수",
+          "en": "IPv4 host address count",
+          "ja": "IPv4 ホストアドレス数",
+          "es": "Número de hosts IPv4",
+          "pt-BR": "Quantidade de hosts IPv4",
+          "zh-CN": "IPv4 主机地址数"
+        }
+      },
+      {
+        "id": "total",
+        "label": {
+          "ko": "전체 주소 수",
+          "en": "Total address count",
+          "ja": "総アドレス数",
+          "es": "Número total de direcciones",
+          "pt-BR": "Total de endereços",
+          "zh-CN": "总地址数"
+        }
+      }
+    ],
+    "aliases": [
+      "CIDR 계산",
+      "subnet calculator"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "RFC 4632",
+          "en": "RFC 4632",
+          "ja": "RFC 4632",
+          "es": "RFC 4632",
+          "pt-BR": "RFC 4632",
+          "zh-CN": "RFC 4632"
+        },
+        "url": "https://www.rfc-editor.org/rfc/rfc4632.html"
+      },
+      {
+        "label": {
+          "ko": "RFC 3021",
+          "en": "RFC 3021",
+          "ja": "RFC 3021",
+          "es": "RFC 3021",
+          "pt-BR": "RFC 3021",
+          "zh-CN": "RFC 3021"
+        },
+        "url": "https://www.rfc-editor.org/rfc/rfc3021.html"
+      },
+      {
+        "label": {
+          "ko": "RFC 4291",
+          "en": "RFC 4291",
+          "ja": "RFC 4291",
+          "es": "RFC 4291",
+          "pt-BR": "RFC 4291",
+          "zh-CN": "RFC 4291"
+        },
+        "url": "https://www.rfc-editor.org/rfc/rfc4291.html"
+      }
+    ]
+  },
+  {
+    "id": 314,
+    "slug": "raid-capacity-calculator",
+    "title": {
+      "ko": "RAID 용량 계산기",
+      "en": "RAID capacity calculator",
+      "ja": "RAID 容量計算機",
+      "es": "Calculadora de capacidad RAID",
+      "pt-BR": "Calculadora de capacidade RAID",
+      "zh-CN": "RAID 容量计算器"
+    },
+    "note": {
+      "ko": "가장 작은 참여 디스크 용량을 기준으로 계산합니다. 예비 디스크와 파일 시스템 오버헤드는 제외합니다. RAID 10은 4개 이상의 짝수 디스크를 가정합니다.",
+      "en": "Use the smallest participating disk capacity. Hot spares and filesystem overhead are excluded. RAID 10 assumes an even drive count of at least four.",
+      "ja": "最小の参加ディスク容量を基準にします。予備ディスクとファイルシステムの領域は除外し、RAID 10 は4台以上の偶数台を想定します。",
+      "es": "Usa la capacidad del menor disco participante. Excluye los discos de reserva y la sobrecarga del sistema de archivos. RAID 10 supone al menos cuatro discos y un número par.",
+      "pt-BR": "Use a capacidade do menor disco participante. Discos de reserva e sobrecarga do sistema de arquivos ficam fora do cálculo. RAID 10 supõe pelo menos quatro discos e uma contagem par.",
+      "zh-CN": "以参与阵列的最小磁盘容量为基准。计算不含热备盘与文件系统开销。RAID 10 按至少四块且为偶数的磁盘计算。"
+    },
+    "fields": [
+      {
+        "id": "level",
+        "label": {
+          "ko": "RAID 레벨",
+          "en": "RAID level",
+          "ja": "RAID レベル",
+          "es": "Nivel RAID",
+          "pt-BR": "Nível RAID",
+          "zh-CN": "RAID 级别"
+        },
+        "value": "5",
+        "type": "select",
+        "options": [
+          {
+            "value": "0",
+            "label": {
+              "ko": "RAID 0",
+              "en": "RAID 0",
+              "ja": "RAID 0",
+              "es": "RAID 0",
+              "pt-BR": "RAID 0",
+              "zh-CN": "RAID 0"
+            }
+          },
+          {
+            "value": "1",
+            "label": {
+              "ko": "RAID 1",
+              "en": "RAID 1",
+              "ja": "RAID 1",
+              "es": "RAID 1",
+              "pt-BR": "RAID 1",
+              "zh-CN": "RAID 1"
+            }
+          },
+          {
+            "value": "5",
+            "label": {
+              "ko": "RAID 5",
+              "en": "RAID 5",
+              "ja": "RAID 5",
+              "es": "RAID 5",
+              "pt-BR": "RAID 5",
+              "zh-CN": "RAID 5"
+            }
+          },
+          {
+            "value": "6",
+            "label": {
+              "ko": "RAID 6",
+              "en": "RAID 6",
+              "ja": "RAID 6",
+              "es": "RAID 6",
+              "pt-BR": "RAID 6",
+              "zh-CN": "RAID 6"
+            }
+          },
+          {
+            "value": "10",
+            "label": {
+              "ko": "RAID 10",
+              "en": "RAID 10",
+              "ja": "RAID 10",
+              "es": "RAID 10",
+              "pt-BR": "RAID 10",
+              "zh-CN": "RAID 10"
+            }
+          }
+        ]
+      },
+      {
+        "id": "count",
+        "label": {
+          "ko": "디스크 수",
+          "en": "Number of drives",
+          "ja": "ディスク台数",
+          "es": "Número de discos",
+          "pt-BR": "Quantidade de discos",
+          "zh-CN": "磁盘数"
+        },
+        "value": 4,
+        "type": "number",
+        "min": 2,
+        "max": 128,
+        "step": 1
+      },
+      {
+        "id": "capacity",
+        "label": {
+          "ko": "최소 디스크 용량 (TB)",
+          "en": "Smallest drive capacity (TB)",
+          "ja": "最小ディスク容量 (TB)",
+          "es": "Capacidad del menor disco (TB)",
+          "pt-BR": "Capacidade do menor disco (TB)",
+          "zh-CN": "最小磁盘容量（TB）"
+        },
+        "value": 4,
+        "type": "number",
+        "min": 0.001,
+        "max": 1000
+      }
+    ],
+    "results": [
+      {
+        "id": "usable",
+        "label": {
+          "ko": "사용 가능 용량 (TB)",
+          "en": "Usable capacity (TB)",
+          "ja": "使用可能容量 (TB)",
+          "es": "Capacidad utilizable (TB)",
+          "pt-BR": "Capacidade utilizável (TB)",
+          "zh-CN": "可用容量（TB）"
+        }
+      },
+      {
+        "id": "binary",
+        "label": {
+          "ko": "사용 가능 용량 (TiB)",
+          "en": "Usable capacity (TiB)",
+          "ja": "使用可能容量 (TiB)",
+          "es": "Capacidad utilizable (TiB)",
+          "pt-BR": "Capacidade utilizável (TiB)",
+          "zh-CN": "可用容量（TiB）"
+        }
+      },
+      {
+        "id": "raw",
+        "label": {
+          "ko": "최소 디스크 기준 전체 용량 (TB)",
+          "en": "Total at smallest disk capacity (TB)",
+          "ja": "最小ディスク基準の総容量 (TB)",
+          "es": "Total con la capacidad del menor disco (TB)",
+          "pt-BR": "Total com a capacidade do menor disco (TB)",
+          "zh-CN": "按最小磁盘计算的总容量（TB）"
+        }
+      },
+      {
+        "id": "reserved",
+        "label": {
+          "ko": "중복·패리티 용량 (TB)",
+          "en": "Redundancy capacity (TB)",
+          "ja": "冗長化に使う容量 (TB)",
+          "es": "Capacidad de redundancia (TB)",
+          "pt-BR": "Capacidade de redundância (TB)",
+          "zh-CN": "冗余容量（TB）"
+        }
+      }
+    ],
+    "aliases": [
+      "RAID 5 용량",
+      "RAID 6 calculator"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "IBM · Estimating disk array capacities",
+          "en": "IBM · Estimating disk array capacities",
+          "ja": "IBM · Estimating disk array capacities",
+          "es": "IBM · Estimating disk array capacities",
+          "pt-BR": "IBM · Estimating disk array capacities",
+          "zh-CN": "IBM · Estimating disk array capacities"
+        },
+        "url": "https://www.ibm.com/docs/en/storage-scale-system/5147-092?topic=so-estimating-disk-array-capacities-1"
+      }
+    ]
+  },
+  {
+    "id": 315,
+    "slug": "cron-expression-generator",
+    "title": {
+      "ko": "Cron 표현식 생성기",
+      "en": "Cron expression generator",
+      "ja": "Cron 式生成ツール",
+      "es": "Generador de expresiones cron",
+      "pt-BR": "Gerador de expressões cron",
+      "zh-CN": "Cron 表达式生成器"
+    },
+    "note": {
+      "ko": "분·시·일·월·요일의 다섯 칸을 생성합니다. 숫자, 별표, 범위와 목록을 쓰고 */15처럼 간격도 지정할 수 있습니다. 0은 일요일이며 일과 요일을 둘 다 지정하면 일반 cron에서 둘 중 하나가 맞을 때 실행됩니다.",
+      "en": "Generate five fields in minute, hour, day, month and weekday order. Use numbers, asterisks, ranges, lists or steps such as */15. Sunday is 0. In standard cron, when both day fields are restricted, either match can trigger a job.",
+      "ja": "分・時・日・月・曜日の5欄を生成します。数値、アスタリスク、範囲、一覧、*/15 のような間隔を使えます。日曜は0で、日と曜日を両方指定すると一般的な cron ではどちらかの一致で実行されます。",
+      "es": "Genera cinco campos: minuto, hora, día, mes y día de la semana. Usa números, asteriscos, rangos, listas o pasos como */15. El domingo es 0. Si se restringen los dos campos de día, basta con que coincida uno en cron estándar.",
+      "pt-BR": "Gere cinco campos: minuto, hora, dia, mês e dia da semana. Use números, asteriscos, faixas, listas ou passos como */15. Domingo é 0. Ao restringir os dois campos de dia, a correspondência de um deles basta no cron comum.",
+      "zh-CN": "生成分钟、小时、日、月、星期五段表达式。可用数字、星号、范围、列表或 */15 一类步长。星期日为 0。标准 cron 中，两个日期字段都受限时，满足任一个即可触发。"
+    },
+    "fields": [
+      {
+        "id": "minute",
+        "label": {
+          "ko": "분 (0~59)",
+          "en": "Minute (0–59)",
+          "ja": "分 (0〜59)",
+          "es": "Minuto (0–59)",
+          "pt-BR": "Minuto (0–59)",
+          "zh-CN": "分钟（0–59）"
+        },
+        "value": "*/15",
+        "type": "text",
+        "maxlength": 64
+      },
+      {
+        "id": "hour",
+        "label": {
+          "ko": "시 (0~23)",
+          "en": "Hour (0–23)",
+          "ja": "時 (0〜23)",
+          "es": "Hora (0–23)",
+          "pt-BR": "Hora (0–23)",
+          "zh-CN": "小时（0–23）"
+        },
+        "value": "9-17",
+        "type": "text",
+        "maxlength": 64
+      },
+      {
+        "id": "day",
+        "label": {
+          "ko": "일 (1~31)",
+          "en": "Day of month (1–31)",
+          "ja": "日 (1〜31)",
+          "es": "Día del mes (1–31)",
+          "pt-BR": "Dia do mês (1–31)",
+          "zh-CN": "日（1–31）"
+        },
+        "value": "*",
+        "type": "text",
+        "maxlength": 64
+      },
+      {
+        "id": "month",
+        "label": {
+          "ko": "월 (1~12)",
+          "en": "Month (1–12)",
+          "ja": "月 (1〜12)",
+          "es": "Mes (1–12)",
+          "pt-BR": "Mês (1–12)",
+          "zh-CN": "月（1–12）"
+        },
+        "value": "*",
+        "type": "text",
+        "maxlength": 64
+      },
+      {
+        "id": "weekday",
+        "label": {
+          "ko": "요일 (0~6)",
+          "en": "Weekday (0–6)",
+          "ja": "曜日 (0〜6)",
+          "es": "Día de la semana (0–6)",
+          "pt-BR": "Dia da semana (0–6)",
+          "zh-CN": "星期（0–6）"
+        },
+        "value": "1-5",
+        "type": "text",
+        "maxlength": 64
+      }
+    ],
+    "results": [
+      {
+        "id": "expression",
+        "label": {
+          "ko": "Cron 표현식",
+          "en": "Cron expression",
+          "ja": "Cron 式",
+          "es": "Expresión cron",
+          "pt-BR": "Expressão cron",
+          "zh-CN": "Cron 表达式"
+        }
+      }
+    ],
+    "aliases": [
+      "크론 표현식",
+      "cron expression generator"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "Debian · crontab(5)",
+          "en": "Debian · crontab(5)",
+          "ja": "Debian · crontab(5)",
+          "es": "Debian · crontab(5)",
+          "pt-BR": "Debian · crontab(5)",
+          "zh-CN": "Debian · crontab(5)"
+        },
+        "url": "https://manpages.debian.org/bookworm/cron/crontab.5.en.html"
+      }
+    ]
+  },
+  {
+    "id": 316,
+    "slug": "uuid-v4-generator",
+    "title": {
+      "ko": "UUID 생성기",
+      "en": "UUID generator",
+      "ja": "UUID 生成ツール",
+      "es": "Generador de UUID",
+      "pt-BR": "Gerador de UUID",
+      "zh-CN": "UUID 生成器"
+    },
+    "note": {
+      "ko": "브라우저 난수로 UUID 버전 4를 생성합니다. 한 번에 최대 50개를 줄 단위로 확인할 수 있습니다.",
+      "en": "Generate UUID version 4 with browser randomness. Get up to 50 identifiers in one batch, one per line.",
+      "ja": "ブラウザーの乱数で UUID バージョン4を生成します。一度に最大50件を1行ずつ表示します。",
+      "es": "Genera UUID de versión 4 con la aleatoriedad del navegador. Obtén hasta 50 identificadores por lote, uno por línea.",
+      "pt-BR": "Gere UUID versão 4 com números aleatórios do navegador. Obtenha até 50 identificadores por vez, um por linha.",
+      "zh-CN": "使用浏览器随机数生成 UUID 第 4 版。每次最多生成 50 个，每行显示一个。"
+    },
+    "fields": [
+      {
+        "id": "count",
+        "label": {
+          "ko": "생성 개수",
+          "en": "Number to generate",
+          "ja": "生成数",
+          "es": "Cantidad que generar",
+          "pt-BR": "Quantidade a gerar",
+          "zh-CN": "生成数量"
+        },
+        "value": 3,
+        "type": "number",
+        "min": 1,
+        "max": 50,
+        "step": 1
+      }
+    ],
+    "results": [
+      {
+        "id": "ids",
+        "label": {
+          "ko": "UUID 목록",
+          "en": "UUID list",
+          "ja": "UUID 一覧",
+          "es": "Lista de UUID",
+          "pt-BR": "Lista de UUID",
+          "zh-CN": "UUID 列表"
+        }
+      },
+      {
+        "id": "count",
+        "label": {
+          "ko": "개수",
+          "en": "Count",
+          "ja": "件数",
+          "es": "Cantidad",
+          "pt-BR": "Quantidade",
+          "zh-CN": "数量"
+        }
+      }
+    ],
+    "aliases": [
+      "UUID 생성",
+      "UUID generator"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "RFC 9562 · UUID Version 4",
+          "en": "RFC 9562 · UUID Version 4",
+          "ja": "RFC 9562 · UUID Version 4",
+          "es": "RFC 9562 · UUID Version 4",
+          "pt-BR": "RFC 9562 · UUID Version 4",
+          "zh-CN": "RFC 9562 · UUID Version 4"
+        },
+        "url": "https://www.rfc-editor.org/rfc/rfc9562.html#section-5.4"
+      }
+    ]
+  },
+  {
+    "id": 317,
+    "slug": "text-hash-generator",
+    "title": {
+      "ko": "해시 생성기",
+      "en": "Text hash generator",
+      "ja": "テキストハッシュ生成ツール",
+      "es": "Generador de hash de texto",
+      "pt-BR": "Gerador de hash de texto",
+      "zh-CN": "文本哈希生成器"
+    },
+    "note": {
+      "ko": "텍스트를 UTF-8 바이트로 바꿔 해시를 계산합니다. MD5는 기존 체크섬 비교에만 쓰세요. 비밀번호 저장에는 전용 비밀번호 해싱 방식이 필요합니다.",
+      "en": "Hash the UTF-8 bytes of your text. Use MD5 only to compare legacy checksums. Storing passwords requires a dedicated password-hashing method.",
+      "ja": "テキストを UTF-8 バイトにしてハッシュを計算します。MD5 は既存のチェックサムとの比較専用です。パスワードの保存には専用のハッシュ方式が必要です。",
+      "es": "Calcula el hash de los bytes UTF-8 del texto. Usa MD5 solo para comparar sumas de verificación antiguas. Para almacenar contraseñas se necesita un método específico.",
+      "pt-BR": "Calcule o hash dos bytes UTF-8 do texto. Use MD5 apenas para comparar somas de verificação antigas. Armazenar senhas exige um método dedicado.",
+      "zh-CN": "对文本的 UTF-8 字节计算哈希。MD5 仅用于比较旧式校验和。保存密码需要专用的密码哈希算法。"
+    },
+    "fields": [
+      {
+        "id": "input",
+        "label": {
+          "ko": "입력할 텍스트",
+          "en": "Input text",
+          "ja": "入力するテキスト",
+          "es": "Texto de entrada",
+          "pt-BR": "Texto de entrada",
+          "zh-CN": "输入文本"
+        },
+        "value": "AgeCalc",
+        "type": "textarea",
+        "maxlength": 20000,
+        "required": false
+      },
+      {
+        "id": "algorithm",
+        "label": {
+          "ko": "해시 알고리즘",
+          "en": "Hash algorithm",
+          "ja": "ハッシュアルゴリズム",
+          "es": "Algoritmo de hash",
+          "pt-BR": "Algoritmo de hash",
+          "zh-CN": "哈希算法"
+        },
+        "value": "SHA-256",
+        "type": "select",
+        "options": [
+          {
+            "value": "SHA-256",
+            "label": {
+              "ko": "SHA-256",
+              "en": "SHA-256",
+              "ja": "SHA-256",
+              "es": "SHA-256",
+              "pt-BR": "SHA-256",
+              "zh-CN": "SHA-256"
+            }
+          },
+          {
+            "value": "SHA-384",
+            "label": {
+              "ko": "SHA-384",
+              "en": "SHA-384",
+              "ja": "SHA-384",
+              "es": "SHA-384",
+              "pt-BR": "SHA-384",
+              "zh-CN": "SHA-384"
+            }
+          },
+          {
+            "value": "SHA-512",
+            "label": {
+              "ko": "SHA-512",
+              "en": "SHA-512",
+              "ja": "SHA-512",
+              "es": "SHA-512",
+              "pt-BR": "SHA-512",
+              "zh-CN": "SHA-512"
+            }
+          },
+          {
+            "value": "MD5",
+            "label": {
+              "ko": "MD5",
+              "en": "MD5",
+              "ja": "MD5",
+              "es": "MD5",
+              "pt-BR": "MD5",
+              "zh-CN": "MD5"
+            }
+          }
+        ]
+      }
+    ],
+    "results": [
+      {
+        "id": "digest",
+        "label": {
+          "ko": "16진수 해시",
+          "en": "Hexadecimal hash",
+          "ja": "16進ハッシュ",
+          "es": "Hash hexadecimal",
+          "pt-BR": "Hash hexadecimal",
+          "zh-CN": "十六进制哈希"
+        }
+      },
+      {
+        "id": "bytes",
+        "label": {
+          "ko": "UTF-8 바이트 수",
+          "en": "UTF-8 byte count",
+          "ja": "UTF-8 バイト数",
+          "es": "Número de bytes UTF-8",
+          "pt-BR": "Quantidade de bytes UTF-8",
+          "zh-CN": "UTF-8 字节数"
+        }
+      }
+    ],
+    "aliases": [
+      "MD5 SHA256 변환",
+      "hash generator"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "W3C Web Cryptography",
+          "en": "W3C Web Cryptography",
+          "ja": "W3C Web Cryptography",
+          "es": "W3C Web Cryptography",
+          "pt-BR": "W3C Web Cryptography",
+          "zh-CN": "W3C Web Cryptography"
+        },
+        "url": "https://www.w3.org/TR/webcrypto-1/"
+      },
+      {
+        "label": {
+          "ko": "RFC 6151 · MD5 security",
+          "en": "RFC 6151 · MD5 security",
+          "ja": "RFC 6151 · MD5 security",
+          "es": "RFC 6151 · MD5 security",
+          "pt-BR": "RFC 6151 · MD5 security",
+          "zh-CN": "RFC 6151 · MD5 security"
+        },
+        "url": "https://www.rfc-editor.org/rfc/rfc6151.html"
+      }
+    ]
+  },
+  {
+    "id": 318,
+    "slug": "url-percent-encoding-tool",
+    "title": {
+      "ko": "URL 인코딩·디코딩 도구",
+      "en": "URL encoder and decoder",
+      "ja": "URL エンコード・デコードツール",
+      "es": "Codificador y decodificador de URL",
+      "pt-BR": "Codificador e decodificador de URL",
+      "zh-CN": "URL 编码与解码工具"
+    },
+    "note": {
+      "ko": "전체 주소와 쿼리 값 같은 개별 구성 요소를 구분하세요. 전체 주소 방식은 구분 기호를 유지합니다. 공백은 %20으로 처리하며 디코딩에서 +는 그대로 둡니다.",
+      "en": "Choose between a whole URL and an individual component such as a query value. Whole-URL mode preserves reserved delimiters. Spaces use %20 and decoding leaves plus signs unchanged.",
+      "ja": "URL 全体か、クエリ値などの構成要素かを選びます。URL 全体では区切り文字を保ち、空白は %20 にし、デコード時に + はそのままです。",
+      "es": "Distingue una URL completa de un componente, como el valor de un parámetro. El modo completo conserva los delimitadores. El espacio usa %20 y al decodificar se mantiene +.",
+      "pt-BR": "Diferencie uma URL completa de um componente, como o valor da consulta. O modo completo conserva delimitadores. O espaço usa %20 e a decodificação mantém o sinal +.",
+      "zh-CN": "区分完整网址和查询值等单个组件。完整网址模式保留分隔符。空格编码为 %20，解码时保留加号。"
+    },
+    "fields": [
+      {
+        "id": "input",
+        "label": {
+          "ko": "입력할 텍스트",
+          "en": "Input text",
+          "ja": "入力するテキスト",
+          "es": "Texto de entrada",
+          "pt-BR": "Texto de entrada",
+          "zh-CN": "输入文本"
+        },
+        "value": "AgeCalc 시간표 + 1",
+        "type": "textarea",
+        "maxlength": 20000,
+        "required": false
+      },
+      {
+        "id": "op",
+        "label": {
+          "ko": "방식",
+          "en": "Mode",
+          "ja": "方式",
+          "es": "Modo",
+          "pt-BR": "Modo",
+          "zh-CN": "模式"
+        },
+        "value": "componentEncode",
+        "type": "select",
+        "options": [
+          {
+            "value": "componentEncode",
+            "label": {
+              "ko": "구성 요소 인코딩",
+              "en": "Encode component",
+              "ja": "構成要素をエンコード",
+              "es": "Codificar componente",
+              "pt-BR": "Codificar componente",
+              "zh-CN": "编码组件"
+            }
+          },
+          {
+            "value": "componentDecode",
+            "label": {
+              "ko": "구성 요소 디코딩",
+              "en": "Decode component",
+              "ja": "構成要素をデコード",
+              "es": "Decodificar componente",
+              "pt-BR": "Decodificar componente",
+              "zh-CN": "解码组件"
+            }
+          },
+          {
+            "value": "uriEncode",
+            "label": {
+              "ko": "전체 주소 인코딩",
+              "en": "Encode whole URL",
+              "ja": "URL 全体をエンコード",
+              "es": "Codificar URL completa",
+              "pt-BR": "Codificar URL completa",
+              "zh-CN": "编码完整网址"
+            }
+          },
+          {
+            "value": "uriDecode",
+            "label": {
+              "ko": "전체 주소 디코딩",
+              "en": "Decode whole URL",
+              "ja": "URL 全体をデコード",
+              "es": "Decodificar URL completa",
+              "pt-BR": "Decodificar URL completa",
+              "zh-CN": "解码完整网址"
+            }
+          }
+        ]
+      }
+    ],
+    "results": [
+      {
+        "id": "output",
+        "label": {
+          "ko": "결과",
+          "en": "Result",
+          "ja": "結果",
+          "es": "Resultado",
+          "pt-BR": "Resultado",
+          "zh-CN": "结果"
+        }
+      }
+    ],
+    "aliases": [
+      "URL encode decode",
+      "URL 디코딩"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "ECMAScript · URI handling",
+          "en": "ECMAScript · URI handling",
+          "ja": "ECMAScript · URI handling",
+          "es": "ECMAScript · URI handling",
+          "pt-BR": "ECMAScript · URI handling",
+          "zh-CN": "ECMAScript · URI handling"
+        },
+        "url": "https://tc39.es/ecma262/multipage/global-object.html#sec-uri-handling-functions"
+      }
+    ]
+  },
+  {
+    "id": 319,
+    "slug": "json-format-validate-tool",
+    "title": {
+      "ko": "JSON 포맷터·검증기",
+      "en": "JSON formatter and validator",
+      "ja": "JSON 整形・検証ツール",
+      "es": "Formateador y validador de JSON",
+      "pt-BR": "Formatador e validador de JSON",
+      "zh-CN": "JSON 格式化与校验工具"
+    },
+    "note": {
+      "ko": "표준 JSON 문법을 검사하고 들여쓰기나 압축을 적용합니다. 원래 키 순서와 숫자 표기를 그대로 유지합니다. 주석과 마지막 항목 뒤의 쉼표는 표준 JSON에서 허용하지 않습니다.",
+      "en": "Validate standard JSON syntax and indent or minify the document. Original key order and numeric text are preserved. Standard JSON excludes comments and trailing commas.",
+      "ja": "標準 JSON の構文を検証し、インデントまたは圧縮を行います。キー順序と数値の表記は維持します。コメントや末尾のコンマは標準 JSON の対象外です。",
+      "es": "Valida JSON estándar y aplica sangría o minificación. Conserva el orden de claves y la escritura de los números. JSON estándar no admite comentarios ni comas finales.",
+      "pt-BR": "Valide JSON padrão e aplique recuo ou minificação. A ordem das chaves e a escrita dos números são preservadas. JSON padrão não aceita comentários nem vírgulas finais.",
+      "zh-CN": "校验标准 JSON 语法并设置缩进或压缩，保留键顺序和数字原文。标准 JSON 不允许注释或末尾逗号。"
+    },
+    "fields": [
+      {
+        "id": "input",
+        "label": {
+          "ko": "JSON 입력",
+          "en": "JSON input",
+          "ja": "JSON 入力",
+          "es": "Entrada JSON",
+          "pt-BR": "Entrada JSON",
+          "zh-CN": "JSON 输入"
+        },
+        "value": "{\"items\":[2,4],\"active\":true}",
+        "type": "textarea",
+        "maxlength": 20000
+      },
+      {
+        "id": "mode",
+        "label": {
+          "ko": "방식",
+          "en": "Mode",
+          "ja": "方式",
+          "es": "Modo",
+          "pt-BR": "Modo",
+          "zh-CN": "模式"
+        },
+        "value": "pretty",
+        "type": "select",
+        "options": [
+          {
+            "value": "pretty",
+            "label": {
+              "ko": "들여쓰기",
+              "en": "Indent",
+              "ja": "整形",
+              "es": "Aplicar sangría",
+              "pt-BR": "Aplicar recuo",
+              "zh-CN": "缩进"
+            }
+          },
+          {
+            "value": "compact",
+            "label": {
+              "ko": "압축",
+              "en": "Minify",
+              "ja": "圧縮",
+              "es": "Minificar",
+              "pt-BR": "Minificar",
+              "zh-CN": "压缩"
+            }
+          }
+        ]
+      },
+      {
+        "id": "spaces",
+        "label": {
+          "ko": "들여쓰기 공백 수",
+          "en": "Indentation spaces",
+          "ja": "インデントの空白数",
+          "es": "Espacios de sangría",
+          "pt-BR": "Espaços de recuo",
+          "zh-CN": "缩进空格数"
+        },
+        "value": "2",
+        "type": "select",
+        "options": [
+          {
+            "value": "2",
+            "label": {
+              "ko": "2",
+              "en": "2",
+              "ja": "2",
+              "es": "2",
+              "pt-BR": "2",
+              "zh-CN": "2"
+            }
+          },
+          {
+            "value": "4",
+            "label": {
+              "ko": "4",
+              "en": "4",
+              "ja": "4",
+              "es": "4",
+              "pt-BR": "4",
+              "zh-CN": "4"
+            }
+          }
+        ]
+      }
+    ],
+    "results": [
+      {
+        "id": "output",
+        "label": {
+          "ko": "결과",
+          "en": "Result",
+          "ja": "結果",
+          "es": "Resultado",
+          "pt-BR": "Resultado",
+          "zh-CN": "结果"
+        }
+      }
+    ],
+    "aliases": [
+      "JSON 정렬",
+      "JSON formatter validator"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "RFC 8259 · JSON",
+          "en": "RFC 8259 · JSON",
+          "ja": "RFC 8259 · JSON",
+          "es": "RFC 8259 · JSON",
+          "pt-BR": "RFC 8259 · JSON",
+          "zh-CN": "RFC 8259 · JSON"
+        },
+        "url": "https://www.rfc-editor.org/rfc/rfc8259.html"
+      }
+    ]
+  },
+  {
+    "id": 320,
+    "slug": "regular-expression-tester",
+    "title": {
+      "ko": "정규표현식 테스트 도구",
+      "en": "Regular expression tester",
+      "ja": "正規表現テストツール",
+      "es": "Probador de expresiones regulares",
+      "pt-BR": "Testador de expressões regulares",
+      "zh-CN": "正则表达式测试工具"
+    },
+    "note": {
+      "ko": "JavaScript 정규표현식에서 g 플래그는 전체 검색, 생략하면 첫 일치만 확인합니다. 최대 50개를 위치와 함께 표시합니다. 실행이 1초를 넘으면 중단합니다.",
+      "en": "With the JavaScript g flag, scan for all matches. Without it, show only the first. Display up to 50 matches with their positions. Runs stop after one second.",
+      "ja": "JavaScript の g フラグで全件、指定しなければ最初の一致を検索します。位置付きで最大50件を表示し、1秒を超える実行は中止します。",
+      "es": "Con el indicador g de JavaScript se buscan todas las coincidencias. Sin él, solo la primera. Se muestran hasta 50 con posición. La ejecución se detiene después de un segundo.",
+      "pt-BR": "Com a opção g do JavaScript, busque todas as ocorrências. Sem ela, busque apenas a primeira. Veja até 50 com posição. A execução para após um segundo.",
+      "zh-CN": "JavaScript 的 g 标志查找所有匹配；省略时仅查找首个匹配。显示前 50 个匹配及其位置。超过一秒即停止运行。"
+    },
+    "fields": [
+      {
+        "id": "pattern",
+        "label": {
+          "ko": "패턴 (슬래시 구분자 제외)",
+          "en": "Pattern (without slash delimiters)",
+          "ja": "パターン（区切りのスラッシュなし）",
+          "es": "Patrón (sin barras delimitadoras)",
+          "pt-BR": "Padrão (sem barras delimitadoras)",
+          "zh-CN": "表达式（不含斜杠分隔符）"
+        },
+        "value": "[A-Za-z]+",
+        "type": "text",
+        "maxlength": 300,
+        "required": false
+      },
+      {
+        "id": "flags",
+        "label": {
+          "ko": "플래그 (gimsuy)",
+          "en": "Flags (gimsuy)",
+          "ja": "フラグ (gimsuy)",
+          "es": "Indicadores (gimsuy)",
+          "pt-BR": "Opções (gimsuy)",
+          "zh-CN": "标志（gimsuy）"
+        },
+        "value": "g",
+        "type": "text",
+        "maxlength": 6,
+        "required": false
+      },
+      {
+        "id": "input",
+        "label": {
+          "ko": "입력할 텍스트",
+          "en": "Input text",
+          "ja": "入力するテキスト",
+          "es": "Texto de entrada",
+          "pt-BR": "Texto de entrada",
+          "zh-CN": "输入文本"
+        },
+        "value": "AgeCalc 400 tools",
+        "type": "textarea",
+        "maxlength": 12000,
+        "required": false
+      }
+    ],
+    "results": [
+      {
+        "id": "count",
+        "label": {
+          "ko": "일치 수",
+          "en": "Match count",
+          "ja": "一致件数",
+          "es": "Coincidencias",
+          "pt-BR": "Ocorrências",
+          "zh-CN": "匹配数"
+        }
+      },
+      {
+        "id": "matches",
+        "label": {
+          "ko": "위치 (0부터)와 일치한 문자열",
+          "en": "Positions (zero-based) and matched text",
+          "ja": "位置（0から）と一致文字列",
+          "es": "Posiciones (desde cero) y texto",
+          "pt-BR": "Posições (a partir de zero) e texto",
+          "zh-CN": "位置（从 0 开始）和匹配文本"
+        }
+      }
+    ],
+    "aliases": [
+      "Regex 테스트",
+      "regular expression tester"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "ECMAScript · RegExp",
+          "en": "ECMAScript · RegExp",
+          "ja": "ECMAScript · RegExp",
+          "es": "ECMAScript · RegExp",
+          "pt-BR": "ECMAScript · RegExp",
+          "zh-CN": "ECMAScript · RegExp"
+        },
+        "url": "https://tc39.es/ecma262/multipage/text-processing.html#sec-regexp-regular-expression-objects"
+      }
+    ]
+  },
+  {
+    "id": 321,
+    "slug": "factorial-calculator",
+    "title": {
+      "ko": "팩토리얼 계산기",
+      "en": "Factorial calculator",
+      "ja": "階乗計算機",
+      "es": "Calculadora factorial",
+      "pt-BR": "Calculadora de fatorial",
+      "zh-CN": "阶乘计算器"
+    },
+    "note": {
+      "ko": "팩토리얼 n!은 1부터 n까지의 정수를 모두 곱한 값입니다. 0!은 1이며 1000!까지 정수 전체를 표시합니다.",
+      "en": "A factorial n! is the product of the integers from 1 through n. The value of 0! is 1. The full integer is shown through 1000!.",
+      "ja": "階乗 n! は1から n までの整数の積です。0! は 1 で、1000! まで整数全体を表示します。",
+      "es": "El factorial n! es el producto de los enteros de 1 a n. El valor de 0! es 1 y se muestra el entero completo hasta 1000!.",
+      "pt-BR": "O fatorial n! é o produto dos inteiros de 1 até n. O valor de 0! é 1. O inteiro completo é exibido até 1000!.",
+      "zh-CN": "阶乘 n! 是 1 至 n 的整数乘积。0! 等于 1，最多可显示 1000! 的完整整数。"
+    },
+    "fields": [
+      {
+        "id": "n",
+        "label": {
+          "ko": "정수 n (0~1000)",
+          "en": "Integer n (0–1000)",
+          "ja": "整数 n (0〜1000)",
+          "es": "Entero n (0–1000)",
+          "pt-BR": "Inteiro n (0–1000)",
+          "zh-CN": "整数 n（0–1000）"
+        },
+        "value": 20,
+        "type": "number",
+        "min": 0,
+        "max": 1000,
+        "step": 1
+      }
+    ],
+    "results": [
+      {
+        "id": "result",
+        "label": {
+          "ko": "팩토리얼 n!",
+          "en": "Factorial n!",
+          "ja": "階乗 n!",
+          "es": "Factorial n!",
+          "pt-BR": "Fatorial n!",
+          "zh-CN": "阶乘 n!"
+        }
+      },
+      {
+        "id": "digits",
+        "label": {
+          "ko": "자릿수",
+          "en": "Number of digits",
+          "ja": "桁数",
+          "es": "Número de dígitos",
+          "pt-BR": "Quantidade de dígitos",
+          "zh-CN": "位数"
+        }
+      }
+    ],
+    "aliases": [
+      "n! 계산",
+      "factorial calculator"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "OpenStax College Algebra 9 · Key equations",
+          "en": "OpenStax College Algebra 9 · Key equations",
+          "ja": "OpenStax College Algebra 9 · Key equations",
+          "es": "OpenStax College Algebra 9 · Key equations",
+          "pt-BR": "OpenStax College Algebra 9 · Key equations",
+          "zh-CN": "OpenStax College Algebra 9 · Key equations"
+        },
+        "url": "https://openstax.org/books/college-algebra-2e/pages/9-key-equations"
+      }
+    ]
+  },
+  {
+    "id": 322,
+    "slug": "exponent-power-calculator",
+    "title": {
+      "ko": "지수 계산기",
+      "en": "Exponent calculator",
+      "ja": "べき乗計算機",
+      "es": "Calculadora de potencias",
+      "pt-BR": "Calculadora de potências",
+      "zh-CN": "幂运算计算器"
+    },
+    "note": {
+      "ko": "밑을 입력한 지수만큼 거듭제곱합니다. 제한 범위의 정수 거듭제곱은 정확한 정수로, 나머지는 실수 범위 근삿값으로 표시합니다. 0의 0제곱은 여기서 처리하지 않습니다.",
+      "en": "Raise the base to the selected exponent. Bounded nonnegative integer powers of integers are exact; other real-valued results are approximate. The tool leaves zero to the zeroth power undefined.",
+      "ja": "入力した底と指数でべき乗を計算します。範囲内の整数の非負整数乗は正確に、その他の実数値は近似で表示します。0の0乗は対象外です。",
+      "es": "Eleva la base al exponente indicado. Las potencias enteras no negativas de bases enteras, dentro del límite, son exactas. Otros resultados reales son aproximados. Aquí se deja sin definir cero elevado a cero.",
+      "pt-BR": "Eleve a base ao expoente informado. Potências inteiras não negativas de bases inteiras, dentro dos limites, são exatas. Outros resultados reais são aproximados. Zero elevado a zero fica indefinido nesta ferramenta.",
+      "zh-CN": "将底数提高到指定指数。范围内的整数非负整数幂精确计算，其他实数结果为近似值。本工具不定义零的零次幂。"
+    },
+    "fields": [
+      {
+        "id": "base",
+        "label": {
+          "ko": "밑",
+          "en": "Base",
+          "ja": "底",
+          "es": "Base",
+          "pt-BR": "Base",
+          "zh-CN": "底数"
+        },
+        "value": "2",
+        "type": "text",
+        "maxlength": 50
+      },
+      {
+        "id": "exponent",
+        "label": {
+          "ko": "지수",
+          "en": "Exponent",
+          "ja": "指数",
+          "es": "Exponente",
+          "pt-BR": "Expoente",
+          "zh-CN": "指数"
+        },
+        "value": 10,
+        "type": "number",
+        "min": -1000,
+        "max": 1000
+      }
+    ],
+    "results": [
+      {
+        "id": "result",
+        "label": {
+          "ko": "결과",
+          "en": "Result",
+          "ja": "結果",
+          "es": "Resultado",
+          "pt-BR": "Resultado",
+          "zh-CN": "结果"
+        }
+      }
+    ],
+    "aliases": [
+      "거듭제곱 계산",
+      "exponent calculator"
+    ],
+    "sources": []
+  },
+  {
+    "id": 323,
+    "slug": "matrix-operations-calculator",
+    "title": {
+      "ko": "행렬 계산기",
+      "en": "Matrix calculator",
+      "ja": "行列計算機",
+      "es": "Calculadora de matrices",
+      "pt-BR": "Calculadora de matrizes",
+      "zh-CN": "矩阵计算器"
+    },
+    "note": {
+      "ko": "행은 줄바꿈 또는 세미콜론, 원소는 공백이나 쉼표로 구분하세요. 소수점은 마침표를 쓰고 최대 6×6까지 입력할 수 있습니다. 역행렬이나 전치행렬은 A만 사용합니다. 실수 연산은 근삿값을 표시합니다.",
+      "en": "Separate rows with line breaks or semicolons and entries with spaces or commas. Use a period for decimals and enter up to 6×6. Inverse and transpose use A only. Real-valued products and inverses use numerical arithmetic.",
+      "ja": "行は改行かセミコロン、要素は空白かコンマで区切ります。小数点はピリオドで、最大 6×6 です。 逆行列と転置行列は A のみを使います。実数計算は近似値です。",
+      "es": "Separa las filas con saltos de línea o punto y coma, y las entradas con espacios o comas. Usa punto decimal. El tamaño máximo es 6×6. La inversa y la transpuesta solo usan A. Los resultados reales se calculan numéricamente.",
+      "pt-BR": "Separe linhas com quebras de linha ou ponto e vírgula e entradas com espaços ou vírgulas. Use ponto decimal. O tamanho máximo é 6×6. A inversa e a transposta usam apenas A. Resultados reais usam aritmética numérica.",
+      "zh-CN": "使用换行符或分号分隔行，使用空格或逗号分隔元素。小数点使用英文句点，最大尺寸为 6×6。 求逆和转置只使用 A。实数计算采用数值近似。"
+    },
+    "fields": [
+      {
+        "id": "op",
+        "label": {
+          "ko": "연산",
+          "en": "Operation",
+          "ja": "演算",
+          "es": "Operación",
+          "pt-BR": "Operação",
+          "zh-CN": "运算"
+        },
+        "value": "multiply",
+        "type": "select",
+        "options": [
+          {
+            "value": "multiply",
+            "label": {
+              "ko": "A × B",
+              "en": "A × B",
+              "ja": "A × B",
+              "es": "A × B",
+              "pt-BR": "A × B",
+              "zh-CN": "A × B"
+            }
+          },
+          {
+            "value": "add",
+            "label": {
+              "ko": "A + B",
+              "en": "A + B",
+              "ja": "A + B",
+              "es": "A + B",
+              "pt-BR": "A + B",
+              "zh-CN": "A + B"
+            }
+          },
+          {
+            "value": "subtract",
+            "label": {
+              "ko": "A − B",
+              "en": "A − B",
+              "ja": "A − B",
+              "es": "A − B",
+              "pt-BR": "A − B",
+              "zh-CN": "A − B"
+            }
+          },
+          {
+            "value": "transpose",
+            "label": {
+              "ko": "A의 전치행렬",
+              "en": "Transpose A",
+              "ja": "A の転置",
+              "es": "Transpuesta de A",
+              "pt-BR": "Transposta de A",
+              "zh-CN": "A 的转置"
+            }
+          },
+          {
+            "value": "inverse",
+            "label": {
+              "ko": "A의 역행렬",
+              "en": "Inverse A",
+              "ja": "A の逆行列",
+              "es": "Inversa de A",
+              "pt-BR": "Inversa de A",
+              "zh-CN": "A 的逆矩阵"
+            }
+          }
+        ]
+      },
+      {
+        "id": "a",
+        "label": {
+          "ko": "행렬 A",
+          "en": "Matrix A",
+          "ja": "行列 A",
+          "es": "Matriz A",
+          "pt-BR": "Matriz A",
+          "zh-CN": "矩阵 A"
+        },
+        "value": "1 2\n3 4",
+        "type": "textarea",
+        "maxlength": 900
+      },
+      {
+        "id": "b",
+        "label": {
+          "ko": "행렬 B",
+          "en": "Matrix B",
+          "ja": "行列 B",
+          "es": "Matriz B",
+          "pt-BR": "Matriz B",
+          "zh-CN": "矩阵 B"
+        },
+        "value": "5 6\n7 8",
+        "type": "textarea",
+        "maxlength": 900,
+        "required": false
+      }
+    ],
+    "results": [
+      {
+        "id": "result",
+        "label": {
+          "ko": "결과",
+          "en": "Result",
+          "ja": "結果",
+          "es": "Resultado",
+          "pt-BR": "Resultado",
+          "zh-CN": "结果"
+        }
+      },
+      {
+        "id": "size",
+        "label": {
+          "ko": "결과 크기",
+          "en": "Result dimensions",
+          "ja": "結果のサイズ",
+          "es": "Tamaño del resultado",
+          "pt-BR": "Tamanho do resultado",
+          "zh-CN": "结果维度"
+        }
+      }
+    ],
+    "aliases": [
+      "행렬 곱셈 역행렬",
+      "matrix calculator"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "OpenStax College Algebra 7.5",
+          "en": "OpenStax College Algebra 7.5",
+          "ja": "OpenStax College Algebra 7.5",
+          "es": "OpenStax College Algebra 7.5",
+          "pt-BR": "OpenStax College Algebra 7.5",
+          "zh-CN": "OpenStax College Algebra 7.5"
+        },
+        "url": "https://openstax.org/books/college-algebra-2e/pages/7-5-matrices-and-matrix-operations"
+      }
+    ]
+  },
+  {
+    "id": 324,
+    "slug": "matrix-determinant-calculator",
+    "title": {
+      "ko": "행렬식 계산기",
+      "en": "Determinant calculator",
+      "ja": "行列式計算機",
+      "es": "Calculadora de determinantes",
+      "pt-BR": "Calculadora de determinantes",
+      "zh-CN": "行列式计算器"
+    },
+    "note": {
+      "ko": "행은 줄바꿈 또는 세미콜론, 원소는 공백이나 쉼표로 구분하세요. 소수점은 마침표를 쓰고 최대 6×6까지 입력할 수 있습니다. 정사각행렬에 피벗을 적용한 소거법으로 행렬식을 계산합니다.",
+      "en": "Separate rows with line breaks or semicolons and entries with spaces or commas. Use a period for decimals and enter up to 6×6. Calculate the determinant of a square matrix using elimination with pivoting.",
+      "ja": "行は改行かセミコロン、要素は空白かコンマで区切ります。小数点はピリオドで、最大 6×6 です。 正方行列の行列式をピボット付き消去法で求めます。",
+      "es": "Separa las filas con saltos de línea o punto y coma, y las entradas con espacios o comas. Usa punto decimal. El tamaño máximo es 6×6. Calcula el determinante de una matriz cuadrada mediante eliminación con pivoteo.",
+      "pt-BR": "Separe linhas com quebras de linha ou ponto e vírgula e entradas com espaços ou vírgulas. Use ponto decimal. O tamanho máximo é 6×6. Calcule o determinante de uma matriz quadrada por eliminação com pivoteamento.",
+      "zh-CN": "使用换行符或分号分隔行，使用空格或逗号分隔元素。小数点使用英文句点，最大尺寸为 6×6。 通过带主元选择的消元法计算方阵的行列式。"
+    },
+    "fields": [
+      {
+        "id": "a",
+        "label": {
+          "ko": "행렬 A",
+          "en": "Matrix A",
+          "ja": "行列 A",
+          "es": "Matriz A",
+          "pt-BR": "Matriz A",
+          "zh-CN": "矩阵 A"
+        },
+        "value": "1 2\n3 4",
+        "type": "textarea",
+        "maxlength": 900
+      }
+    ],
+    "results": [
+      {
+        "id": "determinant",
+        "label": {
+          "ko": "행렬식",
+          "en": "Determinant",
+          "ja": "行列式",
+          "es": "Determinante",
+          "pt-BR": "Determinante",
+          "zh-CN": "行列式"
+        }
+      }
+    ],
+    "aliases": [
+      "determinant 계산",
+      "determinant calculator"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "OpenStax College Algebra 7.8",
+          "en": "OpenStax College Algebra 7.8",
+          "ja": "OpenStax College Algebra 7.8",
+          "es": "OpenStax College Algebra 7.8",
+          "pt-BR": "OpenStax College Algebra 7.8",
+          "zh-CN": "OpenStax College Algebra 7.8"
+        },
+        "url": "https://openstax.org/books/college-algebra-2e/pages/7-8-solving-systems-with-cramers-rule"
+      }
+    ]
+  },
+  {
+    "id": 325,
+    "slug": "arithmetic-sequence-calculator",
+    "title": {
+      "ko": "등차수열 계산기",
+      "en": "Arithmetic sequence calculator",
+      "ja": "等差数列計算機",
+      "es": "Calculadora de sucesiones aritméticas",
+      "pt-BR": "Calculadora de progressões aritméticas",
+      "zh-CN": "等差数列计算器"
+    },
+    "note": {
+      "ko": "첫 항과 일정한 차이를 이용해 n번째 항과 처음 n개 항의 합을 계산합니다. 첫 항의 번호는 1입니다.",
+      "en": "Use the first term and a constant difference to find term n and the sum of the first n terms. The first term has index 1.",
+      "ja": "初項と一定の差から、第 n 項と最初の n 項の和を求めます。初項の番号は1です。",
+      "es": "Usa el primer término y la diferencia constante para calcular el término n y la suma inicial. El primer término tiene índice 1.",
+      "pt-BR": "Use o primeiro termo e a diferença constante para obter o termo n e a soma dos primeiros n termos. O índice inicial é 1.",
+      "zh-CN": "用首项和固定公差求第 n 项及前 n 项和。首项编号从 1 开始。"
+    },
+    "fields": [
+      {
+        "id": "a",
+        "label": {
+          "ko": "첫 항",
+          "en": "First term",
+          "ja": "初項",
+          "es": "Primer término",
+          "pt-BR": "Primeiro termo",
+          "zh-CN": "首项"
+        },
+        "value": 5,
+        "type": "number",
+        "min": -1000000000000.0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "d",
+        "label": {
+          "ko": "공차",
+          "en": "Common difference",
+          "ja": "公差",
+          "es": "Diferencia común",
+          "pt-BR": "Diferença comum",
+          "zh-CN": "公差"
+        },
+        "value": 3,
+        "type": "number",
+        "min": -1000000000000.0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "n",
+        "label": {
+          "ko": "항 번호 n",
+          "en": "Term index n",
+          "ja": "項番号 n",
+          "es": "Índice del término n",
+          "pt-BR": "Índice do termo n",
+          "zh-CN": "项序号 n"
+        },
+        "value": 10,
+        "type": "number",
+        "min": 1,
+        "max": 100000,
+        "step": 1
+      }
+    ],
+    "results": [
+      {
+        "id": "term",
+        "label": {
+          "ko": "n번째 항",
+          "en": "Nth term",
+          "ja": "第 n 項",
+          "es": "Término n",
+          "pt-BR": "Termo n",
+          "zh-CN": "第 n 项"
+        }
+      },
+      {
+        "id": "sum",
+        "label": {
+          "ko": "처음 n개 항의 합",
+          "en": "Sum of the first n terms",
+          "ja": "最初の n 項の和",
+          "es": "Suma de los primeros n términos",
+          "pt-BR": "Soma dos n primeiros termos",
+          "zh-CN": "前 n 项和"
+        }
+      }
+    ],
+    "aliases": [
+      "등차수열 합",
+      "arithmetic sequence calculator"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "OpenStax College Algebra 9 · Key equations",
+          "en": "OpenStax College Algebra 9 · Key equations",
+          "ja": "OpenStax College Algebra 9 · Key equations",
+          "es": "OpenStax College Algebra 9 · Key equations",
+          "pt-BR": "OpenStax College Algebra 9 · Key equations",
+          "zh-CN": "OpenStax College Algebra 9 · Key equations"
+        },
+        "url": "https://openstax.org/books/college-algebra-2e/pages/9-key-equations"
+      }
+    ]
+  },
+  {
+    "id": 326,
+    "slug": "geometric-sequence-calculator",
+    "title": {
+      "ko": "등비수열 계산기",
+      "en": "Geometric sequence calculator",
+      "ja": "等比数列計算機",
+      "es": "Calculadora de sucesiones geométricas",
+      "pt-BR": "Calculadora de progressões geométricas",
+      "zh-CN": "等比数列计算器"
+    },
+    "note": {
+      "ko": "첫 항과 공비로 n번째 항과 처음 n개 항의 합을 구합니다. 공비 1에서는 같은 값을 n번 더합니다.",
+      "en": "Use the first term and common ratio to find term n and the sum of the first n terms. At ratio 1, the first term is added n times.",
+      "ja": "初項と公比から、第 n 項と最初の n 項の和を求めます。公比が1なら初項を n 回足します。",
+      "es": "Usa el primer término y la razón común para calcular el término n y la suma inicial. Con razón 1, se suma el primer término n veces.",
+      "pt-BR": "Use o primeiro termo e a razão comum para calcular o termo n e a soma inicial. Com razão 1, some o primeiro termo n vezes.",
+      "zh-CN": "用首项和公比求第 n 项及前 n 项和。公比为 1 时，将首项相加 n 次。"
+    },
+    "fields": [
+      {
+        "id": "a",
+        "label": {
+          "ko": "첫 항",
+          "en": "First term",
+          "ja": "初項",
+          "es": "Primer término",
+          "pt-BR": "Primeiro termo",
+          "zh-CN": "首项"
+        },
+        "value": 2,
+        "type": "number",
+        "min": -1000000000000.0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "r",
+        "label": {
+          "ko": "공비",
+          "en": "Common ratio",
+          "ja": "公比",
+          "es": "Razón común",
+          "pt-BR": "Razão comum",
+          "zh-CN": "公比"
+        },
+        "value": 3,
+        "type": "number",
+        "min": -1000,
+        "max": 1000
+      },
+      {
+        "id": "n",
+        "label": {
+          "ko": "항 번호 n",
+          "en": "Term index n",
+          "ja": "項番号 n",
+          "es": "Índice del término n",
+          "pt-BR": "Índice do termo n",
+          "zh-CN": "项序号 n"
+        },
+        "value": 6,
+        "type": "number",
+        "min": 1,
+        "max": 10000,
+        "step": 1
+      }
+    ],
+    "results": [
+      {
+        "id": "term",
+        "label": {
+          "ko": "n번째 항",
+          "en": "Nth term",
+          "ja": "第 n 項",
+          "es": "Término n",
+          "pt-BR": "Termo n",
+          "zh-CN": "第 n 项"
+        }
+      },
+      {
+        "id": "sum",
+        "label": {
+          "ko": "처음 n개 항의 합",
+          "en": "Sum of the first n terms",
+          "ja": "最初の n 項の和",
+          "es": "Suma de los primeros n términos",
+          "pt-BR": "Soma dos n primeiros termos",
+          "zh-CN": "前 n 项和"
+        }
+      }
+    ],
+    "aliases": [
+      "등비수열 합",
+      "geometric sequence calculator"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "OpenStax College Algebra 9 · Key equations",
+          "en": "OpenStax College Algebra 9 · Key equations",
+          "ja": "OpenStax College Algebra 9 · Key equations",
+          "es": "OpenStax College Algebra 9 · Key equations",
+          "pt-BR": "OpenStax College Algebra 9 · Key equations",
+          "zh-CN": "OpenStax College Algebra 9 · Key equations"
+        },
+        "url": "https://openstax.org/books/college-algebra-2e/pages/9-key-equations"
+      }
+    ]
+  },
+  {
+    "id": 327,
+    "slug": "fibonacci-number-calculator",
+    "title": {
+      "ko": "피보나치 수열 계산기",
+      "en": "Fibonacci calculator",
+      "ja": "フィボナッチ数計算機",
+      "es": "Calculadora de Fibonacci",
+      "pt-BR": "Calculadora de Fibonacci",
+      "zh-CN": "斐波那契数计算器"
+    },
+    "note": {
+      "ko": "F₀ = 0, F₁ = 1에서 시작하고 각 항은 바로 앞 두 항의 합입니다. 최대 5,000번째 수를 정수 전체로 표시합니다.",
+      "en": "Start at F₀ = 0 and F₁ = 1. Each later term adds its two predecessors. The tool displays the full integer through index 5,000.",
+      "ja": "F₀ = 0、F₁ = 1 から開始し、以降は直前の2項の和です。番号 5,000 まで整数全体を表示します。",
+      "es": "Parte de F₀ = 0 y F₁ = 1. Cada término posterior suma los dos anteriores. Muestra el entero completo hasta el índice 5.000.",
+      "pt-BR": "Comece com F₀ = 0 e F₁ = 1. Cada termo seguinte soma os dois anteriores. O inteiro completo é exibido até o índice 5.000.",
+      "zh-CN": "从 F₀ = 0 和 F₁ = 1 开始，其后每项为前两项之和。最多显示下标 5,000 对应的完整整数。"
+    },
+    "fields": [
+      {
+        "id": "n",
+        "label": {
+          "ko": "항 번호 n",
+          "en": "Term index n",
+          "ja": "項番号 n",
+          "es": "Índice del término n",
+          "pt-BR": "Índice do termo n",
+          "zh-CN": "项序号 n"
+        },
+        "value": 50,
+        "type": "number",
+        "min": 0,
+        "max": 5000,
+        "step": 1
+      }
+    ],
+    "results": [
+      {
+        "id": "result",
+        "label": {
+          "ko": "피보나치 수 Fₙ",
+          "en": "Fibonacci number Fₙ",
+          "ja": "フィボナッチ数 Fₙ",
+          "es": "Número de Fibonacci Fₙ",
+          "pt-BR": "Número de Fibonacci Fₙ",
+          "zh-CN": "斐波那契数 Fₙ"
+        }
+      },
+      {
+        "id": "digits",
+        "label": {
+          "ko": "자릿수",
+          "en": "Number of digits",
+          "ja": "桁数",
+          "es": "Número de dígitos",
+          "pt-BR": "Quantidade de dígitos",
+          "zh-CN": "位数"
+        }
+      }
+    ],
+    "aliases": [
+      "피보나치 숫자",
+      "Fibonacci calculator"
+    ],
+    "sources": []
+  },
+  {
+    "id": 328,
+    "slug": "scientific-notation-converter",
+    "title": {
+      "ko": "과학적 표기법 변환기",
+      "en": "Scientific notation converter",
+      "ja": "科学的表記変換ツール",
+      "es": "Conversor de notación científica",
+      "pt-BR": "Conversor de notação científica",
+      "zh-CN": "科学计数法转换器"
+    },
+    "note": {
+      "ko": "보통 소수나 1.2e-6 같은 지수 표기를 입력하면 두 가지 형식으로 변환합니다. 소수점은 마침표를 쓰세요. 매우 큰 지수는 과학적 표기만 표시합니다.",
+      "en": "Enter a plain decimal or exponent notation such as 1.2e-6 to convert both ways. Use a period for the decimal mark. Very large exponents display only in scientific notation.",
+      "ja": "通常の小数や 1.2e-6 形式を入力して相互に変換します。小数点はピリオドです。指数が極端に大きい場合は科学的表記だけを表示します。",
+      "es": "Introduce un decimal o una forma como 1.2e-6. Usa punto decimal. Los exponentes muy grandes solo se muestran en notación científica.",
+      "pt-BR": "Digite um decimal ou uma forma como 1.2e-6. Use ponto decimal. Expoentes muito grandes são exibidos somente em notação científica.",
+      "zh-CN": "输入普通小数或 1.2e-6 一类指数形式，可查看两种表示。小数点使用英文句点。很大的指数仅以科学计数法显示。"
+    },
+    "fields": [
+      {
+        "id": "value",
+        "label": {
+          "ko": "입력값",
+          "en": "Input value",
+          "ja": "入力値",
+          "es": "Valor de entrada",
+          "pt-BR": "Valor de entrada",
+          "zh-CN": "输入值"
+        },
+        "value": "0.00001230",
+        "type": "text",
+        "maxlength": 120
+      }
+    ],
+    "results": [
+      {
+        "id": "scientific",
+        "label": {
+          "ko": "과학적 표기",
+          "en": "Scientific notation",
+          "ja": "科学的表記",
+          "es": "Notación científica",
+          "pt-BR": "Notação científica",
+          "zh-CN": "科学计数法"
+        }
+      },
+      {
+        "id": "decimal",
+        "label": {
+          "ko": "소수 표기",
+          "en": "Decimal notation",
+          "ja": "小数表記",
+          "es": "Notación decimal",
+          "pt-BR": "Notação decimal",
+          "zh-CN": "十进制表示"
+        }
+      }
+    ],
+    "aliases": [
+      "지수 표기법",
+      "scientific notation converter"
+    ],
+    "sources": []
+  },
+  {
+    "id": 329,
+    "slug": "significant-figures-rounding-calculator",
+    "title": {
+      "ko": "유효숫자 계산기",
+      "en": "Significant figures calculator",
+      "ja": "有効数字計算機",
+      "es": "Calculadora de cifras significativas",
+      "pt-BR": "Calculadora de algarismos significativos",
+      "zh-CN": "有效数字计算器"
+    },
+    "note": {
+      "ko": "입력한 값의 유효숫자 개수를 지정해 반올림합니다. 정확히 절반인 경우 0에서 멀어지는 방향으로 반올림하며, 과학적 표기에서 뒤의 0을 확인할 수 있습니다. 소수점은 마침표를 쓰세요.",
+      "en": "Round the input to the chosen number of significant figures. Exact halves round away from zero. Scientific notation shows any trailing significant zeros. Use a period for the decimal mark.",
+      "ja": "指定した有効数字の桁数に丸めます。ちょうど半分の場合はゼロから離れる方向に丸め、有効な末尾のゼロは科学的表記に表示します。小数点はピリオドです。",
+      "es": "Redondea al número de cifras significativas elegido. Las mitades exactas se alejan de cero. La notación científica conserva los ceros significativos finales. Usa punto decimal.",
+      "pt-BR": "Arredonde para a quantidade escolhida de algarismos significativos. Metades exatas se afastam de zero. A notação científica preserva zeros significativos finais. Use ponto decimal.",
+      "zh-CN": "按指定有效数字位数舍入。恰好一半时远离零舍入，并在科学计数法中显示末尾有效零。小数点使用英文句点。"
+    },
+    "fields": [
+      {
+        "id": "value",
+        "label": {
+          "ko": "입력값",
+          "en": "Input value",
+          "ja": "入力値",
+          "es": "Valor de entrada",
+          "pt-BR": "Valor de entrada",
+          "zh-CN": "输入值"
+        },
+        "value": "0.009995",
+        "type": "text",
+        "maxlength": 120
+      },
+      {
+        "id": "count",
+        "label": {
+          "ko": "목표 유효숫자 개수",
+          "en": "Target significant figures",
+          "ja": "目標の有効数字桁数",
+          "es": "Cifras significativas deseadas",
+          "pt-BR": "Algarismos significativos desejados",
+          "zh-CN": "目标有效数字位数"
+        },
+        "value": 3,
+        "type": "number",
+        "min": 1,
+        "max": 30,
+        "step": 1
+      }
+    ],
+    "results": [
+      {
+        "id": "scientific",
+        "label": {
+          "ko": "과학적 표기",
+          "en": "Scientific notation",
+          "ja": "科学的表記",
+          "es": "Notación científica",
+          "pt-BR": "Notação científica",
+          "zh-CN": "科学计数法"
+        }
+      },
+      {
+        "id": "decimal",
+        "label": {
+          "ko": "소수 표기",
+          "en": "Decimal notation",
+          "ja": "小数表記",
+          "es": "Notación decimal",
+          "pt-BR": "Notação decimal",
+          "zh-CN": "十进制表示"
+        }
+      }
+    ],
+    "aliases": [
+      "유효숫자 반올림",
+      "significant figures calculator"
+    ],
+    "sources": []
+  },
+  {
+    "id": 330,
+    "slug": "integer-modulo-calculator",
+    "title": {
+      "ko": "나머지 계산기",
+      "en": "Modulo calculator",
+      "ja": "剰余計算機",
+      "es": "Calculadora de módulo y resto",
+      "pt-BR": "Calculadora de módulo e resto",
+      "zh-CN": "取模与余数计算器"
+    },
+    "note": {
+      "ko": "두 정수를 넣으면 음수가 아닌 모듈로와 피제수 부호를 따르는 나머지를 함께 표시합니다. 유클리드 나머지 r과 몫 q는 a = b × q + r 관계를 만족합니다.",
+      "en": "Enter two integers to get both nonnegative modulo and the truncating remainder, which follows the dividend’s sign. The Euclidean quotient q satisfies a = b × q + r.",
+      "ja": "2つの整数を入力し、非負の剰余と被除数の符号に従う余りを表示します。ユークリッドの商 q は a = b × q + r を満たします。",
+      "es": "Introduce dos enteros para obtener el módulo no negativo y el resto truncado, que sigue el signo del dividendo. El cociente euclidiano q cumple a = b × q + r.",
+      "pt-BR": "Digite dois inteiros para obter o módulo não negativo e o resto truncado, com o sinal do dividendo. O quociente euclidiano q satisfaz a = b × q + r.",
+      "zh-CN": "输入两个整数，查看非负模值和符号随被除数的截断余数。欧几里得商 q 满足 a = b × q + r。"
+    },
+    "fields": [
+      {
+        "id": "a",
+        "label": {
+          "ko": "피제수 a",
+          "en": "Dividend a",
+          "ja": "被除数 a",
+          "es": "Dividendo a",
+          "pt-BR": "Dividendo a",
+          "zh-CN": "被除数 a"
+        },
+        "value": "-17",
+        "type": "text",
+        "maxlength": 257
+      },
+      {
+        "id": "b",
+        "label": {
+          "ko": "제수 b",
+          "en": "Divisor b",
+          "ja": "除数 b",
+          "es": "Divisor b",
+          "pt-BR": "Divisor b",
+          "zh-CN": "除数 b"
+        },
+        "value": "5",
+        "type": "text",
+        "maxlength": 257
+      }
+    ],
+    "results": [
+      {
+        "id": "modulo",
+        "label": {
+          "ko": "유클리드 나머지",
+          "en": "Euclidean modulo",
+          "ja": "ユークリッドの余り",
+          "es": "Módulo euclidiano",
+          "pt-BR": "Módulo euclidiano",
+          "zh-CN": "欧几里得余数"
+        }
+      },
+      {
+        "id": "remainder",
+        "label": {
+          "ko": "부호 있는 나머지",
+          "en": "Signed remainder",
+          "ja": "符号付き余り",
+          "es": "Resto con signo",
+          "pt-BR": "Resto com sinal",
+          "zh-CN": "有符号余数"
+        }
+      },
+      {
+        "id": "quotient",
+        "label": {
+          "ko": "유클리드 몫",
+          "en": "Euclidean quotient",
+          "ja": "ユークリッドの商",
+          "es": "Cociente euclidiano",
+          "pt-BR": "Quociente euclidiano",
+          "zh-CN": "欧几里得商"
+        }
+      }
+    ],
+    "aliases": [
+      "Mod 계산",
+      "modulo calculator"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "ECMAScript · BigInt remainder",
+          "en": "ECMAScript · BigInt remainder",
+          "ja": "ECMAScript · BigInt remainder",
+          "es": "ECMAScript · BigInt remainder",
+          "pt-BR": "ECMAScript · BigInt remainder",
+          "zh-CN": "ECMAScript · BigInt remainder"
+        },
+        "url": "https://tc39.es/ecma262/multipage/ecmascript-data-types-and-values.html#sec-bigint-remainder"
+      }
+    ]
+  }
+]

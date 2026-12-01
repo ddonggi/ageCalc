@@ -26,7 +26,12 @@
         return number.format(value);
     }
 
+    let activeCalculation;
+
     function clear() {
+        activeCalculation?.abort();
+        activeCalculation = undefined;
+        form.removeAttribute('aria-busy');
         results.hidden = true;
         hint.hidden = false;
         error.textContent = '';
@@ -39,12 +44,24 @@
 
     form.addEventListener('reset', clear);
     form.addEventListener('input', clear);
-    form.addEventListener('submit', (event) => {
+    form.addEventListener('submit', async (event) => {
         event.preventDefault();
         clear();
         const values = Object.fromEntries(fields.map(field => [field.dataset.calculationField, field.value]));
+        const request = new AbortController();
+        activeCalculation = request;
         try {
-            const answer = calculate(values, form.dataset.locale);
+            const answerOrPromise = calculate(values, form.dataset.locale, {
+                signal: request.signal,
+                workerUrl: form.dataset.regexWorker,
+            });
+            let answer = answerOrPromise;
+            if (typeof answerOrPromise?.then === 'function') {
+                form.setAttribute('aria-busy', 'true');
+                answer = await answerOrPromise;
+            }
+            if (request.signal.aborted) return;
+            form.removeAttribute('aria-busy');
             const visibleOutputs = outputs.filter(output => answer[output.dataset.result] != null);
             if (!visibleOutputs.length || visibleOutputs.some(output => {
                 const value = answer[output.dataset.result];
@@ -73,6 +90,8 @@
             hint.hidden = true;
             results.hidden = false;
         } catch (exception) {
+            if (request.signal.aborted) return;
+            form.removeAttribute('aria-busy');
             const message = /^ko(?:-|$)/.test(form.dataset.locale) && exception instanceof RangeError && exception.message;
             error.textContent = message || form.dataset.invalid;
         }
