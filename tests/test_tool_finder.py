@@ -32,14 +32,14 @@ EXPECTED_CURATED_TOOLS = (('age', '/age', 'age', 0, ('만나이', '만 나이'))
 class ToolFinderTests(unittest.TestCase):
     def test_reviewed_full_curation_fixture(self):
         self.assertEqual(tuple((x["endpoint"], x["path"], x["group"], x["order"], x["aliases"]) for x in tool_finder.build_tool_finder_items()), EXPECTED_CURATED_TOOLS + tuple(
-            (item["key"], "/" + item["slug"], item["hub"], order, tuple(item.get("aliases", ())))
+            (item["key"], "/" + item["slug"], "school" if item["hub"] == "education" else item["hub"], order, tuple(item.get("aliases", ())))
             for order, item in enumerate(CALCULATORS, start=47)
         ))
 
     def test_reviewed_current_candidates(self):
         items = tool_finder.build_tool_finder_items()
-        self.assertEqual(len(items), 147)
-        self.assertEqual(len({item['path'] for item in items}), 147)
+        self.assertEqual(len(items), 247)
+        self.assertEqual(len({item['path'] for item in items}), 247)
         self.assertTrue({'/100-day-calculator', '/time-duration-calculator', '/date-add-subtract-calculator', '/lunar-birthday-calculator'}.issubset({x['path'] for x in items}))
 
     def test_unpublished_nonindexable_and_foreign_only_excluded(self):
@@ -89,7 +89,7 @@ class ToolFinderHomeTests(unittest.TestCase):
             self.assertEqual(response.status_code, 200)
             html = response.get_data(as_text=True)
             elements = Elements(html).elements
-            self.assertEqual(len([a for t,a in elements if 'data-tool-endpoint' in a]), 147)
+            self.assertEqual(len([a for t,a in elements if 'data-tool-endpoint' in a]), 247)
             input_attrs = next(a for t,a in elements if a.get('id') == 'tool-finder-input')
             self.assertNotIn('name', input_attrs)
             self.assertTrue(any('hidden' in a for t,a in elements if 'data-tool-controls' in a))

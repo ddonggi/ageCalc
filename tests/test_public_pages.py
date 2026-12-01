@@ -3645,7 +3645,7 @@ assert.doesNotMatch(html, /birth_date=|year=|month=|day=/);
         with app.test_request_context("/"):
             html = render_template("partials/header.html", blog_public_indexable=True)
 
-        for label in ["나이", "학교", "기념일·날짜", "반려동물", "금융·투자", "수학·단위 변환", "근무·시간", "직장·급여", "부동산·주거", "교통·여행", "디지털"]:
+        for label in ["나이", "교육·시험", "기념일·날짜", "반려동물", "금융·투자", "수학·단위 변환", "근무·시간", "직장·급여", "부동산·주거", "교통·여행", "디지털·개발", "운동·스포츠"]:
             self.assertIn('class="hub-nav-direct"', html)
             self.assertIn(f">{label}</a>", html)
         for hub in NAVIGATION_HUBS:
@@ -4867,6 +4867,7 @@ assert.doesNotMatch(html, /birth_date=|year=|month=|day=/);
             "https://agecalc.cloud/sitemaps/housing.xml",
             "https://agecalc.cloud/sitemaps/transport.xml",
             "https://agecalc.cloud/sitemaps/digital.xml",
+            "https://agecalc.cloud/sitemaps/sports.xml",
             "https://agecalc.cloud/sitemaps/guides.xml",
         }
         self.assertEqual(expected_children, set(child_locations))

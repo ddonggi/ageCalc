@@ -1,4 +1,4 @@
-"""Route, discovery and browser-only input contract for the 100-tool expansion."""
+"""Route, discovery and browser-only input contract for the expanded catalog."""
 
 import unittest
 from urllib.parse import urlsplit
@@ -12,11 +12,13 @@ from tests.test_i18n import Markup
 
 class CalculatorCatalogTest(unittest.TestCase):
     def test_complete_ordered_catalog_and_locale_contract(self):
-        self.assertEqual([item['id'] for item in CALCULATORS], list(range(1, 101)))
+        self.assertEqual([item['id'] for item in CALCULATORS], list(range(1, 201)))
         domestic = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 14, 15, 21, 22, 28, 32,
-                    33, 34, 35, 36, 37, 38, 40, 59, 79, 80, 91, 92, 93, 94}
+                    33, 34, 35, 36, 37, 38, 40, 59, 79, 80, 91, 92, 93, 94,
+                    111, 112, 116, 117, 118, 120, 121, 122, 128, 130,
+                    131, 132, 133, 136, 140, 141, 144, 147, 191, 193}
         self.assertEqual({item['id'] for item in CALCULATORS if item['locales'] == ('ko',)}, domestic)
-        self.assertEqual(440, sum(len(item['locales']) for item in CALCULATORS))
+        self.assertEqual(940, sum(len(item['locales']) for item in CALCULATORS))
         for item in CALCULATORS:
             for locale in item['locales']:
                 with self.subTest(number=item['id'], locale=locale):
@@ -46,7 +48,7 @@ class CalculatorCatalogTest(unittest.TestCase):
                     self.assertEqual('https://agecalc.cloud' + path, markup.attrs('link', rel='canonical')[0]['href'])
                     self.assertEqual(len(paths) if len(paths) > 1 else 0, len(markup.attrs('link', rel='alternate')))
                     self.assertIn(f'data-calculation="{item["id"]}"', html)
-                    self.assertFalse(any('name' in attrs for attrs in markup.attrs('input') + markup.attrs('select')))
+                    self.assertFalse(any('name' in attrs for attrs in markup.attrs('input') + markup.attrs('select') + markup.attrs('textarea')))
                     self.assertNotIn('tracking-config', html)
                     self.assertNotIn('adsbygoogle.js', html)
 

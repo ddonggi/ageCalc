@@ -1,0 +1,2999 @@
+[
+  {
+    "id": 131,
+    "slug": "jeonse-loan-interest-calculator",
+    "title": {
+      "ko": "전세대출 이자 계산기"
+    },
+    "description": {
+      "ko": "전세자금대출의 원금과 연이율을 입력해 월 이자, 계약 기간 이자, 보증료를 포함한 차입 비용을 확인합니다."
+    },
+    "fields": [
+      {
+        "id": "principal",
+        "label": {
+          "ko": "전세대출 원금"
+        },
+        "value": 100000000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": 1
+      },
+      {
+        "id": "annualRate",
+        "label": {
+          "ko": "연이율 (%)"
+        },
+        "value": 3.6,
+        "type": "number",
+        "min": 0,
+        "max": 100,
+        "step": "any"
+      },
+      {
+        "id": "months",
+        "label": {
+          "ko": "대출 기간 (개월)"
+        },
+        "value": 24,
+        "type": "number",
+        "min": 1,
+        "max": 600,
+        "step": 1
+      },
+      {
+        "id": "otherFees",
+        "label": {
+          "ko": "보증료 및 기타 비용 합계"
+        },
+        "value": 0,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": 1
+      }
+    ],
+    "results": [
+      {
+        "id": "monthly",
+        "label": {
+          "ko": "월 이자"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "termInterest",
+        "label": {
+          "ko": "기간 총 이자"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "borrowingCost",
+        "label": {
+          "ko": "보증료를 포함한 차입 비용"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "maturityPrincipal",
+        "label": {
+          "ko": "만기 일시상환 원금"
+        },
+        "unit": "원"
+      }
+    ],
+    "note": {
+      "ko": "대출 잔액과 연이율이 유지되는 만기 일시상환을 가정합니다. 월 이자는 원금에 연이율을 곱하고 12로 나눕니다. 보증료나 수수료는 기간 전체 금액을 입력하세요. 일할 계산, 혼합상환, 변동금리라면 실제 금융기관 일정에 따라 달라집니다."
+    },
+    "aliases": [
+      "전세자금대출 이자",
+      "전세대출 월 이자",
+      "버팀목 월 이자"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "국토교통부 버팀목전세자금대출 안내"
+        },
+        "url": "https://www.bokjiro.go.kr/ssis-tbu/ssis-tbu/twataa/wlfareInfo/moveTWAT52011M.do?wlfareInfoId=WLF00003222"
+      }
+    ]
+  },
+  {
+    "id": 132,
+    "slug": "jeonse-deposit-guarantee-fee-calculator",
+    "title": {
+      "ko": "전세보증보험료 계산기"
+    },
+    "description": {
+      "ko": "HUG 전세보증금반환보증의 신청 금액과 주택 유형, 부채비율을 기준으로 예상 보증료를 확인합니다."
+    },
+    "fields": [
+      {
+        "id": "insured",
+        "label": {
+          "ko": "보증 신청금액"
+        },
+        "value": 150000000,
+        "type": "number",
+        "min": 1,
+        "max": 100000000000000,
+        "step": 1
+      },
+      {
+        "id": "deposit",
+        "label": {
+          "ko": "전세보증금"
+        },
+        "value": 150000000,
+        "type": "number",
+        "min": 1,
+        "max": 100000000000000,
+        "step": 1
+      },
+      {
+        "id": "propertyValue",
+        "label": {
+          "ko": "HUG 산정 주택가액"
+        },
+        "value": 300000000,
+        "type": "number",
+        "min": 1,
+        "max": 100000000000000,
+        "step": 1
+      },
+      {
+        "id": "priorityDebt",
+        "label": {
+          "ko": "선순위 채권금액"
+        },
+        "value": 20000000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": 1
+      },
+      {
+        "id": "days",
+        "label": {
+          "ko": "계약기간 (일)"
+        },
+        "value": 730,
+        "type": "number",
+        "min": 1,
+        "max": 3650,
+        "step": 1
+      },
+      {
+        "id": "propertyType",
+        "label": {
+          "ko": "주택 유형"
+        },
+        "value": "apartment",
+        "type": "select",
+        "options": [
+          {
+            "value": "apartment",
+            "label": {
+              "ko": "아파트"
+            }
+          },
+          {
+            "value": "other",
+            "label": {
+              "ko": "기타 주택"
+            }
+          }
+        ]
+      },
+      {
+        "id": "seniorEvidence",
+        "label": {
+          "ko": "단독·다중·다가구의 타전세계약 확인서"
+        },
+        "value": "normal",
+        "type": "select",
+        "options": [
+          {
+            "value": "normal",
+            "label": {
+              "ko": "제출했거나 해당 없음"
+            }
+          },
+          {
+            "value": "missing",
+            "label": {
+              "ko": "미제출"
+            }
+          }
+        ]
+      },
+      {
+        "id": "discount",
+        "label": {
+          "ko": "HUG에서 확인한 할인율 (%)"
+        },
+        "value": 0,
+        "type": "number",
+        "min": 0,
+        "max": 100,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "debtRatio",
+        "label": {
+          "ko": "부채비율"
+        },
+        "unit": "%"
+      },
+      {
+        "id": "rate",
+        "label": {
+          "ko": "연 보증료율"
+        },
+        "unit": "%"
+      },
+      {
+        "id": "base",
+        "label": {
+          "ko": "기본 보증료"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "surcharge",
+        "label": {
+          "ko": "선순위채권 할증액"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "fee",
+        "label": {
+          "ko": "예상 보증료"
+        },
+        "unit": "원"
+      }
+    ],
+    "note": {
+      "ko": "HUG 전세보증금반환보증의 연 요율표와 365일 기준을 사용합니다. 부채비율은 선순위채권과 전세보증금 합계를 HUG 산정 주택가액으로 나눈 값입니다. 선순위채권 비율이 50%를 초과하면 기본 보증료에 10%를 가산합니다. 단독·다중·다가구주택의 타전세계약 확인서가 없으면 최고 구간을 적용합니다. 할인율은 확인한 합산 요율을 입력하세요. 보증 가능 여부와 실제 납부액은 HUG에서 확인하세요."
+    },
+    "aliases": [
+      "HUG 보증보험료",
+      "전세보증보험 비용",
+      "전세보증금반환보증"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "주택도시보증공사 보증료율"
+        },
+        "url": "https://www.khug.or.kr/hug/web/ig/dr/igdr000001.jsp"
+      },
+      {
+        "label": {
+          "ko": "주택도시보증공사 보증료 할증 안내"
+        },
+        "url": "https://www.khug.or.kr/hug/web/ig/dr/igdr000003.jsp?gotoPage=3"
+      }
+    ]
+  },
+  {
+    "id": 133,
+    "slug": "monthly-rent-tax-credit-calculator",
+    "title": {
+      "ko": "월세 세액공제 계산기"
+    },
+    "description": {
+      "ko": "한국 근로자의 총급여, 종합소득금액, 해당 과세기간의 적격 월세를 기준으로 예상 공제액을 구합니다."
+    },
+    "fields": [
+      {
+        "id": "wages",
+        "label": {
+          "ko": "연간 총급여"
+        },
+        "value": 49000000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": 1
+      },
+      {
+        "id": "totalIncome",
+        "label": {
+          "ko": "종합소득금액 (총급여와 다른 금액)"
+        },
+        "value": 42000000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": 1
+      },
+      {
+        "id": "rentPaid",
+        "label": {
+          "ko": "해당 연도에 공제 대상인 월세 합계"
+        },
+        "value": 8400000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": 1
+      },
+      {
+        "id": "eligible",
+        "label": {
+          "ko": "무주택·임대차·전입·대상 주택 요건을 확인했나요?"
+        },
+        "value": "yes",
+        "type": "select",
+        "options": [
+          {
+            "value": "yes",
+            "label": {
+              "ko": "요건 충족"
+            }
+          },
+          {
+            "value": "no",
+            "label": {
+              "ko": "요건 미충족 또는 확인 전"
+            }
+          }
+        ]
+      }
+    ],
+    "results": [
+      {
+        "id": "rate",
+        "label": {
+          "ko": "적용 공제율"
+        },
+        "unit": "%"
+      },
+      {
+        "id": "cap",
+        "label": {
+          "ko": "공제 대상 월세액"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "taxCredit",
+        "label": {
+          "ko": "예상 세액공제액"
+        },
+        "unit": "원"
+      }
+    ],
+    "note": {
+      "ko": "2026년 한국 근로자 1인의 일반 월세 세액공제를 추정합니다. 총급여 8천만원·종합소득금액 7천만원 한도와 연 월세 1천만원 한도를 적용합니다. 17%는 총급여 5,500만원 및 종합소득금액 4,500만원 이하에 적용하고 이외 적격자는 15%를 적용합니다. 세대주와 배우자의 합산 공제, 주택 요건, 일수 배분은 국세청 안내를 확인하세요. 최종 환급액은 산출세액과 다른 공제 등에 따라 달라집니다."
+    },
+    "aliases": [
+      "월세액 세액공제",
+      "월세 환급",
+      "월세 공제금액"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "국세청 월세액 세액공제 안내"
+        },
+        "url": "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=239025"
+      },
+      {
+        "label": {
+          "ko": "조세특례제한법 제95조의2"
+        },
+        "url": "https://www.law.go.kr/LSW/lsLinkCommonInfo.do?lsJoLnkSeq=1029624165"
+      }
+    ]
+  },
+  {
+    "id": 134,
+    "slug": "deposit-vs-monthly-rent-calculator",
+    "title": {
+      "ko": "전세·월세 비용 비교 계산기",
+      "en": "Large Deposit vs Monthly Rent Calculator",
+      "ja": "預託金型と家賃型の賃貸費用比較",
+      "es": "Comparador de alquiler con depósito y renta mensual",
+      "pt-BR": "Comparador de aluguel com caução e mensalidade",
+      "zh-CN": "高押金与月租费用比较器"
+    },
+    "description": {
+      "ko": "전세와 월세 계약의 보증금, 대출 이자, 자기자금 기회비용을 반영해 같은 기간의 예상 주거비를 비교합니다.",
+      "en": "Compare the cost of two rental contracts using deposits, loan interest, and the return forgone on cash deposits.",
+      "ja": "預託金や借入利息、手元資金の機会費用を含め、同じ期間で賃貸契約の費用を比較します。",
+      "es": "Compara dos alquileres usando el depósito, los intereses del préstamo y el rendimiento al que renuncias por aportar efectivo.",
+      "pt-BR": "Compare o custo de duas locações considerando cauções, juros do empréstimo e custo de oportunidade do dinheiro próprio.",
+      "zh-CN": "计入押金、贷款利息和自有资金的机会成本，比较同一期间的两种租房方案。"
+    },
+    "fields": [
+      {
+        "id": "depositA",
+        "label": {
+          "ko": "전세 보증금",
+          "en": "Option A deposit",
+          "ja": "プランAの預託金",
+          "es": "Depósito de la opción A",
+          "pt-BR": "Caução da opção A",
+          "zh-CN": "方案A押金"
+        },
+        "value": 220000000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "loanA",
+        "label": {
+          "ko": "전세 보증금 중 대출금",
+          "en": "Loan used for option A",
+          "ja": "プランAの借入額",
+          "es": "Préstamo de la opción A",
+          "pt-BR": "Empréstimo da opção A",
+          "zh-CN": "方案A押金贷款金额"
+        },
+        "value": 120000000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "depositB",
+        "label": {
+          "ko": "월세 보증금",
+          "en": "Option B deposit",
+          "ja": "プランBの預託金",
+          "es": "Depósito de la opción B",
+          "pt-BR": "Caução da opção B",
+          "zh-CN": "方案B押金"
+        },
+        "value": 30000000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "loanB",
+        "label": {
+          "ko": "월세 보증금 중 대출금",
+          "en": "Loan used for option B",
+          "ja": "プランBの借入額",
+          "es": "Préstamo de la opción B",
+          "pt-BR": "Empréstimo da opção B",
+          "zh-CN": "方案B押金贷款金额"
+        },
+        "value": 0,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "rentB",
+        "label": {
+          "ko": "월세 금액 (매월)",
+          "en": "Option B monthly rent",
+          "ja": "プランBの月額家賃",
+          "es": "Alquiler mensual de la opción B",
+          "pt-BR": "Aluguel mensal da opção B",
+          "zh-CN": "方案B月租金额"
+        },
+        "value": 750000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "loanRate",
+        "label": {
+          "ko": "대출 연이율 (%)",
+          "en": "Annual borrowing rate (%)",
+          "ja": "借入年利 (%)",
+          "es": "Tipo de interés anual del préstamo (%)",
+          "pt-BR": "Juros anuais do empréstimo (%)",
+          "zh-CN": "贷款年利率 (%)"
+        },
+        "value": 3.5,
+        "type": "number",
+        "min": 0,
+        "max": 100,
+        "step": "any"
+      },
+      {
+        "id": "savingsRate",
+        "label": {
+          "ko": "자기자금 연 기회비용률 (%)",
+          "en": "Annual opportunity-cost rate (%)",
+          "ja": "手元資金の年機会費用率 (%)",
+          "es": "Costo de oportunidad anual del efectivo (%)",
+          "pt-BR": "Custo de oportunidade anual do dinheiro (%)",
+          "zh-CN": "自有资金年机会成本率 (%)"
+        },
+        "value": 3,
+        "type": "number",
+        "min": 0,
+        "max": 100,
+        "step": "any"
+      },
+      {
+        "id": "months",
+        "label": {
+          "ko": "비교 기간 (개월)",
+          "en": "Comparison period (months)",
+          "ja": "比較期間（月）",
+          "es": "Período de comparación (meses)",
+          "pt-BR": "Período de comparação (meses)",
+          "zh-CN": "比较期间（月）"
+        },
+        "value": 24,
+        "type": "number",
+        "min": 1,
+        "max": 600,
+        "step": 1
+      }
+    ],
+    "results": [
+      {
+        "id": "aMonthly",
+        "label": {
+          "ko": "전세 월 환산 비용",
+          "en": "Option A monthly cost",
+          "ja": "プランAの月換算費用",
+          "es": "Costo mensual de la opción A",
+          "pt-BR": "Custo mensal da opção A",
+          "zh-CN": "方案A月均费用"
+        }
+      },
+      {
+        "id": "bMonthly",
+        "label": {
+          "ko": "월세 월 환산 비용",
+          "en": "Option B monthly cost",
+          "ja": "プランBの月換算費用",
+          "es": "Costo mensual de la opción B",
+          "pt-BR": "Custo mensal da opção B",
+          "zh-CN": "方案B月均费用"
+        }
+      },
+      {
+        "id": "aTotal",
+        "label": {
+          "ko": "전세 기간 비용",
+          "en": "Option A total cost",
+          "ja": "プランAの期間費用",
+          "es": "Costo total de la opción A",
+          "pt-BR": "Custo total da opção A",
+          "zh-CN": "方案A期间总费用"
+        }
+      },
+      {
+        "id": "bTotal",
+        "label": {
+          "ko": "월세 기간 비용",
+          "en": "Option B total cost",
+          "ja": "プランBの期間費用",
+          "es": "Costo total de la opción B",
+          "pt-BR": "Custo total da opção B",
+          "zh-CN": "方案B期间总费用"
+        }
+      },
+      {
+        "id": "difference",
+        "label": {
+          "ko": "비용 차이 (월세 − 전세)",
+          "en": "Cost difference (B − A)",
+          "ja": "費用差（B − A）",
+          "es": "Diferencia de costo (B − A)",
+          "pt-BR": "Diferença de custo (B − A)",
+          "zh-CN": "费用差（B − A）"
+        }
+      },
+      {
+        "id": "equivalentRent",
+        "label": {
+          "ko": "전세와 같은 비용이 되는 월세",
+          "en": "Break-even monthly rent",
+          "ja": "両プランの費用が等しくなる家賃",
+          "es": "Alquiler mensual de equilibrio",
+          "pt-BR": "Aluguel mensal de equilíbrio",
+          "zh-CN": "两种方案费用相等的月租"
+        }
+      }
+    ],
+    "note": {
+      "ko": "전세 보증금은 만기에 돌려받는다고 가정하고, 월세는 매월 납부합니다. 각 보증금의 대출 이자와 자기자금 기회비용을 더합니다. 같은 통화를 사용하세요. 세금, 수수료, 보증금 미반환 위험은 반영하지 않습니다.",
+      "en": "The deposits are assumed to be returned in full. The calculation adds monthly rent to borrowing interest and forgone return on your cash. Use one currency throughout. Taxes, fees and loss of deposit are outside this estimate.",
+      "ja": "預託金は全額戻る前提です。家賃に借入利息と手元資金の機会費用を加えます。通貨はそろえて入力してください。税、手数料、預託金未返還のリスクは含めません。",
+      "es": "Se supone que recuperas todo el depósito. La renta mensual se suma al interés y al rendimiento no obtenido. Usa la misma moneda. Se excluyen impuestos, comisiones y pérdidas del depósito.",
+      "pt-BR": "A caução é considerada integralmente devolvida. Somam-se o aluguel mensal, os juros e o rendimento não obtido. Use uma só moeda. Tributos, tarifas e perda da caução não entram na estimativa.",
+      "zh-CN": "假设押金全额退还，成本包括月租、借款利息和自有资金未获收益。请统一币种。估算不包含税费、手续费和押金无法退回的风险。"
+    },
+    "aliases": [
+      "전세 월세 뭐가 유리",
+      "주거비 비교",
+      "전세 월세 기회비용"
+    ],
+    "sources": []
+  },
+  {
+    "id": 135,
+    "slug": "moving-cost-calculator",
+    "title": {
+      "ko": "이사 비용 계산기",
+      "en": "Moving Cost Calculator",
+      "ja": "引っ越し費用計算機",
+      "es": "Calculadora de gastos de mudanza",
+      "pt-BR": "Calculadora de custo de mudança",
+      "zh-CN": "搬家费用计算器"
+    },
+    "description": {
+      "ko": "기본 운임, 거리 요금, 포장과 사다리차 비용을 더하고 예비비까지 반영해 이사 예산을 계산합니다.",
+      "en": "Estimate a moving budget using the base charge, distance, packing, access costs, and a contingency allowance.",
+      "ja": "基本料金、距離、荷造りや搬出入の費用、予備費を含めた引っ越し予算を計算します。",
+      "es": "Calcula el presupuesto de mudanza con tarifa base, distancia, embalaje, acceso y una reserva para imprevistos.",
+      "pt-BR": "Estime o orçamento da mudança com tarifa-base, distância, embalagem, acesso e reserva para imprevistos.",
+      "zh-CN": "根据基础运费、里程、打包费、搬运费和备用金估算搬家预算。"
+    },
+    "fields": [
+      {
+        "id": "base",
+        "label": {
+          "ko": "기본 이사 견적",
+          "en": "Base quote",
+          "ja": "基本見積もり",
+          "es": "Presupuesto base",
+          "pt-BR": "Orçamento-base",
+          "zh-CN": "基础报价"
+        },
+        "value": 400000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "distance",
+        "label": {
+          "ko": "거리 (km)",
+          "en": "Distance (km)",
+          "ja": "距離 (km)",
+          "es": "Distancia (km)",
+          "pt-BR": "Distância (km)",
+          "zh-CN": "距离（公里）"
+        },
+        "value": 20,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "unitRate",
+        "label": {
+          "ko": "추가 거리 요금 (km당)",
+          "en": "Extra price per km",
+          "ja": "追加の距離単価（kmあたり）",
+          "es": "Tarifa adicional por km",
+          "pt-BR": "Tarifa adicional por km",
+          "zh-CN": "每公里额外费用"
+        },
+        "value": 2000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "packing",
+        "label": {
+          "ko": "포장·인력 추가비",
+          "en": "Extra packing and labor",
+          "ja": "追加の荷造り・人件費",
+          "es": "Embalaje y mano de obra extra",
+          "pt-BR": "Embalagem e mão de obra extra",
+          "zh-CN": "额外打包及人工费"
+        },
+        "value": 80000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "access",
+        "label": {
+          "ko": "사다리차·출입 추가비",
+          "en": "Extra access or equipment",
+          "ja": "搬出入・機材費",
+          "es": "Acceso o equipo extra",
+          "pt-BR": "Acesso ou equipamentos extras",
+          "zh-CN": "上下楼及设备额外费用"
+        },
+        "value": 50000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "extras",
+        "label": {
+          "ko": "기타 비용",
+          "en": "Other costs",
+          "ja": "その他の費用",
+          "es": "Otros costos",
+          "pt-BR": "Outros custos",
+          "zh-CN": "其他费用"
+        },
+        "value": 0,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "reserveRate",
+        "label": {
+          "ko": "예비비 비율 (%)",
+          "en": "Contingency rate (%)",
+          "ja": "予備費率 (%)",
+          "es": "Reserva (%)",
+          "pt-BR": "Reserva (%)",
+          "zh-CN": "备用金比例（%）"
+        },
+        "value": 10,
+        "type": "number",
+        "min": 0,
+        "max": 100,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "transport",
+        "label": {
+          "ko": "추가 거리 비용",
+          "en": "Extra distance charge",
+          "ja": "追加距離料金",
+          "es": "Costo extra por distancia",
+          "pt-BR": "Custo extra de distância",
+          "zh-CN": "额外里程费"
+        }
+      },
+      {
+        "id": "subtotal",
+        "label": {
+          "ko": "예비비 제외 소계",
+          "en": "Subtotal before contingency",
+          "ja": "予備費を除く小計",
+          "es": "Subtotal sin reserva",
+          "pt-BR": "Subtotal sem reserva",
+          "zh-CN": "备用金前小计"
+        }
+      },
+      {
+        "id": "reserve",
+        "label": {
+          "ko": "예비비",
+          "en": "Contingency",
+          "ja": "予備費",
+          "es": "Reserva",
+          "pt-BR": "Reserva",
+          "zh-CN": "备用金"
+        }
+      },
+      {
+        "id": "total",
+        "label": {
+          "ko": "예상 이사 예산",
+          "en": "Estimated moving budget",
+          "ja": "引っ越し予算の目安",
+          "es": "Presupuesto estimado",
+          "pt-BR": "Orçamento estimado",
+          "zh-CN": "预计搬家预算"
+        }
+      }
+    ],
+    "note": {
+      "ko": "같은 통화로 견적을 입력하세요. 이미 기본 견적에 포함된 항목의 추가비는 0으로 두면 두 번 더하지 않습니다. 날짜, 동선, 짐의 양에 따라 업체 견적이 달라질 수 있습니다.",
+      "en": "Use one currency. Enter zero for a cost already included in the base quote to avoid double-counting. Moving quotes depend on the date, access and load.",
+      "ja": "同じ通貨で入力し、基本見積もりに含まれる追加項目は二重計上を避けるため0にしてください。実際の見積もりは日時や荷物、動線で変わります。",
+      "es": "Usa una sola moneda. Introduce cero en los conceptos ya incluidos en el presupuesto base para no duplicarlos. El precio depende de la fecha, el acceso y la carga.",
+      "pt-BR": "Use uma única moeda. Informe zero para custos incluídos no orçamento-base para evitar duplicidade. O preço depende da data, do acesso e da carga.",
+      "zh-CN": "请统一币种。基础报价已包含的项目，额外费用填 0。实际报价会因日期、搬运条件和物品数量而异。"
+    },
+    "aliases": [
+      "포장이사 비용",
+      "이사 예상 비용",
+      "이사 예산"
+    ],
+    "sources": []
+  },
+  {
+    "id": 136,
+    "slug": "long-term-repair-reserve-calculator",
+    "title": {
+      "ko": "장기수선충당금 계산기"
+    },
+    "description": {
+      "ko": "월 고지서의 장기수선충당금과 납부 개월 수, 금액 변동분을 합산해 남은 정산액을 계산합니다."
+    },
+    "fields": [
+      {
+        "id": "monthly",
+        "label": {
+          "ko": "월 납부액"
+        },
+        "value": 22000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": 1
+      },
+      {
+        "id": "months",
+        "label": {
+          "ko": "납부 개월 수"
+        },
+        "value": 24,
+        "type": "number",
+        "min": 0,
+        "max": 600,
+        "step": 1
+      },
+      {
+        "id": "adjustments",
+        "label": {
+          "ko": "중간 변동을 합산한 조정액 (감액은 음수)"
+        },
+        "value": 0,
+        "type": "number",
+        "min": -1000000000,
+        "max": 1000000000,
+        "step": 1
+      },
+      {
+        "id": "returned",
+        "label": {
+          "ko": "이미 반환받은 금액"
+        },
+        "value": 0,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": 1
+      }
+    ],
+    "results": [
+      {
+        "id": "paid",
+        "label": {
+          "ko": "대신 납부한 합계"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "previous",
+        "label": {
+          "ko": "기반환 금액"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "remaining",
+        "label": {
+          "ko": "예상 남은 정산액"
+        },
+        "unit": "원"
+      }
+    ],
+    "note": {
+      "ko": "공동주택 임차인이 소유자를 대신해 낸 항목만 입력하세요. 장기수선충당금은 수선유지비와 다릅니다. 월별 금액이 달랐다면 조정액으로 합계를 보정하거나 월 납부액을 0으로 두고 조정액에 실제 납부 총액을 넣으세요. 관리주체가 발급한 납부확인서로 정산액을 확인할 수 있습니다."
+    },
+    "aliases": [
+      "장기수선충당금 반환",
+      "관리비 정산",
+      "임차인 장기수선"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "공동주택관리법 시행령 제31조"
+        },
+        "url": "https://www.law.go.kr/lsInfoP.do?ancYnChk=0&lsId=012644"
+      }
+    ]
+  },
+  {
+    "id": 137,
+    "slug": "room-floor-area-calculator",
+    "title": {
+      "ko": "아파트 면적별 방 크기 계산기",
+      "en": "Room Floor Area Calculator",
+      "ja": "部屋の床面積計算機",
+      "es": "Calculadora de superficie de una habitación",
+      "pt-BR": "Calculadora de área do cômodo",
+      "zh-CN": "房间面积计算器"
+    },
+    "description": {
+      "ko": "직사각형 방의 가로와 세로 길이로 제곱미터, 평, 제곱피트를 구하고 집 면적에서 차지하는 비중을 확인합니다.",
+      "en": "Calculate rectangular room area in square metres, square feet and pyeong, plus its share of a dwelling’s floor area.",
+      "ja": "長方形の部屋について平方メートル・平方フィート・坪と、住戸全体に占める割合を計算します。",
+      "es": "Calcula el área de una habitación rectangular en metros cuadrados, pies cuadrados o pyeong y su proporción de la vivienda.",
+      "pt-BR": "Calcule a área retangular em metros quadrados, pés quadrados e pyeong, além da proporção do cômodo no imóvel.",
+      "zh-CN": "计算矩形房间的平方米、平方英尺、坪数及其占住宅面积的比例。"
+    },
+    "fields": [
+      {
+        "id": "length",
+        "label": {
+          "ko": "실내 가로 (m)",
+          "en": "Inside length (m)",
+          "ja": "室内の長さ (m)",
+          "es": "Longitud interior (m)",
+          "pt-BR": "Comprimento interno (m)",
+          "zh-CN": "室内长度（米）"
+        },
+        "value": 3.6,
+        "type": "number",
+        "min": 0.01,
+        "max": 1000,
+        "step": "any"
+      },
+      {
+        "id": "width",
+        "label": {
+          "ko": "실내 세로 (m)",
+          "en": "Inside width (m)",
+          "ja": "室内の幅 (m)",
+          "es": "Ancho interior (m)",
+          "pt-BR": "Largura interna (m)",
+          "zh-CN": "室内宽度（米）"
+        },
+        "value": 3.2,
+        "type": "number",
+        "min": 0.01,
+        "max": 1000,
+        "step": "any"
+      },
+      {
+        "id": "apartmentArea",
+        "label": {
+          "ko": "집 전체 면적 (m², 모르면 0)",
+          "en": "Dwelling area (m², or 0 if unknown)",
+          "ja": "住戸の面積（m²、未入力は0）",
+          "es": "Área de la vivienda (m², o 0 si no se conoce)",
+          "pt-BR": "Área do imóvel (m², ou 0 se desconhecida)",
+          "zh-CN": "住宅面积（平方米，未知填 0）"
+        },
+        "value": 59,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "squareMeters",
+        "label": {
+          "ko": "방 면적",
+          "en": "Room area",
+          "ja": "床面積",
+          "es": "Área de la habitación",
+          "pt-BR": "Área do cômodo",
+          "zh-CN": "房间面积"
+        },
+        "unit": "m²"
+      },
+      {
+        "id": "pyeong",
+        "label": {
+          "ko": "방 면적 (평)",
+          "en": "Room area in pyeong",
+          "ja": "坪換算",
+          "es": "Área en pyeong",
+          "pt-BR": "Área em pyeong",
+          "zh-CN": "坪数"
+        },
+        "unit": {
+          "ko": "평",
+          "en": "pyeong",
+          "ja": "坪",
+          "es": "pyeong",
+          "pt-BR": "pyeong",
+          "zh-CN": "坪"
+        }
+      },
+      {
+        "id": "squareFeet",
+        "label": {
+          "ko": "방 면적 (제곱피트)",
+          "en": "Room area in square feet",
+          "ja": "平方フィート換算",
+          "es": "Área en pies cuadrados",
+          "pt-BR": "Área em pés quadrados",
+          "zh-CN": "平方英尺面积"
+        },
+        "unit": "ft²"
+      },
+      {
+        "id": "share",
+        "label": {
+          "ko": "전체 중 방 면적 비중",
+          "en": "Share of dwelling area",
+          "ja": "住戸全体に対する割合",
+          "es": "Proporción de la vivienda",
+          "pt-BR": "Proporção no imóvel",
+          "zh-CN": "占住宅面积比例"
+        },
+        "unit": "%"
+      }
+    ],
+    "note": {
+      "ko": "방 내부의 벽 사이 거리를 재고, 방이 직사각형이라고 가정합니다. 집 면적을 입력할 때는 비교하려는 실내 면적 기준을 사용하세요. 도면의 전용면적이나 공급면적과는 측정 범위가 다를 수 있습니다.",
+      "en": "Measure between the interior walls. The room is treated as rectangular. If comparing with the whole dwelling, use a compatible interior measurement rather than an area that includes shared space.",
+      "ja": "壁の内側を測り、長方形と仮定します。住戸全体と比較する場合は、共用部分を含む面積ではなく同じ室内基準の面積を使ってください。",
+      "es": "Mide entre las paredes interiores. Se supone una planta rectangular. Para comparar con la vivienda completa, usa una medición interior compatible sin áreas comunes.",
+      "pt-BR": "Meça a distância entre as paredes internas. O cômodo é tratado como retangular. Para comparar com todo o imóvel, use uma área interna medida pelo mesmo critério.",
+      "zh-CN": "按室内墙面之间的距离计算，房间视为矩形。与整套住宅比较时，请使用口径一致的室内面积。"
+    },
+    "aliases": [
+      "방 평수 계산",
+      "가로 세로 평수",
+      "방 실측 면적"
+    ],
+    "sources": []
+  },
+  {
+    "id": 138,
+    "slug": "building-coverage-calculator",
+    "title": {
+      "ko": "건폐율 계산기",
+      "en": "Building Coverage Ratio Calculator",
+      "ja": "建ぺい率計算機",
+      "es": "Calculadora de ocupación de parcela",
+      "pt-BR": "Calculadora de taxa de ocupação",
+      "zh-CN": "建筑覆盖率计算器"
+    },
+    "description": {
+      "ko": "건축면적을 대지면적으로 나눠 건폐율을 구하고, 직접 입력한 상한에 따른 허용 면적까지 비교합니다.",
+      "en": "Calculate building coverage from the footprint and the lot area, then check it against a limit you enter.",
+      "ja": "建築面積と敷地面積から建ぺい率を求め、入力した上限に対する許容面積を確認できます。",
+      "es": "Calcula cuánto terreno ocupa la proyección del edificio y comprueba el límite que introduzcas.",
+      "pt-BR": "Calcule a taxa de ocupação do lote pela projeção da edificação e compare com o limite informado.",
+      "zh-CN": "用建筑投影面积与用地面积计算覆盖率，并与自行输入的上限比较。"
+    },
+    "fields": [
+      {
+        "id": "lotArea",
+        "label": {
+          "ko": "대지면적 (m²)",
+          "en": "Lot area (m²)",
+          "ja": "敷地面積 (m²)",
+          "es": "Área del solar (m²)",
+          "pt-BR": "Área do lote (m²)",
+          "zh-CN": "用地面积（平方米）"
+        },
+        "value": 300,
+        "type": "number",
+        "min": 0.01,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "measuredArea",
+        "label": {
+          "ko": "건축면적 합계 (m²)",
+          "en": "Total building footprint (m²)",
+          "ja": "建築面積の合計 (m²)",
+          "es": "Superficie ocupada total (m²)",
+          "pt-BR": "Projeção total da edificação (m²)",
+          "zh-CN": "建筑投影总面积（平方米）"
+        },
+        "value": 145,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "limit",
+        "label": {
+          "ko": "비교할 건폐율 상한 (%)",
+          "en": "Coverage limit to compare (%)",
+          "ja": "比較する建ぺい率上限 (%)",
+          "es": "Límite de ocupación (%)",
+          "pt-BR": "Limite de ocupação (%)",
+          "zh-CN": "比较用覆盖率上限（%）"
+        },
+        "value": 60,
+        "type": "number",
+        "min": 0,
+        "max": 100,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "ratio",
+        "label": {
+          "ko": "건폐율",
+          "en": "Building coverage ratio",
+          "ja": "建ぺい率",
+          "es": "Ocupación de parcela",
+          "pt-BR": "Taxa de ocupação",
+          "zh-CN": "建筑覆盖率"
+        },
+        "unit": "%"
+      },
+      {
+        "id": "maximum",
+        "label": {
+          "ko": "입력 상한에서 허용되는 면적",
+          "en": "Area allowed at the entered limit",
+          "ja": "入力した上限での許容面積",
+          "es": "Área permitida según el límite ingresado",
+          "pt-BR": "Área permitida pelo limite informado",
+          "zh-CN": "所填上限允许面积"
+        },
+        "unit": "m²"
+      },
+      {
+        "id": "remaining",
+        "label": {
+          "ko": "허용 면적과 차이 (음수는 초과)",
+          "en": "Remaining allowance (negative means over)",
+          "ja": "許容残面積（負は超過）",
+          "es": "Margen disponible (negativo si excede)",
+          "pt-BR": "Margem restante (negativo indica excesso)",
+          "zh-CN": "面积余量（负值表示超限）"
+        },
+        "unit": "m²"
+      }
+    ],
+    "note": {
+      "ko": "대지 위 건축물의 건축면적 합계와 대지면적의 비율입니다. 상한은 직접 확인해 입력하세요. 처마나 돌출부의 포함 범위와 면적 측정은 관할 지역에서 정하는 기준을 따릅니다.",
+      "en": "Coverage is the combined building footprint divided by lot area. Enter the applicable local limit. Local rules govern how eaves and projections count.",
+      "ja": "敷地内の建築面積合計を敷地面積で割ります。適用される上限を入力してください。軒などの算入範囲は地域の規則で確認してください。",
+      "es": "Divide la superficie ocupada total entre el área del solar. Indica el límite aplicable. Las reglas locales indican cómo contar voladizos y aleros.",
+      "pt-BR": "Divida a área projetada total pela área do lote. Informe o limite local aplicável. As regras locais determinam a inclusão de beirais e projeções.",
+      "zh-CN": "用建筑投影总面积除以用地面积。请自行填入当地上限。屋檐或突出部位是否计入，以当地测量规则为准。"
+    },
+    "aliases": [
+      "건폐율 계산",
+      "대지 건축면적"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "건축법 제55조",
+          "en": "Korea Building Act, Article 55",
+          "ja": "韓国建築法第55条",
+          "es": "Ley de Edificación de Corea, artículo 55",
+          "pt-BR": "Lei de Construção da Coreia, art. 55",
+          "zh-CN": "韩国《建筑法》第55条"
+        },
+        "url": "https://www.law.go.kr/lsInfoP.do?lsId=001823"
+      }
+    ]
+  },
+  {
+    "id": 139,
+    "slug": "floor-area-ratio-calculator",
+    "title": {
+      "ko": "용적률 계산기",
+      "en": "Floor Area Ratio Calculator",
+      "ja": "容積率計算機",
+      "es": "Calculadora de edificabilidad",
+      "pt-BR": "Calculadora de coeficiente de aproveitamento",
+      "zh-CN": "容积率计算器"
+    },
+    "description": {
+      "ko": "용적률에 산입되는 연면적과 대지면적을 사용해 용적률과 입력 상한까지의 면적 차이를 확인합니다.",
+      "en": "Calculate floor area ratio and compare the counted floor area with an entered threshold.",
+      "ja": "容積率に算入する延べ面積と敷地面積から容積率を求め、入力した上限までの差を確認できます。",
+      "es": "Calcula la edificabilidad y compara la superficie computable con el límite introducido.",
+      "pt-BR": "Calcule o coeficiente de aproveitamento e compare a área computável com o limite informado.",
+      "zh-CN": "根据计容建筑面积和用地面积计算容积率，并核对与所填上限的差距。"
+    },
+    "fields": [
+      {
+        "id": "lotArea",
+        "label": {
+          "ko": "대지면적 (m²)",
+          "en": "Lot area (m²)",
+          "ja": "敷地面積 (m²)",
+          "es": "Área del solar (m²)",
+          "pt-BR": "Área do lote (m²)",
+          "zh-CN": "用地面积（平方米）"
+        },
+        "value": 300,
+        "type": "number",
+        "min": 0.01,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "measuredArea",
+        "label": {
+          "ko": "용적률 산입 연면적 (m²)",
+          "en": "Countable total floor area (m²)",
+          "ja": "容積率算入延べ面積 (m²)",
+          "es": "Superficie construida computable (m²)",
+          "pt-BR": "Área construída computável (m²)",
+          "zh-CN": "计容建筑面积（平方米）"
+        },
+        "value": 480,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "limit",
+        "label": {
+          "ko": "비교할 용적률 상한 (%)",
+          "en": "Floor area ratio limit (%)",
+          "ja": "比較する容積率上限 (%)",
+          "es": "Límite de edificabilidad (%)",
+          "pt-BR": "Limite do coeficiente (%)",
+          "zh-CN": "比较用容积率上限（%）"
+        },
+        "value": 200,
+        "type": "number",
+        "min": 0,
+        "max": 10000,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "ratio",
+        "label": {
+          "ko": "용적률",
+          "en": "Floor area ratio",
+          "ja": "容積率",
+          "es": "Edificabilidad",
+          "pt-BR": "Coeficiente de aproveitamento",
+          "zh-CN": "容积率"
+        },
+        "unit": "%"
+      },
+      {
+        "id": "maximum",
+        "label": {
+          "ko": "입력 상한에서 허용되는 면적",
+          "en": "Area allowed at the entered limit",
+          "ja": "入力した上限での許容面積",
+          "es": "Área permitida según el límite ingresado",
+          "pt-BR": "Área permitida pelo limite informado",
+          "zh-CN": "所填上限允许面积"
+        },
+        "unit": "m²"
+      },
+      {
+        "id": "remaining",
+        "label": {
+          "ko": "허용 면적과 차이 (음수는 초과)",
+          "en": "Remaining allowance (negative means over)",
+          "ja": "許容残面積（負は超過）",
+          "es": "Margen disponible (negativo si excede)",
+          "pt-BR": "Margem restante (negativo indica excesso)",
+          "zh-CN": "面积余量（负值表示超限）"
+        },
+        "unit": "m²"
+      }
+    ],
+    "note": {
+      "ko": "대지면적으로 용적률 산입 연면적을 나눕니다. 지하층이나 부설 주차장 등 제외 면적이 있다면 빼고 입력하세요. 지역에 따라 면적 산정 및 용도지역 상한이 달라집니다.",
+      "en": "Divide countable floor area by lot area. Omit basements, parking or other space where the applicable rules require it. Counting rules and zone limits depend on the location.",
+      "ja": "算入対象の延べ面積を敷地面積で割ります。対象外の地階や駐車場などは除いて入力してください。算入範囲と上限は地域によって異なります。",
+      "es": "Divide la superficie computable entre el área del solar. Excluye los sótanos o aparcamientos cuando corresponda según la normativa local. Las reglas y los límites dependen de la zona.",
+      "pt-BR": "Divida a área computável pela área do lote. Exclua subsolos ou garagens quando exigido pela regra local. Os critérios e limites dependem da região.",
+      "zh-CN": "将计容建筑面积除以用地面积。按当地规则扣除不计容的地下空间或停车场等。计容口径和规划上限因地区而异。"
+    },
+    "aliases": [
+      "용적률 계산",
+      "연면적 대지면적",
+      "용적률 상한"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "건축법 시행령 면적 산정",
+          "en": "Korea Building Act Enforcement Decree",
+          "ja": "韓国建築法施行令",
+          "es": "Reglamento de Edificación de Corea",
+          "pt-BR": "Decreto da Lei de Construção da Coreia",
+          "zh-CN": "韩国《建筑法施行令》"
+        },
+        "url": "https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1032681723"
+      }
+    ]
+  },
+  {
+    "id": 140,
+    "slug": "mortgage-dti-calculator",
+    "title": {
+      "ko": "주택담보대출 DTI 계산기"
+    },
+    "description": {
+      "ko": "새 주택담보대출과 기존 대출의 연간 상환액을 반영해 신DTI와 입력 상한까지의 여유를 확인합니다."
+    },
+    "fields": [
+      {
+        "id": "income",
+        "label": {
+          "ko": "금융기관 기준 연소득"
+        },
+        "value": 60000000,
+        "type": "number",
+        "min": 1,
+        "max": 100000000000000,
+        "step": 1
+      },
+      {
+        "id": "newMortgage",
+        "label": {
+          "ko": "신규 주택담보대출 연 원리금"
+        },
+        "value": 13000000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": 1
+      },
+      {
+        "id": "existingMortgage",
+        "label": {
+          "ko": "기존 주택담보대출 연 원리금 합계"
+        },
+        "value": 3000000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": 1
+      },
+      {
+        "id": "otherInterest",
+        "label": {
+          "ko": "기타대출 연 이자 합계"
+        },
+        "value": 4000000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": 1
+      },
+      {
+        "id": "limit",
+        "label": {
+          "ko": "비교할 DTI 상한 (%)"
+        },
+        "value": 40,
+        "type": "number",
+        "min": 0,
+        "max": 100,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "ratio",
+        "label": {
+          "ko": "예상 DTI"
+        },
+        "unit": "%"
+      },
+      {
+        "id": "annualTotal",
+        "label": {
+          "ko": "연간 반영 원리금·이자"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "annualRemaining",
+        "label": {
+          "ko": "상한 대비 남은 연 납입액 (음수는 초과)"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "maximumNewAnnual",
+        "label": {
+          "ko": "상한 안에서 가능한 신규 연 원리금"
+        },
+        "unit": "원"
+      }
+    ],
+    "note": {
+      "ko": "신DTI의 일반 산식은 모든 주택담보대출 연 원리금과 기타대출 연 이자를 더해 인정 연소득으로 나누는 방식입니다. 금융기관이 산정한 금액을 넣고, 현재 적용되는 상한도 직접 확인해 입력하세요. 결과의 납입 한도는 연간 상환액이며 대출 가능 원금이나 승인 결과는 아닙니다."
+    },
+    "aliases": [
+      "DTI 계산기",
+      "총부채상환비율",
+      "신DTI"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "금융위원회 신DTI 계산 방식"
+        },
+        "url": "https://www.fsc.go.kr/po010101/72911"
+      }
+    ]
+  },
+  {
+    "id": 141,
+    "slug": "korean-school-rank-grade-calculator",
+    "title": {
+      "ko": "내신 등급 계산기"
+    },
+    "description": {
+      "ko": "수강자 수와 과목 석차, 같은 석차 인원으로 5등급제나 9등급제의 예상 고등학교 내신 석차등급을 구합니다."
+    },
+    "fields": [
+      {
+        "id": "system",
+        "label": {
+          "ko": "석차 등급제"
+        },
+        "value": "five",
+        "type": "select",
+        "options": [
+          {
+            "value": "five",
+            "label": {
+              "ko": "5등급제"
+            }
+          },
+          {
+            "value": "nine",
+            "label": {
+              "ko": "9등급제"
+            }
+          }
+        ]
+      },
+      {
+        "id": "group",
+        "label": {
+          "ko": "해당 과목 전체 수강자 수"
+        },
+        "value": 178,
+        "type": "number",
+        "min": 1,
+        "max": 100000,
+        "step": 1
+      },
+      {
+        "id": "rank",
+        "label": {
+          "ko": "석차 (공동 석차이면 첫 순위)"
+        },
+        "value": 18,
+        "type": "number",
+        "min": 1,
+        "max": 100000,
+        "step": 1
+      },
+      {
+        "id": "ties",
+        "label": {
+          "ko": "같은 석차 인원 (본인 포함)"
+        },
+        "value": 1,
+        "type": "number",
+        "min": 1,
+        "max": 100000,
+        "step": 1
+      }
+    ],
+    "results": [
+      {
+        "id": "grade",
+        "label": {
+          "ko": "예상 과목 석차등급"
+        },
+        "unit": "등급"
+      },
+      {
+        "id": "midpoint",
+        "label": {
+          "ko": "중간석차"
+        }
+      },
+      {
+        "id": "percentile",
+        "label": {
+          "ko": "중간석차백분율"
+        },
+        "unit": "%"
+      }
+    ],
+    "note": {
+      "ko": "서로 다른 석차의 등급 경계는 수강자 수에 누적 비율을 곱해 반올림합니다. 공동 석차는 중간석차 규칙을 적용합니다. 학교에서 결정한 과목별 동점 처리 후의 석차를 넣으세요. 석차등급을 기재하지 않는 과목과 소인수 과목의 기재 여부, 학교별 입시 반영은 별도로 확인하세요."
+    },
+    "aliases": [
+      "고등학교 내신 등급",
+      "중간석차 백분율",
+      "내신 5등급",
+      "내신 9등급"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "교육부 학교생활기록부 고등학교 기재요령"
+        },
+        "url": "https://star.moe.go.kr/web/contents/m40100.do?id=107757&schM=view"
+      }
+    ]
+  },
+  {
+    "id": 142,
+    "slug": "university-gpa-calculator",
+    "title": {
+      "ko": "대학 학점 계산기",
+      "en": "University GPA Calculator",
+      "ja": "大学のGPA計算機",
+      "es": "Calculadora de promedio universitario",
+      "pt-BR": "Calculadora de média universitária",
+      "zh-CN": "大学绩点计算器"
+    },
+    "description": {
+      "ko": "대학 과목별 평점과 학점을 입력해 이수 학점으로 가중한 평균 평점과 평점합계를 계산합니다.",
+      "en": "Enter each course’s grade points and credits to calculate the weighted university GPA and total grade points.",
+      "ja": "科目ごとの評点と単位数から、単位で重み付けした大学のGPAと評点合計を計算します。",
+      "es": "Introduce la nota y los créditos de cada asignatura para obtener el promedio universitario ponderado.",
+      "pt-BR": "Informe a nota e os créditos de cada disciplina para calcular a média ponderada e a soma de pontos.",
+      "zh-CN": "输入每门课的绩点及学分，计算以学分加权的大学平均绩点和总绩点。"
+    },
+    "fields": [
+      {
+        "id": "scale",
+        "label": {
+          "ko": "학교 평점 만점",
+          "en": "Maximum GPA scale",
+          "ja": "GPAの満点",
+          "es": "Máximo de la escala GPA",
+          "pt-BR": "Valor máximo da escala GPA",
+          "zh-CN": "绩点满分"
+        },
+        "value": 4.5,
+        "type": "number",
+        "min": 0.01,
+        "max": 100,
+        "step": "any"
+      },
+      {
+        "id": "gpaValues",
+        "label": {
+          "ko": "과목 평점 (공백 또는 ; 구분)",
+          "en": "Course grade points (space or ;)",
+          "ja": "科目の評点（空白か ; 区切り）",
+          "es": "Notas por materia (espacio o ;)",
+          "pt-BR": "Notas por disciplina (espaço ou ;)",
+          "zh-CN": "各科绩点（空格或分号隔开）"
+        },
+        "value": "4 3 2",
+        "type": "text",
+        "required": true
+      },
+      {
+        "id": "creditValues",
+        "label": {
+          "ko": "과목 학점 (같은 순서)",
+          "en": "Course credits (same order)",
+          "ja": "科目の単位数（同じ順序）",
+          "es": "Créditos de las materias (mismo orden)",
+          "pt-BR": "Créditos das disciplinas (mesma ordem)",
+          "zh-CN": "各科学分（同一顺序）"
+        },
+        "value": "3 3 2",
+        "type": "text",
+        "required": true
+      }
+    ],
+    "results": [
+      {
+        "id": "gpa",
+        "label": {
+          "ko": "가중 평균 평점",
+          "en": "Weighted GPA",
+          "ja": "加重平均GPA",
+          "es": "Promedio ponderado",
+          "pt-BR": "Média ponderada",
+          "zh-CN": "加权平均绩点"
+        }
+      },
+      {
+        "id": "credits",
+        "label": {
+          "ko": "반영한 총 학점",
+          "en": "Credits counted",
+          "ja": "算入単位の合計",
+          "es": "Créditos contabilizados",
+          "pt-BR": "Créditos considerados",
+          "zh-CN": "计入总学分"
+        }
+      },
+      {
+        "id": "gradePoints",
+        "label": {
+          "ko": "평점합계 (평점 × 학점)",
+          "en": "Total points (grade points × credits)",
+          "ja": "評点合計（評点 × 単位数）",
+          "es": "Puntos totales (nota × créditos)",
+          "pt-BR": "Pontos totais (nota × créditos)",
+          "zh-CN": "总点数（绩点 × 学分）"
+        }
+      }
+    ],
+    "note": {
+      "ko": "대학이 정한 과목별 숫자 평점을 입력하세요. 평점에 학점을 곱한 합계를 반영 학점으로 나눕니다. P/F와 재수강 과목의 반영 여부, 반올림 또는 절사는 대학 규정을 확인하세요.",
+      "en": "Enter the numeric grade given by your institution. The calculation divides credit-weighted points by total counted credits. Check your institution’s rules for pass/fail, repeated courses, and rounding.",
+      "ja": "大学が定める科目ごとの数値評点を入力してください。評点に単位数を掛けた合計を算入単位数で割ります。合否科目や再履修、丸め方は大学の規定を確認してください。",
+      "es": "Introduce la nota numérica de cada asignatura. Se divide la suma de notas ponderadas por créditos entre los créditos considerados. Consulta las reglas de tu centro para materias repetidas, aprobado/suspenso y redondeo.",
+      "pt-BR": "Informe as notas numéricas da instituição. A soma ponderada pelos créditos é dividida pelo total de créditos considerados. Consulte as regras para aprovação binária, disciplinas repetidas e arredondamento.",
+      "zh-CN": "请输入学校规定的各科数字绩点。加权点数之和除以计入的学分总数。通过／不通过课程、重修和舍入规则请参照学校规定。"
+    },
+    "aliases": [
+      "대학 GPA 계산",
+      "4.5 학점 계산",
+      "대학 평균 학점"
+    ],
+    "sources": []
+  },
+  {
+    "id": 143,
+    "slug": "gpa-percentage-converter",
+    "title": {
+      "ko": "학점 백분위 환산 계산기",
+      "en": "GPA Percentage and Scale Converter",
+      "ja": "GPAの100点・尺度換算",
+      "es": "Conversor de GPA a porcentaje y escala",
+      "pt-BR": "Conversor de GPA para porcentagem e escala",
+      "zh-CN": "绩点百分制及量表换算器"
+    },
+    "description": {
+      "ko": "4.5 또는 4.3 등 입력한 만점에 대한 학점 비율을 구하고 100점 및 새 만점 기준으로 선형 환산합니다.",
+      "en": "Convert GPA proportionally to a 100-point score and another scale, such as 4.5 or 4.3.",
+      "ja": "4.5や4.3などの満点に対するGPAの割合から、100点尺度と指定の尺度に比例換算します。",
+      "es": "Convierte el GPA proporcionalmente a una nota sobre 100 y otra escala, como 4.5 o 4.3.",
+      "pt-BR": "Converta o GPA proporcionalmente para uma nota de 0 a 100 e para outra escala, como 4.5 ou 4.3.",
+      "zh-CN": "根据绩点占满分的比例，线性换算为百分制或其他量表，如4.5分或4.3分制。"
+    },
+    "fields": [
+      {
+        "id": "gpa",
+        "label": {
+          "ko": "현재 평균 평점",
+          "en": "Current GPA",
+          "ja": "現在のGPA",
+          "es": "GPA actual",
+          "pt-BR": "GPA atual",
+          "zh-CN": "当前平均绩点"
+        },
+        "value": 3.8,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "scale",
+        "label": {
+          "ko": "현재 평점 만점",
+          "en": "Current maximum",
+          "ja": "現在の満点",
+          "es": "Máximo actual",
+          "pt-BR": "Máximo atual",
+          "zh-CN": "当前绩点满分"
+        },
+        "value": 4.5,
+        "type": "number",
+        "min": 0.01,
+        "max": 100,
+        "step": "any"
+      },
+      {
+        "id": "destination",
+        "label": {
+          "ko": "새 평점 만점",
+          "en": "New maximum scale",
+          "ja": "換算先の満点",
+          "es": "Máximo de la escala de destino",
+          "pt-BR": "Máximo da escala de destino",
+          "zh-CN": "换算目标满分"
+        },
+        "value": 4.3,
+        "type": "number",
+        "min": 0.01,
+        "max": 100,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "score100",
+        "label": {
+          "ko": "100점 환산값 (선형 비례)",
+          "en": "100-point value (proportional)",
+          "ja": "100点換算値（比例）",
+          "es": "Valor sobre 100 (proporcional)",
+          "pt-BR": "Valor em 100 (proporcional)",
+          "zh-CN": "百分制换算值（线性）"
+        }
+      },
+      {
+        "id": "otherScale",
+        "label": {
+          "ko": "새 기준 환산 평점",
+          "en": "GPA on new scale",
+          "ja": "換算先のGPA",
+          "es": "GPA en la nueva escala",
+          "pt-BR": "GPA na nova escala",
+          "zh-CN": "新量表绩点"
+        }
+      }
+    ],
+    "note": {
+      "ko": "만점 대비 비율을 그대로 옮기는 참고용 환산입니다. 이 값은 집단에서의 순위 백분위나 대학의 공식 백분환산점수와 의미가 다릅니다. 제출용 성적은 발급기관의 환산 기준을 사용하세요.",
+      "en": "This converts the fraction of the maximum proportionally. It does not measure rank among students or apply an institution’s conversion table. For official submissions, use the issuing institution’s rule.",
+      "ja": "満点に対する割合をそのまま移す参考用の換算です。集団内の百分位順位や大学の換算表に基づく成績とは意味が異なります。提出には発行機関の規則を使ってください。",
+      "es": "Este cálculo traslada proporcionalmente la fracción del máximo. El percentil de posición y la conversión oficial de una universidad siguen otras reglas. Para trámites, usa las reglas de la entidad emisora.",
+      "pt-BR": "A conversão mantém a proporção do valor máximo. Percentil de posição e tabelas oficiais de universidades seguem critérios próprios. Para uso oficial, adote a regra da instituição emissora.",
+      "zh-CN": "此处保留占满分的比例。群体排名百分位和学校的官方换算依据另有规则。正式用途请使用出具成绩单的机构规则。"
+    },
+    "aliases": [
+      "4.5 학점 백분위",
+      "4.3 학점 변환",
+      "100점 환산"
+    ],
+    "sources": []
+  },
+  {
+    "id": 144,
+    "slug": "csat-grade-estimate-calculator",
+    "title": {
+      "ko": "수능 등급 추정 계산기"
+    },
+    "description": {
+      "ko": "수능 절대평가 영역은 원점수로, 상대평가 영역은 직접 입력한 등급 하한과 같은 척도의 점수로 예상 등급을 계산합니다."
+    },
+    "fields": [
+      {
+        "id": "subject",
+        "label": {
+          "ko": "영역 또는 기준 선택"
+        },
+        "value": "english",
+        "type": "select",
+        "options": [
+          {
+            "value": "english",
+            "label": {
+              "ko": "영어 (원점수 100점 만점)"
+            }
+          },
+          {
+            "value": "history",
+            "label": {
+              "ko": "한국사 (원점수 50점 만점)"
+            }
+          },
+          {
+            "value": "language",
+            "label": {
+              "ko": "제2외국어·한문 (원점수 50점 만점)"
+            }
+          },
+          {
+            "value": "manual",
+            "label": {
+              "ko": "직접 입력 (공개 등급컷 또는 모의 기준)"
+            }
+          }
+        ]
+      },
+      {
+        "id": "score",
+        "label": {
+          "ko": "내 점수 (등급컷과 같은 점수 척도)"
+        },
+        "value": 85,
+        "type": "number",
+        "min": 0,
+        "max": 300,
+        "step": 1
+      },
+      {
+        "id": "cuts",
+        "label": {
+          "ko": "직접 입력 모드의 1~8등급 하한 (공백으로 구분)"
+        },
+        "value": "",
+        "type": "text",
+        "required": false,
+        "placeholder": {
+          "ko": "예: 130 124 117 110 101 94 87 80"
+        }
+      }
+    ],
+    "results": [
+      {
+        "id": "grade",
+        "label": {
+          "ko": "예상 등급"
+        },
+        "unit": "등급"
+      },
+      {
+        "id": "score",
+        "label": {
+          "ko": "입력 점수"
+        },
+        "unit": "점"
+      },
+      {
+        "id": "nextGrade",
+        "label": {
+          "ko": "한 등급 올리는 데 필요한 점수"
+        },
+        "unit": "점"
+      }
+    ],
+    "note": {
+      "ko": "영어·한국사·제2외국어/한문은 2027학년도 절대평가 구분점수를 기본으로 합니다. 직접 입력 모드에서는 같은 시험·과목의 1~8등급 하한을 높은 순서로 넣으세요. 평가원이 표준점수 등급컷을 발표하면 본인의 표준점수와 비교하세요. 원점수만으로 국어·수학·탐구의 공식 등급을 확정할 수 없습니다."
+    },
+    "aliases": [
+      "수능 등급컷",
+      "수능 원점수 등급",
+      "수능 등급 추정",
+      "영어 1등급 컷"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "교육부 2027학년도 수능 시행계획"
+        },
+        "url": "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=105756&lev=0&m=020"
+      },
+      {
+        "label": {
+          "ko": "교육부 절대평가 기준표"
+        },
+        "url": "https://www.moe.go.kr/boardCnts/view.do?boardID=294&boardSeq=78242&lev=0&m=020402&opType=N%EC%88%98%EB%8A%A5&page=1&s=moe&searchType=null"
+      },
+      {
+        "label": {
+          "ko": "한국교육과정평가원 성적 자료"
+        },
+        "url": "https://data.kice.re.kr/home"
+      }
+    ]
+  },
+  {
+    "id": 145,
+    "slug": "test-score-calculator",
+    "title": {
+      "ko": "시험 점수 계산기",
+      "en": "Test Score Calculator",
+      "ja": "テスト得点計算機",
+      "es": "Calculadora de nota de examen",
+      "pt-BR": "Calculadora de nota de prova",
+      "zh-CN": "考试分数计算器"
+    },
+    "description": {
+      "ko": "전체 문제 중 오답과 미응답 수를 빼고 동일 배점의 시험 점수와 정답률을 계산합니다.",
+      "en": "Calculate your score and accuracy from incorrect and unanswered questions on an equally weighted test.",
+      "ja": "同じ配点の試験で、誤答と未回答の数から得点と正答率を計算します。",
+      "es": "Calcula la nota y el porcentaje de aciertos de un examen con el mismo valor por pregunta.",
+      "pt-BR": "Calcule a nota e a taxa de acertos de uma prova com questões de mesmo valor.",
+      "zh-CN": "按每题等分计算考试分数和正确率，扣除错题与未答题。"
+    },
+    "fields": [
+      {
+        "id": "questions",
+        "label": {
+          "ko": "전체 문제 수",
+          "en": "Number of questions",
+          "ja": "全問題数",
+          "es": "Número de preguntas",
+          "pt-BR": "Total de questões",
+          "zh-CN": "题目总数"
+        },
+        "value": 100,
+        "type": "number",
+        "min": 1,
+        "max": 100000,
+        "step": 1
+      },
+      {
+        "id": "wrong",
+        "label": {
+          "ko": "오답 수",
+          "en": "Incorrect answers",
+          "ja": "誤答数",
+          "es": "Respuestas incorrectas",
+          "pt-BR": "Respostas incorretas",
+          "zh-CN": "错题数"
+        },
+        "value": 16,
+        "type": "number",
+        "min": 0,
+        "max": 100000,
+        "step": 1
+      },
+      {
+        "id": "blank",
+        "label": {
+          "ko": "미응답 수",
+          "en": "Blank answers",
+          "ja": "未回答数",
+          "es": "Preguntas sin contestar",
+          "pt-BR": "Questões em branco",
+          "zh-CN": "未答题数"
+        },
+        "value": 4,
+        "type": "number",
+        "min": 0,
+        "max": 100000,
+        "step": 1
+      },
+      {
+        "id": "maximum",
+        "label": {
+          "ko": "시험 만점",
+          "en": "Maximum score",
+          "ja": "満点",
+          "es": "Puntuación máxima",
+          "pt-BR": "Nota máxima",
+          "zh-CN": "考试满分"
+        },
+        "value": 100,
+        "type": "number",
+        "min": 0.01,
+        "max": 100000000.0,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "correct",
+        "label": {
+          "ko": "정답 수",
+          "en": "Correct answers",
+          "ja": "正答数",
+          "es": "Respuestas correctas",
+          "pt-BR": "Respostas corretas",
+          "zh-CN": "答对题数"
+        }
+      },
+      {
+        "id": "accuracy",
+        "label": {
+          "ko": "정답률",
+          "en": "Accuracy",
+          "ja": "正答率",
+          "es": "Porcentaje de aciertos",
+          "pt-BR": "Taxa de acertos",
+          "zh-CN": "正确率"
+        },
+        "unit": "%"
+      },
+      {
+        "id": "score",
+        "label": {
+          "ko": "예상 점수",
+          "en": "Estimated score",
+          "ja": "得点の目安",
+          "es": "Nota estimada",
+          "pt-BR": "Nota estimada",
+          "zh-CN": "预计得分"
+        }
+      }
+    ],
+    "note": {
+      "ko": "정답 수를 전체 문제 수로 나눈 값에 만점을 곱합니다. 문항마다 배점이 같고 오답과 미응답이 0점인 경우에 적용합니다.",
+      "en": "Divide correct answers by the total number of questions and multiply by the maximum score. All questions have the same weight, with zero for wrong or blank answers.",
+      "ja": "正答数を全問題数で割って満点を掛けます。各問題は同じ配点で、誤答・無回答は0点とします。",
+      "es": "Divide los aciertos por el total de preguntas y multiplica por la nota máxima. Todas las preguntas valen lo mismo y fallos y blancos valen cero.",
+      "pt-BR": "Divida os acertos pelo total de questões e multiplique pela nota máxima. Todas têm o mesmo valor, e erros ou respostas em branco valem zero.",
+      "zh-CN": "用答对题数除以总题数，再乘以满分。每题分值相同，答错或未作答计零分。"
+    },
+    "aliases": [
+      "100문제 점수",
+      "틀린 개수 점수",
+      "시험 정답률"
+    ],
+    "sources": []
+  },
+  {
+    "id": 146,
+    "slug": "passing-score-target-calculator",
+    "title": {
+      "ko": "합격 점수 역산 계산기",
+      "en": "Passing Score Target Calculator",
+      "ja": "合格点に必要な正答数計算機",
+      "es": "Calculadora de aciertos para aprobar",
+      "pt-BR": "Calculadora de acertos para aprovação",
+      "zh-CN": "及格所需答对题数计算器"
+    },
+    "description": {
+      "ko": "합격 기준 점수와 시험 만점을 입력해 최소 몇 문제를 맞혀야 하는지 역산합니다.",
+      "en": "Enter the passing mark and test maximum to calculate the minimum number of correct answers.",
+      "ja": "合格点と満点から、必要な最小正答数を逆算します。",
+      "es": "Introduce la nota de aprobado y la máxima para saber cuántas respuestas correctas necesitas.",
+      "pt-BR": "Informe a nota mínima e a nota máxima para descobrir o número mínimo de acertos.",
+      "zh-CN": "根据及格分和满分，反算至少需要答对多少题。"
+    },
+    "fields": [
+      {
+        "id": "questions",
+        "label": {
+          "ko": "전체 문제 수",
+          "en": "Number of questions",
+          "ja": "全問題数",
+          "es": "Número de preguntas",
+          "pt-BR": "Total de questões",
+          "zh-CN": "题目总数"
+        },
+        "value": 100,
+        "type": "number",
+        "min": 1,
+        "max": 100000,
+        "step": 1
+      },
+      {
+        "id": "maximum",
+        "label": {
+          "ko": "시험 만점",
+          "en": "Maximum score",
+          "ja": "満点",
+          "es": "Puntuación máxima",
+          "pt-BR": "Nota máxima",
+          "zh-CN": "考试满分"
+        },
+        "value": 100,
+        "type": "number",
+        "min": 0.01,
+        "max": 100000000.0,
+        "step": "any"
+      },
+      {
+        "id": "target",
+        "label": {
+          "ko": "목표 점수",
+          "en": "Target score",
+          "ja": "目標得点",
+          "es": "Nota objetivo",
+          "pt-BR": "Nota desejada",
+          "zh-CN": "目标分数"
+        },
+        "value": 80,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "required",
+        "label": {
+          "ko": "필요한 최소 정답 수",
+          "en": "Minimum correct answers",
+          "ja": "必要な最小正答数",
+          "es": "Aciertos mínimos",
+          "pt-BR": "Acertos mínimos",
+          "zh-CN": "至少答对题数"
+        }
+      },
+      {
+        "id": "allowedMisses",
+        "label": {
+          "ko": "틀리거나 비워둘 수 있는 문제",
+          "en": "Questions you can miss",
+          "ja": "誤答・未回答でもよい問題数",
+          "es": "Preguntas que puedes fallar",
+          "pt-BR": "Questões que pode errar",
+          "zh-CN": "可答错或空白题数"
+        }
+      },
+      {
+        "id": "attainableScore",
+        "label": {
+          "ko": "그 정답 수로 받는 점수",
+          "en": "Score with those correct answers",
+          "ja": "その正答数での得点",
+          "es": "Nota con esos aciertos",
+          "pt-BR": "Nota com esses acertos",
+          "zh-CN": "对应得分"
+        }
+      }
+    ],
+    "note": {
+      "ko": "문항 배점이 같고 감점이 없는 시험에서 적용합니다. 목표 점수가 답안 한 문제의 배점과 일치하지 않으면 목표 이상이 되는 첫 정답 수를 올림해 표시합니다.",
+      "en": "This applies to equal-weight questions with no penalty. Round the calculated number of answers up to meet or exceed the target score.",
+      "ja": "同じ配点で減点のない試験に使えます。目標点に達するよう、求めた正答数を切り上げます。",
+      "es": "Aplica para preguntas de igual valor sin penalización. Redondea hacia arriba para alcanzar o superar la nota objetivo.",
+      "pt-BR": "Use para questões de mesmo valor e sem penalidade. Arredonde para cima para atingir ou superar a pontuação desejada.",
+      "zh-CN": "适用于各题等分且无倒扣的考试。所需答对题数向上取整，保证达到目标分数。"
+    },
+    "aliases": [
+      "합격하려면 몇 문제",
+      "목표 점수",
+      "최소 정답수"
+    ],
+    "sources": []
+  },
+  {
+    "id": 147,
+    "slug": "toeic-score-target-calculator",
+    "title": {
+      "ko": "TOEIC 점수 목표 계산기"
+    },
+    "description": {
+      "ko": "TOEIC 듣기·읽기의 현재 환산점수, 목표 총점과 LC 목표로 필요한 RC 점수와 남은 점수를 구합니다."
+    },
+    "fields": [
+      {
+        "id": "listening",
+        "label": {
+          "ko": "현재 LC 환산점수"
+        },
+        "value": 375,
+        "type": "number",
+        "min": 5,
+        "max": 495,
+        "step": 5
+      },
+      {
+        "id": "reading",
+        "label": {
+          "ko": "현재 RC 환산점수"
+        },
+        "value": 335,
+        "type": "number",
+        "min": 5,
+        "max": 495,
+        "step": 5
+      },
+      {
+        "id": "target",
+        "label": {
+          "ko": "목표 총점"
+        },
+        "value": 800,
+        "type": "number",
+        "min": 10,
+        "max": 990,
+        "step": 5
+      },
+      {
+        "id": "plannedListening",
+        "label": {
+          "ko": "목표 LC 환산점수"
+        },
+        "value": 425,
+        "type": "number",
+        "min": 5,
+        "max": 495,
+        "step": 5
+      },
+      {
+        "id": "correctListening",
+        "label": {
+          "ko": "모의 LC 정답 수 (100문제 기준)"
+        },
+        "value": 77,
+        "type": "number",
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      {
+        "id": "correctReading",
+        "label": {
+          "ko": "모의 RC 정답 수 (100문제 기준)"
+        },
+        "value": 69,
+        "type": "number",
+        "min": 0,
+        "max": 100,
+        "step": 1
+      }
+    ],
+    "results": [
+      {
+        "id": "current",
+        "label": {
+          "ko": "현재 환산 총점"
+        },
+        "unit": "점"
+      },
+      {
+        "id": "gap",
+        "label": {
+          "ko": "목표까지 추가 점수"
+        },
+        "unit": "점"
+      },
+      {
+        "id": "requiredReading",
+        "label": {
+          "ko": "목표 LC를 받았을 때 필요한 RC 환산점수"
+        },
+        "unit": "점"
+      },
+      {
+        "id": "correct",
+        "label": {
+          "ko": "LC·RC 모의 정답 수 합계"
+        },
+        "unit": "개"
+      }
+    ],
+    "note": {
+      "ko": "각 영역의 공식 환산점수는 5~495점 범위입니다. 실제 TOEIC 정답 수와 환산점수 사이의 변환표는 ETS가 공개하지 않으므로 연습 정답 수는 별도 합계만 제공합니다. 환산점수 계획은 본인 성적표나 사용하는 모의시험 자료를 기준으로 세우세요."
+    },
+    "aliases": [
+      "토익 목표 점수",
+      "토익 LC RC 목표",
+      "토익 영역별 정답 수"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "ETS TOEIC Listening & Reading 안내"
+        },
+        "url": "https://www.ets.org/toeic/about/faq/product-specific-faq/toeic-listening-reading.html"
+      },
+      {
+        "label": {
+          "ko": "ETS 수험자 안내서"
+        },
+        "url": "https://www.ets.org/pdfs/toeic/toeic-listening-reading-test-examinee-handbook.pdf"
+      }
+    ]
+  },
+  {
+    "id": 148,
+    "slug": "certification-study-hours-calculator",
+    "title": {
+      "ko": "자격증 공부시간 계산기",
+      "en": "Certification Study Hours Calculator",
+      "ja": "資格試験の学習時間計算機",
+      "es": "Calculadora de horas de estudio para certificación",
+      "pt-BR": "Calculadora de horas de estudo para certificação",
+      "zh-CN": "资格考试学习时间计算器"
+    },
+    "description": {
+      "ko": "시험까지 남은 날, 목표 공부 시간과 주간 학습 횟수로 한 번에 공부해야 하는 시간과 일정 여유를 계산합니다.",
+      "en": "Use your exam date, target hours and weekly study frequency to plan each session and see how much study time your schedule allows.",
+      "ja": "試験までの日数、目標時間、週の学習回数から、1回に必要な学習時間と予定の余裕を計算します。",
+      "es": "Usa los días hasta el examen, las horas objetivo y la frecuencia semanal para planificar cada sesión y evaluar si alcanza el tiempo.",
+      "pt-BR": "Use a data da prova, a meta de horas e a frequência semanal para planejar cada sessão e avaliar o tempo disponível.",
+      "zh-CN": "根据考试日期、目标学习时数和每周学习频率，规划每次学习时长与时间余量。"
+    },
+    "fields": [
+      {
+        "id": "hours",
+        "label": {
+          "ko": "전체 목표 공부 시간",
+          "en": "Total study hours target",
+          "ja": "学習目標時間の合計",
+          "es": "Meta total de horas",
+          "pt-BR": "Meta total de horas de estudo",
+          "zh-CN": "目标学习总小时数"
+        },
+        "value": 100,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "done",
+        "label": {
+          "ko": "완료한 공부 시간",
+          "en": "Study hours completed",
+          "ja": "学習済みの時間",
+          "es": "Horas ya estudiadas",
+          "pt-BR": "Horas já estudadas",
+          "zh-CN": "已完成学习小时数"
+        },
+        "value": 10,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "start",
+        "label": {
+          "ko": "계획 시작일",
+          "en": "Study plan start date",
+          "ja": "学習計画の開始日",
+          "es": "Inicio del plan",
+          "pt-BR": "Início do plano",
+          "zh-CN": "计划开始日期"
+        },
+        "value": "2026-12-01",
+        "type": "date"
+      },
+      {
+        "id": "exam",
+        "label": {
+          "ko": "시험일 (공부 일수에서 제외)",
+          "en": "Exam date (excluded)",
+          "ja": "試験日（学習日数に含めない）",
+          "es": "Fecha del examen (excluida)",
+          "pt-BR": "Data da prova (excluída)",
+          "zh-CN": "考试日期（不计入学习天数）"
+        },
+        "value": "2027-02-01",
+        "type": "date"
+      },
+      {
+        "id": "daysPerWeek",
+        "label": {
+          "ko": "주당 공부 횟수",
+          "en": "Study sessions per week",
+          "ja": "週あたりの学習回数",
+          "es": "Sesiones de estudio por semana",
+          "pt-BR": "Sessões de estudo por semana",
+          "zh-CN": "每周学习次数"
+        },
+        "value": 5,
+        "type": "number",
+        "min": 1,
+        "max": 7,
+        "step": 1
+      },
+      {
+        "id": "minutesPerSession",
+        "label": {
+          "ko": "한 회에 쓸 수 있는 시간 (분)",
+          "en": "Minutes available per session",
+          "ja": "1回に使える時間（分）",
+          "es": "Minutos disponibles por sesión",
+          "pt-BR": "Minutos disponíveis por sessão",
+          "zh-CN": "每次可用分钟数"
+        },
+        "value": 120,
+        "type": "number",
+        "min": 1,
+        "max": 1440,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "days",
+        "label": {
+          "ko": "시험 전까지 남은 날",
+          "en": "Days before the exam",
+          "ja": "試験前までの日数",
+          "es": "Días antes del examen",
+          "pt-BR": "Dias antes da prova",
+          "zh-CN": "考前剩余天数"
+        }
+      },
+      {
+        "id": "sessions",
+        "label": {
+          "ko": "예상 공부 횟수",
+          "en": "Estimated study sessions",
+          "ja": "学習回数の目安",
+          "es": "Sesiones estimadas",
+          "pt-BR": "Sessões estimadas",
+          "zh-CN": "预计学习次数"
+        }
+      },
+      {
+        "id": "sessionMinutes",
+        "label": {
+          "ko": "회당 필요한 공부 시간",
+          "en": "Required time per session",
+          "ja": "1回あたりの必要時間",
+          "es": "Tiempo necesario por sesión",
+          "pt-BR": "Tempo necessário por sessão",
+          "zh-CN": "每次所需时长"
+        },
+        "unit": {
+          "ko": "분",
+          "en": "min",
+          "ja": "分",
+          "es": "min",
+          "pt-BR": "min",
+          "zh-CN": "分钟"
+        }
+      },
+      {
+        "id": "sessionHours",
+        "label": {
+          "ko": "회당 필요한 공부 시간 (시간)",
+          "en": "Required study hours per session",
+          "ja": "1回あたりの必要時間（時間）",
+          "es": "Horas necesarias por sesión",
+          "pt-BR": "Horas necessárias por sessão",
+          "zh-CN": "每次所需小时数"
+        },
+        "unit": {
+          "ko": "시간",
+          "en": "h",
+          "ja": "時間",
+          "es": "h",
+          "pt-BR": "h",
+          "zh-CN": "小时"
+        }
+      },
+      {
+        "id": "hoursGap",
+        "label": {
+          "ko": "계획의 공부시간 여유 (음수는 부족)",
+          "en": "Schedule buffer (negative means short)",
+          "ja": "学習時間の余裕（負は不足）",
+          "es": "Margen de estudio (negativo si falta)",
+          "pt-BR": "Margem de estudo (valor negativo indica falta)",
+          "zh-CN": "时间余量（负值表示不足）"
+        },
+        "unit": {
+          "ko": "시간",
+          "en": "h",
+          "ja": "時間",
+          "es": "h",
+          "pt-BR": "h",
+          "zh-CN": "小时"
+        }
+      }
+    ],
+    "note": {
+      "ko": "시작일부터 시험 전날까지 계산합니다. 한 주에 못 미치는 날은 주간 횟수에 비례해 내림하고, 기간이 있으면 최소 한 회로 계획합니다. 실제 가능한 요일을 일정표에서 따로 확인하세요.",
+      "en": "The plan covers the start date through the day before the exam. A partial week gets its proportional number of sessions rounded down, with a one-session minimum. Check your actual available days to schedule them.",
+      "ja": "開始日から試験前日までを対象にします。端数の週は週あたり回数を日割りして切り捨て、期間内に最低1回とします。実際に学習できる曜日を確認してください。",
+      "es": "El plan cubre desde el inicio hasta el día anterior al examen. Una semana parcial se prorratea hacia abajo, con al menos una sesión. Comprueba qué días puedes estudiar.",
+      "pt-BR": "O plano vai do início à véspera da prova. Uma semana parcial recebe a fração arredondada para baixo e o total mínimo é uma sessão. Confira os dias em que poderá estudar.",
+      "zh-CN": "计划从开始日算到考试前一天。不满一周按每周次数比例向下取整，期间至少安排一次。请另行确认实际能学习的日期。"
+    },
+    "aliases": [
+      "시험까지 공부시간",
+      "하루 학습시간",
+      "자격증 시간 계획"
+    ],
+    "sources": []
+  },
+  {
+    "id": 149,
+    "slug": "book-reading-time-calculator",
+    "title": {
+      "ko": "독서 시간 계산기",
+      "en": "Reading Time Calculator",
+      "ja": "読書時間計算機",
+      "es": "Calculadora de tiempo de lectura",
+      "pt-BR": "Calculadora de tempo de leitura",
+      "zh-CN": "阅读时间计算器"
+    },
+    "description": {
+      "ko": "책에 남은 페이지나 단어 수와 읽는 속도로 총 읽는 시간과 하루 독서 계획에 필요한 일수를 구합니다.",
+      "en": "Estimate total reading time and days to finish from the remaining pages or words and your reading pace.",
+      "ja": "残りページ数や単語数と読む速さから、読了までの時間と1日の計画に沿った日数を見積もります。",
+      "es": "Estima el tiempo de lectura y los días para acabar según las páginas o palabras pendientes y tu ritmo.",
+      "pt-BR": "Estime o tempo e os dias para terminar a leitura com as páginas ou palavras restantes e seu ritmo.",
+      "zh-CN": "按剩余页数或单词数及阅读速度，估算读完所需时长与天数。"
+    },
+    "fields": [
+      {
+        "id": "amount",
+        "label": {
+          "ko": "전체 페이지 또는 단어 수",
+          "en": "Total pages or words",
+          "ja": "全ページ数または単語数",
+          "es": "Total de páginas o palabras",
+          "pt-BR": "Total de páginas ou palavras",
+          "zh-CN": "总页数或总单词数"
+        },
+        "value": 320,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "done",
+        "label": {
+          "ko": "이미 읽은 페이지 또는 단어 수",
+          "en": "Pages or words already read",
+          "ja": "読了したページ数または単語数",
+          "es": "Páginas o palabras ya leídas",
+          "pt-BR": "Páginas ou palavras já lidas",
+          "zh-CN": "已读页数或单词数"
+        },
+        "value": 60,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "pace",
+        "label": {
+          "ko": "분당 읽는 페이지 또는 단어 수",
+          "en": "Pages or words per minute",
+          "ja": "1分あたりのページ数または単語数",
+          "es": "Páginas o palabras por minuto",
+          "pt-BR": "Páginas ou palavras por minuto",
+          "zh-CN": "每分钟页数或单词数"
+        },
+        "value": 1,
+        "type": "number",
+        "min": 0.01,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "dailyMinutes",
+        "label": {
+          "ko": "하루 독서 시간 (분)",
+          "en": "Daily reading time (minutes)",
+          "ja": "1日の読書時間（分）",
+          "es": "Tiempo diario de lectura (minutos)",
+          "pt-BR": "Tempo diário de leitura (minutos)",
+          "zh-CN": "每天阅读时间（分钟）"
+        },
+        "value": 30,
+        "type": "number",
+        "min": 1,
+        "max": 1440,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "minutes",
+        "label": {
+          "ko": "남은 읽기 시간",
+          "en": "Remaining reading time",
+          "ja": "残りの読書時間",
+          "es": "Tiempo de lectura restante",
+          "pt-BR": "Tempo de leitura restante",
+          "zh-CN": "剩余阅读时间"
+        },
+        "unit": {
+          "ko": "분",
+          "en": "min",
+          "ja": "分",
+          "es": "min",
+          "pt-BR": "min",
+          "zh-CN": "分钟"
+        }
+      },
+      {
+        "id": "hours",
+        "label": {
+          "ko": "남은 읽기 시간 (시간)",
+          "en": "Remaining reading time (hours)",
+          "ja": "残りの読書時間（時間）",
+          "es": "Tiempo restante (horas)",
+          "pt-BR": "Tempo restante (horas)",
+          "zh-CN": "剩余阅读小时数"
+        },
+        "unit": {
+          "ko": "시간",
+          "en": "h",
+          "ja": "時間",
+          "es": "h",
+          "pt-BR": "h",
+          "zh-CN": "小时"
+        }
+      },
+      {
+        "id": "readingDays",
+        "label": {
+          "ko": "완독까지 필요한 날",
+          "en": "Reading days to finish",
+          "ja": "読了に必要な日数",
+          "es": "Días de lectura hasta terminar",
+          "pt-BR": "Dias de leitura até terminar",
+          "zh-CN": "读完所需天数"
+        }
+      }
+    ],
+    "note": {
+      "ko": "전체 분량과 읽은 분량, 분당 속도에 모두 같은 단위를 사용하세요. 남은 분량을 속도로 나누고, 하루 읽는 시간으로 다시 나눠 일수를 올림합니다.",
+      "en": "Use the same unit for the total, the amount already read and the pace. Remaining units divided by pace gives minutes; the number of reading days is rounded up.",
+      "ja": "全体量・既読量・読む速さの単位をそろえてください。残りを読む速さで割り、1日の読書時間でさらに割って日数を切り上げます。",
+      "es": "Usa la misma unidad para el total, lo ya leído y el ritmo. Divide lo pendiente por el ritmo y redondea hacia arriba los días de lectura.",
+      "pt-BR": "Use a mesma unidade para o total, o que já leu e o ritmo. O tempo vem de dividir o restante pelo ritmo, e os dias são arredondados para cima.",
+      "zh-CN": "总量、已读量和阅读速度的单位须一致。剩余量除以速度得分钟数，再按每日阅读时间向上取整得到天数。"
+    },
+    "aliases": [
+      "책 한 권 읽는 시간",
+      "독서 속도",
+      "완독 시간"
+    ],
+    "sources": []
+  },
+  {
+    "id": 150,
+    "slug": "typing-speed-calculator",
+    "title": {
+      "ko": "타자 속도 계산기",
+      "en": "Typing Speed Calculator",
+      "ja": "タイピング速度計算機",
+      "es": "Calculadora de velocidad de escritura",
+      "pt-BR": "Calculadora de velocidade da digitação",
+      "zh-CN": "打字速度计算器"
+    },
+    "description": {
+      "ko": "입력 문자 수, 틀린 문자 수, 측정 시간으로 분당 타수와 WPM 및 정확도를 계산합니다.",
+      "en": "Calculate typing speed in characters per minute and WPM, plus accuracy, from typed characters, errors and elapsed time.",
+      "ja": "入力文字数、誤入力文字数、計測時間から1分あたり文字数、WPM、正確率を計算します。",
+      "es": "Calcula caracteres por minuto, WPM y precisión a partir de los caracteres, errores y tiempo empleado.",
+      "pt-BR": "Calcule caracteres por minuto, WPM e precisão com o total de caracteres, erros e tempo de digitação.",
+      "zh-CN": "输入字符数、错字符数和打字用时，计算每分钟字符数、WPM和准确率。"
+    },
+    "fields": [
+      {
+        "id": "characters",
+        "label": {
+          "ko": "입력 문자 수 (공백 포함)",
+          "en": "Typed characters (including spaces)",
+          "ja": "入力文字数（空白を含む）",
+          "es": "Caracteres escritos (incluye espacios)",
+          "pt-BR": "Caracteres digitados (com espaços)",
+          "zh-CN": "输入字符数（含空格）"
+        },
+        "value": 250,
+        "type": "number",
+        "min": 0,
+        "max": 1000000,
+        "step": 1
+      },
+      {
+        "id": "mistakes",
+        "label": {
+          "ko": "틀린 문자 수",
+          "en": "Incorrect characters",
+          "ja": "誤入力文字数",
+          "es": "Caracteres incorrectos",
+          "pt-BR": "Caracteres incorretos",
+          "zh-CN": "错误字符数"
+        },
+        "value": 8,
+        "type": "number",
+        "min": 0,
+        "max": 1000000,
+        "step": 1
+      },
+      {
+        "id": "seconds",
+        "label": {
+          "ko": "걸린 시간 (초)",
+          "en": "Elapsed time (seconds)",
+          "ja": "計測時間（秒）",
+          "es": "Tiempo empleado (segundos)",
+          "pt-BR": "Tempo decorrido (segundos)",
+          "zh-CN": "用时（秒）"
+        },
+        "value": 60,
+        "type": "number",
+        "min": 0.01,
+        "max": 86400,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "cpm",
+        "label": {
+          "ko": "분당 입력 문자 수",
+          "en": "Characters per minute",
+          "ja": "1分あたり入力文字数",
+          "es": "Caracteres por minuto",
+          "pt-BR": "Caracteres por minuto",
+          "zh-CN": "每分钟输入字符数"
+        },
+        "unit": "CPM"
+      },
+      {
+        "id": "wpm",
+        "label": {
+          "ko": "전체 WPM",
+          "en": "Gross WPM",
+          "ja": "総合WPM",
+          "es": "WPM bruto",
+          "pt-BR": "WPM bruto",
+          "zh-CN": "总WPM"
+        },
+        "unit": "WPM"
+      },
+      {
+        "id": "accurateWpm",
+        "label": {
+          "ko": "정확 문자로 환산한 WPM",
+          "en": "WPM from correct characters",
+          "ja": "正確な文字のみのWPM",
+          "es": "WPM de caracteres correctos",
+          "pt-BR": "WPM de caracteres corretos",
+          "zh-CN": "正确字符换算WPM"
+        },
+        "unit": "WPM"
+      },
+      {
+        "id": "accuracy",
+        "label": {
+          "ko": "문자 정확도",
+          "en": "Character accuracy",
+          "ja": "文字の正確率",
+          "es": "Precisión de caracteres",
+          "pt-BR": "Precisão dos caracteres",
+          "zh-CN": "字符准确率"
+        },
+        "unit": "%"
+      }
+    ],
+    "note": {
+      "ko": "WPM은 공백을 포함해 문자 5개를 한 단어로 환산합니다. 정확 문자 WPM은 틀린 문자를 빼고 같은 방식으로 계산합니다. 자판 키 입력 횟수와 완성 문자 수는 다를 수 있습니다.",
+      "en": "WPM uses five characters, including spaces, as one standardized word. Correct-character WPM uses the same calculation after subtracting errors. Physical keystrokes can differ from completed characters.",
+      "ja": "空白を含む5文字を1単語としてWPMに換算します。誤入力を除いたWPMも同じ方法で計算します。打鍵数と入力できた文字数は異なる場合があります。",
+      "es": "WPM toma cinco caracteres, con espacios, como una palabra estándar. Para contar solo caracteres correctos, primero resta los errores. Las pulsaciones pueden diferir de los caracteres escritos.",
+      "pt-BR": "WPM considera cinco caracteres com espaços como uma palavra padrão. Para o valor de caracteres corretos, primeiro retire os erros. O número de toques pode diferir do de caracteres digitados.",
+      "zh-CN": "WPM把含空格的五个字符视为一个标准词。正确字符WPM先扣除错误字符再同法换算。实际按键次数和输入字符数可能不同。"
+    },
+    "aliases": [
+      "타자 WPM 계산",
+      "분당 타수",
+      "타자 정확도"
+    ],
+    "sources": []
+  },
+  {
+    "id": 191,
+    "slug": "parcel-shipping-cost-comparison",
+    "title": {
+      "ko": "택배비 비교 계산기"
+    },
+    "description": {
+      "ko": "상자의 가로·세로·높이와 무게를 입력해 국내 우체국 등기소포, 방문접수, 한진 제휴 취급점 표준 요금을 비교합니다."
+    },
+    "fields": [
+      {
+        "id": "length",
+        "label": {
+          "ko": "상자 가로 (cm)"
+        },
+        "value": 40,
+        "type": "number",
+        "min": 0.1,
+        "max": 120,
+        "step": "any"
+      },
+      {
+        "id": "width",
+        "label": {
+          "ko": "상자 세로 (cm)"
+        },
+        "value": 25,
+        "type": "number",
+        "min": 0.1,
+        "max": 120,
+        "step": "any"
+      },
+      {
+        "id": "height",
+        "label": {
+          "ko": "상자 높이 (cm)"
+        },
+        "value": 15,
+        "type": "number",
+        "min": 0.1,
+        "max": 120,
+        "step": "any"
+      },
+      {
+        "id": "mass",
+        "label": {
+          "ko": "포장한 상자의 무게 (kg)"
+        },
+        "value": 3,
+        "type": "number",
+        "min": 0.001,
+        "max": 30,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "size",
+        "label": {
+          "ko": "세 변의 합"
+        },
+        "unit": "cm"
+      },
+      {
+        "id": "counter",
+        "label": {
+          "ko": "우체국 창구 등기소포"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "pickup",
+        "label": {
+          "ko": "우체국 방문접수"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "hanjin",
+        "label": {
+          "ko": "한진 제휴 취급점 (새마을금고·IGA마트)"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "minimum",
+        "label": {
+          "ko": "비교한 접수 방식 중 최저 기본요금"
+        },
+        "unit": "원"
+      }
+    ],
+    "note": {
+      "ko": "2026년 12월 확인한 국내 내륙 1상자의 기본 요금 예시입니다. 세 변의 합과 중량 조건을 동시에 충족하는 첫 요금 구간을 적용합니다. 가장 긴 변은 우체국 100cm, 한진 120cm가 상한입니다. 접수 규격을 넘은 서비스 요금은 표시하지 않습니다. 제주·도서 및 고가·파손품 할증, 사전접수·계약 할인은 접수처 안내에서 확인하세요."
+    },
+    "aliases": [
+      "택배 크기별 요금",
+      "택배 무게 비용",
+      "우체국 한진 비교"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "인터넷우체국 소포 요금안내"
+        },
+        "url": "https://parcel.epost.go.kr/parcel/use_guide/charge_1.jsp"
+      },
+      {
+        "label": {
+          "ko": "한진 취급점 택배 요금"
+        },
+        "url": "https://www.hanjin.com/kor/CMS/Contents/Contents.do?mCode=MN130"
+      }
+    ]
+  },
+  {
+    "id": 193,
+    "slug": "korea-postage-rate-calculator",
+    "title": {
+      "ko": "우편요금 계산기"
+    },
+    "description": {
+      "ko": "봉투와 내용물 무게, 규격 및 접수 방식으로 국내 일반우편, 등기통상, 익일특급 요금을 계산합니다."
+    },
+    "fields": [
+      {
+        "id": "grams",
+        "label": {
+          "ko": "봉투와 내용물 무게 (g)"
+        },
+        "value": 25,
+        "type": "number",
+        "min": 0.01,
+        "max": 30000,
+        "step": "any"
+      },
+      {
+        "id": "form",
+        "label": {
+          "ko": "우편물 외형"
+        },
+        "value": "standard",
+        "type": "select",
+        "options": [
+          {
+            "value": "standard",
+            "label": {
+              "ko": "규격 봉투"
+            }
+          },
+          {
+            "value": "nonstandard",
+            "label": {
+              "ko": "규격외 우편물"
+            }
+          }
+        ]
+      },
+      {
+        "id": "service",
+        "label": {
+          "ko": "접수 방식"
+        },
+        "value": "registered",
+        "type": "select",
+        "options": [
+          {
+            "value": "ordinary",
+            "label": {
+              "ko": "일반우편"
+            }
+          },
+          {
+            "value": "registered",
+            "label": {
+              "ko": "등기통상"
+            }
+          },
+          {
+            "value": "express",
+            "label": {
+              "ko": "익일특급"
+            }
+          }
+        ]
+      }
+    ],
+    "results": [
+      {
+        "id": "base",
+        "label": {
+          "ko": "기본 통상우편 요금"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "surcharge",
+        "label": {
+          "ko": "접수 방식에 따른 수수료"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "total",
+        "label": {
+          "ko": "통당 예상 우편요금"
+        },
+        "unit": "원"
+      }
+    ],
+    "note": {
+      "ko": "2026년 7월 1일 시행 국내 통상우편 기준입니다. 50g을 넘으면 규격외 요금이 적용됩니다. 일반·등기는 6kg 이하, 익일특급은 30kg 이하를 계산합니다. 엽서 특례, 할인, 증명·반송, 지역별 배달 제한은 우체국 안내를 확인하세요."
+    },
+    "aliases": [
+      "등기우편 요금",
+      "우편 무게별 가격",
+      "익일특급 요금"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "우정사업본부 2026년 국내 통상우편물 중량별 요금표"
+        },
+        "url": "https://koreapost.go.kr/kpost/subIndex/197.do"
+      },
+      {
+        "label": {
+          "ko": "우정사업본부 국내 통상우편요금 및 수수료 조정 공지"
+        },
+        "url": "https://www.koreapost.go.kr/user/bbs/kpost/98/164/bbsDataView/100098992.do"
+      }
+    ]
+  }
+]

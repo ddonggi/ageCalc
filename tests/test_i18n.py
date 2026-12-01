@@ -163,9 +163,8 @@ class LocalizedPageTests(unittest.TestCase):
                     body = page.get_data(as_text=True)
                     listing = re.search(r'<nav class="global-next new-calculator-list"[^>]*>(.*?)</nav>', body, re.S)[1]
                     hrefs = [a['href'] for a in Markup(listing).attrs('a')]
-                    slugs = ['age-tools', 'anniversary', 'finance', 'math', 'work-time', 'health-family', 'daily-tools', 'pay-work', 'housing', 'transport', 'digital']
-                    if lang == 'ja':
-                        slugs.append('education')
+                    slugs = ['age-tools', 'anniversary', 'finance', 'math', 'work-time', 'health-family', 'daily-tools', 'pay-work', 'housing', 'transport', 'digital',
+                             'education', 'pets', 'sports', 'tax']
                     self.assertCountEqual(hrefs, [f'/{LANGUAGES[lang]}/{slug}/' for slug in slugs])
                     self.assertNotIn(f'href="{path}"', re.search(r'<nav class="mega-nav.*?</nav>', body, re.S)[0])
                     for category in hrefs:

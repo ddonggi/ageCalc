@@ -1,0 +1,3578 @@
+[
+  {
+    "id": 151,
+    "slug": "percentile-rank-calculator",
+    "title": {
+      "ko": "백분위 계산기",
+      "en": "Percentile rank calculator",
+      "ja": "パーセンタイル順位計算機",
+      "es": "Calculadora de rango percentil",
+      "pt-BR": "Calculadora de posição percentílica",
+      "zh-CN": "百分位排名计算器"
+    },
+    "note": {
+      "ko": "목록의 값은 공백이나 세미콜론으로 구분하세요. 기준보다 낮은 값과 동점 수의 절반을 전체 개수로 나눠 백분위를 계산합니다.",
+      "en": "Separate values with spaces or semicolons. The percentile rank counts values below the score plus half the ties.",
+      "ja": "値は空白やセミコロンで区切ります。基準値未満の件数と同点の半数を使って順位を計算します。",
+      "es": "Separa los valores con espacios o punto y coma. Cuenta los valores inferiores más la mitad de los empates.",
+      "pt-BR": "Separe os valores por espaços ou ponto e vírgula. O percentil conta os valores abaixo da referência e metade dos empates.",
+      "zh-CN": "用空格或分号分隔数值。百分位排名按低于基准值的个数加上一半的并列个数计算。"
+    },
+    "fields": [
+      {
+        "id": "values",
+        "label": {
+          "ko": "숫자 목록",
+          "en": "List of numbers",
+          "ja": "数値の一覧",
+          "es": "Lista de números",
+          "pt-BR": "Lista de números",
+          "zh-CN": "数字列表"
+        },
+        "type": "text",
+        "value": "50; 60; 70; 70; 80; 90"
+      },
+      {
+        "id": "score",
+        "label": {
+          "ko": "기준 점수",
+          "en": "Reference score",
+          "ja": "基準点",
+          "es": "Puntuación de referencia",
+          "pt-BR": "Nota de referência",
+          "zh-CN": "基准分数"
+        },
+        "type": "text",
+        "value": "70"
+      }
+    ],
+    "results": [
+      {
+        "id": "rank",
+        "label": {
+          "ko": "백분위 순위",
+          "en": "Percentile rank",
+          "ja": "パーセンタイル順位",
+          "es": "Rango percentil",
+          "pt-BR": "Posição percentílica",
+          "zh-CN": "百分位排名"
+        },
+        "unit": "%"
+      },
+      {
+        "id": "top",
+        "label": {
+          "ko": "상위 비율",
+          "en": "Top share",
+          "ja": "上位割合",
+          "es": "Proporción superior",
+          "pt-BR": "Proporção no topo",
+          "zh-CN": "前百分比"
+        },
+        "unit": "%"
+      },
+      {
+        "id": "below",
+        "label": {
+          "ko": "낮은 값",
+          "en": "Values below",
+          "ja": "基準未満",
+          "es": "Valores inferiores",
+          "pt-BR": "Valores abaixo",
+          "zh-CN": "较低值个数"
+        }
+      },
+      {
+        "id": "tied",
+        "label": {
+          "ko": "동점 수",
+          "en": "Ties",
+          "ja": "同点数",
+          "es": "Empates",
+          "pt-BR": "Empates",
+          "zh-CN": "并列个数"
+        }
+      }
+    ],
+    "aliases": [
+      "백분위 계산",
+      "상위 몇 퍼센트"
+    ],
+    "sources": [
+      {
+        "label": "OpenStax Introductory Statistics",
+        "url": "https://openstax.org/details/books/introductory-statistics-2e"
+      }
+    ]
+  },
+  {
+    "id": 152,
+    "slug": "median-calculator",
+    "title": {
+      "ko": "중앙값 계산기",
+      "en": "Median calculator",
+      "ja": "中央値計算機",
+      "es": "Calculadora de mediana",
+      "pt-BR": "Calculadora de mediana",
+      "zh-CN": "中位数计算器"
+    },
+    "note": {
+      "ko": "숫자를 공백이나 세미콜론으로 나열하세요. 정렬한 뒤 가운데 값, 또는 가운데 두 값의 평균을 구합니다.",
+      "en": "Separate numbers with spaces or semicolons. The median is the middle value or the average of the two central values after sorting.",
+      "ja": "空白やセミコロンで数値を区切ります。並べ替えた中央の値、偶数件なら中央2値の平均を求めます。",
+      "es": "Separa los números con espacios o punto y coma. Ordena los datos y toma el valor central o la media de los dos centrales.",
+      "pt-BR": "Separe os números por espaços ou ponto e vírgula. Ordene e calcule o valor central ou a média dos dois centrais.",
+      "zh-CN": "用空格或分号分隔数值。排序后取中间值，偶数个数时取中间两个的平均值。"
+    },
+    "fields": [
+      {
+        "id": "values",
+        "label": {
+          "ko": "숫자 목록",
+          "en": "List of numbers",
+          "ja": "数値の一覧",
+          "es": "Lista de números",
+          "pt-BR": "Lista de números",
+          "zh-CN": "数字列表"
+        },
+        "type": "text",
+        "value": "5; 2; 100; 7; 4"
+      }
+    ],
+    "results": [
+      {
+        "id": "median",
+        "label": {
+          "ko": "중앙값",
+          "en": "Median",
+          "ja": "中央値",
+          "es": "Mediana",
+          "pt-BR": "Mediana",
+          "zh-CN": "中位数"
+        }
+      },
+      {
+        "id": "count",
+        "label": {
+          "ko": "개수",
+          "en": "Count",
+          "ja": "個数",
+          "es": "Cantidad",
+          "pt-BR": "Quantidade",
+          "zh-CN": "个数"
+        }
+      }
+    ],
+    "aliases": [
+      "중앙값 구하기",
+      "median 계산"
+    ],
+    "sources": [
+      {
+        "label": "OpenStax Introductory Statistics",
+        "url": "https://openstax.org/details/books/introductory-statistics-2e"
+      }
+    ]
+  },
+  {
+    "id": 153,
+    "slug": "mode-calculator",
+    "title": {
+      "ko": "최빈값 계산기",
+      "en": "Mode calculator",
+      "ja": "最頻値計算機",
+      "es": "Calculadora de moda",
+      "pt-BR": "Calculadora de moda",
+      "zh-CN": "众数计算器"
+    },
+    "note": {
+      "ko": "숫자는 공백이나 세미콜론으로 구분하세요. 가장 자주 나온 값이 여러 개면 모두 표시하고, 각 값이 한 번씩만 나오면 최빈값을 0개로 표시합니다.",
+      "en": "Separate numbers with spaces or semicolons. The result includes every most frequent value and reports zero modes when each value occurs only once.",
+      "ja": "空白やセミコロンで値を区切ります。同じ最多回数の値はすべて表示し、すべて一度ずつなら最頻値を0個とします。",
+      "es": "Separa los números con espacios o punto y coma. Se muestran todas las modas empatadas, o cero si cada valor aparece una sola vez.",
+      "pt-BR": "Separe por espaços ou ponto e vírgula. Mostra todos os valores mais frequentes, ou zero modas se cada valor aparecer uma única vez.",
+      "zh-CN": "用空格或分号分隔数值。显示所有出现次数最多的值。若每个值仅出现一次，则显示众数个数为零。"
+    },
+    "fields": [
+      {
+        "id": "values",
+        "label": {
+          "ko": "숫자 목록",
+          "en": "List of numbers",
+          "ja": "数値の一覧",
+          "es": "Lista de números",
+          "pt-BR": "Lista de números",
+          "zh-CN": "数字列表"
+        },
+        "type": "text",
+        "value": "1; 2; 2; 3; 3; 4"
+      }
+    ],
+    "results": [
+      {
+        "id": "modes",
+        "label": {
+          "ko": "최빈값",
+          "en": "Modes",
+          "ja": "最頻値",
+          "es": "Modas",
+          "pt-BR": "Modas",
+          "zh-CN": "众数"
+        }
+      },
+      {
+        "id": "count",
+        "label": {
+          "ko": "최빈값 개수",
+          "en": "Number of modes",
+          "ja": "最頻値の個数",
+          "es": "Número de modas",
+          "pt-BR": "Número de modas",
+          "zh-CN": "众数个数"
+        }
+      },
+      {
+        "id": "frequency",
+        "label": {
+          "ko": "최대 빈도",
+          "en": "Highest frequency",
+          "ja": "最大頻度",
+          "es": "Frecuencia máxima",
+          "pt-BR": "Frequência máxima",
+          "zh-CN": "最高频次"
+        }
+      }
+    ],
+    "aliases": [
+      "최빈값 구하기",
+      "mode 계산"
+    ],
+    "sources": [
+      {
+        "label": "OpenStax Introductory Statistics",
+        "url": "https://openstax.org/details/books/introductory-statistics-2e"
+      }
+    ]
+  },
+  {
+    "id": 154,
+    "slug": "binomial-probability-calculator",
+    "title": {
+      "ko": "확률 계산기",
+      "en": "Binomial probability calculator",
+      "ja": "二項確率計算機",
+      "es": "Calculadora de probabilidad binomial",
+      "pt-BR": "Calculadora de probabilidade binomial",
+      "zh-CN": "二项概率计算器"
+    },
+    "note": {
+      "ko": "각 시도가 독립이고 성공 확률이 일정할 때, 정확히 입력한 횟수만큼 성공할 확률과 한 번 이상 성공할 확률을 구합니다.",
+      "en": "For independent trials with the same success probability, find the chances of exactly the chosen count and at least one success.",
+      "ja": "試行が独立で成功確率が一定の場合に、指定回数ちょうど成功する確率と1回以上成功する確率を求めます。",
+      "es": "Para ensayos independientes con probabilidad constante, calcula la probabilidad del número exacto de éxitos y de al menos uno.",
+      "pt-BR": "Para tentativas independentes com probabilidade fixa, calcule a chance do número exato de sucessos e de pelo menos um.",
+      "zh-CN": "每次试验独立且成功概率固定时，计算恰好达到所设次数及至少成功一次的概率。"
+    },
+    "fields": [
+      {
+        "id": "success",
+        "label": {
+          "ko": "1회 성공 확률 (%)",
+          "en": "Success chance per trial (%)",
+          "ja": "1回の成功確率 (%)",
+          "es": "Probabilidad por ensayo (%)",
+          "pt-BR": "Chance por tentativa (%)",
+          "zh-CN": "单次成功概率 (%)"
+        },
+        "type": "number",
+        "value": 30,
+        "min": 0,
+        "max": 100
+      },
+      {
+        "id": "trials",
+        "label": {
+          "ko": "시도 횟수",
+          "en": "Trials",
+          "ja": "試行回数",
+          "es": "Ensayos",
+          "pt-BR": "Tentativas",
+          "zh-CN": "试验次数"
+        },
+        "type": "number",
+        "value": 8,
+        "min": 1,
+        "max": 1000,
+        "step": 1
+      },
+      {
+        "id": "successes",
+        "label": {
+          "ko": "목표 성공 횟수",
+          "en": "Target successes",
+          "ja": "目標成功回数",
+          "es": "Éxitos buscados",
+          "pt-BR": "Sucessos desejados",
+          "zh-CN": "目标成功次数"
+        },
+        "type": "number",
+        "value": 3,
+        "min": 0,
+        "max": 1000,
+        "step": 1
+      }
+    ],
+    "results": [
+      {
+        "id": "exact",
+        "label": {
+          "ko": "정확히 목표 횟수",
+          "en": "Exactly the target",
+          "ja": "目標回数ちょうど",
+          "es": "Cantidad exacta",
+          "pt-BR": "Quantidade exata",
+          "zh-CN": "恰好达到目标次数"
+        },
+        "unit": "%"
+      },
+      {
+        "id": "any",
+        "label": {
+          "ko": "한 번 이상 성공",
+          "en": "At least one success",
+          "ja": "1回以上成功",
+          "es": "Al menos un éxito",
+          "pt-BR": "Pelo menos um sucesso",
+          "zh-CN": "至少成功一次"
+        },
+        "unit": "%"
+      },
+      {
+        "id": "mean",
+        "label": {
+          "ko": "기대 성공 횟수",
+          "en": "Expected successes",
+          "ja": "成功回数の期待値",
+          "es": "Éxitos esperados",
+          "pt-BR": "Sucessos esperados",
+          "zh-CN": "期望成功次数"
+        }
+      }
+    ],
+    "aliases": [
+      "성공 확률",
+      "이항 분포"
+    ],
+    "sources": [
+      {
+        "label": "OpenStax Introductory Statistics",
+        "url": "https://openstax.org/details/books/introductory-statistics-2e"
+      }
+    ]
+  },
+  {
+    "id": 155,
+    "slug": "permutation-combination-calculator",
+    "title": {
+      "ko": "순열·조합 계산기",
+      "en": "Permutation and combination calculator",
+      "ja": "順列・組合せ計算機",
+      "es": "Calculadora de permutaciones y combinaciones",
+      "pt-BR": "Calculadora de permutações e combinações",
+      "zh-CN": "排列与组合计算器"
+    },
+    "note": {
+      "ko": "서로 다른 n개에서 중복 없이 r개를 고릅니다. 순서가 중요하면 순열, 순서와 무관하면 조합을 확인하세요.",
+      "en": "Choose r distinct items from n without replacement. Permutations count order and combinations group the same selection together.",
+      "ja": "異なるn個から重複なしでr個を選びます。順番を区別する場合は順列、選び方だけなら組合せを確認します。",
+      "es": "Elige r elementos distintos de n sin reemplazo. Las permutaciones cuentan el orden y las combinaciones agrupan la misma selección.",
+      "pt-BR": "Escolha r elementos distintos entre n sem reposição. Permutações consideram a ordem e combinações agrupam a mesma seleção.",
+      "zh-CN": "从 n 个不同元素中无放回地选取 r 个。排列区分顺序，组合只统计选取方式。"
+    },
+    "fields": [
+      {
+        "id": "n",
+        "label": {
+          "ko": "전체 개수 n",
+          "en": "Total n",
+          "ja": "全体 n",
+          "es": "Total n",
+          "pt-BR": "Total n",
+          "zh-CN": "总数 n"
+        },
+        "type": "number",
+        "value": 10,
+        "min": 0,
+        "max": 1000,
+        "step": 1
+      },
+      {
+        "id": "r",
+        "label": {
+          "ko": "고를 개수 r",
+          "en": "Selected r",
+          "ja": "選ぶ個数 r",
+          "es": "Cantidad elegida r",
+          "pt-BR": "Quantidade escolhida r",
+          "zh-CN": "选取数 r"
+        },
+        "type": "number",
+        "value": 3,
+        "min": 0,
+        "max": 1000,
+        "step": 1
+      }
+    ],
+    "results": [
+      {
+        "id": "permutations",
+        "label": {
+          "ko": "순열 nPr",
+          "en": "Permutations nPr",
+          "ja": "順列 nPr",
+          "es": "Permutaciones nPr",
+          "pt-BR": "Permutações nPr",
+          "zh-CN": "排列 nPr"
+        }
+      },
+      {
+        "id": "combinations",
+        "label": {
+          "ko": "조합 nCr",
+          "en": "Combinations nCr",
+          "ja": "組合せ nCr",
+          "es": "Combinaciones nCr",
+          "pt-BR": "Combinações nCr",
+          "zh-CN": "组合 nCr"
+        }
+      }
+    ],
+    "aliases": [
+      "nCr 계산",
+      "조합 경우의 수"
+    ],
+    "sources": [
+      {
+        "label": "OpenStax Algebra and Trigonometry",
+        "url": "https://openstax.org/details/books/algebra-and-trigonometry-2e"
+      }
+    ]
+  },
+  {
+    "id": 156,
+    "slug": "quadratic-equation-calculator",
+    "title": {
+      "ko": "이차방정식 계산기",
+      "en": "Quadratic equation calculator",
+      "ja": "二次方程式計算機",
+      "es": "Calculadora de ecuaciones cuadráticas",
+      "pt-BR": "Calculadora de equações quadráticas",
+      "zh-CN": "一元二次方程计算器"
+    },
+    "note": {
+      "ko": "ax² + bx + c = 0의 계수를 넣으세요. 판별식이 음수면 실수부와 허수부의 크기를 표시합니다. a가 0이면 일차식으로 계산합니다.",
+      "en": "Enter coefficients for ax² + bx + c = 0. A negative discriminant gives conjugate roots. A zero leading coefficient reduces the equation to a linear or constant form.",
+      "ja": "ax² + bx + c = 0の係数を入れます。判別式が負なら共役な複素数解を表示し、aが0なら一次式または定数式を扱います。",
+      "es": "Introduce los coeficientes de ax² + bx + c = 0. Un discriminante negativo da raíces conjugadas. Si a es cero, se resuelve el caso lineal o constante.",
+      "pt-BR": "Informe os coeficientes de ax² + bx + c = 0. Discriminante negativo produz raízes conjugadas. Com a igual a zero, resolve-se o caso linear ou constante.",
+      "zh-CN": "输入 ax² + bx + c = 0 的系数。判别式为负时显示共轭复根；a 为零时按一次或常数方程处理。"
+    },
+    "fields": [
+      {
+        "id": "a",
+        "label": {
+          "ko": "계수 a",
+          "en": "Coefficient a",
+          "ja": "係数 a",
+          "es": "Coeficiente a",
+          "pt-BR": "Coeficiente a",
+          "zh-CN": "系数 a"
+        },
+        "type": "number",
+        "value": 1,
+        "min": -1000000000000.0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "b",
+        "label": {
+          "ko": "계수 b",
+          "en": "Coefficient b",
+          "ja": "係数 b",
+          "es": "Coeficiente b",
+          "pt-BR": "Coeficiente b",
+          "zh-CN": "系数 b"
+        },
+        "type": "number",
+        "value": -5,
+        "min": -1000000000000.0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "c",
+        "label": {
+          "ko": "계수 c",
+          "en": "Coefficient c",
+          "ja": "係数 c",
+          "es": "Coeficiente c",
+          "pt-BR": "Coeficiente c",
+          "zh-CN": "系数 c"
+        },
+        "type": "number",
+        "value": 6,
+        "min": -1000000000000.0,
+        "max": 1000000000000.0
+      }
+    ],
+    "results": [
+      {
+        "id": "discriminant",
+        "label": {
+          "ko": "판별식",
+          "en": "Discriminant",
+          "ja": "判別式",
+          "es": "Discriminante",
+          "pt-BR": "Discriminante",
+          "zh-CN": "判别式"
+        }
+      },
+      {
+        "id": "root",
+        "label": {
+          "ko": "해 x₁",
+          "en": "Root x₁",
+          "ja": "解 x₁",
+          "es": "Raíz x₁",
+          "pt-BR": "Raiz x₁",
+          "zh-CN": "根 x₁"
+        }
+      },
+      {
+        "id": "second",
+        "label": {
+          "ko": "해 x₂",
+          "en": "Root x₂",
+          "ja": "解 x₂",
+          "es": "Raíz x₂",
+          "pt-BR": "Raiz x₂",
+          "zh-CN": "根 x₂"
+        }
+      },
+      {
+        "id": "real",
+        "label": {
+          "ko": "실수부",
+          "en": "Real part",
+          "ja": "実部",
+          "es": "Parte real",
+          "pt-BR": "Parte real",
+          "zh-CN": "实部"
+        }
+      },
+      {
+        "id": "imaginary",
+        "label": {
+          "ko": "허수부 크기 (±i)",
+          "en": "Imaginary magnitude (±i)",
+          "ja": "虚部の大きさ (±i)",
+          "es": "Magnitud imaginaria (±i)",
+          "pt-BR": "Magnitude imaginária (±i)",
+          "zh-CN": "虚部绝对值 (±i)"
+        }
+      },
+      {
+        "id": "count",
+        "label": {
+          "ko": "해의 개수",
+          "en": "Number of solutions",
+          "ja": "解の個数",
+          "es": "Número de soluciones",
+          "pt-BR": "Número de soluções",
+          "zh-CN": "解的个数"
+        }
+      }
+    ],
+    "aliases": [
+      "근의 공식",
+      "방정식 해"
+    ],
+    "sources": [
+      {
+        "label": "OpenStax Algebra and Trigonometry",
+        "url": "https://openstax.org/details/books/algebra-and-trigonometry-2e"
+      }
+    ]
+  },
+  {
+    "id": 157,
+    "slug": "triangle-area-calculator",
+    "title": {
+      "ko": "삼각형 넓이 계산기",
+      "en": "Triangle area calculator",
+      "ja": "三角形の面積計算機",
+      "es": "Calculadora del área de un triángulo",
+      "pt-BR": "Calculadora da área de triângulo",
+      "zh-CN": "三角形面积计算器"
+    },
+    "note": {
+      "ko": "밑변과 밑변에 수직인 높이를 같은 단위로 입력하세요. 결과의 단위는 입력 길이 단위의 제곱입니다.",
+      "en": "Enter the base and perpendicular height in the same length unit. The answer uses that unit squared.",
+      "ja": "底辺と垂直な高さを同じ長さの単位で入力します。面積はその単位の平方です。",
+      "es": "Introduce la base y la altura perpendicular en la misma unidad. El resultado usa esa unidad al cuadrado.",
+      "pt-BR": "Digite base e altura perpendicular na mesma unidade. A área sai nessa unidade ao quadrado.",
+      "zh-CN": "用相同的长度单位输入底边及其垂直高度。面积单位为该长度单位的平方。"
+    },
+    "fields": [
+      {
+        "id": "base",
+        "label": {
+          "ko": "밑변",
+          "en": "Base",
+          "ja": "底辺",
+          "es": "Base",
+          "pt-BR": "Base",
+          "zh-CN": "底边"
+        },
+        "type": "number",
+        "value": 12,
+        "min": 1e-08,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "height",
+        "label": {
+          "ko": "수직 높이",
+          "en": "Perpendicular height",
+          "ja": "垂直な高さ",
+          "es": "Altura perpendicular",
+          "pt-BR": "Altura perpendicular",
+          "zh-CN": "垂直高度"
+        },
+        "type": "number",
+        "value": 8,
+        "min": 1e-08,
+        "max": 1000000000000.0
+      }
+    ],
+    "results": [
+      {
+        "id": "area",
+        "label": {
+          "ko": "넓이",
+          "en": "Area",
+          "ja": "面積",
+          "es": "Área",
+          "pt-BR": "Área",
+          "zh-CN": "面积"
+        }
+      }
+    ],
+    "aliases": [
+      "밑변 높이",
+      "삼각형 면적"
+    ],
+    "sources": [
+      {
+        "label": "OpenStax Algebra and Trigonometry",
+        "url": "https://openstax.org/details/books/algebra-and-trigonometry-2e"
+      }
+    ]
+  },
+  {
+    "id": 158,
+    "slug": "circle-area-circumference-calculator",
+    "title": {
+      "ko": "원 넓이·둘레 계산기",
+      "en": "Circle area and circumference calculator",
+      "ja": "円の面積・円周計算機",
+      "es": "Calculadora de área y perímetro del círculo",
+      "pt-BR": "Calculadora de área e circunferência do círculo",
+      "zh-CN": "圆面积与周长计算器"
+    },
+    "note": {
+      "ko": "입력값이 반지름인지 지름인지 선택하세요. 둘레는 같은 길이 단위, 넓이는 그 단위의 제곱으로 나옵니다.",
+      "en": "Choose whether the measurement is a radius or diameter. The circumference uses the same length unit and the area uses its square.",
+      "ja": "半径か直径を選びます。円周は入力と同じ長さの単位、面積はその平方です。",
+      "es": "Indica si la medida es radio o diámetro. El perímetro conserva la unidad de longitud y el área la eleva al cuadrado.",
+      "pt-BR": "Escolha se o valor é raio ou diâmetro. A circunferência conserva a unidade de comprimento e a área usa seu quadrado.",
+      "zh-CN": "选择输入的是半径还是直径。周长沿用输入的长度单位，面积使用该单位的平方。"
+    },
+    "fields": [
+      {
+        "id": "measure",
+        "label": {
+          "ko": "계산할 항목",
+          "en": "Calculation mode",
+          "ja": "計算項目",
+          "es": "Modo de cálculo",
+          "pt-BR": "Modo de cálculo",
+          "zh-CN": "计算项目"
+        },
+        "type": "select",
+        "value": "radius",
+        "options": [
+          {
+            "value": "radius",
+            "label": {
+              "ko": "반지름",
+              "en": "Radius",
+              "ja": "半径",
+              "es": "Radio",
+              "pt-BR": "Raio",
+              "zh-CN": "半径"
+            }
+          },
+          {
+            "value": "diameter",
+            "label": {
+              "ko": "지름",
+              "en": "Diameter",
+              "ja": "直径",
+              "es": "Diámetro",
+              "pt-BR": "Diâmetro",
+              "zh-CN": "直径"
+            }
+          }
+        ]
+      },
+      {
+        "id": "size",
+        "label": {
+          "ko": "길이",
+          "en": "Length",
+          "ja": "長さ",
+          "es": "Longitud",
+          "pt-BR": "Comprimento",
+          "zh-CN": "长度"
+        },
+        "type": "number",
+        "value": 5,
+        "min": 1e-08,
+        "max": 1000000000000.0
+      }
+    ],
+    "results": [
+      {
+        "id": "area",
+        "label": {
+          "ko": "넓이",
+          "en": "Area",
+          "ja": "面積",
+          "es": "Área",
+          "pt-BR": "Área",
+          "zh-CN": "面积"
+        }
+      },
+      {
+        "id": "circumference",
+        "label": {
+          "ko": "둘레",
+          "en": "Circumference",
+          "ja": "円周",
+          "es": "Perímetro",
+          "pt-BR": "Circunferência",
+          "zh-CN": "周长"
+        }
+      },
+      {
+        "id": "radius",
+        "label": {
+          "ko": "반지름",
+          "en": "Radius",
+          "ja": "半径",
+          "es": "Radio",
+          "pt-BR": "Raio",
+          "zh-CN": "半径"
+        }
+      }
+    ],
+    "aliases": [
+      "원의 넓이",
+      "원주 계산"
+    ],
+    "sources": [
+      {
+        "label": "OpenStax Algebra and Trigonometry",
+        "url": "https://openstax.org/details/books/algebra-and-trigonometry-2e"
+      }
+    ]
+  },
+  {
+    "id": 159,
+    "slug": "density-calculator",
+    "title": {
+      "ko": "밀도 계산기",
+      "en": "Density calculator",
+      "ja": "密度計算機",
+      "es": "Calculadora de densidad",
+      "pt-BR": "Calculadora de densidade",
+      "zh-CN": "密度计算器"
+    },
+    "note": {
+      "ko": "밀도는 질량÷부피입니다. 모드에 표시된 순서대로 두 값을 넣으세요. kg과 m³를 쓰면 밀도는 kg/m³입니다.",
+      "en": "Density is mass divided by volume. Enter the two values in the order shown by the mode. Use kg, m³, and kg/m³ consistently.",
+      "ja": "密度は質量÷体積です。モードに表示された順に2つの値を入力します。kg、m³、kg/m³を一貫して使います。",
+      "es": "La densidad es masa entre volumen. Introduce los valores en el orden del modo. Usa kg, m³ y kg/m³ de forma coherente.",
+      "pt-BR": "Densidade é massa dividida por volume. Digite os valores na ordem exibida pelo modo e use kg, m³ e kg/m³.",
+      "zh-CN": "密度等于质量除以体积。按模式所示的顺序输入两个值，统一使用 kg、m³ 和 kg/m³。"
+    },
+    "fields": [
+      {
+        "id": "mode",
+        "label": {
+          "ko": "계산할 항목",
+          "en": "Calculation mode",
+          "ja": "計算項目",
+          "es": "Modo de cálculo",
+          "pt-BR": "Modo de cálculo",
+          "zh-CN": "计算项目"
+        },
+        "type": "select",
+        "value": "density",
+        "options": [
+          {
+            "value": "density",
+            "label": {
+              "ko": "밀도 (질량 ÷ 부피)",
+              "en": "Density (mass ÷ volume)",
+              "ja": "密度 (質量 ÷ 体積)",
+              "es": "Densidad (masa ÷ volumen)",
+              "pt-BR": "Densidade (massa ÷ volume)",
+              "zh-CN": "密度（质量 ÷ 体积）"
+            }
+          },
+          {
+            "value": "mass",
+            "label": {
+              "ko": "질량 (밀도 × 부피)",
+              "en": "Mass (density × volume)",
+              "ja": "質量 (密度 × 体積)",
+              "es": "Masa (densidad × volumen)",
+              "pt-BR": "Massa (densidade × volume)",
+              "zh-CN": "质量（密度 × 体积）"
+            }
+          },
+          {
+            "value": "volume",
+            "label": {
+              "ko": "부피 (질량 ÷ 밀도)",
+              "en": "Volume (mass ÷ density)",
+              "ja": "体積 (質量 ÷ 密度)",
+              "es": "Volumen (masa ÷ densidad)",
+              "pt-BR": "Volume (massa ÷ densidade)",
+              "zh-CN": "体积（质量 ÷ 密度）"
+            }
+          }
+        ]
+      },
+      {
+        "id": "a",
+        "label": {
+          "ko": "첫 번째 값",
+          "en": "First value",
+          "ja": "最初の値",
+          "es": "Primer valor",
+          "pt-BR": "Primeiro valor",
+          "zh-CN": "第一个值"
+        },
+        "type": "number",
+        "value": 2,
+        "min": 1e-08,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "b",
+        "label": {
+          "ko": "두 번째 값",
+          "en": "Second value",
+          "ja": "2つ目の値",
+          "es": "Segundo valor",
+          "pt-BR": "Segundo valor",
+          "zh-CN": "第二个值"
+        },
+        "type": "number",
+        "value": 0.001,
+        "min": 1e-08,
+        "max": 1000000000000.0
+      }
+    ],
+    "results": [
+      {
+        "id": "density",
+        "label": {
+          "ko": "밀도",
+          "en": "Density",
+          "ja": "密度",
+          "es": "Densidad",
+          "pt-BR": "Densidade",
+          "zh-CN": "密度"
+        },
+        "unit": "kg/m³"
+      },
+      {
+        "id": "mass",
+        "label": {
+          "ko": "질량",
+          "en": "Mass",
+          "ja": "質量",
+          "es": "Masa",
+          "pt-BR": "Massa",
+          "zh-CN": "质量"
+        },
+        "unit": "kg"
+      },
+      {
+        "id": "volume",
+        "label": {
+          "ko": "부피",
+          "en": "Volume",
+          "ja": "体積",
+          "es": "Volumen",
+          "pt-BR": "Volume",
+          "zh-CN": "体积"
+        },
+        "unit": "m³"
+      }
+    ],
+    "aliases": [
+      "질량 부피 계산",
+      "밀도 구하기"
+    ],
+    "sources": []
+  },
+  {
+    "id": 160,
+    "slug": "ohms-law-calculator",
+    "title": {
+      "ko": "전력·전압·전류 계산기",
+      "en": "Voltage, current and power calculator",
+      "ja": "電力・電圧・電流計算機",
+      "es": "Calculadora de voltaje, corriente y potencia",
+      "pt-BR": "Calculadora de tensão, corrente e potência",
+      "zh-CN": "电压电流功率计算器"
+    },
+    "note": {
+      "ko": "두 값을 모드에 표시된 순서로 입력하세요. 직류 저항 회로에서 V = I × R, P = V × I를 적용합니다.",
+      "en": "Enter two known values in the order shown. For a DC resistive circuit, V = I × R and P = V × I.",
+      "ja": "選んだ順序で既知の2値を入力します。直流抵抗回路でV = I × R、P = V × Iを使います。",
+      "es": "Introduce los valores en el orden indicado. Para una carga resistiva de CC se usa V = I × R y P = V × I.",
+      "pt-BR": "Digite os valores na ordem indicada. Para uma carga resistiva em corrente contínua, V = I × R e P = V × I.",
+      "zh-CN": "按所示顺序输入两个已知量。直流电阻电路中使用 V = I × R 和 P = V × I。"
+    },
+    "fields": [
+      {
+        "id": "mode",
+        "label": {
+          "ko": "계산할 항목",
+          "en": "Calculation mode",
+          "ja": "計算項目",
+          "es": "Modo de cálculo",
+          "pt-BR": "Modo de cálculo",
+          "zh-CN": "计算项目"
+        },
+        "type": "select",
+        "value": "vi",
+        "options": [
+          {
+            "value": "vi",
+            "label": {
+              "ko": "전압 (V), 전류 (A)",
+              "en": "Voltage (V), current (A)",
+              "ja": "電圧 (V)、電流 (A)",
+              "es": "Voltaje (V), corriente (A)",
+              "pt-BR": "Tensão (V), corrente (A)",
+              "zh-CN": "电压 (V)、电流 (A)"
+            }
+          },
+          {
+            "value": "vr",
+            "label": {
+              "ko": "전압 (V), 저항 (Ω)",
+              "en": "Voltage (V), resistance (Ω)",
+              "ja": "電圧 (V)、抵抗 (Ω)",
+              "es": "Voltaje (V), resistencia (Ω)",
+              "pt-BR": "Tensão (V), resistência (Ω)",
+              "zh-CN": "电压 (V)、电阻 (Ω)"
+            }
+          },
+          {
+            "value": "ir",
+            "label": {
+              "ko": "전류 (A), 저항 (Ω)",
+              "en": "Current (A), resistance (Ω)",
+              "ja": "電流 (A)、抵抗 (Ω)",
+              "es": "Corriente (A), resistencia (Ω)",
+              "pt-BR": "Corrente (A), resistência (Ω)",
+              "zh-CN": "电流 (A)、电阻 (Ω)"
+            }
+          }
+        ]
+      },
+      {
+        "id": "a",
+        "label": {
+          "ko": "첫 번째 값",
+          "en": "First value",
+          "ja": "最初の値",
+          "es": "Primer valor",
+          "pt-BR": "Primeiro valor",
+          "zh-CN": "第一个值"
+        },
+        "type": "number",
+        "value": 12,
+        "min": 1e-08,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "b",
+        "label": {
+          "ko": "두 번째 값",
+          "en": "Second value",
+          "ja": "2つ目の値",
+          "es": "Segundo valor",
+          "pt-BR": "Segundo valor",
+          "zh-CN": "第二个值"
+        },
+        "type": "number",
+        "value": 2,
+        "min": 1e-08,
+        "max": 1000000000000.0
+      }
+    ],
+    "results": [
+      {
+        "id": "voltage",
+        "label": {
+          "ko": "전압",
+          "en": "Voltage",
+          "ja": "電圧",
+          "es": "Voltaje",
+          "pt-BR": "Tensão",
+          "zh-CN": "电压"
+        },
+        "unit": "V"
+      },
+      {
+        "id": "current",
+        "label": {
+          "ko": "전류",
+          "en": "Current",
+          "ja": "電流",
+          "es": "Corriente",
+          "pt-BR": "Corrente",
+          "zh-CN": "电流"
+        },
+        "unit": "A"
+      },
+      {
+        "id": "resistance",
+        "label": {
+          "ko": "저항",
+          "en": "Resistance",
+          "ja": "抵抗",
+          "es": "Resistencia",
+          "pt-BR": "Resistência",
+          "zh-CN": "电阻"
+        },
+        "unit": "Ω"
+      },
+      {
+        "id": "power",
+        "label": {
+          "ko": "전력",
+          "en": "Power",
+          "ja": "電力",
+          "es": "Potencia",
+          "pt-BR": "Potência",
+          "zh-CN": "功率"
+        },
+        "unit": "W"
+      }
+    ],
+    "aliases": [
+      "옴의 법칙",
+      "전압 전류 저항"
+    ],
+    "sources": []
+  },
+  {
+    "id": 181,
+    "slug": "hex-rgb-converter",
+    "title": {
+      "ko": "HEX RGB 색상 변환기",
+      "en": "HEX to RGB color converter",
+      "ja": "HEX・RGB色変換",
+      "es": "Conversor de color HEX y RGB",
+      "pt-BR": "Conversor de cor HEX e RGB",
+      "zh-CN": "HEX 与 RGB 颜色转换器"
+    },
+    "note": {
+      "ko": "HEX는 #abc, #abcd, #aabbcc, #aabbccdd 형식을 지원합니다. RGB를 HEX로 바꿀 때는 0~255의 정수 세 개를 입력하세요.",
+      "en": "Convert standard 3-, 4-, 6-, or 8-digit CSS hex colors. For RGB to HEX, enter three integers from 0 to 255.",
+      "ja": "CSSの3・4・6・8桁HEXに対応します。RGBからHEXに変換するときは0〜255の整数を3つ入力します。",
+      "es": "Convierte colores CSS HEX de 3, 4, 6 u 8 dígitos. Para RGB a HEX, escribe tres enteros de 0 a 255.",
+      "pt-BR": "Converta cores CSS HEX de 3, 4, 6 ou 8 dígitos. De RGB para HEX, digite três inteiros de 0 a 255.",
+      "zh-CN": "支持 CSS 的 3、4、6、8 位 HEX 颜色。RGB 转 HEX 时填写三个 0 至 255 的整数。"
+    },
+    "fields": [
+      {
+        "id": "mode",
+        "label": {
+          "ko": "계산할 항목",
+          "en": "Calculation mode",
+          "ja": "計算項目",
+          "es": "Modo de cálculo",
+          "pt-BR": "Modo de cálculo",
+          "zh-CN": "计算项目"
+        },
+        "type": "select",
+        "value": "hex",
+        "options": [
+          {
+            "value": "hex",
+            "label": {
+              "ko": "hex",
+              "en": "hex",
+              "ja": "hex",
+              "es": "hex",
+              "pt-BR": "hex",
+              "zh-CN": "hex"
+            }
+          },
+          {
+            "value": "rgb",
+            "label": {
+              "ko": "rgb",
+              "en": "rgb",
+              "ja": "rgb",
+              "es": "rgb",
+              "pt-BR": "rgb",
+              "zh-CN": "rgb"
+            }
+          }
+        ]
+      },
+      {
+        "id": "hex",
+        "label": {
+          "ko": "색상 코드 (예: #3498db 또는 52 152 219)",
+          "en": "Color code (e.g. #3498db or 52 152 219)",
+          "ja": "色コード（例 #3498db または 52 152 219）",
+          "es": "Código de color (p. ej. #3498db o 52 152 219)",
+          "pt-BR": "Código da cor (ex.: #3498db ou 52 152 219)",
+          "zh-CN": "颜色代码（如 #3498db 或 52 152 219）"
+        },
+        "type": "text",
+        "value": "#3498db"
+      }
+    ],
+    "results": [
+      {
+        "id": "red",
+        "label": {
+          "ko": "빨강",
+          "en": "Red",
+          "ja": "赤",
+          "es": "Rojo",
+          "pt-BR": "Vermelho",
+          "zh-CN": "红"
+        }
+      },
+      {
+        "id": "green",
+        "label": {
+          "ko": "초록",
+          "en": "Green",
+          "ja": "緑",
+          "es": "Verde",
+          "pt-BR": "Verde",
+          "zh-CN": "绿"
+        }
+      },
+      {
+        "id": "blue",
+        "label": {
+          "ko": "파랑",
+          "en": "Blue",
+          "ja": "青",
+          "es": "Azul",
+          "pt-BR": "Azul",
+          "zh-CN": "蓝"
+        }
+      },
+      {
+        "id": "alpha",
+        "label": {
+          "ko": "불투명도",
+          "en": "Opacity",
+          "ja": "不透明度",
+          "es": "Opacidad",
+          "pt-BR": "Opacidade",
+          "zh-CN": "不透明度"
+        },
+        "unit": "%"
+      },
+      {
+        "id": "css",
+        "label": {
+          "ko": "CSS 표현",
+          "en": "CSS value",
+          "ja": "CSS表記",
+          "es": "Valor CSS",
+          "pt-BR": "Valor CSS",
+          "zh-CN": "CSS 值"
+        }
+      },
+      {
+        "id": "hex",
+        "label": {
+          "ko": "HEX 색상 코드",
+          "en": "HEX color code",
+          "ja": "HEXカラーコード",
+          "es": "Código HEX",
+          "pt-BR": "Código HEX",
+          "zh-CN": "HEX 颜色代码"
+        }
+      }
+    ],
+    "aliases": [
+      "HEX RGB 변환",
+      "색상코드 변환"
+    ],
+    "sources": [
+      {
+        "label": "W3C CSS Color Level 4",
+        "url": "https://www.w3.org/TR/css-color-4/"
+      }
+    ]
+  },
+  {
+    "id": 182,
+    "slug": "hsl-rgb-converter",
+    "title": {
+      "ko": "HSL RGB 변환기",
+      "en": "HSL to RGB converter",
+      "ja": "HSL・RGB変換",
+      "es": "Conversor de HSL a RGB",
+      "pt-BR": "Conversor de HSL para RGB",
+      "zh-CN": "HSL 转 RGB 转换器"
+    },
+    "note": {
+      "ko": "색상각과 채도, 명도를 sRGB의 0~255 정수 채널과 HEX 값으로 바꿉니다. 색상각은 360° 단위로 순환합니다.",
+      "en": "Convert hue, saturation, and lightness to 8-bit sRGB and a HEX value. Hue wraps every 360 degrees.",
+      "ja": "色相、彩度、明度を0〜255のsRGB整数値とHEX値に変換します。色相は360°で一周します。",
+      "es": "Convierte tono, saturación y luminosidad a sRGB de 8 bits y a HEX. El tono se repite cada 360 grados.",
+      "pt-BR": "Converta matiz, saturação e luminosidade em sRGB de 8 bits e HEX. O matiz se repete a cada 360 graus.",
+      "zh-CN": "将色相、饱和度与亮度转换为 8 位 sRGB 整数及 HEX 颜色值。色相以 360 度为周期。"
+    },
+    "fields": [
+      {
+        "id": "hue",
+        "label": {
+          "ko": "색상각 (°)",
+          "en": "Hue (°)",
+          "ja": "色相 (°)",
+          "es": "Tono (°)",
+          "pt-BR": "Matiz (°)",
+          "zh-CN": "色相（°）"
+        },
+        "type": "number",
+        "value": 204,
+        "min": -3600,
+        "max": 3600
+      },
+      {
+        "id": "saturation",
+        "label": {
+          "ko": "채도 (%)",
+          "en": "Saturation (%)",
+          "ja": "彩度 (%)",
+          "es": "Saturación (%)",
+          "pt-BR": "Saturação (%)",
+          "zh-CN": "饱和度（%）"
+        },
+        "type": "number",
+        "value": 70,
+        "min": 0,
+        "max": 100
+      },
+      {
+        "id": "lightness",
+        "label": {
+          "ko": "명도 (%)",
+          "en": "Lightness (%)",
+          "ja": "明度 (%)",
+          "es": "Luminosidad (%)",
+          "pt-BR": "Luminosidade (%)",
+          "zh-CN": "亮度（%）"
+        },
+        "type": "number",
+        "value": 53,
+        "min": 0,
+        "max": 100
+      }
+    ],
+    "results": [
+      {
+        "id": "red",
+        "label": {
+          "ko": "빨강",
+          "en": "Red",
+          "ja": "赤",
+          "es": "Rojo",
+          "pt-BR": "Vermelho",
+          "zh-CN": "红"
+        }
+      },
+      {
+        "id": "green",
+        "label": {
+          "ko": "초록",
+          "en": "Green",
+          "ja": "緑",
+          "es": "Verde",
+          "pt-BR": "Verde",
+          "zh-CN": "绿"
+        }
+      },
+      {
+        "id": "blue",
+        "label": {
+          "ko": "파랑",
+          "en": "Blue",
+          "ja": "青",
+          "es": "Azul",
+          "pt-BR": "Azul",
+          "zh-CN": "蓝"
+        }
+      },
+      {
+        "id": "hex",
+        "label": {
+          "ko": "HEX 색상 코드",
+          "en": "HEX color code",
+          "ja": "HEXカラーコード",
+          "es": "Código HEX",
+          "pt-BR": "Código HEX",
+          "zh-CN": "HEX 颜色代码"
+        }
+      }
+    ],
+    "aliases": [
+      "HSL RGB 변환",
+      "CSS 색상 변환"
+    ],
+    "sources": [
+      {
+        "label": "W3C CSS Color Level 4",
+        "url": "https://www.w3.org/TR/css-color-4/"
+      }
+    ]
+  },
+  {
+    "id": 183,
+    "slug": "image-size-calculator",
+    "title": {
+      "ko": "이미지 크기·용량 계산기",
+      "en": "Image size calculator",
+      "ja": "画像サイズ・容量計算機",
+      "es": "Calculadora de tamaño de imagen",
+      "pt-BR": "Calculadora de tamanho de imagem",
+      "zh-CN": "图像尺寸与容量计算器"
+    },
+    "note": {
+      "ko": "가로·세로와 픽셀당 비트를 넣으면 압축 전 픽셀 데이터 용량을 계산합니다. 각 행은 바이트 단위로 올림하며 파일 헤더, 압축, 메타데이터는 제외합니다.",
+      "en": "Estimate uncompressed pixel data from width, height, and bits per pixel. Each row rounds up to a byte. File headers, compression, and metadata are excluded.",
+      "ja": "幅、高さ、1ピクセルあたりのビット数から非圧縮の画素データ量を求めます。行ごとにバイトに切り上げ、ヘッダーや圧縮などは含みません。",
+      "es": "Estima datos de píxeles sin comprimir. Cada fila redondea a bytes completos y se excluyen cabeceras, compresión y metadatos.",
+      "pt-BR": "Estime os dados de pixels sem compressão. Cada linha é arredondada para bytes inteiros, sem cabeçalhos, compactação e metadados.",
+      "zh-CN": "按宽、高和每像素位数估算未压缩像素数据。每行向上取整至字节，文件头、压缩和元数据另计。"
+    },
+    "fields": [
+      {
+        "id": "width",
+        "label": {
+          "ko": "가로 (px)",
+          "en": "Width (px)",
+          "ja": "幅 (px)",
+          "es": "Ancho (px)",
+          "pt-BR": "Largura (px)",
+          "zh-CN": "宽度 (px)"
+        },
+        "type": "number",
+        "value": 1920,
+        "min": 1,
+        "max": 100000,
+        "step": 1
+      },
+      {
+        "id": "height",
+        "label": {
+          "ko": "세로 (px)",
+          "en": "Height (px)",
+          "ja": "高さ (px)",
+          "es": "Altura (px)",
+          "pt-BR": "Altura (px)",
+          "zh-CN": "高度 (px)"
+        },
+        "type": "number",
+        "value": 1080,
+        "min": 1,
+        "max": 100000,
+        "step": 1
+      },
+      {
+        "id": "bits",
+        "label": {
+          "ko": "픽셀당 비트",
+          "en": "Bits per pixel",
+          "ja": "ピクセルあたりのビット数",
+          "es": "Bits por píxel",
+          "pt-BR": "Bits por pixel",
+          "zh-CN": "每像素位数"
+        },
+        "type": "number",
+        "value": 24,
+        "min": 1,
+        "max": 256,
+        "step": 1
+      }
+    ],
+    "results": [
+      {
+        "id": "pixels",
+        "label": {
+          "ko": "전체 픽셀",
+          "en": "Total pixels",
+          "ja": "総ピクセル数",
+          "es": "Píxeles totales",
+          "pt-BR": "Total de pixels",
+          "zh-CN": "总像素数"
+        }
+      },
+      {
+        "id": "bytes",
+        "label": {
+          "ko": "예상 원시 데이터",
+          "en": "Estimated raw data",
+          "ja": "推定の生データ量",
+          "es": "Datos sin comprimir estimados",
+          "pt-BR": "Dados brutos estimados",
+          "zh-CN": "预计原始数据量"
+        },
+        "unit": "B"
+      },
+      {
+        "id": "mib",
+        "label": {
+          "ko": "예상 용량",
+          "en": "Estimated size",
+          "ja": "推定容量",
+          "es": "Tamaño estimado",
+          "pt-BR": "Tamanho estimado",
+          "zh-CN": "预计容量"
+        },
+        "unit": "MiB"
+      }
+    ],
+    "aliases": [
+      "이미지 파일 크기",
+      "픽셀 용량 계산"
+    ],
+    "sources": []
+  },
+  {
+    "id": 184,
+    "slug": "dpi-ppi-calculator",
+    "title": {
+      "ko": "DPI PPI 계산기",
+      "en": "DPI and PPI calculator",
+      "ja": "DPI・PPI計算機",
+      "es": "Calculadora de DPI y PPI",
+      "pt-BR": "Calculadora de DPI e PPI",
+      "zh-CN": "DPI 与 PPI 计算器"
+    },
+    "note": {
+      "ko": "한 방향의 픽셀 수와 인쇄 길이로 이미지 PPI를 계산합니다. 목표 인쇄 샘플 수와 권장 길이는 입력한 목표 해상도를 기준으로 합니다.",
+      "en": "Calculate image PPI along one dimension. The target sample count and print length use your chosen resolution. Printer DPI and image PPI describe different things.",
+      "ja": "1方向のピクセル数と印刷寸法からPPIを求めます。必要なサンプル数と印刷寸法は指定解像度で計算します。",
+      "es": "Calcula el PPI en una dimensión. Las muestras requeridas y el tamaño de impresión usan la resolución elegida. El DPI de la impresora y el PPI de la imagen son medidas distintas.",
+      "pt-BR": "Calcule o PPI em uma dimensão. A contagem de amostras e o tamanho de impressão usam a resolução desejada. DPI de impressora e PPI de imagem medem grandezas diferentes.",
+      "zh-CN": "按单个方向的像素数和打印长度计算图像 PPI。所需采样数与打印长度按所设分辨率计算。打印机 DPI 与图像 PPI 含义不同。"
+    },
+    "fields": [
+      {
+        "id": "pixels",
+        "label": {
+          "ko": "픽셀 수",
+          "en": "Pixel count",
+          "ja": "ピクセル数",
+          "es": "Cantidad de píxeles",
+          "pt-BR": "Quantidade de pixels",
+          "zh-CN": "像素数量"
+        },
+        "type": "number",
+        "value": 1800,
+        "min": 1,
+        "max": 100000000,
+        "step": 1
+      },
+      {
+        "id": "centimeters",
+        "label": {
+          "ko": "인쇄 길이 (cm)",
+          "en": "Print length (cm)",
+          "ja": "印刷寸法 (cm)",
+          "es": "Longitud de impresión (cm)",
+          "pt-BR": "Comprimento impresso (cm)",
+          "zh-CN": "打印长度（cm）"
+        },
+        "type": "number",
+        "value": 15.24,
+        "min": 1e-08,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "target",
+        "label": {
+          "ko": "목표 해상도 (인치당)",
+          "en": "Target resolution (per inch)",
+          "ja": "目標解像度 (1インチあたり)",
+          "es": "Resolución objetivo (por pulgada)",
+          "pt-BR": "Resolução desejada (por polegada)",
+          "zh-CN": "目标分辨率（每英寸）"
+        },
+        "type": "number",
+        "value": 300,
+        "min": 1e-08,
+        "max": 1000000000000.0
+      }
+    ],
+    "results": [
+      {
+        "id": "ppi",
+        "label": {
+          "ko": "실제 이미지 해상도",
+          "en": "Image resolution",
+          "ja": "実際の画像解像度",
+          "es": "Resolución de la imagen",
+          "pt-BR": "Resolução da imagem",
+          "zh-CN": "实际图像分辨率"
+        },
+        "unit": "PPI"
+      },
+      {
+        "id": "dots",
+        "label": {
+          "ko": "해당 길이에 필요한 샘플 수",
+          "en": "Samples for that print length",
+          "ja": "その印刷寸法に必要なサンプル数",
+          "es": "Muestras necesarias para esa longitud",
+          "pt-BR": "Amostras para esse comprimento",
+          "zh-CN": "该打印长度所需采样数"
+        }
+      },
+      {
+        "id": "print",
+        "label": {
+          "ko": "목표 해상도에서 인쇄 길이",
+          "en": "Print length at target resolution",
+          "ja": "目標解像度での印刷寸法",
+          "es": "Longitud impresa a la resolución objetivo",
+          "pt-BR": "Comprimento na resolução desejada",
+          "zh-CN": "目标分辨率下的打印长度"
+        },
+        "unit": "cm"
+      }
+    ],
+    "aliases": [
+      "DPI 계산",
+      "인쇄 해상도"
+    ],
+    "sources": []
+  },
+  {
+    "id": 185,
+    "slug": "pixel-inch-converter",
+    "title": {
+      "ko": "픽셀·인치 변환기",
+      "en": "Pixel and inch converter",
+      "ja": "ピクセル・インチ変換",
+      "es": "Conversor entre píxeles y pulgadas",
+      "pt-BR": "Conversor entre pixels e polegadas",
+      "zh-CN": "像素与英寸转换器"
+    },
+    "note": {
+      "ko": "픽셀과 실제 길이를 바꾸려면 인치당 픽셀 수가 필요합니다. 사용할 화면이나 이미지의 PPI를 입력하세요.",
+      "en": "Converting pixels to physical lengths requires a pixel density. Enter the PPI for the display or image you plan to use.",
+      "ja": "ピクセルと実寸を換算するにはPPIが必要です。使用する画面や画像のPPIを入力します。",
+      "es": "Para convertir píxeles a longitud física necesitas una densidad de píxeles. Introduce el PPI de tu pantalla o imagen.",
+      "pt-BR": "Para converter pixels em comprimento físico, informe o PPI da tela ou imagem que pretende usar.",
+      "zh-CN": "像素与实际长度的换算依赖像素密度。请填写所用屏幕或图像的 PPI。"
+    },
+    "fields": [
+      {
+        "id": "unit",
+        "label": {
+          "ko": "현재 단위",
+          "en": "From unit",
+          "ja": "変換元の単位",
+          "es": "Unidad de origen",
+          "pt-BR": "Unidade de origem",
+          "zh-CN": "原单位"
+        },
+        "type": "select",
+        "value": "px",
+        "options": [
+          {
+            "value": "px",
+            "label": {
+              "ko": "px",
+              "en": "px",
+              "ja": "px",
+              "es": "px",
+              "pt-BR": "px",
+              "zh-CN": "px"
+            }
+          },
+          {
+            "value": "in",
+            "label": {
+              "ko": "in",
+              "en": "in",
+              "ja": "in",
+              "es": "in",
+              "pt-BR": "in",
+              "zh-CN": "in"
+            }
+          },
+          {
+            "value": "cm",
+            "label": {
+              "ko": "cm",
+              "en": "cm",
+              "ja": "cm",
+              "es": "cm",
+              "pt-BR": "cm",
+              "zh-CN": "cm"
+            }
+          }
+        ]
+      },
+      {
+        "id": "value",
+        "label": {
+          "ko": "값",
+          "en": "Value",
+          "ja": "値",
+          "es": "Valor",
+          "pt-BR": "Valor",
+          "zh-CN": "数值"
+        },
+        "type": "number",
+        "value": 1200,
+        "min": 0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "resolution",
+        "label": {
+          "ko": "픽셀 밀도 (PPI)",
+          "en": "Pixel density (PPI)",
+          "ja": "画素密度 (PPI)",
+          "es": "Densidad de píxeles (PPI)",
+          "pt-BR": "Densidade de pixels (PPI)",
+          "zh-CN": "像素密度（PPI）"
+        },
+        "type": "number",
+        "value": 300,
+        "min": 1e-08,
+        "max": 1000000000000.0
+      }
+    ],
+    "results": [
+      {
+        "id": "pixels",
+        "label": {
+          "ko": "픽셀 수",
+          "en": "Pixels",
+          "ja": "ピクセル数",
+          "es": "Píxeles",
+          "pt-BR": "Pixels",
+          "zh-CN": "像素数量"
+        },
+        "unit": "px"
+      },
+      {
+        "id": "inches",
+        "label": {
+          "ko": "인치",
+          "en": "Inches",
+          "ja": "インチ",
+          "es": "Pulgadas",
+          "pt-BR": "Polegadas",
+          "zh-CN": "英寸"
+        },
+        "unit": "in"
+      },
+      {
+        "id": "centimeters",
+        "label": {
+          "ko": "센티미터",
+          "en": "Centimeters",
+          "ja": "センチメートル",
+          "es": "Centímetros",
+          "pt-BR": "Centímetros",
+          "zh-CN": "厘米"
+        },
+        "unit": "cm"
+      }
+    ],
+    "aliases": [
+      "px inch 변환",
+      "픽셀 cm 계산"
+    ],
+    "sources": []
+  },
+  {
+    "id": 186,
+    "slug": "data-transfer-speed-converter",
+    "title": {
+      "ko": "인터넷 전송속도 변환기",
+      "en": "Data transfer speed converter",
+      "ja": "データ転送速度変換",
+      "es": "Conversor de velocidad de transferencia de datos",
+      "pt-BR": "Conversor de velocidade de transferência",
+      "zh-CN": "互联网传输速度转换器"
+    },
+    "note": {
+      "ko": "1바이트는 8비트입니다. Mbps와 MB/s는 십진 단위이며 MiB/s는 바이트 기준 이진 단위입니다.",
+      "en": "A byte contains eight bits. Mbps and MB/s use decimal prefixes, while MiB/s uses a binary prefix.",
+      "ja": "1バイトは8ビットです。MbpsとMB/sは10進、MiB/sはバイト基準の2進接頭辞を使います。",
+      "es": "Un byte tiene ocho bits. Mbps y MB/s usan prefijos decimales y MiB/s utiliza un prefijo binario.",
+      "pt-BR": "Um byte tem oito bits. Mbps e MB/s usam prefixos decimais, enquanto MiB/s usa prefixo binário.",
+      "zh-CN": "1 字节等于 8 比特。Mbps 与 MB/s 使用十进制前缀，MiB/s 使用二进制前缀。"
+    },
+    "fields": [
+      {
+        "id": "amount",
+        "label": {
+          "ko": "값",
+          "en": "Value",
+          "ja": "値",
+          "es": "Valor",
+          "pt-BR": "Valor",
+          "zh-CN": "数值"
+        },
+        "type": "number",
+        "value": 100,
+        "min": 0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "from",
+        "label": {
+          "ko": "현재 단위",
+          "en": "From unit",
+          "ja": "変換元の単位",
+          "es": "Unidad de origen",
+          "pt-BR": "Unidade de origem",
+          "zh-CN": "原单位"
+        },
+        "type": "select",
+        "value": "Mbps",
+        "options": [
+          {
+            "value": "bps",
+            "label": {
+              "ko": "bps",
+              "en": "bps",
+              "ja": "bps",
+              "es": "bps",
+              "pt-BR": "bps",
+              "zh-CN": "bps"
+            }
+          },
+          {
+            "value": "kbps",
+            "label": {
+              "ko": "kbps",
+              "en": "kbps",
+              "ja": "kbps",
+              "es": "kbps",
+              "pt-BR": "kbps",
+              "zh-CN": "kbps"
+            }
+          },
+          {
+            "value": "Mbps",
+            "label": {
+              "ko": "Mbps",
+              "en": "Mbps",
+              "ja": "Mbps",
+              "es": "Mbps",
+              "pt-BR": "Mbps",
+              "zh-CN": "Mbps"
+            }
+          },
+          {
+            "value": "Gbps",
+            "label": {
+              "ko": "Gbps",
+              "en": "Gbps",
+              "ja": "Gbps",
+              "es": "Gbps",
+              "pt-BR": "Gbps",
+              "zh-CN": "Gbps"
+            }
+          },
+          {
+            "value": "kB/s",
+            "label": {
+              "ko": "kB/s",
+              "en": "kB/s",
+              "ja": "kB/s",
+              "es": "kB/s",
+              "pt-BR": "kB/s",
+              "zh-CN": "kB/s"
+            }
+          },
+          {
+            "value": "MB/s",
+            "label": {
+              "ko": "MB/s",
+              "en": "MB/s",
+              "ja": "MB/s",
+              "es": "MB/s",
+              "pt-BR": "MB/s",
+              "zh-CN": "MB/s"
+            }
+          },
+          {
+            "value": "GB/s",
+            "label": {
+              "ko": "GB/s",
+              "en": "GB/s",
+              "ja": "GB/s",
+              "es": "GB/s",
+              "pt-BR": "GB/s",
+              "zh-CN": "GB/s"
+            }
+          },
+          {
+            "value": "MiB/s",
+            "label": {
+              "ko": "MiB/s",
+              "en": "MiB/s",
+              "ja": "MiB/s",
+              "es": "MiB/s",
+              "pt-BR": "MiB/s",
+              "zh-CN": "MiB/s"
+            }
+          }
+        ]
+      },
+      {
+        "id": "to",
+        "label": {
+          "ko": "변환할 단위",
+          "en": "To unit",
+          "ja": "変換先の単位",
+          "es": "Unidad de destino",
+          "pt-BR": "Unidade de destino",
+          "zh-CN": "目标单位"
+        },
+        "type": "select",
+        "value": "MB/s",
+        "options": [
+          {
+            "value": "bps",
+            "label": {
+              "ko": "bps",
+              "en": "bps",
+              "ja": "bps",
+              "es": "bps",
+              "pt-BR": "bps",
+              "zh-CN": "bps"
+            }
+          },
+          {
+            "value": "kbps",
+            "label": {
+              "ko": "kbps",
+              "en": "kbps",
+              "ja": "kbps",
+              "es": "kbps",
+              "pt-BR": "kbps",
+              "zh-CN": "kbps"
+            }
+          },
+          {
+            "value": "Mbps",
+            "label": {
+              "ko": "Mbps",
+              "en": "Mbps",
+              "ja": "Mbps",
+              "es": "Mbps",
+              "pt-BR": "Mbps",
+              "zh-CN": "Mbps"
+            }
+          },
+          {
+            "value": "Gbps",
+            "label": {
+              "ko": "Gbps",
+              "en": "Gbps",
+              "ja": "Gbps",
+              "es": "Gbps",
+              "pt-BR": "Gbps",
+              "zh-CN": "Gbps"
+            }
+          },
+          {
+            "value": "kB/s",
+            "label": {
+              "ko": "kB/s",
+              "en": "kB/s",
+              "ja": "kB/s",
+              "es": "kB/s",
+              "pt-BR": "kB/s",
+              "zh-CN": "kB/s"
+            }
+          },
+          {
+            "value": "MB/s",
+            "label": {
+              "ko": "MB/s",
+              "en": "MB/s",
+              "ja": "MB/s",
+              "es": "MB/s",
+              "pt-BR": "MB/s",
+              "zh-CN": "MB/s"
+            }
+          },
+          {
+            "value": "GB/s",
+            "label": {
+              "ko": "GB/s",
+              "en": "GB/s",
+              "ja": "GB/s",
+              "es": "GB/s",
+              "pt-BR": "GB/s",
+              "zh-CN": "GB/s"
+            }
+          },
+          {
+            "value": "MiB/s",
+            "label": {
+              "ko": "MiB/s",
+              "en": "MiB/s",
+              "ja": "MiB/s",
+              "es": "MiB/s",
+              "pt-BR": "MiB/s",
+              "zh-CN": "MiB/s"
+            }
+          }
+        ]
+      }
+    ],
+    "results": [
+      {
+        "id": "converted",
+        "label": {
+          "ko": "변환 결과",
+          "en": "Converted value",
+          "ja": "換算値",
+          "es": "Valor convertido",
+          "pt-BR": "Valor convertido",
+          "zh-CN": "换算值"
+        }
+      },
+      {
+        "id": "unit",
+        "label": {
+          "ko": "결과 단위",
+          "en": "Result unit",
+          "ja": "換算後の単位",
+          "es": "Unidad del resultado",
+          "pt-BR": "Unidade do resultado",
+          "zh-CN": "结果单位"
+        }
+      },
+      {
+        "id": "mbps",
+        "label": {
+          "ko": "초당 메가비트",
+          "en": "Megabits per second",
+          "ja": "毎秒メガビット",
+          "es": "Megabits por segundo",
+          "pt-BR": "Megabits por segundo",
+          "zh-CN": "每秒兆比特"
+        },
+        "unit": "Mbps"
+      },
+      {
+        "id": "mbs",
+        "label": {
+          "ko": "초당 메가바이트",
+          "en": "Megabytes per second",
+          "ja": "毎秒メガバイト",
+          "es": "Megabytes por segundo",
+          "pt-BR": "Megabytes por segundo",
+          "zh-CN": "每秒兆字节"
+        },
+        "unit": "MB/s"
+      }
+    ],
+    "aliases": [
+      "Mbps MB/s 변환",
+      "인터넷 속도 단위"
+    ],
+    "sources": []
+  },
+  {
+    "id": 187,
+    "slug": "server-bandwidth-calculator",
+    "title": {
+      "ko": "서버 대역폭 계산기",
+      "en": "Server bandwidth calculator",
+      "ja": "サーバー帯域計算機",
+      "es": "Calculadora de ancho de banda del servidor",
+      "pt-BR": "Calculadora de largura de banda do servidor",
+      "zh-CN": "服务器带宽计算器"
+    },
+    "note": {
+      "ko": "평균 초당 요청 수와 응답 크기로 송신량을 구합니다. 최대 대역폭 추정에는 피크 배수를 적용하며 프로토콜 오버헤드는 별도입니다.",
+      "en": "Estimate outbound data from average requests per second and response size. Apply a peak multiplier for capacity planning. Protocol overhead is separate.",
+      "ja": "平均リクエスト数とレスポンスサイズから送信量を推定します。ピーク倍率で必要帯域を見積もり、プロトコルの負荷は別に扱います。",
+      "es": "Estima el tráfico de salida con solicitudes por segundo y tamaño de respuesta. Aplica un factor de pico. La sobrecarga de protocolo es adicional.",
+      "pt-BR": "Estime a saída com requisições por segundo e tamanho da resposta. Aplique um multiplicador de pico. A sobrecarga de protocolo é separada.",
+      "zh-CN": "按平均每秒请求数和响应大小估算出站流量。用峰值系数估算峰值带宽，协议开销另外计算。"
+    },
+    "fields": [
+      {
+        "id": "requests",
+        "label": {
+          "ko": "평균 초당 요청 수",
+          "en": "Average requests per second",
+          "ja": "平均毎秒リクエスト数",
+          "es": "Solicitudes por segundo en promedio",
+          "pt-BR": "Requisições por segundo em média",
+          "zh-CN": "平均每秒请求数"
+        },
+        "type": "number",
+        "value": 25,
+        "min": 0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "payload",
+        "label": {
+          "ko": "응답 1건 크기 (kB)",
+          "en": "Response size (kB)",
+          "ja": "応答1件のサイズ (kB)",
+          "es": "Tamaño de respuesta (kB)",
+          "pt-BR": "Tamanho da resposta (kB)",
+          "zh-CN": "单个响应大小（kB）"
+        },
+        "type": "number",
+        "value": 50,
+        "min": 0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "days",
+        "label": {
+          "ko": "기간 일수",
+          "en": "Number of days",
+          "ja": "日数",
+          "es": "Número de días",
+          "pt-BR": "Número de dias",
+          "zh-CN": "统计天数"
+        },
+        "type": "number",
+        "value": 30,
+        "min": 1,
+        "max": 366,
+        "step": 1
+      },
+      {
+        "id": "peak",
+        "label": {
+          "ko": "피크 배수",
+          "en": "Peak multiplier",
+          "ja": "ピーク倍率",
+          "es": "Factor de pico",
+          "pt-BR": "Multiplicador de pico",
+          "zh-CN": "峰值系数"
+        },
+        "type": "number",
+        "value": 3,
+        "min": 1,
+        "max": 10000
+      }
+    ],
+    "results": [
+      {
+        "id": "average",
+        "label": {
+          "ko": "평균 송신 대역폭",
+          "en": "Average outbound rate",
+          "ja": "平均送信レート",
+          "es": "Ancho de banda de salida medio",
+          "pt-BR": "Taxa média de saída",
+          "zh-CN": "平均出站速率"
+        },
+        "unit": "Mbps"
+      },
+      {
+        "id": "peak",
+        "label": {
+          "ko": "추정 피크 대역폭",
+          "en": "Estimated peak rate",
+          "ja": "推定ピーク帯域",
+          "es": "Pico estimado",
+          "pt-BR": "Pico estimado de saída",
+          "zh-CN": "预计峰值速率"
+        },
+        "unit": "Mbps"
+      },
+      {
+        "id": "traffic",
+        "label": {
+          "ko": "기간 송신량",
+          "en": "Period outbound traffic",
+          "ja": "期間の送信量",
+          "es": "Tráfico saliente del período",
+          "pt-BR": "Tráfego de saída no período",
+          "zh-CN": "期间出站数据量"
+        },
+        "unit": "TB"
+      }
+    ],
+    "aliases": [
+      "월 트래픽 계산",
+      "서버 데이터 전송량"
+    ],
+    "sources": []
+  },
+  {
+    "id": 188,
+    "slug": "api-cost-calculator",
+    "title": {
+      "ko": "API 호출 비용 계산기",
+      "en": "API request cost calculator",
+      "ja": "API利用料金計算機",
+      "es": "Calculadora de costo de API",
+      "pt-BR": "Calculadora de custo de API",
+      "zh-CN": "API 调用成本计算器"
+    },
+    "note": {
+      "ko": "실제 요금표에서 입력·출력 토큰 100만 개당 가격과 요청 1,000회당 가격을 가져와 같은 통화로 넣으세요. 비용은 입력한 단가로 계산합니다.",
+      "en": "Enter current input and output prices per million tokens and any request fee per 1,000 calls in the same currency. The estimate uses your rates.",
+      "ja": "実際の料金表にある入力・出力100万トークン当たり単価と1,000回当たりのリクエスト料金を同じ通貨で入力します。",
+      "es": "Introduce en la misma moneda los precios de entrada y salida por millón de tokens y la tarifa por 1.000 solicitudes. Se aplican tus tarifas.",
+      "pt-BR": "Informe na mesma moeda os preços por milhão de tokens de entrada e saída e a taxa por 1.000 chamadas. A conta usa os valores informados.",
+      "zh-CN": "请以同一货币填写价格表中的每百万输入和输出令牌价格，以及每千次请求费用。估算采用输入的费率。"
+    },
+    "fields": [
+      {
+        "id": "calls",
+        "label": {
+          "ko": "호출 횟수",
+          "en": "Requests",
+          "ja": "リクエスト数",
+          "es": "Solicitudes",
+          "pt-BR": "Chamadas",
+          "zh-CN": "调用次数"
+        },
+        "type": "number",
+        "value": 1000,
+        "min": 0,
+        "max": 100000000,
+        "step": 1
+      },
+      {
+        "id": "input",
+        "label": {
+          "ko": "호출당 입력 토큰",
+          "en": "Input tokens per request",
+          "ja": "1回の入力トークン数",
+          "es": "Tokens de entrada por solicitud",
+          "pt-BR": "Tokens de entrada por chamada",
+          "zh-CN": "每次调用的输入令牌数"
+        },
+        "type": "number",
+        "value": 2000,
+        "min": 0,
+        "max": 100000000,
+        "step": 1
+      },
+      {
+        "id": "output",
+        "label": {
+          "ko": "호출당 출력 토큰",
+          "en": "Output tokens per request",
+          "ja": "1回の出力トークン数",
+          "es": "Tokens de salida por solicitud",
+          "pt-BR": "Tokens de saída por chamada",
+          "zh-CN": "每次调用的输出令牌数"
+        },
+        "type": "number",
+        "value": 500,
+        "min": 0,
+        "max": 100000000,
+        "step": 1
+      },
+      {
+        "id": "inputRate",
+        "label": {
+          "ko": "입력 100만 토큰당 요금",
+          "en": "Input price per million tokens",
+          "ja": "入力100万トークン単価",
+          "es": "Precio por millón de tokens de entrada",
+          "pt-BR": "Preço por milhão de tokens de entrada",
+          "zh-CN": "每百万输入令牌价格"
+        },
+        "type": "number",
+        "value": 2,
+        "min": 0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "outputRate",
+        "label": {
+          "ko": "출력 100만 토큰당 요금",
+          "en": "Output price per million tokens",
+          "ja": "出力100万トークン単価",
+          "es": "Precio por millón de tokens de salida",
+          "pt-BR": "Preço por milhão de tokens de saída",
+          "zh-CN": "每百万输出令牌价格"
+        },
+        "type": "number",
+        "value": 8,
+        "min": 0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "requestRate",
+        "label": {
+          "ko": "1,000회 호출당 요금",
+          "en": "Price per 1,000 calls",
+          "ja": "1,000回のリクエスト単価",
+          "es": "Precio por 1.000 llamadas",
+          "pt-BR": "Preço por 1.000 chamadas",
+          "zh-CN": "每千次调用费用"
+        },
+        "type": "number",
+        "value": 0,
+        "min": 0,
+        "max": 1000000000000.0
+      }
+    ],
+    "results": [
+      {
+        "id": "input",
+        "label": {
+          "ko": "입력 토큰 비용",
+          "en": "Input token cost",
+          "ja": "入力トークン料金",
+          "es": "Costo de tokens de entrada",
+          "pt-BR": "Custo dos tokens de entrada",
+          "zh-CN": "输入令牌费用"
+        }
+      },
+      {
+        "id": "output",
+        "label": {
+          "ko": "출력 토큰 비용",
+          "en": "Output token cost",
+          "ja": "出力トークン料金",
+          "es": "Costo de tokens de salida",
+          "pt-BR": "Custo dos tokens de saída",
+          "zh-CN": "输出令牌费用"
+        }
+      },
+      {
+        "id": "requests",
+        "label": {
+          "ko": "호출당 과금 합계",
+          "en": "Total per-call fees",
+          "ja": "リクエスト料金の合計",
+          "es": "Total de cargos por llamada",
+          "pt-BR": "Total das taxas por chamada",
+          "zh-CN": "请求费用合计"
+        }
+      },
+      {
+        "id": "total",
+        "label": {
+          "ko": "합계",
+          "en": "Total",
+          "ja": "合計",
+          "es": "Total",
+          "pt-BR": "Total",
+          "zh-CN": "合计"
+        }
+      }
+    ],
+    "aliases": [
+      "API 사용료 계산",
+      "토큰 비용"
+    ],
+    "sources": []
+  },
+  {
+    "id": 189,
+    "slug": "unix-timestamp-converter",
+    "title": {
+      "ko": "Unix 타임스탬프 변환기",
+      "en": "Unix timestamp converter",
+      "ja": "Unixタイムスタンプ変換",
+      "es": "Conversor de marca de tiempo Unix",
+      "pt-BR": "Conversor de timestamp Unix",
+      "zh-CN": "Unix 时间戳转换器"
+    },
+    "note": {
+      "ko": "초·밀리초 단위를 선택하거나 시간대가 명시된 ISO 8601 날짜를 입력하세요. 날짜 결과는 UTC로 표시합니다.",
+      "en": "Choose seconds or milliseconds, or enter an ISO 8601 datetime with an explicit offset. The date result uses UTC.",
+      "ja": "秒かミリ秒を選ぶか、時差付きのISO 8601日時を入力します。日時結果はUTC表示です。",
+      "es": "Elige segundos o milisegundos, o introduce una fecha ISO 8601 con zona indicada. La fecha del resultado se muestra en UTC.",
+      "pt-BR": "Escolha segundos ou milissegundos, ou digite uma data ISO 8601 com fuso explícito. O resultado aparece em UTC.",
+      "zh-CN": "选择秒或毫秒，或输入带时区偏移的 ISO 8601 日期时间。结果日期使用 UTC。"
+    },
+    "fields": [
+      {
+        "id": "mode",
+        "label": {
+          "ko": "현재 단위",
+          "en": "From unit",
+          "ja": "変換元の単位",
+          "es": "Unidad de origen",
+          "pt-BR": "Unidade de origem",
+          "zh-CN": "原单位"
+        },
+        "type": "select",
+        "value": "s",
+        "options": [
+          {
+            "value": "s",
+            "label": {
+              "ko": "Unix 초",
+              "en": "Unix seconds",
+              "ja": "Unix秒",
+              "es": "Segundos Unix",
+              "pt-BR": "Segundos Unix",
+              "zh-CN": "Unix 秒"
+            }
+          },
+          {
+            "value": "ms",
+            "label": {
+              "ko": "Unix 밀리초",
+              "en": "Unix milliseconds",
+              "ja": "Unixミリ秒",
+              "es": "Milisegundos Unix",
+              "pt-BR": "Milissegundos Unix",
+              "zh-CN": "Unix 毫秒"
+            }
+          },
+          {
+            "value": "iso",
+            "label": {
+              "ko": "ISO 8601 날짜",
+              "en": "ISO 8601 datetime",
+              "ja": "ISO 8601日時",
+              "es": "Fecha y hora ISO 8601",
+              "pt-BR": "Data e hora ISO 8601",
+              "zh-CN": "ISO 8601 日期时间"
+            }
+          }
+        ]
+      },
+      {
+        "id": "time",
+        "label": {
+          "ko": "변환할 값 (예: 1704067200)",
+          "en": "Input (e.g. 1704067200)",
+          "ja": "変換する値（例 1704067200）",
+          "es": "Valor (p. ej. 1704067200)",
+          "pt-BR": "Valor (ex.: 1704067200)",
+          "zh-CN": "待转换值（如 1704067200）"
+        },
+        "type": "text",
+        "value": "1704067200"
+      }
+    ],
+    "results": [
+      {
+        "id": "seconds",
+        "label": {
+          "ko": "Unix 초",
+          "en": "Unix seconds",
+          "ja": "Unix秒",
+          "es": "Segundos Unix",
+          "pt-BR": "Segundos Unix",
+          "zh-CN": "Unix 秒"
+        }
+      },
+      {
+        "id": "milliseconds",
+        "label": {
+          "ko": "Unix 밀리초",
+          "en": "Unix milliseconds",
+          "ja": "Unixミリ秒",
+          "es": "Milisegundos Unix",
+          "pt-BR": "Milissegundos Unix",
+          "zh-CN": "Unix 毫秒"
+        }
+      },
+      {
+        "id": "date",
+        "label": {
+          "ko": "UTC 날짜와 시각",
+          "en": "UTC datetime",
+          "ja": "UTC日時",
+          "es": "Fecha y hora UTC",
+          "pt-BR": "Data e hora UTC",
+          "zh-CN": "UTC 日期时间"
+        }
+      }
+    ],
+    "aliases": [
+      "Unix timestamp 변환",
+      "epoch 시간"
+    ],
+    "sources": []
+  },
+  {
+    "id": 190,
+    "slug": "base64-text-converter",
+    "title": {
+      "ko": "Base64 인코딩·디코딩 도구",
+      "en": "Base64 text encoder and decoder",
+      "ja": "Base64エンコード・デコード",
+      "es": "Codificador y decodificador Base64",
+      "pt-BR": "Codificador e decodificador Base64",
+      "zh-CN": "Base64 编码与解码工具"
+    },
+    "note": {
+      "ko": "UTF-8 텍스트와 표준 Base64 문자열을 서로 바꿉니다. 인코딩한 문자열에서도 원본을 다시 읽을 수 있습니다.",
+      "en": "Convert between UTF-8 text and standard Base64. Anyone with the encoded text can decode it again.",
+      "ja": "UTF-8テキストと標準Base64を相互変換します。エンコード後の文字列から元の内容を復元できます。",
+      "es": "Convierte texto UTF-8 y Base64 estándar. Cualquiera que tenga el texto codificado puede recuperar su contenido.",
+      "pt-BR": "Converta entre texto UTF-8 e Base64 padrão. Quem tiver o texto codificado pode decodificá-lo.",
+      "zh-CN": "在 UTF-8 文本与标准 Base64 字符串之间转换。获取编码字符串的人可以还原原文。"
+    },
+    "fields": [
+      {
+        "id": "mode",
+        "label": {
+          "ko": "계산할 항목",
+          "en": "Calculation mode",
+          "ja": "計算項目",
+          "es": "Modo de cálculo",
+          "pt-BR": "Modo de cálculo",
+          "zh-CN": "计算项目"
+        },
+        "type": "select",
+        "value": "encode",
+        "options": [
+          {
+            "value": "encode",
+            "label": {
+              "ko": "인코딩",
+              "en": "Encode",
+              "ja": "エンコード",
+              "es": "Codificar",
+              "pt-BR": "Codificar",
+              "zh-CN": "编码"
+            }
+          },
+          {
+            "value": "decode",
+            "label": {
+              "ko": "디코딩",
+              "en": "Decode",
+              "ja": "デコード",
+              "es": "Decodificar",
+              "pt-BR": "Decodificar",
+              "zh-CN": "解码"
+            }
+          }
+        ]
+      },
+      {
+        "id": "input",
+        "label": {
+          "ko": "텍스트 또는 Base64",
+          "en": "Text or Base64",
+          "ja": "テキストまたはBase64",
+          "es": "Texto o Base64",
+          "pt-BR": "Texto ou Base64",
+          "zh-CN": "文本或 Base64"
+        },
+        "type": "textarea",
+        "value": {
+          "ko": "안녕하세요, AgeCalc!",
+          "en": "Hello, AgeCalc!",
+          "ja": "こんにちは、AgeCalc!",
+          "es": "¡Hola, AgeCalc!",
+          "pt-BR": "Olá, AgeCalc!",
+          "zh-CN": "你好，AgeCalc！"
+        }
+      }
+    ],
+    "results": [
+      {
+        "id": "output",
+        "label": {
+          "ko": "변환 결과",
+          "en": "Converted value",
+          "ja": "換算値",
+          "es": "Valor convertido",
+          "pt-BR": "Valor convertido",
+          "zh-CN": "换算值"
+        }
+      }
+    ],
+    "aliases": [
+      "Base64 decode",
+      "Base64 encode"
+    ],
+    "sources": [
+      {
+        "label": "IETF RFC 4648",
+        "url": "https://www.rfc-editor.org/rfc/rfc4648"
+      }
+    ]
+  },
+  {
+    "id": 192,
+    "slug": "volumetric-weight-calculator",
+    "title": {
+      "ko": "국제배송 부피무게 계산기",
+      "en": "International shipping volumetric weight calculator",
+      "ja": "国際配送の容積重量計算機",
+      "es": "Calculadora de peso volumétrico internacional",
+      "pt-BR": "Calculadora de peso cubado internacional",
+      "zh-CN": "国际货运体积重量计算器"
+    },
+    "note": {
+      "ko": "외부 상자 크기와 실제 무게를 넣으세요. DHL Express 예시는 cm 기준 5,000이며, 계약의 제수와 요금 단위에 맞게 바꿀 수 있습니다.",
+      "en": "Use the outer package dimensions and actual weight. DHL Express uses 5,000 as a standard metric example. Adjust the divisor and weight increment for your contract.",
+      "ja": "外箱の寸法と実重量を入力します。DHL Expressのcm基準の例は5,000で、契約に合わせて除数と重量刻みを変更できます。",
+      "es": "Usa las medidas exteriores y el peso real. El ejemplo métrico de DHL Express usa 5.000. Ajusta el divisor y el incremento al contrato.",
+      "pt-BR": "Use as medidas externas e o peso real. O exemplo da DHL Express usa divisor 5.000. Ajuste o divisor e o incremento ao contrato.",
+      "zh-CN": "使用外包装尺寸和实际重量。DHL Express 公制示例除数为 5,000，可按合同修改除数和计费增量。"
+    },
+    "fields": [
+      {
+        "id": "length",
+        "label": {
+          "ko": "길이 (cm)",
+          "en": "Length (cm)",
+          "ja": "長さ (cm)",
+          "es": "Largo (cm)",
+          "pt-BR": "Comprimento (cm)",
+          "zh-CN": "长度（cm）"
+        },
+        "type": "number",
+        "value": 50,
+        "min": 1e-08,
+        "max": 10000
+      },
+      {
+        "id": "width",
+        "label": {
+          "ko": "너비 (cm)",
+          "en": "Width (cm)",
+          "ja": "幅 (cm)",
+          "es": "Ancho (cm)",
+          "pt-BR": "Largura (cm)",
+          "zh-CN": "宽度（cm）"
+        },
+        "type": "number",
+        "value": 35,
+        "min": 1e-08,
+        "max": 10000
+      },
+      {
+        "id": "height",
+        "label": {
+          "ko": "높이 (cm)",
+          "en": "Height (cm)",
+          "ja": "高さ (cm)",
+          "es": "Alto (cm)",
+          "pt-BR": "Altura (cm)",
+          "zh-CN": "高度（cm）"
+        },
+        "type": "number",
+        "value": 30,
+        "min": 1e-08,
+        "max": 10000
+      },
+      {
+        "id": "actual",
+        "label": {
+          "ko": "실제 무게 (kg)",
+          "en": "Actual weight (kg)",
+          "ja": "実重量 (kg)",
+          "es": "Peso real (kg)",
+          "pt-BR": "Peso real (kg)",
+          "zh-CN": "实际重量（kg）"
+        },
+        "type": "number",
+        "value": 7,
+        "min": 0,
+        "max": 100000.0
+      },
+      {
+        "id": "divisor",
+        "label": {
+          "ko": "운송사 제수 (cm³/kg)",
+          "en": "Carrier divisor (cm³/kg)",
+          "ja": "運送会社の除数 (cm³/kg)",
+          "es": "Divisor del transportista (cm³/kg)",
+          "pt-BR": "Divisor da transportadora (cm³/kg)",
+          "zh-CN": "承运商除数（cm³/kg）"
+        },
+        "type": "number",
+        "value": 5000,
+        "min": 1e-08,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "increment",
+        "label": {
+          "ko": "청구 단위 (kg, 0이면 정확값)",
+          "en": "Billing increment (kg, 0 for exact)",
+          "ja": "課金刻み (kg、0は丸めなし)",
+          "es": "Incremento de facturación (kg, 0 para no redondear)",
+          "pt-BR": "Incremento de cobrança (kg, 0 para valor exato)",
+          "zh-CN": "计费增量（kg，0 表示精确值）"
+        },
+        "type": "number",
+        "value": 0.5,
+        "min": 0,
+        "max": 1000
+      }
+    ],
+    "results": [
+      {
+        "id": "volume",
+        "label": {
+          "ko": "부피무게",
+          "en": "Volumetric weight",
+          "ja": "容積重量",
+          "es": "Peso volumétrico",
+          "pt-BR": "Peso cubado",
+          "zh-CN": "体积重量"
+        },
+        "unit": "kg"
+      },
+      {
+        "id": "charge",
+        "label": {
+          "ko": "두 무게 중 큰 값",
+          "en": "Higher weight",
+          "ja": "2つの重量の大きい方",
+          "es": "Mayor de ambos pesos",
+          "pt-BR": "Maior dos dois pesos",
+          "zh-CN": "两种重量中的较大值"
+        },
+        "unit": "kg"
+      },
+      {
+        "id": "rounded",
+        "label": {
+          "ko": "올림한 청구 무게",
+          "en": "Rounded billing weight",
+          "ja": "切り上げた請求重量",
+          "es": "Peso facturable redondeado",
+          "pt-BR": "Peso faturável arredondado",
+          "zh-CN": "向上取整后的计费重量"
+        },
+        "unit": "kg"
+      }
+    ],
+    "aliases": [
+      "DHL 부피무게",
+      "항공택배 부피중량"
+    ],
+    "sources": [
+      {
+        "label": "DHL Express",
+        "url": "https://www.dhl.com/discover/en-gb/ship-with-dhl/products-and-services/weight-and-dimensions"
+      }
+    ]
+  },
+  {
+    "id": 194,
+    "slug": "wedding-gift-settlement-calculator",
+    "title": {
+      "ko": "결혼식 축의금 정산 계산기",
+      "en": "Wedding gift settlement calculator",
+      "ja": "結婚式のご祝儀精算計算機",
+      "es": "Calculadora de reparto de regalos de boda",
+      "pt-BR": "Calculadora de divisão de presentes de casamento",
+      "zh-CN": "结婚礼金结算计算器"
+    },
+    "note": {
+      "ko": "받은 축의금에서 정산에 포함할 비용을 뺀 뒤, 두 사람이 합의한 비율로 잔액이나 부족액을 나눕니다.",
+      "en": "Subtract the wedding costs you want to include from gifts received, then split the surplus or deficit using the agreed proportion.",
+      "ja": "受け取ったご祝儀から対象費用を差し引き、残額または不足額を合意した割合で分けます。",
+      "es": "Resta los gastos acordados de los regalos recibidos y reparte el sobrante o déficit en la proporción pactada.",
+      "pt-BR": "Subtraia as despesas combinadas dos presentes recebidos e divida a sobra ou a falta na proporção acordada.",
+      "zh-CN": "从收到的礼金中扣除纳入结算的开销，并按约定比例分摊结余或差额。"
+    },
+    "fields": [
+      {
+        "id": "gifts",
+        "label": {
+          "ko": "받은 축의금 합계",
+          "en": "Gifts received",
+          "ja": "受け取ったご祝儀",
+          "es": "Regalos recibidos",
+          "pt-BR": "Presentes recebidos",
+          "zh-CN": "收到的礼金总额"
+        },
+        "type": "number",
+        "value": 12000000,
+        "min": 0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "costs",
+        "label": {
+          "ko": "정산할 결혼식 비용",
+          "en": "Wedding costs included",
+          "ja": "精算する結婚式費用",
+          "es": "Gastos de boda incluidos",
+          "pt-BR": "Despesas incluídas do casamento",
+          "zh-CN": "纳入结算的婚礼费用"
+        },
+        "type": "number",
+        "value": 9000000,
+        "min": 0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "share",
+        "label": {
+          "ko": "첫 번째 사람의 분담 비율 (%)",
+          "en": "First person’s share (%)",
+          "ja": "1人目の分担割合 (%)",
+          "es": "Parte de la primera persona (%)",
+          "pt-BR": "Parte da primeira pessoa (%)",
+          "zh-CN": "第一人的分摊比例（%）"
+        },
+        "type": "number",
+        "value": 50,
+        "min": 0,
+        "max": 100
+      }
+    ],
+    "results": [
+      {
+        "id": "net",
+        "label": {
+          "ko": "정산 잔액",
+          "en": "Settlement balance",
+          "ja": "精算残高",
+          "es": "Saldo de la liquidación",
+          "pt-BR": "Saldo da divisão",
+          "zh-CN": "结算余额"
+        }
+      },
+      {
+        "id": "first",
+        "label": {
+          "ko": "첫 번째 사람 몫",
+          "en": "First person’s portion",
+          "ja": "1人目の分",
+          "es": "Parte de la primera persona",
+          "pt-BR": "Parte da primeira pessoa",
+          "zh-CN": "第一人的金额"
+        }
+      },
+      {
+        "id": "second",
+        "label": {
+          "ko": "두 번째 사람 몫",
+          "en": "Second person’s portion",
+          "ja": "2人目の分",
+          "es": "Parte de la segunda persona",
+          "pt-BR": "Parte da segunda pessoa",
+          "zh-CN": "第二人的金额"
+        }
+      }
+    ],
+    "aliases": [
+      "축의금 정산",
+      "결혼식 비용 계산"
+    ],
+    "sources": []
+  },
+  {
+    "id": 195,
+    "slug": "wedding-budget-calculator",
+    "title": {
+      "ko": "웨딩 예산 계산기",
+      "en": "Wedding budget calculator",
+      "ja": "結婚式予算計算機",
+      "es": "Calculadora de presupuesto de boda",
+      "pt-BR": "Calculadora de orçamento de casamento",
+      "zh-CN": "婚礼预算计算器"
+    },
+    "note": {
+      "ko": "하객 수와 식사 단가, 항목별 비용을 같은 통화로 입력하세요. 기본 비용과 예비비를 합산하고 목표 예산과 비교합니다.",
+      "en": "Enter guest count, cost per meal, and the other costs in one currency. Add a contingency allowance and compare the total with your budget.",
+      "ja": "招待人数と1人分の料理代、各費用を同じ通貨で入力します。予備費を加え、予算と比較します。",
+      "es": "Introduce invitados, precio de cada comida y otros gastos en la misma moneda. Añade una reserva y compara con el presupuesto.",
+      "pt-BR": "Informe convidados, custo por refeição e outros gastos na mesma moeda. Some uma reserva e compare com o orçamento.",
+      "zh-CN": "用同一货币填写宾客人数、每人餐费和其他开销，加入预备金后与预算比较。"
+    },
+    "fields": [
+      {
+        "id": "guests",
+        "label": {
+          "ko": "하객 수",
+          "en": "Guests",
+          "ja": "招待人数",
+          "es": "Invitados",
+          "pt-BR": "Convidados",
+          "zh-CN": "宾客人数"
+        },
+        "type": "number",
+        "value": 100,
+        "min": 0,
+        "max": 100000000,
+        "step": 1
+      },
+      {
+        "id": "meal",
+        "label": {
+          "ko": "하객 1인 식사비",
+          "en": "Meal per guest",
+          "ja": "1人分の料理代",
+          "es": "Comida por invitado",
+          "pt-BR": "Refeição por convidado",
+          "zh-CN": "每人餐费"
+        },
+        "type": "number",
+        "value": 65000,
+        "min": 0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "venue",
+        "label": {
+          "ko": "예식장 비용",
+          "en": "Venue",
+          "ja": "会場費",
+          "es": "Lugar de celebración",
+          "pt-BR": "Local",
+          "zh-CN": "场地费用"
+        },
+        "type": "number",
+        "value": 3000000,
+        "min": 0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "outfits",
+        "label": {
+          "ko": "의상·미용 비용",
+          "en": "Attire and styling",
+          "ja": "衣装・美容",
+          "es": "Ropa y arreglo personal",
+          "pt-BR": "Trajes e cuidados pessoais",
+          "zh-CN": "服装与妆造费用"
+        },
+        "type": "number",
+        "value": 1500000,
+        "min": 0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "photos",
+        "label": {
+          "ko": "사진·영상 비용",
+          "en": "Photo and video",
+          "ja": "写真・映像",
+          "es": "Fotos y video",
+          "pt-BR": "Foto e vídeo",
+          "zh-CN": "摄影摄像费用"
+        },
+        "type": "number",
+        "value": 1000000,
+        "min": 0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "other",
+        "label": {
+          "ko": "기타 비용",
+          "en": "Other expenses",
+          "ja": "その他の費用",
+          "es": "Otros gastos",
+          "pt-BR": "Outras despesas",
+          "zh-CN": "其他费用"
+        },
+        "type": "number",
+        "value": 1000000,
+        "min": 0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "reserve",
+        "label": {
+          "ko": "예비비 (%)",
+          "en": "Contingency (%)",
+          "ja": "予備費 (%)",
+          "es": "Reserva (%)",
+          "pt-BR": "Reserva (%)",
+          "zh-CN": "预备金比例（%）"
+        },
+        "type": "number",
+        "value": 10,
+        "min": 0,
+        "max": 100
+      },
+      {
+        "id": "budget",
+        "label": {
+          "ko": "목표 예산",
+          "en": "Budget target",
+          "ja": "目標予算",
+          "es": "Presupuesto previsto",
+          "pt-BR": "Orçamento previsto",
+          "zh-CN": "目标预算"
+        },
+        "type": "number",
+        "value": 15000000,
+        "min": 0,
+        "max": 1000000000000.0
+      }
+    ],
+    "results": [
+      {
+        "id": "meals",
+        "label": {
+          "ko": "식사 비용",
+          "en": "Meal costs",
+          "ja": "料理代の合計",
+          "es": "Costo de comidas",
+          "pt-BR": "Custo de refeições",
+          "zh-CN": "餐费合计"
+        }
+      },
+      {
+        "id": "reserve",
+        "label": {
+          "ko": "예비비",
+          "en": "Contingency allowance",
+          "ja": "予備費",
+          "es": "Reserva para imprevistos",
+          "pt-BR": "Reserva para imprevistos",
+          "zh-CN": "预备金"
+        }
+      },
+      {
+        "id": "total",
+        "label": {
+          "ko": "예상 전체 비용",
+          "en": "Estimated total",
+          "ja": "総費用の見積もり",
+          "es": "Total estimado",
+          "pt-BR": "Total estimado",
+          "zh-CN": "预计总费用"
+        }
+      },
+      {
+        "id": "balance",
+        "label": {
+          "ko": "예산에 남는 금액",
+          "en": "Remaining budget",
+          "ja": "予算の残額",
+          "es": "Presupuesto restante",
+          "pt-BR": "Saldo do orçamento",
+          "zh-CN": "剩余预算"
+        }
+      }
+    ],
+    "aliases": [
+      "결혼 준비 비용",
+      "결혼식 예산"
+    ],
+    "sources": []
+  },
+  {
+    "id": 196,
+    "slug": "recipe-scaling-calculator",
+    "title": {
+      "ko": "음식 재료 분량 계산기",
+      "en": "Recipe scaling calculator",
+      "ja": "レシピ分量換算機",
+      "es": "Calculadora de porciones de recetas",
+      "pt-BR": "Calculadora de porções de receita",
+      "zh-CN": "菜谱用量换算器"
+    },
+    "note": {
+      "ko": "한 줄에 숫자와 재료를 적으세요. 1/2이나 1 1/2도 입력할 수 있습니다. 원래 인분과 목표 인분으로 각 재료를 같은 비율로 바꿉니다.",
+      "en": "Write one quantity and ingredient per line. Fractions such as 1/2 or 1 1/2 work. Each ingredient scales by the ratio of the serving counts.",
+      "ja": "1行に分量と材料を入力します。1/2や1 1/2も使えます。元の人数と目標人数の比率で各材料を換算します。",
+      "es": "Escribe cantidad e ingrediente por línea. Admite fracciones como 1/2 y 1 1/2. Cada ingrediente se escala en la proporción de las porciones.",
+      "pt-BR": "Digite a quantidade e o ingrediente por linha. Frações como 1/2 e 1 1/2 são aceitas. Cada ingrediente usa a proporção das porções.",
+      "zh-CN": "每行填写一个用量和食材，支持 1/2 或 1 1/2 等分数。按原份数与目标份数的比例换算食材。"
+    },
+    "fields": [
+      {
+        "id": "base",
+        "label": {
+          "ko": "원래 인분",
+          "en": "Original servings",
+          "ja": "元の人数",
+          "es": "Porciones originales",
+          "pt-BR": "Porções originais",
+          "zh-CN": "原份数"
+        },
+        "type": "number",
+        "value": 2,
+        "min": 1e-08,
+        "max": 10000.0
+      },
+      {
+        "id": "target",
+        "label": {
+          "ko": "목표 인분",
+          "en": "Target servings",
+          "ja": "目標人数",
+          "es": "Porciones objetivo",
+          "pt-BR": "Porções desejadas",
+          "zh-CN": "目标份数"
+        },
+        "type": "number",
+        "value": 5,
+        "min": 1e-08,
+        "max": 10000.0
+      },
+      {
+        "id": "ingredients",
+        "label": {
+          "ko": "재료와 분량 (한 줄에 하나)",
+          "en": "Ingredients and amounts (one per line)",
+          "ja": "材料と分量（1行に1つ）",
+          "es": "Ingredientes y cantidades (uno por línea)",
+          "pt-BR": "Ingredientes e quantidades (um por linha)",
+          "zh-CN": "食材及用量（每行一项）"
+        },
+        "type": "textarea",
+        "value": {
+          "ko": "200 g 밀가루\n1/2 컵 우유",
+          "en": "200 g flour\n1/2 cup milk",
+          "ja": "200 g 小麦粉\n1/2 カップ 牛乳",
+          "es": "200 g de harina\n1/2 taza de leche",
+          "pt-BR": "200 g de farinha\n1/2 xícara de leite",
+          "zh-CN": "200 g 面粉\n1/2 杯 牛奶"
+        }
+      }
+    ],
+    "results": [
+      {
+        "id": "multiple",
+        "label": {
+          "ko": "변환 배수",
+          "en": "Scale factor",
+          "ja": "換算倍率",
+          "es": "Factor de escala",
+          "pt-BR": "Fator de escala",
+          "zh-CN": "用量倍数"
+        }
+      },
+      {
+        "id": "ingredients",
+        "label": {
+          "ko": "조정한 재료 분량",
+          "en": "Scaled ingredients",
+          "ja": "換算した材料の分量",
+          "es": "Ingredientes ajustados",
+          "pt-BR": "Ingredientes ajustados",
+          "zh-CN": "换算后的食材用量"
+        }
+      }
+    ],
+    "aliases": [
+      "2인분 5인분 재료",
+      "레시피 양 조절"
+    ],
+    "sources": []
+  },
+  {
+    "id": 197,
+    "slug": "cooking-measure-converter",
+    "title": {
+      "ko": "요리 계량 단위 변환기",
+      "en": "Cooking measurement converter",
+      "ja": "料理の計量単位換算",
+      "es": "Conversor de medidas de cocina",
+      "pt-BR": "Conversor de medidas culinárias",
+      "zh-CN": "烹饪计量单位转换器"
+    },
+    "note": {
+      "ko": "계량 작은술 5 mL, 큰술 15 mL를 사용합니다. 종이컵 실제 용량은 직접 넣고 부피와 질량 사이를 바꿀 때는 재료 밀도(g/mL)를 넣으세요.",
+      "en": "A metric teaspoon is 5 mL and a tablespoon is 15 mL. Enter your cup capacity and provide ingredient density in g/mL when converting between mass and volume.",
+      "ja": "計量小さじは5 mL、大さじは15 mLです。紙コップの容量を入力し、体積と質量の換算には食材の密度 (g/mL) を使います。",
+      "es": "Usa 5 mL por cucharadita y 15 mL por cucharada métrica. Introduce la capacidad del vaso y la densidad del ingrediente para convertir entre masa y volumen.",
+      "pt-BR": "Use 5 mL por colher de chá e 15 mL por colher de sopa métrica. Informe a capacidade do copo e a densidade do ingrediente para converter massa e volume.",
+      "zh-CN": "公制小勺按 5 mL、大勺按 15 mL。请填写纸杯的实际容量；质量与体积互转需填写食材密度（g/mL）。"
+    },
+    "fields": [
+      {
+        "id": "amount",
+        "label": {
+          "ko": "값",
+          "en": "Value",
+          "ja": "値",
+          "es": "Valor",
+          "pt-BR": "Valor",
+          "zh-CN": "数值"
+        },
+        "type": "number",
+        "value": 2,
+        "min": 0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "from",
+        "label": {
+          "ko": "현재 단위",
+          "en": "From unit",
+          "ja": "変換元の単位",
+          "es": "Unidad de origen",
+          "pt-BR": "Unidade de origem",
+          "zh-CN": "原单位"
+        },
+        "type": "select",
+        "value": "tbsp",
+        "options": [
+          {
+            "value": "mL",
+            "label": {
+              "ko": "mL",
+              "en": "mL",
+              "ja": "mL",
+              "es": "mL",
+              "pt-BR": "mL",
+              "zh-CN": "mL"
+            }
+          },
+          {
+            "value": "L",
+            "label": {
+              "ko": "L",
+              "en": "L",
+              "ja": "L",
+              "es": "L",
+              "pt-BR": "L",
+              "zh-CN": "L"
+            }
+          },
+          {
+            "value": "tsp",
+            "label": {
+              "ko": "tsp",
+              "en": "tsp",
+              "ja": "tsp",
+              "es": "tsp",
+              "pt-BR": "tsp",
+              "zh-CN": "tsp"
+            }
+          },
+          {
+            "value": "tbsp",
+            "label": {
+              "ko": "tbsp",
+              "en": "tbsp",
+              "ja": "tbsp",
+              "es": "tbsp",
+              "pt-BR": "tbsp",
+              "zh-CN": "tbsp"
+            }
+          },
+          {
+            "value": "US cup",
+            "label": {
+              "ko": "US cup",
+              "en": "US cup",
+              "ja": "US cup",
+              "es": "US cup",
+              "pt-BR": "US cup",
+              "zh-CN": "US cup"
+            }
+          },
+          {
+            "value": "metric cup",
+            "label": {
+              "ko": "metric cup",
+              "en": "metric cup",
+              "ja": "metric cup",
+              "es": "metric cup",
+              "pt-BR": "metric cup",
+              "zh-CN": "metric cup"
+            }
+          },
+          {
+            "value": "g",
+            "label": {
+              "ko": "g",
+              "en": "g",
+              "ja": "g",
+              "es": "g",
+              "pt-BR": "g",
+              "zh-CN": "g"
+            }
+          },
+          {
+            "value": "kg",
+            "label": {
+              "ko": "kg",
+              "en": "kg",
+              "ja": "kg",
+              "es": "kg",
+              "pt-BR": "kg",
+              "zh-CN": "kg"
+            }
+          },
+          {
+            "value": "paper cup",
+            "label": {
+              "ko": "종이컵 (용량 직접 지정)",
+              "en": "Paper cup (enter capacity)",
+              "ja": "紙コップ（容量を入力）",
+              "es": "Vaso de papel (indica su capacidad)",
+              "pt-BR": "Copo de papel (informe a capacidade)",
+              "zh-CN": "纸杯（自行填写容量）"
+            }
+          }
+        ]
+      },
+      {
+        "id": "to",
+        "label": {
+          "ko": "변환할 단위",
+          "en": "To unit",
+          "ja": "変換先の単位",
+          "es": "Unidad de destino",
+          "pt-BR": "Unidade de destino",
+          "zh-CN": "目标单位"
+        },
+        "type": "select",
+        "value": "mL",
+        "options": [
+          {
+            "value": "mL",
+            "label": {
+              "ko": "mL",
+              "en": "mL",
+              "ja": "mL",
+              "es": "mL",
+              "pt-BR": "mL",
+              "zh-CN": "mL"
+            }
+          },
+          {
+            "value": "L",
+            "label": {
+              "ko": "L",
+              "en": "L",
+              "ja": "L",
+              "es": "L",
+              "pt-BR": "L",
+              "zh-CN": "L"
+            }
+          },
+          {
+            "value": "tsp",
+            "label": {
+              "ko": "tsp",
+              "en": "tsp",
+              "ja": "tsp",
+              "es": "tsp",
+              "pt-BR": "tsp",
+              "zh-CN": "tsp"
+            }
+          },
+          {
+            "value": "tbsp",
+            "label": {
+              "ko": "tbsp",
+              "en": "tbsp",
+              "ja": "tbsp",
+              "es": "tbsp",
+              "pt-BR": "tbsp",
+              "zh-CN": "tbsp"
+            }
+          },
+          {
+            "value": "US cup",
+            "label": {
+              "ko": "US cup",
+              "en": "US cup",
+              "ja": "US cup",
+              "es": "US cup",
+              "pt-BR": "US cup",
+              "zh-CN": "US cup"
+            }
+          },
+          {
+            "value": "metric cup",
+            "label": {
+              "ko": "metric cup",
+              "en": "metric cup",
+              "ja": "metric cup",
+              "es": "metric cup",
+              "pt-BR": "metric cup",
+              "zh-CN": "metric cup"
+            }
+          },
+          {
+            "value": "g",
+            "label": {
+              "ko": "g",
+              "en": "g",
+              "ja": "g",
+              "es": "g",
+              "pt-BR": "g",
+              "zh-CN": "g"
+            }
+          },
+          {
+            "value": "kg",
+            "label": {
+              "ko": "kg",
+              "en": "kg",
+              "ja": "kg",
+              "es": "kg",
+              "pt-BR": "kg",
+              "zh-CN": "kg"
+            }
+          },
+          {
+            "value": "paper cup",
+            "label": {
+              "ko": "종이컵 (용량 직접 지정)",
+              "en": "Paper cup (enter capacity)",
+              "ja": "紙コップ（容量を入力）",
+              "es": "Vaso de papel (indica su capacidad)",
+              "pt-BR": "Copo de papel (informe a capacidade)",
+              "zh-CN": "纸杯（自行填写容量）"
+            }
+          }
+        ]
+      },
+      {
+        "id": "cup",
+        "label": {
+          "ko": "종이컵 용량 (mL)",
+          "en": "Paper cup capacity (mL)",
+          "ja": "紙コップ容量 (mL)",
+          "es": "Capacidad del vaso de papel (mL)",
+          "pt-BR": "Capacidade do copo de papel (mL)",
+          "zh-CN": "纸杯容量（mL）"
+        },
+        "type": "number",
+        "value": 180,
+        "min": 1e-08,
+        "max": 10000
+      },
+      {
+        "id": "density",
+        "label": {
+          "ko": "밀도 (g/mL, 질량↔부피 변환 시)",
+          "en": "Density (g/mL, for mass↔volume)",
+          "ja": "密度 (g/mL、質量↔体積の場合)",
+          "es": "Densidad (g/mL, para masa↔volumen)",
+          "pt-BR": "Densidade (g/mL, para massa↔volume)",
+          "zh-CN": "密度（g/mL，质量↔体积时填写）"
+        },
+        "type": "number",
+        "value": 0,
+        "min": 0,
+        "max": 100
+      }
+    ],
+    "results": [
+      {
+        "id": "converted",
+        "label": {
+          "ko": "변환 결과",
+          "en": "Converted value",
+          "ja": "換算値",
+          "es": "Valor convertido",
+          "pt-BR": "Valor convertido",
+          "zh-CN": "换算值"
+        }
+      },
+      {
+        "id": "unit",
+        "label": {
+          "ko": "결과 단위",
+          "en": "Result unit",
+          "ja": "換算後の単位",
+          "es": "Unidad del resultado",
+          "pt-BR": "Unidade do resultado",
+          "zh-CN": "结果单位"
+        }
+      }
+    ],
+    "aliases": [
+      "밥숟가락 ml",
+      "종이컵 g 변환"
+    ],
+    "sources": [
+      {
+        "label": "NIST Metric Kitchen",
+        "url": "https://www.nist.gov/pml/owm/metric-si/metric-kitchen/metric-kitchen-cooking-measurement-equivalencies"
+      }
+    ]
+  },
+  {
+    "id": 200,
+    "slug": "battery-runtime-calculator",
+    "title": {
+      "ko": "배터리 사용시간 계산기",
+      "en": "Battery runtime calculator",
+      "ja": "バッテリー駆動時間計算機",
+      "es": "Calculadora de duración de batería",
+      "pt-BR": "Calculadora de autonomia da bateria",
+      "zh-CN": "电池续航时间计算器"
+    },
+    "note": {
+      "ko": "배터리 정격 전압과 용량으로 Wh를 구한 뒤 효율과 일정한 기기 소비전력을 반영합니다. 보조배터리의 USB 출력 전압과 셀 정격 전압을 구분하세요.",
+      "en": "Convert rated capacity and nominal voltage to Wh, then apply efficiency and a steady device load. Use the battery’s nominal voltage rather than its USB output voltage.",
+      "ja": "公称電圧と容量からWhを求め、効率と一定の負荷で推定します。USB出力電圧と電池の公称電圧は区別してください。",
+      "es": "Convierte la capacidad y la tensión nominal a Wh. Aplica la eficiencia y una carga constante. Usa la tensión nominal de la batería y distingue la salida USB.",
+      "pt-BR": "Converta capacidade e tensão nominal para Wh. Aplique a eficiência e uma carga constante. Distinga a tensão nominal da saída USB.",
+      "zh-CN": "按电池标称电压和容量换算 Wh，再计入效率和恒定负载。电池标称电压与 USB 输出电压需分开。"
+    },
+    "fields": [
+      {
+        "id": "capacity",
+        "label": {
+          "ko": "정격 용량 (mAh)",
+          "en": "Rated capacity (mAh)",
+          "ja": "公称容量 (mAh)",
+          "es": "Capacidad nominal (mAh)",
+          "pt-BR": "Capacidade nominal (mAh)",
+          "zh-CN": "标称容量（mAh）"
+        },
+        "type": "number",
+        "value": 10000,
+        "min": 1e-08,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "voltage",
+        "label": {
+          "ko": "배터리 정격 전압 (V)",
+          "en": "Nominal battery voltage (V)",
+          "ja": "電池の公称電圧 (V)",
+          "es": "Tensión nominal de batería (V)",
+          "pt-BR": "Tensão nominal da bateria (V)",
+          "zh-CN": "电池标称电压（V）"
+        },
+        "type": "number",
+        "value": 3.7,
+        "min": 1e-08,
+        "max": 10000
+      },
+      {
+        "id": "efficiency",
+        "label": {
+          "ko": "사용 가능 비율 (%)",
+          "en": "Usable efficiency (%)",
+          "ja": "利用できる割合 (%)",
+          "es": "Fracción aprovechable (%)",
+          "pt-BR": "Fração aproveitável (%)",
+          "zh-CN": "可用效率（%）"
+        },
+        "type": "number",
+        "value": 85,
+        "min": 0,
+        "max": 100
+      },
+      {
+        "id": "load",
+        "label": {
+          "ko": "평균 소비전력 (W)",
+          "en": "Average power draw (W)",
+          "ja": "平均消費電力 (W)",
+          "es": "Consumo medio (W)",
+          "pt-BR": "Consumo médio (W)",
+          "zh-CN": "平均耗电功率（W）"
+        },
+        "type": "number",
+        "value": 6,
+        "min": 1e-08,
+        "max": 1000000000000.0
+      }
+    ],
+    "results": [
+      {
+        "id": "nominal",
+        "label": {
+          "ko": "정격 에너지",
+          "en": "Nominal energy",
+          "ja": "公称エネルギー",
+          "es": "Energía nominal",
+          "pt-BR": "Energia nominal",
+          "zh-CN": "标称能量"
+        },
+        "unit": "Wh"
+      },
+      {
+        "id": "usable",
+        "label": {
+          "ko": "사용 가능 에너지",
+          "en": "Usable energy",
+          "ja": "利用可能なエネルギー",
+          "es": "Energía aprovechable",
+          "pt-BR": "Energia aproveitável",
+          "zh-CN": "可用能量"
+        },
+        "unit": "Wh"
+      },
+      {
+        "id": "runtime",
+        "label": {
+          "ko": "예상 사용시간",
+          "en": "Estimated runtime",
+          "ja": "推定駆動時間",
+          "es": "Autonomía estimada",
+          "pt-BR": "Autonomia estimada",
+          "zh-CN": "预计续航时间"
+        },
+        "unit": "h"
+      },
+      {
+        "id": "minutes",
+        "label": {
+          "ko": "분으로 환산",
+          "en": "Runtime in minutes",
+          "ja": "分に換算",
+          "es": "Autonomía en minutos",
+          "pt-BR": "Autonomia em minutos",
+          "zh-CN": "续航分钟数"
+        },
+        "unit": "min"
+      }
+    ],
+    "aliases": [
+      "보조배터리 사용시간",
+      "mAh Wh 계산"
+    ],
+    "sources": []
+  }
+]

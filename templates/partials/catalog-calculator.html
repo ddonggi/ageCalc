@@ -6,7 +6,7 @@
     {% endif %}
     {% if catalog_form.id == 12 %}<script src="{{ versioned_static('js/tenure-calculations.js') }}" defer></script>{% endif %}
     {% if catalog_form.id == 89 %}<script src="{{ versioned_static('js/finance-math.js') }}" defer></script>{% endif %}
-    <script src="{{ versioned_static('js/calculator-100-' ~ catalog_form.asset ~ '.js') }}" defer></script>
+    <script src="{{ versioned_static(catalog_form.engine_script) }}" defer></script>
     <script src="{{ versioned_static('js/calculator-100-form.js') }}" defer></script>
 {% endblock %}
 {% block tool_hero %}
@@ -32,6 +32,9 @@
                 <select id="catalog-{{ field.id }}" data-calculation-field="{{ field.id }}" {% if field.required | default(true) %}required{% endif %}>
                     {% for option in field.options %}<option value="{{ option.value }}"{% if option.value|string == value|string %} selected{% endif %}>{{ option.label }}</option>{% endfor %}
                 </select>
+                {% elif field.type == 'textarea' %}
+                <textarea id="catalog-{{ field.id }}" data-calculation-field="{{ field.id }}" rows="4"
+                          maxlength="{{ field.maxlength | default(4000) }}"{% if field.required | default(true) %} required{% endif %}>{{ value }}</textarea>
                 {% else %}
                 <input id="catalog-{{ field.id }}" data-calculation-field="{{ field.id }}" type="{{ field.type }}" value="{{ value }}"
                        {% if field.required | default(true) %}required{% endif %}

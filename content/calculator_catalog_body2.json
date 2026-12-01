@@ -1,0 +1,3015 @@
+[
+  {
+    "id": 161,
+    "slug": "waist-to-height-ratio-calculator",
+    "title": {
+      "ko": "허리둘레 비만도 계산기",
+      "en": "Waist-to-Height Ratio Calculator",
+      "ja": "ウエスト身長比計算機",
+      "es": "Calculadora de índice cintura-estatura",
+      "pt-BR": "Calculadora da relação cintura-altura",
+      "zh-CN": "腰围身高比计算器"
+    },
+    "note": {
+      "ko": "허리둘레를 같은 단위의 키로 나눕니다. NICE는 성인에서 BMI와 함께 복부 지방 분포를 살피는 참고 지표로 사용합니다. 한 번의 비율로 비만을 진단할 수 없습니다.",
+      "en": "Divide waist circumference by height in the same units. NICE uses this as a companion to BMI for assessing central adiposity in adults. A single ratio cannot diagnose obesity.",
+      "ja": "ウエスト周囲径を同じ単位の身長で割ります。NICEは成人の中心性脂肪分布をBMIと併せて評価する指標にしています。この比率だけで肥満は診断できません。",
+      "es": "Divide la cintura por la estatura en la misma unidad. NICE usa la relación junto con el IMC para valorar la adiposidad central en adultos. Una sola medida no diagnostica obesidad.",
+      "pt-BR": "Divida a cintura pela altura na mesma unidade. O NICE usa essa relação junto com o IMC para avaliar a adiposidade central de adultos. A relação isolada não diagnostica obesidade.",
+      "zh-CN": "将腰围除以同单位的身高。NICE 将该比值与 BMI 结合评估成年人中心性脂肪分布。单一比值不能诊断肥胖。"
+    },
+    "fields": [
+      {
+        "id": "waist",
+        "label": {
+          "ko": "허리둘레 (cm)",
+          "en": "Waist circumference (cm)",
+          "ja": "ウエスト周囲径 (cm)",
+          "es": "Contorno de cintura (cm)",
+          "pt-BR": "Circunferência da cintura (cm)",
+          "zh-CN": "腰围（厘米）"
+        },
+        "type": "number",
+        "value": 82,
+        "min": 30,
+        "max": 250,
+        "step": "any"
+      },
+      {
+        "id": "height",
+        "label": {
+          "ko": "키 (cm)",
+          "en": "Height (cm)",
+          "ja": "身長 (cm)",
+          "es": "Estatura (cm)",
+          "pt-BR": "Altura (cm)",
+          "zh-CN": "身高（厘米）"
+        },
+        "type": "number",
+        "value": 170,
+        "min": 100,
+        "max": 250,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "ratio",
+        "label": {
+          "ko": "허리·키 비율 (WHtR)",
+          "en": "Waist-to-height ratio (WHtR)",
+          "ja": "ウエスト身長比 (WHtR)",
+          "es": "Índice cintura-estatura (ICE)",
+          "pt-BR": "Relação cintura-altura (RCA)",
+          "zh-CN": "腰围身高比（WHtR）"
+        },
+        "unit": ""
+      },
+      {
+        "id": "percent",
+        "label": {
+          "ko": "키 대비 허리둘레",
+          "en": "Waist as share of height",
+          "ja": "身長に対するウエストの割合",
+          "es": "Cintura como proporción de la estatura",
+          "pt-BR": "Cintura em relação à altura",
+          "zh-CN": "腰围占身高比例"
+        },
+        "unit": "%"
+      }
+    ],
+    "aliases": [
+      "WHtR",
+      "허리둘레 키 비율"
+    ],
+    "sources": [
+      {
+        "label": "NICE NG246",
+        "url": "https://www.nice.org.uk/guidance/ng246/chapter/Identifying-and-assessing-overweight-obesity-and-central-adiposity"
+      }
+    ]
+  },
+  {
+    "id": 162,
+    "slug": "waist-to-hip-ratio-calculator",
+    "title": {
+      "ko": "허리엉덩이둘레비 계산기",
+      "en": "Waist-to-Hip Ratio Calculator",
+      "ja": "ウエストヒップ比計算機",
+      "es": "Calculadora de índice cintura-cadera",
+      "pt-BR": "Calculadora da relação cintura-quadril",
+      "zh-CN": "腰臀比计算器"
+    },
+    "note": {
+      "ko": "허리둘레를 엉덩이의 가장 넓은 부분에서 잰 둘레로 나눕니다. 측정 위치와 개인 특성에 따라 달라지는 성인 참고 지표입니다.",
+      "en": "Divide waist circumference by hip circumference measured at the widest part. This adult reference measure varies by measurement technique and individual characteristics.",
+      "ja": "ウエスト周囲径を、最も広い位置で測ったヒップ周囲径で割ります。測定方法や個人の特性に左右される成人向けの参考値です。",
+      "es": "Divide el contorno de cintura por el de cadera en su punto más ancho. Es una referencia para adultos, sensible a la técnica y a las características individuales.",
+      "pt-BR": "Divida a cintura pela circunferência do quadril no ponto mais largo. É uma referência para adultos que varia conforme a técnica de medição e as características individuais.",
+      "zh-CN": "将腰围除以臀部最宽处的围度。这是成人参考指标，结果受测量方式和个体差异影响。"
+    },
+    "fields": [
+      {
+        "id": "waist",
+        "label": {
+          "ko": "허리둘레 (cm)",
+          "en": "Waist circumference (cm)",
+          "ja": "ウエスト周囲径 (cm)",
+          "es": "Contorno de cintura (cm)",
+          "pt-BR": "Circunferência da cintura (cm)",
+          "zh-CN": "腰围（厘米）"
+        },
+        "type": "number",
+        "value": 82,
+        "min": 30,
+        "max": 250,
+        "step": "any"
+      },
+      {
+        "id": "hip",
+        "label": {
+          "ko": "엉덩이둘레 (cm)",
+          "en": "Hip circumference (cm)",
+          "ja": "ヒップ周囲径 (cm)",
+          "es": "Contorno de cadera (cm)",
+          "pt-BR": "Circunferência do quadril (cm)",
+          "zh-CN": "臀围（厘米）"
+        },
+        "type": "number",
+        "value": 100,
+        "min": 30,
+        "max": 250,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "ratio",
+        "label": {
+          "ko": "허리엉덩이둘레비 (WHR)",
+          "en": "Waist-to-hip ratio (WHR)",
+          "ja": "ウエストヒップ比 (WHR)",
+          "es": "Índice cintura-cadera (ICC)",
+          "pt-BR": "Relação cintura-quadril (RCQ)",
+          "zh-CN": "腰臀比（WHR）"
+        },
+        "unit": ""
+      }
+    ],
+    "aliases": [
+      "WHR",
+      "허리 엉덩이비",
+      "복부비만 지표"
+    ],
+    "sources": [
+      {
+        "label": "WHO",
+        "url": "https://www.who.int/publications-detail-redirect/9789241501491"
+      }
+    ]
+  },
+  {
+    "id": 163,
+    "slug": "fat-free-mass-calculator",
+    "title": {
+      "ko": "제지방량 계산기",
+      "en": "Fat-Free Mass Calculator",
+      "ja": "除脂肪量計算機",
+      "es": "Calculadora de masa libre de grasa",
+      "pt-BR": "Calculadora de massa livre de gordura",
+      "zh-CN": "去脂体重计算器"
+    },
+    "note": {
+      "ko": "체중에서 입력한 체지방률에 해당하는 지방량을 뺍니다. 제지방량에는 근육뿐 아니라 뼈, 장기와 체수분도 포함됩니다.",
+      "en": "Subtract fat mass based on the entered body-fat percentage. Fat-free mass includes bone, organs and body water as well as muscle.",
+      "ja": "入力した体脂肪率から脂肪量を求め、体重から差し引きます。除脂肪量には筋肉、骨、臓器、体水分が含まれます。",
+      "es": "Resta del peso la grasa calculada con el porcentaje introducido. La masa libre de grasa incluye músculos, huesos, órganos y agua corporal.",
+      "pt-BR": "Subtraia do peso a gordura calculada pelo percentual informado. A massa livre de gordura inclui músculos, ossos, órgãos e água corporal.",
+      "zh-CN": "按输入体脂率算出脂肪量，再从体重中减掉。去脂体重包括肌肉、骨骼、内脏和体内水分。"
+    },
+    "fields": [
+      {
+        "id": "weight",
+        "label": {
+          "ko": "체중 (kg)",
+          "en": "Weight (kg)",
+          "ja": "体重 (kg)",
+          "es": "Peso (kg)",
+          "pt-BR": "Peso (kg)",
+          "zh-CN": "体重（千克）"
+        },
+        "type": "number",
+        "value": 75,
+        "min": 30,
+        "max": 350,
+        "step": "any"
+      },
+      {
+        "id": "fat",
+        "label": {
+          "ko": "현재 체지방률 (%)",
+          "en": "Current body fat (%)",
+          "ja": "現在の体脂肪率 (%)",
+          "es": "Grasa corporal actual (%)",
+          "pt-BR": "Gordura corporal atual (%)",
+          "zh-CN": "当前体脂率（%）"
+        },
+        "type": "number",
+        "value": 20,
+        "min": 3,
+        "max": 70,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "lean",
+        "label": {
+          "ko": "제지방량",
+          "en": "Fat-free mass",
+          "ja": "除脂肪量",
+          "es": "Masa libre de grasa",
+          "pt-BR": "Massa livre de gordura",
+          "zh-CN": "去脂体重"
+        },
+        "unit": "kg"
+      },
+      {
+        "id": "fat",
+        "label": {
+          "ko": "체지방량",
+          "en": "Fat mass",
+          "ja": "体脂肪量",
+          "es": "Masa grasa",
+          "pt-BR": "Massa de gordura",
+          "zh-CN": "脂肪量"
+        },
+        "unit": "kg"
+      }
+    ],
+    "aliases": [
+      "LBM",
+      "제지방량",
+      "근육 제외 체지방량"
+    ],
+    "sources": [
+      {
+        "label": "Kouri et al. (1995)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/7496846/"
+      }
+    ]
+  },
+  {
+    "id": 164,
+    "slug": "ffmi-calculator",
+    "title": {
+      "ko": "FFMI 계산기",
+      "en": "FFMI Calculator",
+      "ja": "FFMI計算機",
+      "es": "Calculadora de FFMI",
+      "pt-BR": "Calculadora de FFMI",
+      "zh-CN": "FFMI 去脂体重指数计算器"
+    },
+    "note": {
+      "ko": "제지방량(kg)을 키(m)의 제곱으로 나눕니다. 입력 체지방률의 측정 오차가 값에 영향을 줍니다.",
+      "en": "Divide fat-free mass in kilograms by height in meters squared. Measurement error in body-fat percentage affects the result.",
+      "ja": "除脂肪量 (kg) を身長 (m) の二乗で割ります。体脂肪率の測定誤差が結果に影響します。",
+      "es": "Divide la masa libre de grasa en kilos por la estatura en metros al cuadrado. El error al medir la grasa afecta al resultado.",
+      "pt-BR": "Divida a massa livre de gordura em quilos pelo quadrado da altura em metros. Erros no percentual de gordura afetam o resultado.",
+      "zh-CN": "将去脂体重（千克）除以身高（米）的平方。体脂率测量误差会影响结果。"
+    },
+    "fields": [
+      {
+        "id": "weight",
+        "label": {
+          "ko": "체중 (kg)",
+          "en": "Weight (kg)",
+          "ja": "体重 (kg)",
+          "es": "Peso (kg)",
+          "pt-BR": "Peso (kg)",
+          "zh-CN": "体重（千克）"
+        },
+        "type": "number",
+        "value": 75,
+        "min": 30,
+        "max": 350,
+        "step": "any"
+      },
+      {
+        "id": "height",
+        "label": {
+          "ko": "키 (cm)",
+          "en": "Height (cm)",
+          "ja": "身長 (cm)",
+          "es": "Estatura (cm)",
+          "pt-BR": "Altura (cm)",
+          "zh-CN": "身高（厘米）"
+        },
+        "type": "number",
+        "value": 175,
+        "min": 100,
+        "max": 250,
+        "step": "any"
+      },
+      {
+        "id": "fat",
+        "label": {
+          "ko": "현재 체지방률 (%)",
+          "en": "Current body fat (%)",
+          "ja": "現在の体脂肪率 (%)",
+          "es": "Grasa corporal actual (%)",
+          "pt-BR": "Gordura corporal atual (%)",
+          "zh-CN": "当前体脂率（%）"
+        },
+        "type": "number",
+        "value": 20,
+        "min": 3,
+        "max": 70,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "ffmi",
+        "label": {
+          "ko": "제지방량 지수 (FFMI)",
+          "en": "Fat-free mass index (FFMI)",
+          "ja": "除脂肪量指数 (FFMI)",
+          "es": "Índice de masa libre de grasa (FFMI)",
+          "pt-BR": "Índice de massa livre de gordura (FFMI)",
+          "zh-CN": "去脂体重指数（FFMI）"
+        },
+        "unit": "kg/m²"
+      },
+      {
+        "id": "lean",
+        "label": {
+          "ko": "제지방량",
+          "en": "Fat-free mass",
+          "ja": "除脂肪量",
+          "es": "Masa libre de grasa",
+          "pt-BR": "Massa livre de gordura",
+          "zh-CN": "去脂体重"
+        },
+        "unit": "kg"
+      }
+    ],
+    "aliases": [
+      "FFMI",
+      "근육량 지수",
+      "제지방지수"
+    ],
+    "sources": [
+      {
+        "label": "Kouri et al. (1995)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/7496846/"
+      }
+    ]
+  },
+  {
+    "id": 165,
+    "slug": "body-fat-goal-calculator",
+    "title": {
+      "ko": "체지방 감량 목표 계산기",
+      "en": "Body Fat Goal Calculator",
+      "ja": "体脂肪率の目標体重計算機",
+      "es": "Calculadora de objetivo de grasa corporal",
+      "pt-BR": "Calculadora de meta de gordura corporal",
+      "zh-CN": "体脂下降目标计算器"
+    },
+    "note": {
+      "ko": "제지방량이 그대로라고 가정해 목표 체지방률을 적용한 체중 차이를 계산합니다. 낮은 목표가 안전하거나 적정하다는 뜻이 아니며, 감량 중 제지방량도 달라질 수 있습니다.",
+      "en": "The calculator holds fat-free mass constant and estimates the weight difference at your entered target percentage. A low target is not a safety recommendation, and fat-free mass can change during weight loss.",
+      "ja": "除脂肪量が一定と仮定して、入力した目標体脂肪率での体重差を計算します。低い目標が安全とは限らず、減量中は除脂肪量も変わります。",
+      "es": "La estimación mantiene fija la masa libre de grasa y calcula la diferencia de peso para el objetivo introducido. Un objetivo bajo no es una recomendación de seguridad y la masa magra puede variar.",
+      "pt-BR": "A estimativa mantém a massa livre de gordura constante e calcula a diferença de peso para a meta informada. Uma meta baixa não é recomendação de segurança e a massa magra pode mudar.",
+      "zh-CN": "假设去脂体重不变，计算达到输入目标体脂率时的体重差。较低目标不代表安全，减重过程中去脂体重也可能变化。"
+    },
+    "fields": [
+      {
+        "id": "weight",
+        "label": {
+          "ko": "체중 (kg)",
+          "en": "Weight (kg)",
+          "ja": "体重 (kg)",
+          "es": "Peso (kg)",
+          "pt-BR": "Peso (kg)",
+          "zh-CN": "体重（千克）"
+        },
+        "type": "number",
+        "value": 80,
+        "min": 30,
+        "max": 350,
+        "step": "any"
+      },
+      {
+        "id": "fat",
+        "label": {
+          "ko": "현재 체지방률 (%)",
+          "en": "Current body fat (%)",
+          "ja": "現在の体脂肪率 (%)",
+          "es": "Grasa corporal actual (%)",
+          "pt-BR": "Gordura corporal atual (%)",
+          "zh-CN": "当前体脂率（%）"
+        },
+        "type": "number",
+        "value": 25,
+        "min": 3,
+        "max": 70,
+        "step": "any"
+      },
+      {
+        "id": "goal",
+        "label": {
+          "ko": "목표 체지방률 (%)",
+          "en": "Target body fat (%)",
+          "ja": "目標体脂肪率 (%)",
+          "es": "Grasa corporal objetivo (%)",
+          "pt-BR": "Meta de gordura corporal (%)",
+          "zh-CN": "目标体脂率（%）"
+        },
+        "type": "number",
+        "value": 20,
+        "min": 3,
+        "max": 70,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "target",
+        "label": {
+          "ko": "가정에 따른 목표 체중",
+          "en": "Modeled target weight",
+          "ja": "モデル上の目標体重",
+          "es": "Peso objetivo estimado",
+          "pt-BR": "Peso-alvo estimado",
+          "zh-CN": "模型目标体重"
+        },
+        "unit": "kg"
+      },
+      {
+        "id": "change",
+        "label": {
+          "ko": "가정에 따른 감량 폭",
+          "en": "Modeled weight difference",
+          "ja": "モデル上の体重差",
+          "es": "Diferencia de peso estimada",
+          "pt-BR": "Diferença de peso estimada",
+          "zh-CN": "模型体重差"
+        },
+        "unit": "kg"
+      },
+      {
+        "id": "lean",
+        "label": {
+          "ko": "제지방량",
+          "en": "Fat-free mass",
+          "ja": "除脂肪量",
+          "es": "Masa libre de grasa",
+          "pt-BR": "Massa livre de gordura",
+          "zh-CN": "去脂体重"
+        },
+        "unit": "kg"
+      }
+    ],
+    "aliases": [
+      "목표 체중",
+      "감량 지방량",
+      "체지방 감량"
+    ],
+    "sources": []
+  },
+  {
+    "id": 166,
+    "slug": "pregnancy-weight-gain-calculator",
+    "title": {
+      "ko": "임신 체중 증가 범위 계산기",
+      "en": "Pregnancy Weight Gain Calculator",
+      "ja": "妊娠中の体重増加目安計算機",
+      "es": "Calculadora de aumento de peso en el embarazo",
+      "pt-BR": "Calculadora de ganho de peso na gravidez",
+      "zh-CN": "孕期体重增长范围计算器"
+    },
+    "note": {
+      "ko": "임신 전 BMI 40 미만인 단태 임신의 출산까지 총 증가량을 CDC 범위와 비교합니다. BMI 40 이상, 다태 임신과 시기별 목표는 진료진과 확인하세요.",
+      "en": "Compare total weight gain by delivery with the CDC range for a singleton pregnancy and pre-pregnancy BMI below 40. Discuss BMI 40 or above, multiple pregnancy and week-by-week goals with your clinician.",
+      "ja": "妊娠前BMI 40未満の単胎妊娠について、出産までの総増加量をCDCの目安と比べます。BMI 40以上、多胎、週ごとの目標は医療者に相談してください。",
+      "es": "Compara el aumento total hasta el parto con el rango de los CDC para un embarazo único e IMC previo inferior a 40. Consulta el IMC de 40 o más, los embarazos múltiples y las metas semanales con tu equipo médico.",
+      "pt-BR": "Compare o ganho total até o parto com a faixa do CDC para gestação única e IMC pré-gestacional abaixo de 40. Consulte a equipe de saúde no caso de IMC a partir de 40, gestação múltipla ou metas por semana.",
+      "zh-CN": "按美国 CDC 标准比较产前总增重范围，适用于孕前 BMI 低于 40 的单胎妊娠。BMI 40 以上、多胎或逐周目标请咨询医护人员。"
+    },
+    "fields": [
+      {
+        "id": "height",
+        "label": {
+          "ko": "키 (cm)",
+          "en": "Height (cm)",
+          "ja": "身長 (cm)",
+          "es": "Estatura (cm)",
+          "pt-BR": "Altura (cm)",
+          "zh-CN": "身高（厘米）"
+        },
+        "type": "number",
+        "value": 165,
+        "min": 100,
+        "max": 250,
+        "step": "any"
+      },
+      {
+        "id": "weight",
+        "label": {
+          "ko": "임신 전 체중 (kg)",
+          "en": "Pre-pregnancy weight (kg)",
+          "ja": "妊娠前の体重 (kg)",
+          "es": "Peso antes del embarazo (kg)",
+          "pt-BR": "Peso pré-gestacional (kg)",
+          "zh-CN": "孕前体重（千克）"
+        },
+        "type": "number",
+        "value": 60,
+        "min": 30,
+        "max": 350,
+        "step": "any"
+      },
+      {
+        "id": "current",
+        "label": {
+          "ko": "현재 체중 (kg)",
+          "en": "Current weight (kg)",
+          "ja": "現在の体重 (kg)",
+          "es": "Peso actual (kg)",
+          "pt-BR": "Peso atual (kg)",
+          "zh-CN": "当前体重（千克）"
+        },
+        "type": "number",
+        "value": 66,
+        "min": 30,
+        "max": 350,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "bmi",
+        "label": {
+          "ko": "임신 전 BMI",
+          "en": "Pre-pregnancy BMI",
+          "ja": "妊娠前BMI",
+          "es": "IMC previo",
+          "pt-BR": "IMC pré-gestacional",
+          "zh-CN": "孕前 BMI"
+        },
+        "unit": "kg/m²"
+      },
+      {
+        "id": "gained",
+        "label": {
+          "ko": "현재까지 체중 변화",
+          "en": "Weight change so far",
+          "ja": "これまでの体重変化",
+          "es": "Cambio de peso hasta ahora",
+          "pt-BR": "Variação de peso até agora",
+          "zh-CN": "截至目前体重变化"
+        },
+        "unit": "kg"
+      },
+      {
+        "id": "lower",
+        "label": {
+          "ko": "총 증가 범위 하한",
+          "en": "Lower end of total gain range",
+          "ja": "総増加量の下限",
+          "es": "Límite inferior del aumento total",
+          "pt-BR": "Limite inferior do ganho total",
+          "zh-CN": "总增重范围下限"
+        },
+        "unit": "kg"
+      },
+      {
+        "id": "upper",
+        "label": {
+          "ko": "총 증가 범위 상한",
+          "en": "Upper end of total gain range",
+          "ja": "総増加量の上限",
+          "es": "Límite superior del aumento total",
+          "pt-BR": "Limite superior do ganho total",
+          "zh-CN": "总增重范围上限"
+        },
+        "unit": "kg"
+      }
+    ],
+    "aliases": [
+      "임산부 체중 증가",
+      "단태 임신 체중"
+    ],
+    "sources": [
+      {
+        "label": "CDC",
+        "url": "https://www.cdc.gov/maternal-infant-health/pregnancy-weight/index.html"
+      }
+    ]
+  },
+  {
+    "id": 167,
+    "slug": "child-growth-percentile-calculator",
+    "title": {
+      "ko": "아기 성장 백분위 계산기",
+      "en": "Child Growth Percentile Calculator",
+      "ja": "乳幼児の成長パーセンタイル計算機",
+      "es": "Calculadora de percentiles de crecimiento infantil",
+      "pt-BR": "Calculadora de percentis de crescimento infantil",
+      "zh-CN": "婴幼儿生长百分位计算器"
+    },
+    "note": {
+      "ko": "WHO 2006 표준의 만 0~60개월 성별·월령별 체중과 키입니다. 24개월 미만은 누운 길이, 이후는 선 키가 기준이며 필요한 경우 0.7 cm를 보정합니다. 조산아의 교정 월령과 성장 추세는 의료진과 확인하세요. WHO 재확인 범위를 벗어나면 월령과 측정값 확인을 안내합니다.",
+      "en": "Uses the WHO 2006 weight-for-age and length/height-for-age standards from birth to 60 completed months. Recumbent length is used below 24 months and standing height afterward, with a 0.7 cm adjustment if needed. Discuss corrected age for preterm children and growth trends with a clinician. If a value falls outside WHO plausibility limits, recheck the age and measurements.",
+      "ja": "WHO 2006基準の出生時から満60か月の体重と身長を使います。24か月未満は仰向けの長さ、24か月以降は立位身長が基準で、必要に応じて0.7 cm補正します。早産児の修正月齢や成長の推移は医療者に相談してください。 WHOの再確認範囲を外れた場合は、月齢と測定値を確認してください。",
+      "es": "Usa los estándares OMS 2006 de peso y longitud o estatura por edad desde el nacimiento hasta los 60 meses cumplidos. Antes de 24 meses se usa la longitud acostada, luego la estatura de pie, con corrección de 0,7 cm si hace falta. Consulta la edad corregida y la evolución del crecimiento con pediatría. Si un valor queda fuera del intervalo de control de la OMS, revisa la edad y las medidas.",
+      "pt-BR": "Usa os padrões OMS 2006 para peso, comprimento ou altura por idade, do nascimento aos 60 meses completos. Antes de 24 meses usa-se o comprimento deitado e depois a altura em pé, corrigindo 0,7 cm quando necessário. Consulte um profissional sobre idade corrigida e curva de crescimento. Se um valor ficar fora dos limites de verificação da OMS, confira a idade e as medidas.",
+      "zh-CN": "使用 WHO 2006 标准计算 0 至满 60 月龄的年龄别体重和身长身高百分位。24 月龄前用卧位身长，之后用站立身高，必要时校正 0.7 厘米。早产儿的矫正月龄及生长趋势请咨询医护人员。 若数值超出 WHO 复核范围，请检查月龄和测量数据。"
+    },
+    "fields": [
+      {
+        "id": "sex",
+        "label": {
+          "ko": "성장표 기준",
+          "en": "Growth chart",
+          "ja": "成長曲線の区分",
+          "es": "Tabla de crecimiento",
+          "pt-BR": "Curva de crescimento",
+          "zh-CN": "生长标准组别"
+        },
+        "type": "select",
+        "value": "boy",
+        "options": [
+          {
+            "value": "boy",
+            "label": {
+              "ko": "남아",
+              "en": "Boys",
+              "ja": "男児",
+              "es": "Niños",
+              "pt-BR": "Meninos",
+              "zh-CN": "男童"
+            }
+          },
+          {
+            "value": "girl",
+            "label": {
+              "ko": "여아",
+              "en": "Girls",
+              "ja": "女児",
+              "es": "Niñas",
+              "pt-BR": "Meninas",
+              "zh-CN": "女童"
+            }
+          }
+        ]
+      },
+      {
+        "id": "age",
+        "label": {
+          "ko": "만 월령 (개월)",
+          "en": "Completed age (months)",
+          "ja": "満月齢 (か月)",
+          "es": "Edad en meses cumplidos",
+          "pt-BR": "Idade em meses completos",
+          "zh-CN": "足月龄（月）"
+        },
+        "type": "number",
+        "value": 12,
+        "min": 0,
+        "max": 60,
+        "step": 1
+      },
+      {
+        "id": "weight",
+        "label": {
+          "ko": "체중 (kg)",
+          "en": "Weight (kg)",
+          "ja": "体重 (kg)",
+          "es": "Peso (kg)",
+          "pt-BR": "Peso (kg)",
+          "zh-CN": "体重（千克）"
+        },
+        "type": "number",
+        "value": 9.5,
+        "min": 0.5,
+        "max": 70,
+        "step": "any"
+      },
+      {
+        "id": "height",
+        "label": {
+          "ko": "측정한 길이·키 (cm)",
+          "en": "Measured length or height (cm)",
+          "ja": "測った長さまたは身長 (cm)",
+          "es": "Longitud o talla medida (cm)",
+          "pt-BR": "Comprimento ou altura medida (cm)",
+          "zh-CN": "实测身长或身高（厘米）"
+        },
+        "type": "number",
+        "value": 75,
+        "min": 30,
+        "max": 140,
+        "step": "any"
+      },
+      {
+        "id": "posture",
+        "label": {
+          "ko": "측정 자세",
+          "en": "Measurement position",
+          "ja": "測定時の姿勢",
+          "es": "Posición de medición",
+          "pt-BR": "Posição de medição",
+          "zh-CN": "测量体位"
+        },
+        "type": "select",
+        "value": "recumbent",
+        "options": [
+          {
+            "value": "recumbent",
+            "label": {
+              "ko": "누워서 측정",
+              "en": "Lying down",
+              "ja": "仰向け",
+              "es": "Acostado",
+              "pt-BR": "Deitado",
+              "zh-CN": "卧位"
+            }
+          },
+          {
+            "value": "standing",
+            "label": {
+              "ko": "서서 측정",
+              "en": "Standing",
+              "ja": "立位",
+              "es": "De pie",
+              "pt-BR": "Em pé",
+              "zh-CN": "站立"
+            }
+          }
+        ]
+      }
+    ],
+    "results": [
+      {
+        "id": "weightPercentile",
+        "label": {
+          "ko": "월령별 체중 백분위",
+          "en": "Weight-for-age percentile",
+          "ja": "月齢別体重パーセンタイル",
+          "es": "Percentil de peso para la edad",
+          "pt-BR": "Percentil de peso para a idade",
+          "zh-CN": "年龄别体重百分位"
+        },
+        "unit": "%"
+      },
+      {
+        "id": "weightZ",
+        "label": {
+          "ko": "체중 Z점수",
+          "en": "Weight z-score",
+          "ja": "体重Zスコア",
+          "es": "Puntuación z de peso",
+          "pt-BR": "Escore z de peso",
+          "zh-CN": "体重 Z 分数"
+        },
+        "unit": ""
+      },
+      {
+        "id": "staturePercentile",
+        "label": {
+          "ko": "월령별 키 백분위",
+          "en": "Length/height-for-age percentile",
+          "ja": "月齢別身長パーセンタイル",
+          "es": "Percentil de longitud o estatura para la edad",
+          "pt-BR": "Percentil de comprimento ou altura para a idade",
+          "zh-CN": "年龄别身长或身高百分位"
+        },
+        "unit": "%"
+      },
+      {
+        "id": "statureZ",
+        "label": {
+          "ko": "키 Z점수",
+          "en": "Length/height z-score",
+          "ja": "身長Zスコア",
+          "es": "Puntuación z de estatura",
+          "pt-BR": "Escore z de altura",
+          "zh-CN": "身长或身高 Z 分数"
+        },
+        "unit": ""
+      }
+    ],
+    "aliases": [
+      "아기 키 백분위",
+      "영유아 체중 백분위",
+      "WHO 성장곡선"
+    ],
+    "sources": [
+      {
+        "label": "WHO · Weight-for-age",
+        "url": "https://www.who.int/tools/child-growth-standards/standards/weight-for-age"
+      },
+      {
+        "label": "WHO · Length/height-for-age",
+        "url": "https://www.who.int/toolkits/child-growth-standards/standards/length-height-for-age"
+      },
+      {
+        "label": "WHO Anthro · plausibility flags",
+        "url": "https://www.who.int/docs/default-source/child-growth/child-growth-standards/software/anthro-pc-manual-v322.pdf#page=23"
+      }
+    ]
+  },
+  {
+    "id": 168,
+    "slug": "blood-alcohol-estimator",
+    "title": {
+      "ko": "혈중알코올농도 추정 계산기",
+      "en": "Blood Alcohol Concentration Estimator",
+      "ja": "血中アルコール濃度の参考計算",
+      "es": "Estimador de concentración de alcohol en sangre",
+      "pt-BR": "Estimador de teor alcoólico no sangue",
+      "zh-CN": "血液酒精浓度估算器"
+    },
+    "note": {
+      "ko": "알코올이 전량 흡수되고 분해되기 전이라는 가정에서 두 분포계수(0.55와 0.68)의 이론값을 각각 보여줍니다. 실제 농도나 운전 가능 시간을 알려주지 않습니다. 술을 마셨다면 운전하지 마세요.",
+      "en": "Shows two theoretical values using distribution factors of 0.55 and 0.68, assuming full absorption and no elimination. These values cannot tell your actual BAC or when you can drive. If you drink, do not drive.",
+      "ja": "全量が吸収され、分解されていない仮定で、分布係数0.55と0.68の理論値を示します。実測値や運転できる時刻は求められません。飲酒後は運転しないでください。",
+      "es": "Muestra dos valores teóricos con factores de distribución 0,55 y 0,68, suponiendo absorción total y sin eliminación. No indican tu concentración real ni cuándo puedes conducir. Si bebes, no conduzcas.",
+      "pt-BR": "Mostra dois valores teóricos com fatores de distribuição de 0,55 e 0,68, supondo absorção total e sem eliminação. Eles não indicam o valor real nem quando é possível dirigir. Se beber, não dirija.",
+      "zh-CN": "在酒精完全吸收且尚未代谢的假设下，分别用 0.55 和 0.68 的分布系数计算理论值。结果不能反映实际浓度或判断何时可以驾驶。饮酒后请勿驾驶。"
+    },
+    "fields": [
+      {
+        "id": "weight",
+        "label": {
+          "ko": "체중 (kg)",
+          "en": "Weight (kg)",
+          "ja": "体重 (kg)",
+          "es": "Peso (kg)",
+          "pt-BR": "Peso (kg)",
+          "zh-CN": "体重（千克）"
+        },
+        "type": "number",
+        "value": 70,
+        "min": 30,
+        "max": 350,
+        "step": "any"
+      },
+      {
+        "id": "volume",
+        "label": {
+          "ko": "주류 총량 (mL)",
+          "en": "Beverage volume (mL)",
+          "ja": "酒類の量 (mL)",
+          "es": "Volumen de bebida (mL)",
+          "pt-BR": "Volume de bebida (mL)",
+          "zh-CN": "酒饮总量（毫升）"
+        },
+        "type": "number",
+        "value": 330,
+        "min": 0,
+        "max": 1500,
+        "step": "any"
+      },
+      {
+        "id": "abv",
+        "label": {
+          "ko": "평균 알코올 도수 (%)",
+          "en": "Average alcohol by volume (%)",
+          "ja": "平均アルコール度数 (%)",
+          "es": "Graduación alcohólica media (%)",
+          "pt-BR": "Teor alcoólico médio (%)",
+          "zh-CN": "平均酒精度（%）"
+        },
+        "type": "number",
+        "value": 5,
+        "min": 0,
+        "max": 70,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "alcohol",
+        "label": {
+          "ko": "섭취 알코올량",
+          "en": "Alcohol consumed",
+          "ja": "摂取アルコール量",
+          "es": "Alcohol consumido",
+          "pt-BR": "Álcool consumido",
+          "zh-CN": "摄入纯酒精量"
+        },
+        "unit": "g"
+      },
+      {
+        "id": "lower",
+        "label": {
+          "ko": "이론값 (분포계수 0.68)",
+          "en": "Theoretical value (factor 0.68)",
+          "ja": "理論値 (係数0.68)",
+          "es": "Valor teórico (factor 0,68)",
+          "pt-BR": "Valor teórico (fator 0,68)",
+          "zh-CN": "理论值（系数 0.68）"
+        },
+        "unit": "%"
+      },
+      {
+        "id": "upper",
+        "label": {
+          "ko": "이론값 (분포계수 0.55)",
+          "en": "Theoretical value (factor 0.55)",
+          "ja": "理論値 (係数0.55)",
+          "es": "Valor teórico (factor 0,55)",
+          "pt-BR": "Valor teórico (fator 0,55)",
+          "zh-CN": "理论值（系数 0.55）"
+        },
+        "unit": "%"
+      }
+    ],
+    "aliases": [
+      "혈중알코올농도",
+      "BAC",
+      "음주 알코올 추정"
+    ],
+    "sources": [
+      {
+        "label": "Widmark · Forensic Science",
+        "url": "https://doi.org/10.1385/FSMP%3A3%3A1%3A33"
+      },
+      {
+        "label": "NHTSA",
+        "url": "https://www.nhtsa.gov/risky-driving/drunk-driving"
+      }
+    ]
+  },
+  {
+    "id": 169,
+    "slug": "caffeine-intake-calculator",
+    "title": {
+      "ko": "카페인 섭취량 계산기",
+      "en": "Caffeine Intake Calculator",
+      "ja": "カフェイン摂取量計算機",
+      "es": "Calculadora de consumo de cafeína",
+      "pt-BR": "Calculadora de consumo de cafeína",
+      "zh-CN": "咖啡因摄入量计算器"
+    },
+    "note": {
+      "ko": "하루 알맞은 양을 개인별로 정하는 도구는 아닙니다. 예시 수치 대신 포장이나 판매처에 표시된 카페인량을 입력하세요. EFSA의 건강한 성인 400 mg과 임신 중 200 mg은 하루 참고치입니다.",
+      "en": "Enter the amounts on labels or provided by vendors. EFSA’s daily figures of 400 mg for healthy adults and 200 mg during pregnancy are population references, not personal limits.",
+      "ja": "例の数値の代わりに包装や販売店に表示されたカフェイン量を入力してください。EFSAの健康な成人400 mg、妊娠中200 mgは集団向けの1日の参考値です。",
+      "es": "Introduce la cantidad indicada en la etiqueta o por el vendedor. Los 400 mg diarios para adultos sanos y 200 mg durante el embarazo de EFSA son referencias poblacionales.",
+      "pt-BR": "Informe a quantidade indicada no rótulo ou pelo vendedor. Os valores diários da EFSA de 400 mg para adultos saudáveis e 200 mg na gravidez são referências populacionais.",
+      "zh-CN": "请输入包装或商家标明的咖啡因含量。欧洲食品安全局对健康成人每日 400 毫克、孕期 200 毫克的数值是人群参考值，并非个人上限。"
+    },
+    "fields": [
+      {
+        "id": "reference",
+        "label": {
+          "ko": "비교 기준",
+          "en": "Reference group",
+          "ja": "比較基準",
+          "es": "Grupo de referencia",
+          "pt-BR": "Grupo de referência",
+          "zh-CN": "比较参考人群"
+        },
+        "type": "select",
+        "value": "adult",
+        "options": [
+          {
+            "value": "adult",
+            "label": {
+              "ko": "건강한 성인",
+              "en": "Healthy adults",
+              "ja": "健康な成人",
+              "es": "Adultos sanos",
+              "pt-BR": "Adultos saudáveis",
+              "zh-CN": "健康成人"
+            }
+          },
+          {
+            "value": "pregnancy",
+            "label": {
+              "ko": "임신 중",
+              "en": "Pregnancy",
+              "ja": "妊娠中",
+              "es": "Embarazo",
+              "pt-BR": "Gravidez",
+              "zh-CN": "孕期"
+            }
+          }
+        ]
+      },
+      {
+        "id": "coffee",
+        "label": {
+          "ko": "커피 합계 (mg)",
+          "en": "Coffee total (mg)",
+          "ja": "コーヒー合計 (mg)",
+          "es": "Café total (mg)",
+          "pt-BR": "Café total (mg)",
+          "zh-CN": "咖啡合计（毫克）"
+        },
+        "type": "number",
+        "value": 150,
+        "min": 0,
+        "max": 1000,
+        "step": "any"
+      },
+      {
+        "id": "tea",
+        "label": {
+          "ko": "차 합계 (mg)",
+          "en": "Tea total (mg)",
+          "ja": "お茶合計 (mg)",
+          "es": "Té total (mg)",
+          "pt-BR": "Chá total (mg)",
+          "zh-CN": "茶饮合计（毫克）"
+        },
+        "type": "number",
+        "value": 40,
+        "min": 0,
+        "max": 1000,
+        "step": "any"
+      },
+      {
+        "id": "energy",
+        "label": {
+          "ko": "에너지 음료 합계 (mg)",
+          "en": "Energy drinks total (mg)",
+          "ja": "エナジードリンク合計 (mg)",
+          "es": "Bebidas energéticas (mg)",
+          "pt-BR": "Energéticos (mg)",
+          "zh-CN": "能量饮料合计（毫克）"
+        },
+        "type": "number",
+        "value": 0,
+        "min": 0,
+        "max": 1000,
+        "step": "any"
+      },
+      {
+        "id": "other",
+        "label": {
+          "ko": "그 외 제품 합계 (mg)",
+          "en": "Other products total (mg)",
+          "ja": "その他の製品合計 (mg)",
+          "es": "Otros productos (mg)",
+          "pt-BR": "Outros produtos (mg)",
+          "zh-CN": "其他产品合计（毫克）"
+        },
+        "type": "number",
+        "value": 0,
+        "min": 0,
+        "max": 1000,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "total",
+        "label": {
+          "ko": "하루 섭취량 합계",
+          "en": "Total daily intake",
+          "ja": "1日の摂取量",
+          "es": "Consumo diario total",
+          "pt-BR": "Consumo diário total",
+          "zh-CN": "每日摄入总量"
+        },
+        "unit": "mg"
+      },
+      {
+        "id": "reference",
+        "label": {
+          "ko": "선택한 하루 참고치",
+          "en": "Selected daily reference",
+          "ja": "選択した1日の参考値",
+          "es": "Referencia diaria elegida",
+          "pt-BR": "Referência diária escolhida",
+          "zh-CN": "所选每日参考值"
+        },
+        "unit": "mg"
+      },
+      {
+        "id": "above",
+        "label": {
+          "ko": "참고치를 넘는 양",
+          "en": "Amount above reference",
+          "ja": "参考値を超える量",
+          "es": "Cantidad sobre la referencia",
+          "pt-BR": "Quantidade acima da referência",
+          "zh-CN": "超出参考值的量"
+        },
+        "unit": "mg"
+      }
+    ],
+    "aliases": [
+      "하루 카페인",
+      "커피 카페인",
+      "카페인 임산부"
+    ],
+    "sources": [
+      {
+        "label": "EFSA",
+        "url": "https://www.efsa.europa.eu/en/topics/topic/caffeine"
+      }
+    ]
+  },
+  {
+    "id": 170,
+    "slug": "sleep-shortfall-calculator",
+    "title": {
+      "ko": "수면 부족 시간 계산기",
+      "en": "Sleep Shortfall Calculator",
+      "ja": "睡眠不足時間計算機",
+      "es": "Calculadora de déficit de sueño",
+      "pt-BR": "Calculadora de déficit de sono",
+      "zh-CN": "睡眠不足时长计算器"
+    },
+    "note": {
+      "ko": "7일 중 각 날짜에 목표에 못 미친 시간만 더합니다. 잠을 더 잔 날을 다른 날 부족 시간과 상쇄하지 않는 기록용 모델이며, 수면의 질은 반영하지 않습니다.",
+      "en": "Adds the gap only on nights below your target across seven nights. This tracking model does not offset short nights with extra sleep or assess sleep quality.",
+      "ja": "7日分のうち、目標に届かなかった日の不足時間だけを合計します。他の日の長い睡眠は相殺せず、睡眠の質も評価しない記録用です。",
+      "es": "Suma solo el tiempo que faltó para llegar a tu meta durante siete noches. El modelo de registro no compensa noches cortas con sueño extra ni evalúa la calidad del sueño.",
+      "pt-BR": "Some apenas as horas abaixo da meta em sete noites. O registro não compensa noites curtas com sono extra nem avalia a qualidade do sono.",
+      "zh-CN": "统计七晚中未达到目标的时长。睡得较多的夜晚不会抵消其他夜晚的不足，也不评估睡眠质量。"
+    },
+    "fields": [
+      {
+        "id": "target",
+        "label": {
+          "ko": "하루 수면 목표 (시간)",
+          "en": "Nightly sleep goal (h)",
+          "ja": "1日の睡眠目標 (時間)",
+          "es": "Meta diaria de sueño (h)",
+          "pt-BR": "Meta diária de sono (h)",
+          "zh-CN": "每日睡眠目标（小时）"
+        },
+        "type": "number",
+        "value": 8,
+        "min": 4,
+        "max": 14,
+        "step": "any"
+      },
+      {
+        "id": "night1",
+        "label": {
+          "ko": "1일차 수면 (시간)",
+          "en": "Night 1 sleep (h)",
+          "ja": "1日目の睡眠 (時間)",
+          "es": "Sueño de la noche 1 (h)",
+          "pt-BR": "Sono da noite 1 (h)",
+          "zh-CN": "第 1 晚睡眠（小时）"
+        },
+        "type": "number",
+        "value": 7,
+        "min": 0,
+        "max": 24,
+        "step": "any"
+      },
+      {
+        "id": "night2",
+        "label": {
+          "ko": "2일차 수면 (시간)",
+          "en": "Night 2 sleep (h)",
+          "ja": "2日目の睡眠 (時間)",
+          "es": "Sueño de la noche 2 (h)",
+          "pt-BR": "Sono da noite 2 (h)",
+          "zh-CN": "第 2 晚睡眠（小时）"
+        },
+        "type": "number",
+        "value": 6.5,
+        "min": 0,
+        "max": 24,
+        "step": "any"
+      },
+      {
+        "id": "night3",
+        "label": {
+          "ko": "3일차 수면 (시간)",
+          "en": "Night 3 sleep (h)",
+          "ja": "3日目の睡眠 (時間)",
+          "es": "Sueño de la noche 3 (h)",
+          "pt-BR": "Sono da noite 3 (h)",
+          "zh-CN": "第 3 晚睡眠（小时）"
+        },
+        "type": "number",
+        "value": 8,
+        "min": 0,
+        "max": 24,
+        "step": "any"
+      },
+      {
+        "id": "night4",
+        "label": {
+          "ko": "4일차 수면 (시간)",
+          "en": "Night 4 sleep (h)",
+          "ja": "4日目の睡眠 (時間)",
+          "es": "Sueño de la noche 4 (h)",
+          "pt-BR": "Sono da noite 4 (h)",
+          "zh-CN": "第 4 晚睡眠（小时）"
+        },
+        "type": "number",
+        "value": 7,
+        "min": 0,
+        "max": 24,
+        "step": "any"
+      },
+      {
+        "id": "night5",
+        "label": {
+          "ko": "5일차 수면 (시간)",
+          "en": "Night 5 sleep (h)",
+          "ja": "5日目の睡眠 (時間)",
+          "es": "Sueño de la noche 5 (h)",
+          "pt-BR": "Sono da noite 5 (h)",
+          "zh-CN": "第 5 晚睡眠（小时）"
+        },
+        "type": "number",
+        "value": 6,
+        "min": 0,
+        "max": 24,
+        "step": "any"
+      },
+      {
+        "id": "night6",
+        "label": {
+          "ko": "6일차 수면 (시간)",
+          "en": "Night 6 sleep (h)",
+          "ja": "6日目の睡眠 (時間)",
+          "es": "Sueño de la noche 6 (h)",
+          "pt-BR": "Sono da noite 6 (h)",
+          "zh-CN": "第 6 晚睡眠（小时）"
+        },
+        "type": "number",
+        "value": 9,
+        "min": 0,
+        "max": 24,
+        "step": "any"
+      },
+      {
+        "id": "night7",
+        "label": {
+          "ko": "7일차 수면 (시간)",
+          "en": "Night 7 sleep (h)",
+          "ja": "7日目の睡眠 (時間)",
+          "es": "Sueño de la noche 7 (h)",
+          "pt-BR": "Sono da noite 7 (h)",
+          "zh-CN": "第 7 晚睡眠（小时）"
+        },
+        "type": "number",
+        "value": 8,
+        "min": 0,
+        "max": 24,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "average",
+        "label": {
+          "ko": "7일 평균 수면",
+          "en": "Seven-night average",
+          "ja": "7日の平均睡眠",
+          "es": "Media de siete noches",
+          "pt-BR": "Média de sete noites",
+          "zh-CN": "七晚平均睡眠"
+        },
+        "unit": "h"
+      },
+      {
+        "id": "shortfall",
+        "label": {
+          "ko": "목표 미달 시간 합계",
+          "en": "Total shortfall",
+          "ja": "不足時間の合計",
+          "es": "Déficit total",
+          "pt-BR": "Déficit total",
+          "zh-CN": "不足总时长"
+        },
+        "unit": "h"
+      },
+      {
+        "id": "under",
+        "label": {
+          "ko": "목표에 못 미친 날",
+          "en": "Nights below target",
+          "ja": "目標未達の日数",
+          "es": "Noches por debajo de la meta",
+          "pt-BR": "Noites abaixo da meta",
+          "zh-CN": "未达标夜晚数"
+        },
+        "unit": ""
+      }
+    ],
+    "aliases": [
+      "수면 빚",
+      "부족한 수면시간",
+      "7일 수면"
+    ],
+    "sources": [
+      {
+        "label": "CDC",
+        "url": "https://www.cdc.gov/sleep/about/index.html"
+      }
+    ]
+  },
+  {
+    "id": 171,
+    "slug": "marathon-finish-time-predictor",
+    "title": {
+      "ko": "마라톤 완주시간 예측 계산기",
+      "en": "Marathon Finish Time Predictor",
+      "ja": "フルマラソン完走タイム予測計算機",
+      "es": "Predictor del tiempo de maratón",
+      "pt-BR": "Previsor de tempo de maratona",
+      "zh-CN": "马拉松完赛时间预测计算器"
+    },
+    "note": {
+      "ko": "최근 기록을 리겔의 거리 거듭제곱 모형으로 42.195 km에 환산합니다. 지수 1.06은 기본 가정이며, 마라톤 훈련량·코스·기상에 따라 실제 기록이 달라집니다.",
+      "en": "Projects a recent result to 42.195 km using the Riegel power law. The default exponent is 1.06. Marathon preparation, the route and weather can change the actual result.",
+      "ja": "最近の記録をリーゲルのべき乗式で42.195 kmに換算します。指数は初期値1.06で、練習量・コース・天候によって実際の記録は変わります。",
+      "es": "Proyecta una marca reciente a 42,195 km con la fórmula de Riegel. El exponente inicial es 1,06. La preparación, el recorrido y el clima pueden cambiar el resultado real.",
+      "pt-BR": "Projeta um resultado recente para 42,195 km pela fórmula de Riegel. O expoente inicial é 1,06. Treino, percurso e clima podem alterar o tempo real.",
+      "zh-CN": "采用里格尔幂律把近期成绩换算到 42.195 公里，默认指数为 1.06。训练、赛道和天气会影响实际成绩。"
+    },
+    "fields": [
+      {
+        "id": "distance",
+        "label": {
+          "ko": "최근 대회 거리 (km)",
+          "en": "Recent race distance (km)",
+          "ja": "最近のレース距離 (km)",
+          "es": "Distancia de carrera reciente (km)",
+          "pt-BR": "Distância da prova recente (km)",
+          "zh-CN": "近期比赛距离（公里）"
+        },
+        "type": "number",
+        "value": 10,
+        "min": 3,
+        "max": 42.195,
+        "step": "any"
+      },
+      {
+        "id": "time",
+        "label": {
+          "ko": "최근 대회 기록 (분)",
+          "en": "Recent race time (min)",
+          "ja": "最近の記録 (分)",
+          "es": "Tiempo de carrera reciente (min)",
+          "pt-BR": "Tempo da prova recente (min)",
+          "zh-CN": "近期比赛成绩（分钟）"
+        },
+        "type": "number",
+        "value": 50,
+        "min": 7,
+        "max": 1200,
+        "step": "any"
+      },
+      {
+        "id": "penalty",
+        "label": {
+          "ko": "거리 보정 지수",
+          "en": "Distance-scaling exponent",
+          "ja": "距離補正指数",
+          "es": "Exponente de proyección",
+          "pt-BR": "Expoente de projeção",
+          "zh-CN": "距离换算指数"
+        },
+        "type": "number",
+        "value": 1.06,
+        "min": 1,
+        "max": 1.3,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "marathon",
+        "label": {
+          "ko": "풀코스 예상 완주시간",
+          "en": "Estimated marathon finish",
+          "ja": "フルマラソン予想タイム",
+          "es": "Tiempo estimado de maratón",
+          "pt-BR": "Tempo estimado de maratona",
+          "zh-CN": "预计全马完赛时间"
+        },
+        "unit": ""
+      },
+      {
+        "id": "pace",
+        "label": {
+          "ko": "평균 페이스",
+          "en": "Average pace",
+          "ja": "平均ペース",
+          "es": "Ritmo medio",
+          "pt-BR": "Ritmo médio",
+          "zh-CN": "平均配速"
+        },
+        "unit": "min/km"
+      }
+    ],
+    "aliases": [
+      "마라톤 기록 예측",
+      "10km 하프 기록",
+      "리겔 공식"
+    ],
+    "sources": [
+      {
+        "label": "Riegel model",
+        "url": "https://link.springer.com/article/10.1007/s00421-023-05274-5"
+      }
+    ]
+  },
+  {
+    "id": 172,
+    "slug": "running-cadence-calculator",
+    "title": {
+      "ko": "러닝 케이던스 계산기",
+      "en": "Running Cadence Calculator",
+      "ja": "ランニングピッチ計算機",
+      "es": "Calculadora de cadencia de carrera",
+      "pt-BR": "Calculadora de cadência de corrida",
+      "zh-CN": "跑步步频计算器"
+    },
+    "note": {
+      "ko": "양발 걸음을 모두 세어 시간으로 나누면 분당 걸음 수가 됩니다. 거리를 함께 입력하면 한 걸음 길이와 평균 페이스도 계산합니다.",
+      "en": "Count steps from both feet and divide by elapsed time for steps per minute. Add distance to calculate length per step and average pace.",
+      "ja": "左右の足の歩数を合計し、時間で割ると1分あたりの歩数になります。距離を入れると一歩の長さと平均ペースも求められます。",
+      "es": "Cuenta los pasos de ambos pies y divide por el tiempo para obtener pasos por minuto. Añade la distancia para calcular longitud de paso y ritmo medio.",
+      "pt-BR": "Conte os passos dos dois pés e divida pelo tempo para obter passos por minuto. Informe a distância para calcular comprimento do passo e ritmo médio.",
+      "zh-CN": "将双脚总步数除以分钟数得到步频。输入距离还可以计算单步长度和平均配速。"
+    },
+    "fields": [
+      {
+        "id": "steps",
+        "label": {
+          "ko": "걸음 수",
+          "en": "Step count",
+          "ja": "歩数",
+          "es": "Número de pasos",
+          "pt-BR": "Número de passos",
+          "zh-CN": "步数"
+        },
+        "type": "number",
+        "value": 5000,
+        "min": 1,
+        "max": 100000,
+        "step": 1
+      },
+      {
+        "id": "time",
+        "label": {
+          "ko": "소요 시간 (분)",
+          "en": "Elapsed time (min)",
+          "ja": "所要時間 (分)",
+          "es": "Tiempo (min)",
+          "pt-BR": "Tempo (min)",
+          "zh-CN": "用时（分钟）"
+        },
+        "type": "number",
+        "value": 28,
+        "min": 0.1,
+        "max": 750,
+        "step": "any"
+      },
+      {
+        "id": "distance",
+        "label": {
+          "ko": "거리 (km)",
+          "en": "Distance (km)",
+          "ja": "距離 (km)",
+          "es": "Distancia (km)",
+          "pt-BR": "Distância (km)",
+          "zh-CN": "距离（公里）"
+        },
+        "type": "number",
+        "value": 5,
+        "min": 0.01,
+        "max": 150,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "cadence",
+        "label": {
+          "ko": "케이던스 (걸음/분)",
+          "en": "Cadence (steps/min)",
+          "ja": "ピッチ (歩/分)",
+          "es": "Cadencia (pasos/min)",
+          "pt-BR": "Cadência (passos/min)",
+          "zh-CN": "步频（步/分钟）"
+        },
+        "unit": ""
+      },
+      {
+        "id": "step",
+        "label": {
+          "ko": "한 걸음 길이",
+          "en": "Step length",
+          "ja": "一歩の長さ",
+          "es": "Longitud de un paso",
+          "pt-BR": "Comprimento do passo",
+          "zh-CN": "单步长度"
+        },
+        "unit": "m"
+      },
+      {
+        "id": "pace",
+        "label": {
+          "ko": "평균 페이스",
+          "en": "Average pace",
+          "ja": "平均ペース",
+          "es": "Ritmo medio",
+          "pt-BR": "Ritmo médio",
+          "zh-CN": "平均配速"
+        },
+        "unit": "min/km"
+      }
+    ],
+    "aliases": [
+      "러닝 케이던스",
+      "분당 보폭",
+      "러닝 보폭"
+    ],
+    "sources": []
+  },
+  {
+    "id": 173,
+    "slug": "running-vdot-calculator",
+    "title": {
+      "ko": "러닝 VDOT 계산기",
+      "en": "Running VDOT Calculator",
+      "ja": "ランニングVDOT計算機",
+      "es": "Calculadora de VDOT para carrera",
+      "pt-BR": "Calculadora de VDOT para corrida",
+      "zh-CN": "跑步 VDOT 计算器"
+    },
+    "note": {
+      "ko": "Daniels–Gilbert 식으로 거리와 기록의 VDOT을 추정합니다. 선택한 산소 요구 비율로 두 페이스를 계산하며, 공식 훈련표나 검사로 잰 VO₂max와는 다릅니다.",
+      "en": "Estimates VDOT from race distance and time using the Daniels–Gilbert equations. Two paces are modeled at your chosen oxygen-cost fractions. They are separate from published training tables and measured VO₂max.",
+      "ja": "Daniels–Gilbert式で距離と記録からVDOTを推定します。選んだ酸素要求比で2つのペースを計算します。公式練習表や実測VO₂maxとは異なります。",
+      "es": "Estima el VDOT con la distancia y el tiempo mediante las ecuaciones de Daniels y Gilbert. Modela dos ritmos según las fracciones de demanda de oxígeno seleccionadas. Se distingue de las tablas de entrenamiento y del VO₂máx medido.",
+      "pt-BR": "Estime o VDOT pela distância e pelo tempo com as equações de Daniels e Gilbert. Dois ritmos são modelados conforme as frações de demanda de oxigênio escolhidas. São distintos das tabelas de treino e do VO₂máx medido.",
+      "zh-CN": "用 Daniels–Gilbert 公式根据距离和比赛时间估算 VDOT，再按所选需氧比例计算两种配速。结果有别于官方训练表和实测最大摄氧量。"
+    },
+    "fields": [
+      {
+        "id": "distance",
+        "label": {
+          "ko": "거리 (km)",
+          "en": "Distance (km)",
+          "ja": "距離 (km)",
+          "es": "Distancia (km)",
+          "pt-BR": "Distância (km)",
+          "zh-CN": "距离（公里）"
+        },
+        "type": "number",
+        "value": 5,
+        "min": 1.5,
+        "max": 42.195,
+        "step": "any"
+      },
+      {
+        "id": "time",
+        "label": {
+          "ko": "소요 시간 (분)",
+          "en": "Elapsed time (min)",
+          "ja": "所要時間 (分)",
+          "es": "Tiempo (min)",
+          "pt-BR": "Tempo (min)",
+          "zh-CN": "用时（分钟）"
+        },
+        "type": "number",
+        "value": 25,
+        "min": 4,
+        "max": 600,
+        "step": "any"
+      },
+      {
+        "id": "easy",
+        "label": {
+          "ko": "첫 페이스 산소 요구 비율 (%)",
+          "en": "First pace oxygen-cost fraction (%)",
+          "ja": "1つ目のペースの酸素要求比 (%)",
+          "es": "Demanda de oxígeno del primer ritmo (%)",
+          "pt-BR": "Demanda de oxigênio do primeiro ritmo (%)",
+          "zh-CN": "第一种配速需氧比例（%）"
+        },
+        "type": "number",
+        "value": 70,
+        "min": 55,
+        "max": 75,
+        "step": "any"
+      },
+      {
+        "id": "quality",
+        "label": {
+          "ko": "둘째 페이스 산소 요구 비율 (%)",
+          "en": "Second pace oxygen-cost fraction (%)",
+          "ja": "2つ目のペースの酸素要求比 (%)",
+          "es": "Demanda de oxígeno del segundo ritmo (%)",
+          "pt-BR": "Demanda de oxigênio do segundo ritmo (%)",
+          "zh-CN": "第二种配速需氧比例（%）"
+        },
+        "type": "number",
+        "value": 88,
+        "min": 75,
+        "max": 95,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "vdot",
+        "label": {
+          "ko": "기록 기반 VDOT",
+          "en": "Race-based VDOT",
+          "ja": "レース記録からのVDOT",
+          "es": "VDOT según marca",
+          "pt-BR": "VDOT pela marca",
+          "zh-CN": "基于比赛成绩的 VDOT"
+        },
+        "unit": ""
+      },
+      {
+        "id": "easy",
+        "label": {
+          "ko": "첫 페이스 추정",
+          "en": "First modeled pace",
+          "ja": "1つ目の推定ペース",
+          "es": "Primer ritmo estimado",
+          "pt-BR": "Primeiro ritmo estimado",
+          "zh-CN": "第一种估算配速"
+        },
+        "unit": "min/km"
+      },
+      {
+        "id": "quality",
+        "label": {
+          "ko": "둘째 페이스 추정",
+          "en": "Second modeled pace",
+          "ja": "2つ目の推定ペース",
+          "es": "Segundo ritmo estimado",
+          "pt-BR": "Segundo ritmo estimado",
+          "zh-CN": "第二种估算配速"
+        },
+        "unit": "min/km"
+      }
+    ],
+    "aliases": [
+      "VDOT",
+      "러닝 훈련 페이스",
+      "잭 다니엘스 페이스"
+    ],
+    "sources": [
+      {
+        "label": "Daniels & Gilbert · Oxygen Power",
+        "url": "https://www.vivamarathon.com/oxygenpower.pdf"
+      }
+    ]
+  },
+  {
+    "id": 174,
+    "slug": "cycling-power-speed-estimator",
+    "title": {
+      "ko": "사이클 파워·속도 추정 계산기",
+      "en": "Cycling Power and Speed Estimator",
+      "ja": "自転車パワー・速度推定計算機",
+      "es": "Estimador de potencia y velocidad en ciclismo",
+      "pt-BR": "Estimador de potência e velocidade no ciclismo",
+      "zh-CN": "骑行功率与速度估算器"
+    },
+    "note": {
+      "ko": "무풍에서 평지 또는 오르막을 일정한 속도로 달릴 때를 가정합니다. 공기밀도 1.225 kg/m³와 구동계 효율 97%를 적용하며 내리막·가속·맞바람은 계산 범위 밖입니다.",
+      "en": "Assumes steady speed on a flat or uphill road with no wind. Air density is 1.225 kg/m³ and drivetrain efficiency is 97%. Descents, acceleration and headwinds are outside the model.",
+      "ja": "無風の平地または上り坂を一定速度で走る前提です。空気密度1.225 kg/m³、駆動効率97%とし、下り坂・加速・向かい風は扱いません。",
+      "es": "Supone velocidad constante en llano o subida y ausencia de viento. Usa 1,225 kg/m³ de densidad del aire y 97 % de eficacia de transmisión. Excluye bajadas, aceleración y viento en contra.",
+      "pt-BR": "Supõe velocidade constante no plano ou em subida, sem vento. Usa densidade do ar de 1,225 kg/m³ e eficiência de transmissão de 97%. Descidas, aceleração e vento contrário estão fora do modelo.",
+      "zh-CN": "假设无风并在平路或上坡匀速骑行，采用空气密度 1.225 千克/立方米、传动效率 97%。模型不覆盖下坡、加速和逆风。"
+    },
+    "fields": [
+      {
+        "id": "mass",
+        "label": {
+          "ko": "자전거와 라이더 합계 (kg)",
+          "en": "Rider plus bike mass (kg)",
+          "ja": "人と自転車の合計重量 (kg)",
+          "es": "Masa ciclista y bici (kg)",
+          "pt-BR": "Massa ciclista e bicicleta (kg)",
+          "zh-CN": "人车总重（千克）"
+        },
+        "type": "number",
+        "value": 85,
+        "min": 25,
+        "max": 250,
+        "step": "any"
+      },
+      {
+        "id": "speed",
+        "label": {
+          "ko": "입력 속도 (km/h)",
+          "en": "Entered speed (km/h)",
+          "ja": "入力速度 (km/h)",
+          "es": "Velocidad indicada (km/h)",
+          "pt-BR": "Velocidade informada (km/h)",
+          "zh-CN": "输入速度（公里/小时）"
+        },
+        "type": "number",
+        "value": 30,
+        "min": 0,
+        "max": 120,
+        "step": "any"
+      },
+      {
+        "id": "target",
+        "label": {
+          "ko": "목표 파워 (W)",
+          "en": "Target power (W)",
+          "ja": "目標パワー (W)",
+          "es": "Potencia objetivo (W)",
+          "pt-BR": "Potência-alvo (W)",
+          "zh-CN": "目标功率（瓦）"
+        },
+        "type": "number",
+        "value": 200,
+        "min": 0,
+        "max": 2000,
+        "step": "any"
+      },
+      {
+        "id": "grade",
+        "label": {
+          "ko": "오르막 경사율 (%)",
+          "en": "Uphill grade (%)",
+          "ja": "上り勾配 (%)",
+          "es": "Pendiente ascendente (%)",
+          "pt-BR": "Inclinação da subida (%)",
+          "zh-CN": "上坡坡度（%）"
+        },
+        "type": "number",
+        "value": 0,
+        "min": 0,
+        "max": 25,
+        "step": "any"
+      },
+      {
+        "id": "drag",
+        "label": {
+          "ko": "공기저항 면적 CdA (m²)",
+          "en": "Drag area CdA (m²)",
+          "ja": "空力抵抗面積 CdA (m²)",
+          "es": "Área de resistencia CdA (m²)",
+          "pt-BR": "Área de arrasto CdA (m²)",
+          "zh-CN": "风阻面积 CdA（平方米）"
+        },
+        "type": "number",
+        "value": 0.32,
+        "min": 0.12,
+        "max": 1.2,
+        "step": "any"
+      },
+      {
+        "id": "rolling",
+        "label": {
+          "ko": "구름저항계수 Crr",
+          "en": "Rolling resistance Crr",
+          "ja": "転がり抵抗係数 Crr",
+          "es": "Coeficiente de rodadura Crr",
+          "pt-BR": "Coeficiente de rolamento Crr",
+          "zh-CN": "滚动阻力系数 Crr"
+        },
+        "type": "number",
+        "value": 0.004,
+        "min": 0.001,
+        "max": 0.04,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "watts",
+        "label": {
+          "ko": "입력 속도 유지에 필요한 파워",
+          "en": "Power needed at entered speed",
+          "ja": "入力速度の維持に必要なパワー",
+          "es": "Potencia necesaria a la velocidad indicada",
+          "pt-BR": "Potência para manter a velocidade informada",
+          "zh-CN": "保持输入速度所需功率"
+        },
+        "unit": "W"
+      },
+      {
+        "id": "estimatedSpeed",
+        "label": {
+          "ko": "목표 파워에서의 예상 속도",
+          "en": "Estimated speed at target power",
+          "ja": "目標パワーでの推定速度",
+          "es": "Velocidad estimada a la potencia objetivo",
+          "pt-BR": "Velocidade estimada à potência-alvo",
+          "zh-CN": "目标功率下的估算速度"
+        },
+        "unit": "km/h"
+      }
+    ],
+    "aliases": [
+      "자전거 와트 계산",
+      "사이클 속도",
+      "사이클링 파워"
+    ],
+    "sources": [
+      {
+        "label": "Martin et al. (1998)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/28121252/"
+      }
+    ]
+  },
+  {
+    "id": 175,
+    "slug": "bicycle-gear-ratio-calculator",
+    "title": {
+      "ko": "사이클 기어비 계산기",
+      "en": "Bicycle Gear Ratio Calculator",
+      "ja": "自転車ギア比計算機",
+      "es": "Calculadora de relación de marchas de bicicleta",
+      "pt-BR": "Calculadora de relação de marchas de bicicleta",
+      "zh-CN": "自行车齿比计算器"
+    },
+    "note": {
+      "ko": "앞 체인링 톱니 수를 뒤 스프라켓 톱니 수로 나눕니다. 바퀴 둘레는 타이어가 한 바퀴 굴러간 길이를 입력하면 더 정확합니다.",
+      "en": "Divide chainring teeth by rear sprocket teeth. For a more accurate rollout and speed, enter the distance the tire rolls in one revolution.",
+      "ja": "前のチェーンリングの歯数を後ろのスプロケットの歯数で割ります。タイヤが1回転した距離を入れると進む距離や速度をより正確に計算できます。",
+      "es": "Divide los dientes del plato delantero por los del piñón trasero. Para mayor precisión, mide la distancia que rueda la cubierta en una vuelta.",
+      "pt-BR": "Divida os dentes da coroa pelos do pinhão traseiro. Para mais precisão, use a distância que o pneu percorre em uma volta.",
+      "zh-CN": "以前链盘齿数除以后飞轮齿数。输入车轮实际滚动一整圈的距离可提高计算精度。"
+    },
+    "fields": [
+      {
+        "id": "front",
+        "label": {
+          "ko": "앞 체인링 톱니 수",
+          "en": "Chainring teeth",
+          "ja": "前チェーンリングの歯数",
+          "es": "Dientes del plato",
+          "pt-BR": "Dentes da coroa",
+          "zh-CN": "前链盘齿数"
+        },
+        "type": "number",
+        "value": 50,
+        "min": 20,
+        "max": 85,
+        "step": 1
+      },
+      {
+        "id": "rear",
+        "label": {
+          "ko": "뒤 스프라켓 톱니 수",
+          "en": "Rear sprocket teeth",
+          "ja": "後ろスプロケットの歯数",
+          "es": "Dientes del piñón trasero",
+          "pt-BR": "Dentes do pinhão traseiro",
+          "zh-CN": "后飞轮齿数"
+        },
+        "type": "number",
+        "value": 17,
+        "min": 8,
+        "max": 60,
+        "step": 1
+      },
+      {
+        "id": "wheel",
+        "label": {
+          "ko": "바퀴 둘레 (mm)",
+          "en": "Wheel circumference (mm)",
+          "ja": "車輪の周長 (mm)",
+          "es": "Circunferencia de la rueda (mm)",
+          "pt-BR": "Circunferência da roda (mm)",
+          "zh-CN": "车轮周长（毫米）"
+        },
+        "type": "number",
+        "value": 2100,
+        "min": 700,
+        "max": 2900,
+        "step": "any"
+      },
+      {
+        "id": "cadence",
+        "label": {
+          "ko": "페달 회전수 (rpm)",
+          "en": "Pedal cadence (rpm)",
+          "ja": "ペダル回転数 (rpm)",
+          "es": "Cadencia de pedaleo (rpm)",
+          "pt-BR": "Cadência de pedalada (rpm)",
+          "zh-CN": "踏频（转/分钟）"
+        },
+        "type": "number",
+        "value": 90,
+        "min": 0,
+        "max": 230,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "ratio",
+        "label": {
+          "ko": "기어비",
+          "en": "Gear ratio",
+          "ja": "ギア比",
+          "es": "Relación de marcha",
+          "pt-BR": "Relação de marcha",
+          "zh-CN": "齿比"
+        },
+        "unit": ""
+      },
+      {
+        "id": "advance",
+        "label": {
+          "ko": "페달 한 바퀴 이동거리",
+          "en": "Distance per pedal revolution",
+          "ja": "クランク1回転の進み",
+          "es": "Distancia por vuelta de pedal",
+          "pt-BR": "Distância por giro do pedal",
+          "zh-CN": "脚踏每转行进距离"
+        },
+        "unit": "m"
+      },
+      {
+        "id": "speed",
+        "label": {
+          "ko": "예상 속도",
+          "en": "Estimated speed",
+          "ja": "推定速度",
+          "es": "Velocidad estimada",
+          "pt-BR": "Velocidade estimada",
+          "zh-CN": "估算速度"
+        },
+        "unit": "km/h"
+      }
+    ],
+    "aliases": [
+      "자전거 기어비",
+      "스프라켓 기어",
+      "체인링 톱니"
+    ],
+    "sources": []
+  },
+  {
+    "id": 176,
+    "slug": "swimming-pace-calculator",
+    "title": {
+      "ko": "수영 페이스 계산기",
+      "en": "Swimming Pace Calculator",
+      "ja": "水泳ペース計算機",
+      "es": "Calculadora de ritmo de natación",
+      "pt-BR": "Calculadora de ritmo de natação",
+      "zh-CN": "游泳配速计算器"
+    },
+    "note": {
+      "ko": "완료한 거리와 기록으로 100 m당 페이스를 계산합니다. 목표 거리의 예상 시간은 같은 속도를 유지하고 이미 기록에 포함된 휴식 조건이 같다고 가정합니다.",
+      "en": "Calculate pace per 100 m from a completed distance and time. The target time assumes the same speed and the same rest conditions included in the recorded time.",
+      "ja": "泳いだ距離と記録から100 mあたりのペースを計算します。目標距離の時間は同じ速度と休憩条件が続く前提です。",
+      "es": "Calcula el ritmo por cada 100 m con una distancia y un tiempo completados. El tiempo objetivo supone la misma velocidad y las mismas pausas incluidas en el registro.",
+      "pt-BR": "Calcule o ritmo por 100 m com a distância e o tempo registrados. O tempo-alvo pressupõe a mesma velocidade e pausas equivalentes às do registro.",
+      "zh-CN": "根据已完成距离和用时计算每 100 米配速。目标距离预测假设速度不变，并维持原记录中的休息条件。"
+    },
+    "fields": [
+      {
+        "id": "distance",
+        "label": {
+          "ko": "수영한 거리 (m)",
+          "en": "Completed distance (m)",
+          "ja": "泳いだ距離 (m)",
+          "es": "Distancia nadada (m)",
+          "pt-BR": "Distância nadada (m)",
+          "zh-CN": "已游距离（米）"
+        },
+        "type": "number",
+        "value": 400,
+        "min": 10,
+        "max": 20000,
+        "step": "any"
+      },
+      {
+        "id": "time",
+        "label": {
+          "ko": "소요 시간 (분)",
+          "en": "Elapsed time (min)",
+          "ja": "所要時間 (分)",
+          "es": "Tiempo (min)",
+          "pt-BR": "Tempo (min)",
+          "zh-CN": "用时（分钟）"
+        },
+        "type": "number",
+        "value": 8,
+        "min": 0.05,
+        "max": 1200,
+        "step": "any"
+      },
+      {
+        "id": "target",
+        "label": {
+          "ko": "목표 거리 (m)",
+          "en": "Target distance (m)",
+          "ja": "目標距離 (m)",
+          "es": "Distancia objetivo (m)",
+          "pt-BR": "Distância-alvo (m)",
+          "zh-CN": "目标距离（米）"
+        },
+        "type": "number",
+        "value": 1500,
+        "min": 10,
+        "max": 30000,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "pace",
+        "label": {
+          "ko": "100 m당 페이스",
+          "en": "Pace per 100 m",
+          "ja": "100 mあたりのペース",
+          "es": "Ritmo por 100 m",
+          "pt-BR": "Ritmo por 100 m",
+          "zh-CN": "每 100 米配速"
+        },
+        "unit": ""
+      },
+      {
+        "id": "target",
+        "label": {
+          "ko": "목표 거리 예상 시간",
+          "en": "Estimated target time",
+          "ja": "目標距離の推定時間",
+          "es": "Tiempo estimado para la meta",
+          "pt-BR": "Tempo estimado para a meta",
+          "zh-CN": "目标距离预计用时"
+        },
+        "unit": ""
+      }
+    ],
+    "aliases": [
+      "100m 수영 페이스",
+      "1500m 수영 기록",
+      "수영 속도"
+    ],
+    "sources": []
+  },
+  {
+    "id": 177,
+    "slug": "one-rep-max-percentage-calculator",
+    "title": {
+      "ko": "운동 중량 퍼센트 계산기",
+      "en": "1RM Training Weight Calculator",
+      "ja": "1RM割合別トレーニング重量計算機",
+      "es": "Calculadora de carga por porcentaje de 1RM",
+      "pt-BR": "Calculadora de carga por percentual da 1RM",
+      "zh-CN": "1RM 训练重量百分比计算器"
+    },
+    "note": {
+      "ko": "알고 있는 1RM에 목표 비율을 곱하고, 입력한 최소 증량 단위에 가장 가깝게 반올림합니다. 증량 단위는 양쪽 원판 무게 변화를 더한 총중량 기준입니다.",
+      "en": "Multiply a known one-rep max by the target percentage, then round to the nearest load increment. Enter the total weight increment across both sides of the bar.",
+      "ja": "既知の1RMに目標割合を掛け、指定の刻みに最も近い重量へ丸めます。刻みはバーの両側を合わせた総重量の変化です。",
+      "es": "Multiplica tu 1RM por el porcentaje elegido y redondea al incremento más cercano. Introduce el incremento total de peso sumando ambos lados de la barra.",
+      "pt-BR": "Multiplique sua 1RM pelo percentual desejado e arredonde para o incremento mais próximo. Informe o incremento total somando os dois lados da barra.",
+      "zh-CN": "将已知的 1RM 乘以目标比例，再取整到最接近的重量增量。增量按杠铃两侧所增重量之和填写。"
+    },
+    "fields": [
+      {
+        "id": "maximum",
+        "label": {
+          "ko": "1RM (kg)",
+          "en": "One-rep max (kg)",
+          "ja": "1RM (kg)",
+          "es": "1RM (kg)",
+          "pt-BR": "1RM (kg)",
+          "zh-CN": "1RM（千克）"
+        },
+        "type": "number",
+        "value": 100,
+        "min": 0.5,
+        "max": 1000,
+        "step": "any"
+      },
+      {
+        "id": "percent",
+        "label": {
+          "ko": "목표 중량 비율 (%)",
+          "en": "Target intensity (%)",
+          "ja": "目標重量比率 (%)",
+          "es": "Porcentaje objetivo (%)",
+          "pt-BR": "Percentual desejado (%)",
+          "zh-CN": "目标重量比例（%）"
+        },
+        "type": "number",
+        "value": 80,
+        "min": 1,
+        "max": 100,
+        "step": "any"
+      },
+      {
+        "id": "increment",
+        "label": {
+          "ko": "최소 증량 단위 (kg)",
+          "en": "Smallest total load increment (kg)",
+          "ja": "最小増量幅 (kg)",
+          "es": "Incremento total mínimo (kg)",
+          "pt-BR": "Incremento total mínimo (kg)",
+          "zh-CN": "最小总增量（千克）"
+        },
+        "type": "number",
+        "value": 2.5,
+        "min": 0.1,
+        "max": 20,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "exact",
+        "label": {
+          "ko": "계산 중량",
+          "en": "Exact load",
+          "ja": "計算重量",
+          "es": "Carga exacta",
+          "pt-BR": "Carga exata",
+          "zh-CN": "计算重量"
+        },
+        "unit": "kg"
+      },
+      {
+        "id": "rounded",
+        "label": {
+          "ko": "반올림 중량",
+          "en": "Rounded load",
+          "ja": "丸めた重量",
+          "es": "Carga redondeada",
+          "pt-BR": "Carga arredondada",
+          "zh-CN": "取整重量"
+        },
+        "unit": "kg"
+      }
+    ],
+    "aliases": [
+      "1RM 80%",
+      "훈련 중량표",
+      "운동 중량"
+    ],
+    "sources": [],
+    "schedule": {
+      "id": "schedule",
+      "heading": {
+        "ko": "1RM 비율별 중량표",
+        "en": "Weights by percentage of 1RM",
+        "ja": "1RMの割合別重量表",
+        "es": "Tabla de peso por porcentaje de 1RM",
+        "pt-BR": "Tabela de cargas por percentual da 1RM",
+        "zh-CN": "1RM 比例训练重量表"
+      },
+      "columns": [
+        {
+          "ko": "1RM 비율 (%)",
+          "en": "1RM (%)",
+          "ja": "1RM比率 (%)",
+          "es": "1RM (%)",
+          "pt-BR": "1RM (%)",
+          "zh-CN": "1RM 比例（%）"
+        },
+        {
+          "ko": "계산 중량 (kg)",
+          "en": "Exact load (kg)",
+          "ja": "計算重量 (kg)",
+          "es": "Carga exacta (kg)",
+          "pt-BR": "Carga exata (kg)",
+          "zh-CN": "计算重量（千克）"
+        },
+        {
+          "ko": "반올림 중량 (kg)",
+          "en": "Rounded load (kg)",
+          "ja": "丸めた重量 (kg)",
+          "es": "Carga redondeada (kg)",
+          "pt-BR": "Carga arredondada (kg)",
+          "zh-CN": "取整重量（千克）"
+        }
+      ]
+    }
+  },
+  {
+    "id": 178,
+    "slug": "wilks-score-calculator",
+    "title": {
+      "ko": "윌크스 점수 계산기",
+      "en": "Wilks Score Calculator",
+      "ja": "ウィルクススコア計算機",
+      "es": "Calculadora de puntuación Wilks",
+      "pt-BR": "Calculadora de pontuação Wilks",
+      "zh-CN": "威尔克斯积分计算器"
+    },
+    "note": {
+      "ko": "원본 Wilks 다항식으로 체중을 보정한 파워리프팅 점수를 계산합니다. Wilks 2, IPF GL 등 다른 점수 체계와는 별개입니다.",
+      "en": "Calculates bodyweight-adjusted powerlifting points with the original Wilks polynomial. Wilks 2 and IPF GL use separate scoring formulas.",
+      "ja": "旧Wilks式で体重を補正したパワーリフティングの点数を求めます。Wilks 2やIPF GLは別の採点式です。",
+      "es": "Calcula puntos de powerlifting ajustados por peso corporal con el polinomio Wilks original. Wilks 2 y el IPF GL usan fórmulas distintas.",
+      "pt-BR": "Calcula pontos de powerlifting ajustados ao peso corporal com o polinômio Wilks original. Wilks 2 e IPF GL usam outras fórmulas.",
+      "zh-CN": "使用原版 Wilks 多项式计算按体重调整的力量举积分。Wilks 2 和 IPF GL 采用各自的评分公式。"
+    },
+    "fields": [
+      {
+        "id": "sex",
+        "label": {
+          "ko": "공식의 성별 계수",
+          "en": "Coefficient category",
+          "ja": "式の性別係数",
+          "es": "Categoría del coeficiente",
+          "pt-BR": "Categoria do coeficiente",
+          "zh-CN": "公式系数类别"
+        },
+        "type": "select",
+        "value": "male",
+        "options": [
+          {
+            "value": "male",
+            "label": {
+              "ko": "남성",
+              "en": "Men",
+              "ja": "男性",
+              "es": "Hombres",
+              "pt-BR": "Homens",
+              "zh-CN": "男子"
+            }
+          },
+          {
+            "value": "female",
+            "label": {
+              "ko": "여성",
+              "en": "Women",
+              "ja": "女性",
+              "es": "Mujeres",
+              "pt-BR": "Mulheres",
+              "zh-CN": "女子"
+            }
+          }
+        ]
+      },
+      {
+        "id": "weight",
+        "label": {
+          "ko": "체중 (kg)",
+          "en": "Weight (kg)",
+          "ja": "体重 (kg)",
+          "es": "Peso (kg)",
+          "pt-BR": "Peso (kg)",
+          "zh-CN": "体重（千克）"
+        },
+        "type": "number",
+        "value": 80,
+        "min": 40,
+        "max": 150,
+        "step": "any"
+      },
+      {
+        "id": "total",
+        "label": {
+          "ko": "리프트 합계 (kg)",
+          "en": "Total lifted (kg)",
+          "ja": "挙上合計 (kg)",
+          "es": "Total levantado (kg)",
+          "pt-BR": "Total levantado (kg)",
+          "zh-CN": "举重总成绩（千克）"
+        },
+        "type": "number",
+        "value": 450,
+        "min": 1,
+        "max": 1500,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "score",
+        "label": {
+          "ko": "원본 윌크스 점수",
+          "en": "Original Wilks score",
+          "ja": "旧Wilksスコア",
+          "es": "Puntuación Wilks original",
+          "pt-BR": "Pontuação Wilks original",
+          "zh-CN": "原版威尔克斯积分"
+        },
+        "unit": ""
+      },
+      {
+        "id": "coefficient",
+        "label": {
+          "ko": "윌크스 계수",
+          "en": "Wilks coefficient",
+          "ja": "Wilks係数",
+          "es": "Coeficiente Wilks",
+          "pt-BR": "Coeficiente Wilks",
+          "zh-CN": "威尔克斯系数"
+        },
+        "unit": ""
+      }
+    ],
+    "aliases": [
+      "윌크스",
+      "Wilks",
+      "파워리프팅 점수"
+    ],
+    "sources": [
+      {
+        "label": "IPF · models evaluation",
+        "url": "https://www.powerlifting.sport/fileadmin/ipf/data/ipf-formula/Models_Evaluation-I-2020_01.pdf"
+      }
+    ]
+  },
+  {
+    "id": 179,
+    "slug": "interval-workout-time-calculator",
+    "title": {
+      "ko": "인터벌 운동 시간 계산기",
+      "en": "Interval Workout Time Calculator",
+      "ja": "インターバル運動時間計算機",
+      "es": "Calculadora de tiempo de intervalos",
+      "pt-BR": "Calculadora de tempo do treino intervalado",
+      "zh-CN": "间歇训练时间计算器"
+    },
+    "note": {
+      "ko": "운동, 반복 사이 휴식, 세트 사이 휴식과 준비·정리 운동을 합산합니다. 마지막 반복 뒤 일반 휴식은 선택할 수 있고, 세트 경계에서는 세트 휴식만 적용합니다.",
+      "en": "Adds work, recovery between rounds, rest between sets, warm-up and cool-down. You can include a final round rest. Only set rest applies between sets.",
+      "ja": "運動、反復間の休憩、セット間の休憩、準備・整理運動を合計します。最後の反復後の休憩は選択制で、セットの境目ではセット間休憩だけを加えます。",
+      "es": "Suma trabajo, pausas entre repeticiones, pausas entre series, calentamiento y vuelta a la calma. El último descanso es opcional y entre series solo cuenta la pausa de serie.",
+      "pt-BR": "Some esforço, pausas entre repetições, pausas entre séries, aquecimento e desaquecimento. A última pausa é opcional. Entre séries conta apenas a pausa de série.",
+      "zh-CN": "合计训练、轮间休息、组间休息、热身和放松时间。末轮休息可选，组与组之间只计组间休息。"
+    },
+    "fields": [
+      {
+        "id": "sets",
+        "label": {
+          "ko": "세트 수",
+          "en": "Set count",
+          "ja": "セット数",
+          "es": "Número de series",
+          "pt-BR": "Número de séries",
+          "zh-CN": "组数"
+        },
+        "type": "number",
+        "value": 1,
+        "min": 1,
+        "max": 30,
+        "step": 1
+      },
+      {
+        "id": "rounds",
+        "label": {
+          "ko": "세트당 반복 횟수",
+          "en": "Rounds per set",
+          "ja": "1セットの反復回数",
+          "es": "Repeticiones por serie",
+          "pt-BR": "Repetições por série",
+          "zh-CN": "每组轮数"
+        },
+        "type": "number",
+        "value": 8,
+        "min": 1,
+        "max": 100,
+        "step": 1
+      },
+      {
+        "id": "work",
+        "label": {
+          "ko": "반복당 운동 (초)",
+          "en": "Work per round (s)",
+          "ja": "1回の運動 (秒)",
+          "es": "Trabajo por repetición (s)",
+          "pt-BR": "Esforço por repetição (s)",
+          "zh-CN": "每轮训练（秒）"
+        },
+        "type": "number",
+        "value": 20,
+        "min": 1,
+        "max": 900,
+        "step": "any"
+      },
+      {
+        "id": "rest",
+        "label": {
+          "ko": "반복 사이 휴식 (초)",
+          "en": "Recovery between rounds (s)",
+          "ja": "反復間の休憩 (秒)",
+          "es": "Pausa entre repeticiones (s)",
+          "pt-BR": "Pausa entre repetições (s)",
+          "zh-CN": "轮间休息（秒）"
+        },
+        "type": "number",
+        "value": 10,
+        "min": 0,
+        "max": 900,
+        "step": "any"
+      },
+      {
+        "id": "setRest",
+        "label": {
+          "ko": "세트 사이 휴식 (초)",
+          "en": "Rest between sets (s)",
+          "ja": "セット間の休憩 (秒)",
+          "es": "Pausa entre series (s)",
+          "pt-BR": "Pausa entre séries (s)",
+          "zh-CN": "组间休息（秒）"
+        },
+        "type": "number",
+        "value": 60,
+        "min": 0,
+        "max": 900,
+        "step": "any"
+      },
+      {
+        "id": "warmup",
+        "label": {
+          "ko": "준비 운동 (초)",
+          "en": "Warm-up (s)",
+          "ja": "準備運動 (秒)",
+          "es": "Calentamiento (s)",
+          "pt-BR": "Aquecimento (s)",
+          "zh-CN": "热身（秒）"
+        },
+        "type": "number",
+        "value": 0,
+        "min": 0,
+        "max": 3600,
+        "step": "any"
+      },
+      {
+        "id": "cooldown",
+        "label": {
+          "ko": "정리 운동 (초)",
+          "en": "Cool-down (s)",
+          "ja": "整理運動 (秒)",
+          "es": "Vuelta a la calma (s)",
+          "pt-BR": "Desaquecimento (s)",
+          "zh-CN": "放松（秒）"
+        },
+        "type": "number",
+        "value": 0,
+        "min": 0,
+        "max": 3600,
+        "step": "any"
+      },
+      {
+        "id": "finalRest",
+        "label": {
+          "ko": "마지막 반복 뒤 휴식",
+          "en": "Rest after the final round",
+          "ja": "最終反復後の休憩",
+          "es": "Pausa tras la última repetición",
+          "pt-BR": "Pausa após a última repetição",
+          "zh-CN": "末轮之后的休息"
+        },
+        "type": "select",
+        "value": "yes",
+        "options": [
+          {
+            "value": "yes",
+            "label": {
+              "ko": "포함",
+              "en": "Include",
+              "ja": "含める",
+              "es": "Incluir",
+              "pt-BR": "Incluir",
+              "zh-CN": "包括"
+            }
+          },
+          {
+            "value": "no",
+            "label": {
+              "ko": "제외",
+              "en": "Skip",
+              "ja": "含めない",
+              "es": "Excluir",
+              "pt-BR": "Excluir",
+              "zh-CN": "不包括"
+            }
+          }
+        ]
+      }
+    ],
+    "results": [
+      {
+        "id": "total",
+        "label": {
+          "ko": "총 소요 시간",
+          "en": "Total time",
+          "ja": "合計時間",
+          "es": "Tiempo total",
+          "pt-BR": "Tempo total",
+          "zh-CN": "总用时"
+        },
+        "unit": ""
+      },
+      {
+        "id": "work",
+        "label": {
+          "ko": "운동 시간 합계",
+          "en": "Total interval work",
+          "ja": "運動の合計時間",
+          "es": "Trabajo total",
+          "pt-BR": "Esforço total",
+          "zh-CN": "训练总时长"
+        },
+        "unit": ""
+      },
+      {
+        "id": "recovery",
+        "label": {
+          "ko": "휴식 시간 합계",
+          "en": "Total recovery",
+          "ja": "休憩の合計時間",
+          "es": "Pausa total",
+          "pt-BR": "Pausa total",
+          "zh-CN": "休息总时长"
+        },
+        "unit": ""
+      }
+    ],
+    "aliases": [
+      "타바타 시간",
+      "HIIT 인터벌",
+      "운동 휴식시간"
+    ],
+    "sources": [
+      {
+        "label": "Tabata interval structure",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/33083103/"
+      }
+    ]
+  },
+  {
+    "id": 180,
+    "slug": "walking-time-calculator",
+    "title": {
+      "ko": "걷기 소요시간 계산기",
+      "en": "Walking Time Calculator",
+      "ja": "ウォーキング所要時間計算機",
+      "es": "Calculadora de tiempo de caminata",
+      "pt-BR": "Calculadora de tempo de caminhada",
+      "zh-CN": "步行用时计算器"
+    },
+    "note": {
+      "ko": "거리나 걸음 수를 골라 걷는 시간을 계산합니다. 걸음 수 모드에서만 한 걸음 길이를 적용하고, 중간 휴식과 경사는 반영하지 않습니다.",
+      "en": "Choose distance or step count to estimate moving time. Step length is used only in step mode. Breaks and inclines are excluded.",
+      "ja": "距離または歩数を指定して歩く時間を計算します。一歩の長さを使うのは歩数モードだけで、休憩や坂道は含めません。",
+      "es": "Elige distancia o número de pasos para calcular el tiempo en movimiento. La longitud de paso se usa solo en el modo de pasos. No incluye pausas ni pendientes.",
+      "pt-BR": "Escolha distância ou passos para estimar o tempo em movimento. O comprimento do passo só entra no modo por passos. Pausas e desnível ficam de fora.",
+      "zh-CN": "选择按距离或步数估算实际行走时间。只有步数模式使用单步长度，结果不计停歇或坡度。"
+    },
+    "fields": [
+      {
+        "id": "mode",
+        "label": {
+          "ko": "거리 입력 방식",
+          "en": "Distance input mode",
+          "ja": "距離の入力方法",
+          "es": "Modo de entrada de distancia",
+          "pt-BR": "Modo de calcular distância",
+          "zh-CN": "距离输入方式"
+        },
+        "type": "select",
+        "value": "steps",
+        "options": [
+          {
+            "value": "steps",
+            "label": {
+              "ko": "걸음 수로 계산",
+              "en": "Use steps",
+              "ja": "歩数を使う",
+              "es": "Usar pasos",
+              "pt-BR": "Usar passos",
+              "zh-CN": "按步数计算"
+            }
+          },
+          {
+            "value": "distance",
+            "label": {
+              "ko": "거리로 계산",
+              "en": "Use distance",
+              "ja": "距離を使う",
+              "es": "Usar distancia",
+              "pt-BR": "Usar distância",
+              "zh-CN": "按距离计算"
+            }
+          }
+        ]
+      },
+      {
+        "id": "steps",
+        "label": {
+          "ko": "걸음 수",
+          "en": "Step count",
+          "ja": "歩数",
+          "es": "Número de pasos",
+          "pt-BR": "Número de passos",
+          "zh-CN": "步数"
+        },
+        "type": "number",
+        "value": 10000,
+        "min": 1,
+        "max": 100000,
+        "step": 1,
+        "required": false
+      },
+      {
+        "id": "step",
+        "label": {
+          "ko": "한 걸음 길이 (cm)",
+          "en": "Step length (cm)",
+          "ja": "一歩の長さ (cm)",
+          "es": "Longitud de paso (cm)",
+          "pt-BR": "Comprimento do passo (cm)",
+          "zh-CN": "单步长度（厘米）"
+        },
+        "type": "number",
+        "value": 70,
+        "min": 20,
+        "max": 150,
+        "step": "any",
+        "required": false
+      },
+      {
+        "id": "distance",
+        "label": {
+          "ko": "거리 (km)",
+          "en": "Distance (km)",
+          "ja": "距離 (km)",
+          "es": "Distancia (km)",
+          "pt-BR": "Distância (km)",
+          "zh-CN": "距离（公里）"
+        },
+        "type": "number",
+        "value": 5,
+        "min": 0.01,
+        "max": 100,
+        "step": "any",
+        "required": false
+      },
+      {
+        "id": "speed",
+        "label": {
+          "ko": "걷기 속도 (km/h)",
+          "en": "Walking speed (km/h)",
+          "ja": "歩く速度 (km/h)",
+          "es": "Velocidad al caminar (km/h)",
+          "pt-BR": "Velocidade de caminhada (km/h)",
+          "zh-CN": "步行速度（公里/小时）"
+        },
+        "type": "number",
+        "value": 5,
+        "min": 0.5,
+        "max": 12,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "total",
+        "label": {
+          "ko": "총 소요 시간",
+          "en": "Total time",
+          "ja": "合計時間",
+          "es": "Tiempo total",
+          "pt-BR": "Tempo total",
+          "zh-CN": "总用时"
+        },
+        "unit": ""
+      },
+      {
+        "id": "distance",
+        "label": {
+          "ko": "계산에 사용한 거리",
+          "en": "Distance used",
+          "ja": "計算に使った距離",
+          "es": "Distancia utilizada",
+          "pt-BR": "Distância utilizada",
+          "zh-CN": "用于计算的距离"
+        },
+        "unit": "km"
+      },
+      {
+        "id": "pace",
+        "label": {
+          "ko": "평균 페이스",
+          "en": "Average pace",
+          "ja": "平均ペース",
+          "es": "Ritmo medio",
+          "pt-BR": "Ritmo médio",
+          "zh-CN": "平均配速"
+        },
+        "unit": "min/km"
+      }
+    ],
+    "aliases": [
+      "1만보 걷는 시간",
+      "5km 걷기 시간",
+      "만보 거리"
+    ],
+    "sources": []
+  },
+  {
+    "id": 198,
+    "slug": "pet-food-serving-calculator",
+    "title": {
+      "ko": "반려동물 사료 급여량 계산기",
+      "en": "Pet Food Serving Calculator",
+      "ja": "ペットフード給餌量計算機",
+      "es": "Calculadora de ración de alimento para mascotas",
+      "pt-BR": "Calculadora de porção de ração para pets",
+      "zh-CN": "宠物每日喂食量计算器"
+    },
+    "note": {
+      "ko": "성견·성묘에게 정해진 하루 열량에서 간식을 빼고 사료 포장의 100 g당 kcal로 나눕니다. RER은 체중으로 구한 휴식기 참고값이며 하루 처방 열량과 구분합니다. 사료량을 바꾸기 전 수의사와 상담하세요.",
+      "en": "Subtract treat calories from the daily calorie target for an adult dog or cat, then use the label’s kcal per 100 g. Resting energy (RER) is shown separately from the daily target. Ask your veterinarian before changing rations.",
+      "ja": "成犬・成猫の1日の目標カロリーからおやつを引き、フード表示の100 gあたりの熱量で量を計算します。安静時エネルギー量は目標値とは別の参考値です。量を変更する前に獣医師に相談してください。",
+      "es": "Descuenta los premios del objetivo diario para un perro o gato adulto y usa las kcal por 100 g del envase. El gasto en reposo (RER) es una referencia separada. Consulta al veterinario antes de cambiar la ración.",
+      "pt-BR": "Desconte os petiscos da meta diária de um cão ou gato adulto e use as kcal por 100 g do rótulo. A energia em repouso (RER) é uma referência separada. Consulte o veterinário antes de alterar a porção.",
+      "zh-CN": "从成犬或成年猫的每日目标热量中扣除零食，再按宠粮标签上每 100 克的热量换算。静息能量（RER）仅供参考，与每日目标分开。改变喂食量前请咨询兽医。"
+    },
+    "fields": [
+      {
+        "id": "weight",
+        "label": {
+          "ko": "체중 (kg)",
+          "en": "Weight (kg)",
+          "ja": "体重 (kg)",
+          "es": "Peso (kg)",
+          "pt-BR": "Peso (kg)",
+          "zh-CN": "体重（千克）"
+        },
+        "type": "number",
+        "value": 10,
+        "min": 0.5,
+        "max": 100,
+        "step": "any"
+      },
+      {
+        "id": "daily",
+        "label": {
+          "ko": "수의사와 정한 하루 목표 (kcal)",
+          "en": "Daily target set with vet (kcal)",
+          "ja": "獣医師と決めた1日の目標 (kcal)",
+          "es": "Meta diaria acordada con veterinaria (kcal)",
+          "pt-BR": "Meta diária definida com veterinário (kcal)",
+          "zh-CN": "与兽医确定的每日热量目标（千卡）"
+        },
+        "type": "number",
+        "value": 400,
+        "min": 30,
+        "max": 6000,
+        "step": "any"
+      },
+      {
+        "id": "treats",
+        "label": {
+          "ko": "하루 간식 열량 (kcal)",
+          "en": "Daily treat calories (kcal)",
+          "ja": "1日のおやつの熱量 (kcal)",
+          "es": "Calorías diarias de premios (kcal)",
+          "pt-BR": "Calorias diárias de petiscos (kcal)",
+          "zh-CN": "每日零食热量（千卡）"
+        },
+        "type": "number",
+        "value": 30,
+        "min": 0,
+        "max": 1000,
+        "step": "any"
+      },
+      {
+        "id": "kcal",
+        "label": {
+          "ko": "사료 표시 열량 (kcal/100 g)",
+          "en": "Food label (kcal/100 g)",
+          "ja": "フードの表示熱量 (kcal/100 g)",
+          "es": "Etiqueta del alimento (kcal/100 g)",
+          "pt-BR": "Energia no rótulo (kcal/100 g)",
+          "zh-CN": "宠粮标签（千卡/100 克）"
+        },
+        "type": "number",
+        "value": 370,
+        "min": 20,
+        "max": 700,
+        "step": "any"
+      },
+      {
+        "id": "meals",
+        "label": {
+          "ko": "하루 급여 횟수",
+          "en": "Meals per day",
+          "ja": "1日の給餌回数",
+          "es": "Comidas diarias",
+          "pt-BR": "Refeições por dia",
+          "zh-CN": "每日喂食次数"
+        },
+        "type": "number",
+        "value": 2,
+        "min": 1,
+        "max": 12,
+        "step": 1
+      }
+    ],
+    "results": [
+      {
+        "id": "daily",
+        "label": {
+          "ko": "하루 사료량",
+          "en": "Food per day",
+          "ja": "1日のフード量",
+          "es": "Alimento al día",
+          "pt-BR": "Ração por dia",
+          "zh-CN": "每日宠粮量"
+        },
+        "unit": "g"
+      },
+      {
+        "id": "meal",
+        "label": {
+          "ko": "한 끼 사료량",
+          "en": "Food per meal",
+          "ja": "1食のフード量",
+          "es": "Alimento por comida",
+          "pt-BR": "Ração por refeição",
+          "zh-CN": "每餐宠粮量"
+        },
+        "unit": "g"
+      },
+      {
+        "id": "rationEnergy",
+        "label": {
+          "ko": "사료로 줄 열량",
+          "en": "Calories from food",
+          "ja": "フードで摂る熱量",
+          "es": "Calorías del alimento",
+          "pt-BR": "Calorias da ração",
+          "zh-CN": "来自宠粮的热量"
+        },
+        "unit": "kcal"
+      },
+      {
+        "id": "rer",
+        "label": {
+          "ko": "휴식기 에너지 참고값 (RER)",
+          "en": "Resting energy reference (RER)",
+          "ja": "安静時エネルギー参考値 (RER)",
+          "es": "Energía en reposo (RER)",
+          "pt-BR": "Energia de repouso (RER)",
+          "zh-CN": "静息能量参考（RER）"
+        },
+        "unit": "kcal"
+      }
+    ],
+    "aliases": [
+      "강아지 사료량",
+      "고양이 하루 사료",
+      "사료 급여량"
+    ],
+    "sources": [
+      {
+        "label": "AAHA · Feeding plans",
+        "url": "https://www.aaha.org/resources/2021-aaha-nutrition-and-weight-management-guidelines/feeding-plans-for-healthy-appropriate-weight-cats-and-dogs/0/"
+      }
+    ]
+  },
+  {
+    "id": 199,
+    "slug": "pet-ideal-weight-calculator",
+    "title": {
+      "ko": "반려동물 적정 체중 계산기",
+      "en": "Pet Ideal Weight Calculator",
+      "ja": "ペットの適正体重計算機",
+      "es": "Calculadora de peso ideal para mascotas",
+      "pt-BR": "Calculadora de peso ideal para pets",
+      "zh-CN": "宠物适宜体重计算器"
+    },
+    "note": {
+      "ko": "성견·성묘의 9점 신체충실지수(BCS)를 사용합니다. AAHA 기준으로 5점을 넘을 때 한 점당 적정 체중 대비 약 10% 초과를 가정하고, 4~5점은 현재 체중을 참고합니다. 1~3점에서는 수의사가 정한 목표 체중을 입력해야 차이를 계산합니다.",
+      "en": "Use the nine-point body condition score for an adult dog or cat. Following AAHA, the model assumes roughly 10% excess above ideal per point over 5 and uses current weight at scores 4–5. For scores 1–3, enter a veterinary target to calculate the difference.",
+      "ja": "成犬・成猫の9段階BCSを使用します。AAHAを参考に5を超える1点ごとに適正体重より約10%重いと仮定し、4〜5では現在の体重を参考にします。1〜3の体重差計算には獣医師の目標値が必要です。",
+      "es": "Usa una escala de condición corporal de nueve puntos para perros o gatos adultos. Según AAHA, cada punto por encima de 5 supone un exceso aproximado del 10%; para 4–5 se toma el peso actual. Introduce un objetivo veterinario para calcular la diferencia en 1–3.",
+      "pt-BR": "Use o escore corporal de nove pontos para cães ou gatos adultos. Pela AAHA, o modelo estima cerca de 10% acima do peso ideal por ponto acima de 5 e usa o peso atual em 4–5. Em 1–3, informe um peso-alvo veterinário para calcular a diferença.",
+      "zh-CN": "采用成犬、成猫的九分制体况评分。按 AAHA 参考值，高于 5 分每增加 1 分约超出适宜体重 10%，4 至 5 分参考当前体重。评分为 1 至 3 时，需输入兽医给出的目标体重才能计算差值。"
+    },
+    "fields": [
+      {
+        "id": "weight",
+        "label": {
+          "ko": "체중 (kg)",
+          "en": "Weight (kg)",
+          "ja": "体重 (kg)",
+          "es": "Peso (kg)",
+          "pt-BR": "Peso (kg)",
+          "zh-CN": "体重（千克）"
+        },
+        "type": "number",
+        "value": 12,
+        "min": 0.5,
+        "max": 100,
+        "step": "any"
+      },
+      {
+        "id": "bcs",
+        "label": {
+          "ko": "신체충실지수 BCS (1~9)",
+          "en": "Body condition score BCS (1–9)",
+          "ja": "ボディコンディションスコア BCS (1〜9)",
+          "es": "Condición corporal BCS (1–9)",
+          "pt-BR": "Escore corporal BCS (1–9)",
+          "zh-CN": "体况评分 BCS（1–9）"
+        },
+        "type": "number",
+        "value": 7,
+        "min": 1,
+        "max": 9,
+        "step": 1
+      },
+      {
+        "id": "target",
+        "label": {
+          "ko": "수의사가 정한 목표 체중 (선택, kg)",
+          "en": "Vet-set target weight (optional, kg)",
+          "ja": "獣医師が設定した目標体重 (任意、kg)",
+          "es": "Peso objetivo indicado por veterinaria (opcional, kg)",
+          "pt-BR": "Peso-alvo indicado por veterinário (opcional, kg)",
+          "zh-CN": "兽医确定的目标体重（选填，千克）"
+        },
+        "type": "number",
+        "value": "",
+        "min": 0.5,
+        "max": 100,
+        "step": "any",
+        "required": false
+      }
+    ],
+    "results": [
+      {
+        "id": "bcs",
+        "label": {
+          "ko": "입력한 신체충실지수",
+          "en": "Entered condition score",
+          "ja": "入力したBCS",
+          "es": "Puntuación corporal indicada",
+          "pt-BR": "Escore corporal informado",
+          "zh-CN": "所填体况评分"
+        },
+        "unit": ""
+      },
+      {
+        "id": "estimate",
+        "label": {
+          "ko": "계산에 사용한 목표 체중",
+          "en": "Target weight used",
+          "ja": "計算に使用した目標体重",
+          "es": "Peso objetivo usado",
+          "pt-BR": "Peso-alvo utilizado",
+          "zh-CN": "采用的目标体重"
+        },
+        "unit": "kg"
+      },
+      {
+        "id": "difference",
+        "label": {
+          "ko": "현재 체중에서 목표 체중을 뺀 값",
+          "en": "Current weight minus target",
+          "ja": "現在の体重から目標体重を引いた差",
+          "es": "Peso actual menos objetivo",
+          "pt-BR": "Peso atual menos peso-alvo",
+          "zh-CN": "当前体重减去目标体重"
+        },
+        "unit": "kg"
+      },
+      {
+        "id": "excess",
+        "label": {
+          "ko": "BCS 기준 추정 초과 비율",
+          "en": "Estimated excess by BCS",
+          "ja": "BCSに基づく推定超過率",
+          "es": "Exceso estimado por BCS",
+          "pt-BR": "Excesso estimado pelo BCS",
+          "zh-CN": "按体况评分估算的超重比例"
+        },
+        "unit": "%"
+      }
+    ],
+    "aliases": [
+      "강아지 적정 체중",
+      "고양이 비만도",
+      "반려동물 BCS"
+    ],
+    "sources": [
+      {
+        "label": "AAHA · Body condition scoring",
+        "url": "https://www.aaha.org/resources/2021-aaha-nutrition-and-weight-management-guidelines/screening-evaluation/"
+      }
+    ]
+  }
+]

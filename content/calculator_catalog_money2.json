@@ -1,0 +1,3976 @@
+[
+  {
+    "id": 101,
+    "slug": "after-tax-deposit-interest-calculator",
+    "title": {
+      "ko": "예금 이자 세후 계산기",
+      "en": "After-tax Deposit Interest Calculator",
+      "ja": "預金の税引後利息計算機",
+      "es": "Calculadora de intereses de depósitos netos",
+      "pt-BR": "Calculadora de juros líquidos de depósito",
+      "zh-CN": "存款税后利息计算器"
+    },
+    "fields": [
+      {
+        "id": "principal",
+        "label": {
+          "ko": "원금",
+          "en": "Principal",
+          "ja": "元本",
+          "es": "Capital",
+          "pt-BR": "Principal",
+          "zh-CN": "本金"
+        },
+        "value": 10000000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "rate",
+        "label": {
+          "ko": "연이율 (%)",
+          "en": "Annual rate (%)",
+          "ja": "年利（%）",
+          "es": "Tasa anual (%)",
+          "pt-BR": "Taxa anual (%)",
+          "zh-CN": "年利率（%）"
+        },
+        "value": 3.5,
+        "type": "number",
+        "min": 0,
+        "max": 100,
+        "step": "any"
+      },
+      {
+        "id": "months",
+        "label": {
+          "ko": "기간 (개월)",
+          "en": "Term (months)",
+          "ja": "期間（月）",
+          "es": "Plazo (meses)",
+          "pt-BR": "Prazo (meses)",
+          "zh-CN": "期限（月）"
+        },
+        "value": 12,
+        "type": "number",
+        "min": 1,
+        "max": 600,
+        "step": 1
+      },
+      {
+        "id": "taxes",
+        "label": {
+          "ko": "이자에 적용할 총세율 (%)",
+          "en": "Combined interest tax rate (%)",
+          "ja": "利息にかかる税率の合計（%）",
+          "es": "Tipo impositivo combinado (%)",
+          "pt-BR": "Alíquota total sobre os juros (%)",
+          "zh-CN": "利息合计税率（%）"
+        },
+        "value": 15.4,
+        "type": "number",
+        "min": 0,
+        "max": 100,
+        "step": "any"
+      },
+      {
+        "id": "method",
+        "label": {
+          "ko": "이자 계산 방식",
+          "en": "Interest calculation method",
+          "ja": "利息計算方法",
+          "es": "Método de cálculo de intereses",
+          "pt-BR": "Método de cálculo dos juros",
+          "zh-CN": "计息方式"
+        },
+        "value": "simple",
+        "type": "select",
+        "options": [
+          {
+            "value": "simple",
+            "label": {
+              "ko": "단리",
+              "en": "Simple interest",
+              "ja": "単利",
+              "es": "Interés simple",
+              "pt-BR": "Juros simples",
+              "zh-CN": "单利"
+            }
+          },
+          {
+            "value": "monthly",
+            "label": {
+              "ko": "월복리",
+              "en": "Monthly compounding",
+              "ja": "月複利",
+              "es": "Capitalización mensual",
+              "pt-BR": "Capitalização mensal",
+              "zh-CN": "按月复利"
+            }
+          }
+        ]
+      }
+    ],
+    "results": [
+      {
+        "id": "gross",
+        "label": {
+          "ko": "세전 이자",
+          "en": "Gross interest",
+          "ja": "税引前利息",
+          "es": "Interés bruto",
+          "pt-BR": "Juros brutos",
+          "zh-CN": "税前利息"
+        }
+      },
+      {
+        "id": "tax",
+        "label": {
+          "ko": "예상 세금",
+          "en": "Estimated tax",
+          "ja": "推定税額",
+          "es": "Impuesto estimado",
+          "pt-BR": "Imposto estimado",
+          "zh-CN": "预计税额"
+        }
+      },
+      {
+        "id": "net",
+        "label": {
+          "ko": "세후 이자",
+          "en": "Net interest",
+          "ja": "税引後利息",
+          "es": "Interés neto",
+          "pt-BR": "Juros líquidos",
+          "zh-CN": "税后利息"
+        }
+      },
+      {
+        "id": "maturity",
+        "label": {
+          "ko": "예상 만기 수령액",
+          "en": "Estimated maturity balance",
+          "ja": "満期受取額の目安",
+          "es": "Saldo estimado al vencimiento",
+          "pt-BR": "Saldo estimado no vencimento",
+          "zh-CN": "预计到期本息"
+        }
+      }
+    ],
+    "note": {
+      "ko": "목돈을 한 번 예치하고 만기에 이자에만 입력한 세율을 적용합니다. 15.4%는 한국 일반과세 예시이며, 상품 조건에 맞게 바꿀 수 있습니다.",
+      "en": "Make a single deposit and apply your entered tax rate to the interest at maturity. Replace the example rate with your applicable rate.",
+      "ja": "一括預入れを想定し、満期時に利息だけに入力した税率を適用します。税率は実際の契約に合わせて変更できます。",
+      "es": "Simula un único depósito y aplica la tasa introducida solo a los intereses al vencimiento. Sustituye la tasa de ejemplo por la que corresponda.",
+      "pt-BR": "Simula um único depósito e aplica a alíquota informada apenas aos juros no vencimento. Ajuste a taxa de exemplo à sua situação.",
+      "zh-CN": "按一次性存入计算，只对到期利息应用输入的税率。请按实际适用税率修改示例。"
+    },
+    "aliases": [
+      "이자소득세 계산",
+      "세후 예금 이자"
+    ],
+    "sources": [
+      {
+        "label": "SEC Investor.gov · Compound interest",
+        "url": "https://www.investor.gov/additional-resources/information/youth/teachers-classroom-resources/what-compound-interest"
+      }
+    ]
+  },
+  {
+    "id": 102,
+    "slug": "cagr-calculator",
+    "title": {
+      "ko": "CAGR 연평균 성장률 계산기",
+      "en": "CAGR Calculator",
+      "ja": "年平均成長率（CAGR）計算機",
+      "es": "Calculadora de crecimiento anual compuesto (CAGR)",
+      "pt-BR": "Calculadora de taxa de crescimento anual composta (CAGR)",
+      "zh-CN": "年复合增长率计算器"
+    },
+    "fields": [
+      {
+        "id": "start",
+        "label": {
+          "ko": "시작 금액·값",
+          "en": "Starting value",
+          "ja": "開始値",
+          "es": "Valor inicial",
+          "pt-BR": "Valor inicial",
+          "zh-CN": "起始值"
+        },
+        "value": 100,
+        "type": "number",
+        "min": 0.01,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "end",
+        "label": {
+          "ko": "종료 금액·값",
+          "en": "Ending value",
+          "ja": "終了値",
+          "es": "Valor final",
+          "pt-BR": "Valor final",
+          "zh-CN": "结束值"
+        },
+        "value": 180,
+        "type": "number",
+        "min": 0.01,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "years",
+        "label": {
+          "ko": "기간 (년)",
+          "en": "Term (years)",
+          "ja": "期間（年）",
+          "es": "Plazo (años)",
+          "pt-BR": "Prazo (anos)",
+          "zh-CN": "期限（年）"
+        },
+        "value": 5,
+        "type": "number",
+        "min": 0.01,
+        "max": 100,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "annual",
+        "label": {
+          "ko": "연평균 복리 성장률",
+          "en": "Compound annual growth",
+          "ja": "年平均複利成長率",
+          "es": "Crecimiento anual compuesto",
+          "pt-BR": "Crescimento anual composto",
+          "zh-CN": "年复合增长率"
+        },
+        "unit": "%"
+      },
+      {
+        "id": "change",
+        "label": {
+          "ko": "전체 변화율",
+          "en": "Total change",
+          "ja": "全期間の変化率",
+          "es": "Variación total",
+          "pt-BR": "Variação total",
+          "zh-CN": "总变化率"
+        },
+        "unit": "%"
+      },
+      {
+        "id": "multiple",
+        "label": {
+          "ko": "최종값 / 시작값",
+          "en": "End-to-start ratio",
+          "ja": "最終値と開始値の比",
+          "es": "Cociente final/inicial",
+          "pt-BR": "Razão entre valores final e inicial",
+          "zh-CN": "终值与初值之比"
+        }
+      }
+    ],
+    "note": {
+      "ko": "종료값을 시작값으로 나눈 뒤 기간의 역수만큼 거듭제곱하여 일정했다고 가정한 연간 복리 성장률을 구합니다.",
+      "en": "Divide the ending value by the starting value and take the corresponding root to find a constant annual compound rate.",
+      "ja": "終了値を開始値で割り、年数の逆数で累乗して毎年一定とみなした複利成長率を求めます。",
+      "es": "Divide el valor final entre el inicial y aplica la raíz del número de años para hallar el crecimiento anual compuesto constante.",
+      "pt-BR": "Divida o valor final pelo inicial e tire a raiz correspondente ao número de anos para obter uma taxa anual composta constante.",
+      "zh-CN": "用终值除以初值，再按年数开方，得到假设每年恒定的复合增长率。"
+    },
+    "aliases": [
+      "CAGR 계산기",
+      "연평균 수익률",
+      "연평균 성장률"
+    ],
+    "sources": []
+  },
+  {
+    "id": 103,
+    "slug": "investment-loss-recovery-calculator",
+    "title": {
+      "ko": "투자 원금 회복률 계산기",
+      "en": "Investment Loss Recovery Calculator",
+      "ja": "投資元本の回復率計算機",
+      "es": "Calculadora de recuperación de pérdidas de inversión",
+      "pt-BR": "Calculadora de recuperação de perdas de investimento",
+      "zh-CN": "投资回本涨幅计算器"
+    },
+    "fields": [
+      {
+        "id": "start",
+        "label": {
+          "ko": "초기 투자금",
+          "en": "Initial investment",
+          "ja": "初期投資額",
+          "es": "Inversión inicial",
+          "pt-BR": "Investimento inicial",
+          "zh-CN": "初始投资"
+        },
+        "value": 1000000,
+        "type": "number",
+        "min": 0.01,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "loss",
+        "label": {
+          "ko": "손실률 (양수, %)",
+          "en": "Loss as a positive percentage",
+          "ja": "損失率（正の値、%）",
+          "es": "Pérdida en porcentaje positivo",
+          "pt-BR": "Perda em porcentagem positiva",
+          "zh-CN": "亏损率（正数，%）"
+        },
+        "value": 50,
+        "type": "number",
+        "min": 0,
+        "max": 100,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "value",
+        "label": {
+          "ko": "남은 평가액",
+          "en": "Remaining value",
+          "ja": "残存評価額",
+          "es": "Valor restante",
+          "pt-BR": "Valor remanescente",
+          "zh-CN": "剩余价值"
+        }
+      },
+      {
+        "id": "lost",
+        "label": {
+          "ko": "손실 금액",
+          "en": "Loss amount",
+          "ja": "損失額",
+          "es": "Importe perdido",
+          "pt-BR": "Valor perdido",
+          "zh-CN": "亏损金额"
+        }
+      },
+      {
+        "id": "recovery",
+        "label": {
+          "ko": "원금 회복에 필요한 상승률",
+          "en": "Gain needed to break even",
+          "ja": "元本回復に必要な上昇率",
+          "es": "Subida necesaria para recuperar",
+          "pt-BR": "Ganho necessário para recuperar",
+          "zh-CN": "回本所需涨幅"
+        },
+        "unit": "%"
+      }
+    ],
+    "note": {
+      "ko": "남은 평가액을 기준으로 원금을 회복하는 데 필요한 상승률을 계산합니다. 전액 손실이면 유한한 수익률로 회복할 수 없습니다.",
+      "en": "The required gain is measured from the remaining value. A total loss has no finite recovery gain.",
+      "ja": "残存価値を基準に、元本まで戻すのに必要な上昇率を求めます。全額を失うと有限の上昇率では回復できません。",
+      "es": "La recuperación se mide sobre el valor restante. Una pérdida total no tiene una subida de recuperación finita.",
+      "pt-BR": "O ganho necessário parte do valor remanescente. Uma perda total não tem taxa finita de recuperação.",
+      "zh-CN": "以剩余价值为基准计算回本涨幅。全额亏损时无法通过有限的涨幅回本。"
+    },
+    "aliases": [
+      "주식 손실 복구",
+      "마이너스 50% 복구",
+      "투자 원금 회복"
+    ],
+    "sources": []
+  },
+  {
+    "id": 104,
+    "slug": "etf-expense-ratio-calculator",
+    "title": {
+      "ko": "ETF 운용보수 계산기",
+      "en": "ETF Expense Ratio Calculator",
+      "ja": "ETF運用コスト計算機",
+      "es": "Calculadora de gastos de ETF",
+      "pt-BR": "Calculadora de taxa de administração de ETF",
+      "zh-CN": "ETF管理费计算器"
+    },
+    "fields": [
+      {
+        "id": "start",
+        "label": {
+          "ko": "초기 투자금",
+          "en": "Initial investment",
+          "ja": "初期投資額",
+          "es": "Inversión inicial",
+          "pt-BR": "Investimento inicial",
+          "zh-CN": "初始投资"
+        },
+        "value": 10000000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "years",
+        "label": {
+          "ko": "기간 (년)",
+          "en": "Term (years)",
+          "ja": "期間（年）",
+          "es": "Plazo (años)",
+          "pt-BR": "Prazo (anos)",
+          "zh-CN": "期限（年）"
+        },
+        "value": 20,
+        "type": "number",
+        "min": 1,
+        "max": 60,
+        "step": 1
+      },
+      {
+        "id": "grossRate",
+        "label": {
+          "ko": "보수 공제 전 연수익률 (%)",
+          "en": "Annual return before fees (%)",
+          "ja": "費用控除前年間リターン（%）",
+          "es": "Rentabilidad anual antes de gastos (%)",
+          "pt-BR": "Retorno anual antes das taxas (%)",
+          "zh-CN": "扣费前年回报率（%）"
+        },
+        "value": 6,
+        "type": "number",
+        "min": -99,
+        "max": 50,
+        "step": "any"
+      },
+      {
+        "id": "expense",
+        "label": {
+          "ko": "연간 운용보수율 (%)",
+          "en": "Annual expense ratio (%)",
+          "ja": "年間費用率（%）",
+          "es": "Porcentaje de gastos anual (%)",
+          "pt-BR": "Taxa de despesas anual (%)",
+          "zh-CN": "年度费用率（%）"
+        },
+        "value": 0.5,
+        "type": "number",
+        "min": 0,
+        "max": 20,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "firstFee",
+        "label": {
+          "ko": "첫해 추정 보수",
+          "en": "First-year fee estimate",
+          "ja": "初年度費用の目安",
+          "es": "Gasto estimado del primer año",
+          "pt-BR": "Taxa estimada no primeiro ano",
+          "zh-CN": "首年预计费用"
+        }
+      },
+      {
+        "id": "without",
+        "label": {
+          "ko": "보수 미반영 최종 평가액",
+          "en": "Ending value before fees",
+          "ja": "費用控除なしの最終額",
+          "es": "Valor final sin gastos",
+          "pt-BR": "Valor final sem taxas",
+          "zh-CN": "未扣费期末价值"
+        }
+      },
+      {
+        "id": "withFees",
+        "label": {
+          "ko": "보수 반영 최종 평가액",
+          "en": "Ending value after fees",
+          "ja": "費用控除後の最終額",
+          "es": "Valor final tras gastos",
+          "pt-BR": "Valor final após taxas",
+          "zh-CN": "扣费后期末价值"
+        }
+      },
+      {
+        "id": "difference",
+        "label": {
+          "ko": "최종 평가액 차이",
+          "en": "Reduction in ending value",
+          "ja": "最終評価額の差",
+          "es": "Reducción del valor final",
+          "pt-BR": "Redução no valor final",
+          "zh-CN": "期末价值差额"
+        }
+      }
+    ],
+    "note": {
+      "ko": "연말 평가액에서 일정한 보수율을 차감하는 단순 모형입니다. 평가액 차이에는 복리 효과가 포함됩니다.",
+      "en": "A simple model applies a constant expense ratio at year-end. The ending-value difference includes compounding.",
+      "ja": "毎年末の評価額から一定の費用率を引くモデルです。最終額の差には複利の影響も含まれます。",
+      "es": "El modelo cobra un porcentaje constante al final de cada año. La diferencia de saldo incorpora el interés compuesto.",
+      "pt-BR": "O modelo desconta uma taxa fixa ao fim de cada ano. A diferença final inclui o efeito da composição.",
+      "zh-CN": "模型每年末从资产市值中扣除固定费率。期末价值差额含复利影响。"
+    },
+    "aliases": [
+      "ETF 수수료 계산",
+      "장기 투자 비용",
+      "ETF 총보수"
+    ],
+    "sources": [
+      {
+        "label": "SEC Investor.gov · Fund fees",
+        "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/mutual-fund-and-etf-fees-and-expenses-investor-bulletin"
+      }
+    ]
+  },
+  {
+    "id": 105,
+    "slug": "bond-yield-calculator",
+    "title": {
+      "ko": "채권 수익률 계산기",
+      "en": "Bond Yield Calculator",
+      "ja": "債券利回り計算機",
+      "es": "Calculadora de rendimiento de bonos",
+      "pt-BR": "Calculadora de rendimento de títulos",
+      "zh-CN": "债券收益率计算器"
+    },
+    "fields": [
+      {
+        "id": "face",
+        "label": {
+          "ko": "채권 액면가",
+          "en": "Face value",
+          "ja": "額面金額",
+          "es": "Valor nominal",
+          "pt-BR": "Valor de face",
+          "zh-CN": "债券面值"
+        },
+        "value": 1000000,
+        "type": "number",
+        "min": 0.01,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "price",
+        "label": {
+          "ko": "채권 매입가",
+          "en": "Purchase price",
+          "ja": "購入価格",
+          "es": "Precio de compra",
+          "pt-BR": "Preço de compra",
+          "zh-CN": "买入价格"
+        },
+        "value": 950000,
+        "type": "number",
+        "min": 0.01,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "yield",
+        "label": {
+          "ko": "표면 이율 (%)",
+          "en": "Annual coupon rate (%)",
+          "ja": "表面利率（%）",
+          "es": "Tasa de cupón anual (%)",
+          "pt-BR": "Taxa anual do cupom (%)",
+          "zh-CN": "票面利率（%）"
+        },
+        "value": 4,
+        "type": "number",
+        "min": 0,
+        "max": 50,
+        "step": "any"
+      },
+      {
+        "id": "periods",
+        "label": {
+          "ko": "만기까지 남은 이자 지급 횟수",
+          "en": "Remaining coupon periods",
+          "ja": "満期までの残存支払回数",
+          "es": "Períodos de cupón restantes",
+          "pt-BR": "Períodos de cupom restantes",
+          "zh-CN": "剩余付息期数"
+        },
+        "value": 10,
+        "type": "number",
+        "min": 1,
+        "max": 300,
+        "step": 1
+      },
+      {
+        "id": "frequency",
+        "label": {
+          "ko": "연간 이자 지급 횟수",
+          "en": "Coupons per year",
+          "ja": "年間支払回数",
+          "es": "Cupones al año",
+          "pt-BR": "Cupons por ano",
+          "zh-CN": "每年付息次数"
+        },
+        "value": "2",
+        "type": "select",
+        "options": [
+          {
+            "value": 1,
+            "label": {
+              "ko": "1",
+              "en": "1",
+              "ja": "1",
+              "es": "1",
+              "pt-BR": "1",
+              "zh-CN": "1"
+            }
+          },
+          {
+            "value": 2,
+            "label": {
+              "ko": "2",
+              "en": "2",
+              "ja": "2",
+              "es": "2",
+              "pt-BR": "2",
+              "zh-CN": "2"
+            }
+          },
+          {
+            "value": 4,
+            "label": {
+              "ko": "4",
+              "en": "4",
+              "ja": "4",
+              "es": "4",
+              "pt-BR": "4",
+              "zh-CN": "4"
+            }
+          },
+          {
+            "value": 12,
+            "label": {
+              "ko": "12",
+              "en": "12",
+              "ja": "12",
+              "es": "12",
+              "pt-BR": "12",
+              "zh-CN": "12"
+            }
+          }
+        ]
+      }
+    ],
+    "results": [
+      {
+        "id": "coupon",
+        "label": {
+          "ko": "회당 이자",
+          "en": "Coupon payment",
+          "ja": "1回の利息",
+          "es": "Pago de cupón",
+          "pt-BR": "Pagamento por cupom",
+          "zh-CN": "每期利息"
+        }
+      },
+      {
+        "id": "current",
+        "label": {
+          "ko": "단순 경상수익률",
+          "en": "Current yield",
+          "ja": "直接利回り",
+          "es": "Rendimiento corriente",
+          "pt-BR": "Rendimento corrente",
+          "zh-CN": "当期收益率"
+        },
+        "unit": "%"
+      },
+      {
+        "id": "ytm",
+        "label": {
+          "ko": "명목 연환산 만기수익률",
+          "en": "Nominal annual yield to maturity",
+          "ja": "名目年換算の満期利回り",
+          "es": "Rendimiento nominal anual al vencimiento",
+          "pt-BR": "Rendimento nominal anual até o vencimento",
+          "zh-CN": "名义年化到期收益率"
+        },
+        "unit": "%"
+      },
+      {
+        "id": "effective",
+        "label": {
+          "ko": "실효 연수익률",
+          "en": "Effective annual yield",
+          "ja": "実効年利回り",
+          "es": "Rendimiento anual efectivo",
+          "pt-BR": "Rendimento anual efetivo",
+          "zh-CN": "实际年收益率"
+        },
+        "unit": "%"
+      }
+    ],
+    "note": {
+      "ko": "정기 지급 고정금리 채권의 현금흐름을 현재 가격으로 할인하는 수익률을 구합니다. 다음 이자일까지 한 회차가 남았다고 가정합니다.",
+      "en": "Discounts fixed coupon cash flows to the price paid. The next payment is assumed to be one full coupon period away.",
+      "ja": "固定利付債の将来の受取額の現在価値が購入価格に等しくなる利回りを求めます。次回利払日までは1支払期間と仮定します。",
+      "es": "Descuenta los pagos de cupón fijo al precio pagado. El próximo pago se supone a un período completo de distancia.",
+      "pt-BR": "Desconta os fluxos de cupons fixos ao preço pago. Considera um período completo até o próximo cupom.",
+      "zh-CN": "将固定票息和本金现金流折现到买入价格。假设距离下次付息还有完整的一期。"
+    },
+    "aliases": [
+      "채권 만기수익률",
+      "채권 이자 계산",
+      "YTM"
+    ],
+    "sources": [
+      {
+        "label": "U.S. Treasury · Bond pricing",
+        "url": "https://treasurydirect.gov/marketable-securities/understanding-pricing/"
+      }
+    ]
+  },
+  {
+    "id": 106,
+    "slug": "monthly-investment-calculator",
+    "title": {
+      "ko": "적립식 투자 계산기",
+      "en": "Monthly Investment Calculator",
+      "ja": "積立投資計算機",
+      "es": "Calculadora de inversión mensual",
+      "pt-BR": "Calculadora de investimento mensal",
+      "zh-CN": "定期投资计算器"
+    },
+    "fields": [
+      {
+        "id": "start",
+        "label": {
+          "ko": "초기 투자금",
+          "en": "Initial investment",
+          "ja": "初期投資額",
+          "es": "Inversión inicial",
+          "pt-BR": "Investimento inicial",
+          "zh-CN": "初始投资"
+        },
+        "value": 0,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "monthly",
+        "label": {
+          "ko": "매월 투자액",
+          "en": "Monthly contribution",
+          "ja": "毎月の積立額",
+          "es": "Aporte mensual",
+          "pt-BR": "Aporte mensal",
+          "zh-CN": "每月投入额"
+        },
+        "value": 300000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "months",
+        "label": {
+          "ko": "기간 (개월)",
+          "en": "Term (months)",
+          "ja": "期間（月）",
+          "es": "Plazo (meses)",
+          "pt-BR": "Prazo (meses)",
+          "zh-CN": "期限（月）"
+        },
+        "value": 120,
+        "type": "number",
+        "min": 1,
+        "max": 600,
+        "step": 1
+      },
+      {
+        "id": "annually",
+        "label": {
+          "ko": "가정 연수익률 (%)",
+          "en": "Assumed annual return (%)",
+          "ja": "想定年利回り（%）",
+          "es": "Rentabilidad anual supuesta (%)",
+          "pt-BR": "Retorno anual presumido (%)",
+          "zh-CN": "假设年回报率（%）"
+        },
+        "value": 6,
+        "type": "number",
+        "min": -99,
+        "max": 60,
+        "step": "any"
+      },
+      {
+        "id": "timing",
+        "label": {
+          "ko": "매월 투자 시점",
+          "en": "Contribution timing",
+          "ja": "毎月の積立時期",
+          "es": "Momento del aporte",
+          "pt-BR": "Momento do aporte",
+          "zh-CN": "每月投入时间"
+        },
+        "value": "end",
+        "type": "select",
+        "options": [
+          {
+            "value": "end",
+            "label": {
+              "ko": "월말",
+              "en": "End of month",
+              "ja": "月末",
+              "es": "Fin de mes",
+              "pt-BR": "Fim do mês",
+              "zh-CN": "月末"
+            }
+          },
+          {
+            "value": "start",
+            "label": {
+              "ko": "월초",
+              "en": "Start of month",
+              "ja": "月初",
+              "es": "Inicio de mes",
+              "pt-BR": "Início do mês",
+              "zh-CN": "月初"
+            }
+          }
+        ]
+      }
+    ],
+    "results": [
+      {
+        "id": "invested",
+        "label": {
+          "ko": "총 투자 원금",
+          "en": "Total contributions",
+          "ja": "投資元本合計",
+          "es": "Capital aportado total",
+          "pt-BR": "Total aportado",
+          "zh-CN": "投入本金总计"
+        }
+      },
+      {
+        "id": "return",
+        "label": {
+          "ko": "가정 투자 손익",
+          "en": "Modeled investment gain",
+          "ja": "試算運用損益",
+          "es": "Resultado estimado de inversión",
+          "pt-BR": "Ganho estimado do investimento",
+          "zh-CN": "模拟投资损益"
+        }
+      },
+      {
+        "id": "balance",
+        "label": {
+          "ko": "최종 평가액",
+          "en": "Ending balance",
+          "ja": "最終評価額",
+          "es": "Saldo final",
+          "pt-BR": "Saldo final",
+          "zh-CN": "期末价值"
+        }
+      }
+    ],
+    "note": {
+      "ko": "가정 연수익률을 실효 월수익률로 바꾸어 같은 금액을 매월 투자합니다. 실제 수익률과 거래 비용, 세금은 달라질 수 있습니다.",
+      "en": "Converts the assumed annual return to an effective monthly rate. Actual returns, costs, and taxes may vary.",
+      "ja": "想定年間利回りを月利回りに換算し、毎月同額を積み立てます。実際の運用結果や費用、税金は異なります。",
+      "es": "El rendimiento anual supuesto se convierte en una tasa mensual efectiva. El rendimiento real, los costes y los impuestos pueden variar.",
+      "pt-BR": "O retorno anual informado se converte em taxa mensal efetiva. O retorno real, os custos e os impostos podem variar.",
+      "zh-CN": "按假设年回报率换算月回报率并定额投入。实际收益、交易费用及税费可能不同。"
+    },
+    "aliases": [
+      "매월 30만원 투자",
+      "적립식 복리",
+      "적립 투자"
+    ],
+    "sources": [
+      {
+        "label": "SEC Investor.gov · Dollar-cost averaging",
+        "url": "https://www.investor.gov/introduction-investing/investing-basics/glossary/dollar-cost-averaging"
+      }
+    ]
+  },
+  {
+    "id": 107,
+    "slug": "fire-retirement-calculator",
+    "title": {
+      "ko": "FIRE 은퇴자금 계산기",
+      "en": "FIRE Retirement Calculator",
+      "ja": "FIRE必要資金計算機",
+      "es": "Calculadora de jubilación FIRE",
+      "pt-BR": "Calculadora de aposentadoria FIRE",
+      "zh-CN": "FIRE退休资金计算器"
+    },
+    "fields": [
+      {
+        "id": "expenses",
+        "label": {
+          "ko": "월 생활비",
+          "en": "Monthly spending",
+          "ja": "月の生活費",
+          "es": "Gastos mensuales",
+          "pt-BR": "Despesas mensais",
+          "zh-CN": "月生活费"
+        },
+        "value": 3200000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "income",
+        "label": {
+          "ko": "월 기타소득",
+          "en": "Other monthly income",
+          "ja": "その他の月収",
+          "es": "Otros ingresos mensuales",
+          "pt-BR": "Outra renda mensal",
+          "zh-CN": "其他月收入"
+        },
+        "value": 700000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "assets",
+        "label": {
+          "ko": "보유 자산",
+          "en": "Existing assets",
+          "ja": "保有資産",
+          "es": "Patrimonio actual",
+          "pt-BR": "Patrimônio atual",
+          "zh-CN": "现有资产"
+        },
+        "value": 350000000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "withdrawal",
+        "label": {
+          "ko": "가정 연 인출률 (%)",
+          "en": "Assumed annual withdrawal rate (%)",
+          "ja": "想定年間取崩率（%）",
+          "es": "Tasa anual de retiro supuesta (%)",
+          "pt-BR": "Taxa anual de retirada presumida (%)",
+          "zh-CN": "假设年度提取率（%）"
+        },
+        "value": 4,
+        "type": "number",
+        "min": 0.1,
+        "max": 50,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "gap",
+        "label": {
+          "ko": "연간 자산 인출액",
+          "en": "Annual portfolio withdrawals",
+          "ja": "年間取崩額",
+          "es": "Retiros anuales de la cartera",
+          "pt-BR": "Retiradas anuais da carteira",
+          "zh-CN": "年度投资组合提取额"
+        }
+      },
+      {
+        "id": "target",
+        "label": {
+          "ko": "필요 자금",
+          "en": "Target capital",
+          "ja": "必要資金",
+          "es": "Capital necesario",
+          "pt-BR": "Capital necessário",
+          "zh-CN": "所需资金"
+        }
+      },
+      {
+        "id": "remaining",
+        "label": {
+          "ko": "추가로 필요한 자금",
+          "en": "Additional capital needed",
+          "ja": "追加で必要な資金",
+          "es": "Capital que aún falta",
+          "pt-BR": "Capital adicional necessário",
+          "zh-CN": "尚需资金"
+        }
+      },
+      {
+        "id": "progress",
+        "label": {
+          "ko": "목표 대비 보유 자산",
+          "en": "Assets relative to target",
+          "ja": "目標に対する保有資産",
+          "es": "Patrimonio respecto al objetivo",
+          "pt-BR": "Patrimônio em relação à meta",
+          "zh-CN": "现有资产占目标比例"
+        },
+        "unit": "%"
+      }
+    ],
+    "note": {
+      "ko": "연간 지출 부족분을 입력한 인출률로 나눈 시나리오입니다. 기본 4% 값은 예시이며 안정적인 인출이나 은퇴 성공을 보장하지 않습니다.",
+      "en": "This scenario divides your annual spending gap by your withdrawal rate. The default 4% is illustrative and does not establish a sustainable rate.",
+      "ja": "年間の不足額を入力した取り崩し率で割る試算です。初期値の4%は例であり、持続可能性を保証しません。",
+      "es": "Este escenario divide el déficit anual entre tu tasa de retiro. El 4% inicial es ilustrativo y no garantiza sostenibilidad.",
+      "pt-BR": "Este cenário divide o déficit anual pela taxa de retirada informada. O padrão de 4% é apenas um exemplo e não garante sustentabilidade.",
+      "zh-CN": "以年度收支缺口除以输入的提取率。默认4%仅作示例，不代表可持续提取率。"
+    },
+    "aliases": [
+      "FIRE",
+      "파이어족 계산기",
+      "경제적 자유 금액"
+    ],
+    "sources": []
+  },
+  {
+    "id": 108,
+    "slug": "retirement-living-expenses-calculator",
+    "title": {
+      "ko": "은퇴 생활비 계산기",
+      "en": "Retirement Spending Calculator",
+      "ja": "退職後の生活費計算機",
+      "es": "Calculadora de gastos de jubilación",
+      "pt-BR": "Calculadora de despesas na aposentadoria",
+      "zh-CN": "退休生活费计算器"
+    },
+    "fields": [
+      {
+        "id": "expense",
+        "label": {
+          "ko": "월 생활비",
+          "en": "Monthly spending",
+          "ja": "月の生活費",
+          "es": "Gastos mensuales",
+          "pt-BR": "Despesas mensais",
+          "zh-CN": "月生活费"
+        },
+        "value": 3000000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "income",
+        "label": {
+          "ko": "월 기타소득",
+          "en": "Other monthly income",
+          "ja": "その他の月収",
+          "es": "Otros ingresos mensuales",
+          "pt-BR": "Outra renda mensal",
+          "zh-CN": "其他月收入"
+        },
+        "value": 1300000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "years",
+        "label": {
+          "ko": "기간 (년)",
+          "en": "Term (years)",
+          "ja": "期間（年）",
+          "es": "Plazo (años)",
+          "pt-BR": "Prazo (anos)",
+          "zh-CN": "期限（年）"
+        },
+        "value": 25,
+        "type": "number",
+        "min": 1,
+        "max": 80,
+        "step": 1
+      },
+      {
+        "id": "annual",
+        "label": {
+          "ko": "가정 명목 연수익률 (%)",
+          "en": "Assumed nominal annual return (%)",
+          "ja": "想定名目年利回り（%）",
+          "es": "Rentabilidad anual nominal supuesta (%)",
+          "pt-BR": "Retorno anual nominal presumido (%)",
+          "zh-CN": "假设名义年回报率（%）"
+        },
+        "value": 4,
+        "type": "number",
+        "min": -50,
+        "max": 50,
+        "step": "any"
+      },
+      {
+        "id": "inflation",
+        "label": {
+          "ko": "가정 연물가상승률 (%)",
+          "en": "Assumed annual inflation (%)",
+          "ja": "想定年間インフレ率（%）",
+          "es": "Inflación anual supuesta (%)",
+          "pt-BR": "Inflação anual presumida (%)",
+          "zh-CN": "假设年通胀率（%）"
+        },
+        "value": 2,
+        "type": "number",
+        "min": -50,
+        "max": 50,
+        "step": "any"
+      },
+      {
+        "id": "assets",
+        "label": {
+          "ko": "보유 자산",
+          "en": "Existing assets",
+          "ja": "保有資産",
+          "es": "Patrimonio actual",
+          "pt-BR": "Patrimônio atual",
+          "zh-CN": "现有资产"
+        },
+        "value": 200000000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "gap",
+        "label": {
+          "ko": "월 지출 부족분",
+          "en": "Monthly gap",
+          "ja": "毎月の不足額",
+          "es": "Déficit mensual",
+          "pt-BR": "Déficit mensal",
+          "zh-CN": "每月资金缺口"
+        }
+      },
+      {
+        "id": "target",
+        "label": {
+          "ko": "필요 자금",
+          "en": "Target capital",
+          "ja": "必要資金",
+          "es": "Capital necesario",
+          "pt-BR": "Capital necessário",
+          "zh-CN": "所需资金"
+        }
+      },
+      {
+        "id": "remaining",
+        "label": {
+          "ko": "추가로 필요한 자금",
+          "en": "Additional capital needed",
+          "ja": "追加で必要な資金",
+          "es": "Capital que aún falta",
+          "pt-BR": "Capital adicional necessário",
+          "zh-CN": "尚需资金"
+        }
+      },
+      {
+        "id": "real",
+        "label": {
+          "ko": "가정 실질 연수익률",
+          "en": "Assumed real annual return",
+          "ja": "想定実質年利回り",
+          "es": "Rentabilidad real anual supuesta",
+          "pt-BR": "Retorno anual real presumido",
+          "zh-CN": "假设实际年回报率"
+        },
+        "unit": "%"
+      }
+    ],
+    "note": {
+      "ko": "소득과 생활비를 오늘의 구매력으로 입력합니다. 매월 말 같은 실질 부족분을 인출하는 모형이며 수익률이나 물가가 달라지면 필요 자금도 변합니다.",
+      "en": "Enter income and spending in current purchasing power. The model covers a fixed real monthly gap; returns and inflation change the target.",
+      "ja": "収入と支出は現在の購買力で入力します。月末の実質不足額が一定という試算で、利回りや物価が変わると必要額も変わります。",
+      "es": "Introduce ingresos y gastos en poder adquisitivo actual. El modelo cubre un déficit mensual real fijo, condicionado a la rentabilidad y la inflación.",
+      "pt-BR": "Informe renda e despesas em poder de compra atual. O modelo cobre uma diferença real mensal fixa; retorno e inflação alteram o resultado.",
+      "zh-CN": "以当前购买力输入收入和支出。模型假定每月末提取不变的实际缺口，所需资金随收益和通胀改变。"
+    },
+    "aliases": [
+      "노후자금 계산",
+      "은퇴자금 얼마",
+      "은퇴 생활비"
+    ],
+    "sources": []
+  },
+  {
+    "id": 109,
+    "slug": "loan-refinance-comparison-calculator",
+    "title": {
+      "ko": "대출 갈아타기 비교 계산기",
+      "en": "Loan Refinance Comparison Calculator",
+      "ja": "ローン借換比較計算機",
+      "es": "Calculadora de comparación de refinanciación",
+      "pt-BR": "Calculadora de comparação de refinanciamento",
+      "zh-CN": "贷款再融资比较计算器"
+    },
+    "fields": [
+      {
+        "id": "principal",
+        "label": {
+          "ko": "남은 대출원금",
+          "en": "Outstanding principal",
+          "ja": "残元金",
+          "es": "Capital pendiente",
+          "pt-BR": "Saldo devedor",
+          "zh-CN": "剩余本金"
+        },
+        "value": 95000000,
+        "type": "number",
+        "min": 0.01,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "oldRate",
+        "label": {
+          "ko": "기존 대출 연이율 (%)",
+          "en": "Current nominal annual interest rate (%)",
+          "ja": "現在のローン年利（%）",
+          "es": "Tasa anual del préstamo actual (%)",
+          "pt-BR": "Taxa anual atual (%)",
+          "zh-CN": "原贷款年利率（%）"
+        },
+        "value": 5.5,
+        "type": "number",
+        "min": 0,
+        "max": 100,
+        "step": "any"
+      },
+      {
+        "id": "oldMonths",
+        "label": {
+          "ko": "기존 남은 기간 (개월)",
+          "en": "Current remaining months",
+          "ja": "現在の残り期間（月）",
+          "es": "Meses restantes del préstamo actual",
+          "pt-BR": "Meses restantes do empréstimo atual",
+          "zh-CN": "原贷款剩余月数"
+        },
+        "value": 120,
+        "type": "number",
+        "min": 1,
+        "max": 600,
+        "step": 1
+      },
+      {
+        "id": "newRate",
+        "label": {
+          "ko": "새 대출 연이율 (%)",
+          "en": "New nominal annual interest rate (%)",
+          "ja": "新しいローン年利（%）",
+          "es": "Tasa anual del préstamo nuevo (%)",
+          "pt-BR": "Taxa anual nova (%)",
+          "zh-CN": "新贷款年利率（%）"
+        },
+        "value": 4.5,
+        "type": "number",
+        "min": 0,
+        "max": 100,
+        "step": "any"
+      },
+      {
+        "id": "newMonths",
+        "label": {
+          "ko": "새 대출 기간 (개월)",
+          "en": "New loan term (months)",
+          "ja": "新しいローン期間（月）",
+          "es": "Plazo nuevo (meses)",
+          "pt-BR": "Prazo novo (meses)",
+          "zh-CN": "新贷款期限（月）"
+        },
+        "value": 120,
+        "type": "number",
+        "min": 1,
+        "max": 600,
+        "step": 1
+      },
+      {
+        "id": "fees",
+        "label": {
+          "ko": "갈아타기 비용 합계",
+          "en": "Upfront refinancing costs",
+          "ja": "借換時の費用合計",
+          "es": "Costos iniciales de refinanciación",
+          "pt-BR": "Custo inicial do refinanciamento",
+          "zh-CN": "一次性再融资费用"
+        },
+        "value": 500000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "oldPayment",
+        "label": {
+          "ko": "기존 월납입액",
+          "en": "Current monthly payment",
+          "ja": "現在の月額返済",
+          "es": "Cuota mensual actual",
+          "pt-BR": "Parcela mensal atual",
+          "zh-CN": "原贷款月供"
+        }
+      },
+      {
+        "id": "newPayment",
+        "label": {
+          "ko": "새 월납입액",
+          "en": "New monthly payment",
+          "ja": "新しい月額返済",
+          "es": "Nueva cuota mensual",
+          "pt-BR": "Nova parcela mensal",
+          "zh-CN": "新贷款月供"
+        }
+      },
+      {
+        "id": "oldInterest",
+        "label": {
+          "ko": "기존 남은 이자",
+          "en": "Remaining current interest",
+          "ja": "現在の残り利息",
+          "es": "Intereses actuales pendientes",
+          "pt-BR": "Juros atuais restantes",
+          "zh-CN": "原贷款剩余利息"
+        }
+      },
+      {
+        "id": "newCost",
+        "label": {
+          "ko": "새 이자와 비용 합계",
+          "en": "New interest and fees",
+          "ja": "新しい利息と費用",
+          "es": "Nuevos intereses más costos",
+          "pt-BR": "Novos juros e taxas",
+          "zh-CN": "新利息和费用合计"
+        }
+      },
+      {
+        "id": "savings",
+        "label": {
+          "ko": "예상 절감액",
+          "en": "Estimated savings",
+          "ja": "節約額の目安",
+          "es": "Ahorro estimado",
+          "pt-BR": "Economia estimada",
+          "zh-CN": "预计节省额"
+        }
+      }
+    ],
+    "note": {
+      "ko": "같은 남은 원금을 원리금 균등으로 갚는다고 가정합니다. 추가 비용을 일시에 낸 뒤 전체 기간의 명목 이자와 수수료를 비교합니다.",
+      "en": "Assumes the same principal and fixed equal repayments; upfront charges and nominal interest are compared for each full term.",
+      "ja": "同じ残元金を元利均等で返済し、諸費用は一括負担するとして期間全体の名目利息と費用を比較します。",
+      "es": "Supone el mismo capital y cuotas constantes. Compara costos iniciales e intereses nominales durante cada plazo completo.",
+      "pt-BR": "Supõe o mesmo saldo devedor e parcelas constantes. Compara os custos iniciais e os juros nominais em cada prazo total.",
+      "zh-CN": "假设剩余本金相同并采用等额本息；比较各期限内的名义利息和一次性费用。"
+    },
+    "aliases": [
+      "대환대출 이자 절약",
+      "대출 갈아타기"
+    ],
+    "sources": []
+  },
+  {
+    "id": 110,
+    "slug": "credit-card-installment-interest-calculator",
+    "title": {
+      "ko": "신용카드 할부 이자 계산기",
+      "en": "Credit Card Installment Interest Calculator",
+      "ja": "クレジットカード分割手数料計算機",
+      "es": "Calculadora de intereses de cuotas con tarjeta",
+      "pt-BR": "Calculadora de juros de parcelamento no cartão",
+      "zh-CN": "信用卡分期费用计算器"
+    },
+    "fields": [
+      {
+        "id": "purchase",
+        "label": {
+          "ko": "카드 결제 원금",
+          "en": "Card purchase amount",
+          "ja": "カード利用元金",
+          "es": "Importe de la compra con tarjeta",
+          "pt-BR": "Valor da compra no cartão",
+          "zh-CN": "信用卡消费本金"
+        },
+        "value": 1200000,
+        "type": "number",
+        "min": 0.01,
+        "max": 1000000000000,
+        "step": 0.01
+      },
+      {
+        "id": "annual",
+        "label": {
+          "ko": "연간 할부 수수료율 (%)",
+          "en": "Annual installment fee rate (%)",
+          "ja": "年換算分割手数料率（%）",
+          "es": "Tasa anual de intereses (%)",
+          "pt-BR": "Taxa anual de juros do parcelamento (%)",
+          "zh-CN": "分期年费率（%）"
+        },
+        "value": 15,
+        "type": "number",
+        "min": 0,
+        "max": 100,
+        "step": "any"
+      },
+      {
+        "id": "months",
+        "label": {
+          "ko": "기간 (개월)",
+          "en": "Term (months)",
+          "ja": "期間（月）",
+          "es": "Plazo (meses)",
+          "pt-BR": "Prazo (meses)",
+          "zh-CN": "期限（月）"
+        },
+        "value": 12,
+        "type": "number",
+        "min": 1,
+        "max": 72,
+        "step": 1
+      },
+      {
+        "id": "exempt",
+        "label": {
+          "ko": "처음부터 연속 무이자 회차",
+          "en": "Initial fee-free installments",
+          "ja": "開始時の連続無手数料回数",
+          "es": "Cuotas iniciales sin interés",
+          "pt-BR": "Parcelas iniciais sem juros",
+          "zh-CN": "起始连续免费期数"
+        },
+        "value": 0,
+        "type": "number",
+        "min": 0,
+        "max": 72,
+        "step": 1
+      }
+    ],
+    "results": [
+      {
+        "id": "fees",
+        "label": {
+          "ko": "총 할부 수수료",
+          "en": "Total installment fees",
+          "ja": "分割手数料合計",
+          "es": "Intereses totales de las cuotas",
+          "pt-BR": "Juros totais do parcelamento",
+          "zh-CN": "分期费用总计"
+        }
+      },
+      {
+        "id": "total",
+        "label": {
+          "ko": "전 회차 합계",
+          "en": "Total repaid",
+          "ja": "総支払額",
+          "es": "Pago total",
+          "pt-BR": "Total pago",
+          "zh-CN": "总还款额"
+        }
+      },
+      {
+        "id": "first",
+        "label": {
+          "ko": "첫 회차 납부액",
+          "en": "First payment",
+          "ja": "初回支払額",
+          "es": "Primera cuota",
+          "pt-BR": "Primeira parcela",
+          "zh-CN": "首期还款额"
+        }
+      },
+      {
+        "id": "last",
+        "label": {
+          "ko": "마지막 회차 납부액",
+          "en": "Last payment",
+          "ja": "最終回支払額",
+          "es": "Última cuota",
+          "pt-BR": "Última parcela",
+          "zh-CN": "末期还款额"
+        }
+      }
+    ],
+    "note": {
+      "ko": "원금을 매회 고르게 갚고 잔액에 연 수수료율의 12분의 1을 적용합니다. 실제 결제일수, 원 단위 처리, 부분 무이자 약관은 카드사 명세서를 확인하세요.",
+      "en": "Splits the principal equally and applies one twelfth of the annual rate to each opening balance. Your issuer may use daily accrual and different fee-free periods.",
+      "ja": "元金均等で、各回開始時残高に年手数料率の12分の1を掛けます。実際の日割りや手数料免除の条件は契約をご確認ください。",
+      "es": "Reparte el capital por igual y aplica un doceavo de la tasa anual al saldo inicial de cada cuota. Comprueba el cálculo diario y los períodos gratuitos del emisor.",
+      "pt-BR": "Divide o capital igualmente e aplica um doze avos da taxa anual ao saldo inicial de cada parcela. Confira os dias cobrados e as condições da administradora.",
+      "zh-CN": "等额偿还本金，每期初余额按年费率的十二分之一计费。实际按日计费或免息约定请以发卡机构账单为准。"
+    },
+    "aliases": [
+      "카드 할부 수수료",
+      "12개월 할부 이자",
+      "부분 무이자"
+    ],
+    "sources": [
+      {
+        "label": "Credit Finance Association · Card fees",
+        "url": "https://gongsi.crefia.or.kr/portal/financialProdInfo/finanGlossary"
+      }
+    ],
+    "schedule": {
+      "id": "schedule",
+      "heading": {
+        "ko": "회차별 할부 내역",
+        "en": "Installment schedule",
+        "ja": "分割支払明細",
+        "es": "Calendario de cuotas",
+        "pt-BR": "Cronograma de parcelas",
+        "zh-CN": "分期明细"
+      },
+      "columns": [
+        {
+          "ko": "회차",
+          "en": "Installment",
+          "ja": "支払回",
+          "es": "Cuota",
+          "pt-BR": "Parcela",
+          "zh-CN": "期数"
+        },
+        {
+          "ko": "원금",
+          "en": "Principal",
+          "ja": "元本",
+          "es": "Capital",
+          "pt-BR": "Principal",
+          "zh-CN": "本金"
+        },
+        {
+          "ko": "수수료",
+          "en": "Fee",
+          "ja": "手数料",
+          "es": "Comisión",
+          "pt-BR": "Taxa",
+          "zh-CN": "手续费"
+        },
+        {
+          "ko": "합계",
+          "en": "Total",
+          "ja": "合計",
+          "es": "Total",
+          "pt-BR": "Total",
+          "zh-CN": "合计"
+        }
+      ]
+    }
+  },
+  {
+    "id": 111,
+    "slug": "bonus-take-home-calculator",
+    "title": {
+      "ko": "상여금 실수령액 계산기"
+    },
+    "fields": [
+      {
+        "id": "bonus",
+        "label": {
+          "ko": "세전 상여금 (원)"
+        },
+        "value": 1500000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": 1
+      },
+      {
+        "id": "months",
+        "label": {
+          "ko": "상여금 지급 대상 기간 (개월)"
+        },
+        "value": 3,
+        "type": "number",
+        "min": 1,
+        "max": 12,
+        "step": 1
+      },
+      {
+        "id": "grossOther",
+        "label": {
+          "ko": "같은 기간 상여금 외 과세 급여 합계 (원)"
+        },
+        "value": 9000000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": 1
+      },
+      {
+        "id": "averageTax",
+        "label": {
+          "ko": "평균 월급 기준 간이세액표의 월 소득세 (원)"
+        },
+        "value": 82780,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": 1
+      },
+      {
+        "id": "prior",
+        "label": {
+          "ko": "같은 기간 이미 원천징수한 소득세 (원)"
+        },
+        "value": 180000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": 1
+      },
+      {
+        "id": "localRatio",
+        "label": {
+          "ko": "소득세 대비 지방소득세율 (%)"
+        },
+        "value": 10,
+        "type": "number",
+        "min": 0,
+        "max": 100,
+        "step": "any"
+      },
+      {
+        "id": "deductions",
+        "label": {
+          "ko": "별도 공제액 (원)"
+        },
+        "value": 50000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": 1
+      }
+    ],
+    "results": [
+      {
+        "id": "reference",
+        "label": {
+          "ko": "간이세액표 조회에 사용할 월평균 급여"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "national",
+        "label": {
+          "ko": "추가 소득세"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "local",
+        "label": {
+          "ko": "추가 지방소득세"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "net",
+        "label": {
+          "ko": "상여금 예상 실수령액"
+        },
+        "unit": "원"
+      }
+    ],
+    "note": {
+      "ko": "계산 결과의 월평균 급여와 공제대상 가족 수를 기준으로 홈택스 간이세액표에서 월 세액을 조회해 입력하세요. 조회값은 대상 월수를 곱하고 기납부 소득세를 빼서 정산합니다. 지급 시기와 규정에 따라 대상 기간이 달라집니다."
+    },
+    "aliases": [
+      "상여금 세금",
+      "보너스 실수령액"
+    ],
+    "sources": [
+      {
+        "label": "국세청 · 근로소득 원천징수",
+        "url": "https://t.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7862&mi=6426"
+      }
+    ]
+  },
+  {
+    "id": 112,
+    "slug": "performance-bonus-tax-calculator",
+    "title": {
+      "ko": "성과급 세금 계산기"
+    },
+    "fields": [
+      {
+        "id": "bonus",
+        "label": {
+          "ko": "세전 성과급 (원)"
+        },
+        "value": 5000000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": 1
+      },
+      {
+        "id": "base",
+        "label": {
+          "ko": "성과급 반영 전 연간 과세표준 (원)"
+        },
+        "value": 48000000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": 1
+      },
+      {
+        "id": "taxableBonus",
+        "label": {
+          "ko": "성과급으로 인한 과세표준 증가분 (원)"
+        },
+        "value": 5000000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": 1
+      }
+    ],
+    "results": [
+      {
+        "id": "national",
+        "label": {
+          "ko": "늘어나는 국세 산출세액"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "local",
+        "label": {
+          "ko": "늘어나는 지방소득세 추정액"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "remaining",
+        "label": {
+          "ko": "두 세액 차감 후 성과급"
+        },
+        "unit": "원"
+      }
+    ],
+    "note": {
+      "ko": "소득세법 기본세율로 연간 과세표준의 전후 산출세액 차이를 구합니다. 급여명세서의 지급월 원천징수나 연말정산 환급액은 세액공제와 별도 공제로 달라집니다."
+    },
+    "aliases": [
+      "성과급 세금 계산",
+      "인센티브 실수령액"
+    ],
+    "sources": [
+      {
+        "label": "국가법령정보센터 · 소득세법",
+        "url": "https://www.law.go.kr/법령/소득세법"
+      },
+      {
+        "label": "국세청 · 종합소득세 세율",
+        "url": "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7873&mi=2227"
+      }
+    ]
+  },
+  {
+    "id": 113,
+    "slug": "salary-raise-calculator",
+    "title": {
+      "ko": "급여 인상률 계산기",
+      "en": "Salary Raise Calculator",
+      "ja": "給与昇給率計算機",
+      "es": "Calculadora de aumento salarial",
+      "pt-BR": "Calculadora de aumento salarial",
+      "zh-CN": "涨薪比例计算器"
+    },
+    "fields": [
+      {
+        "id": "current",
+        "label": {
+          "ko": "기존 급여",
+          "en": "Current pay",
+          "ja": "現在の給与",
+          "es": "Salario actual",
+          "pt-BR": "Salário atual",
+          "zh-CN": "现有工资"
+        },
+        "value": 40000000,
+        "type": "number",
+        "min": 0.01,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "next",
+        "label": {
+          "ko": "변경 급여",
+          "en": "New pay",
+          "ja": "変更後の給与",
+          "es": "Nuevo salario",
+          "pt-BR": "Novo salário",
+          "zh-CN": "变更后工资"
+        },
+        "value": 44000000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "difference",
+        "label": {
+          "ko": "급여 변화액",
+          "en": "Pay difference",
+          "ja": "給与の差額",
+          "es": "Diferencia salarial",
+          "pt-BR": "Diferença salarial",
+          "zh-CN": "工资变动额"
+        }
+      },
+      {
+        "id": "rate",
+        "label": {
+          "ko": "급여 변화율",
+          "en": "Pay change",
+          "ja": "給与変化率",
+          "es": "Variación salarial",
+          "pt-BR": "Variação salarial",
+          "zh-CN": "工资变动率"
+        },
+        "unit": "%"
+      }
+    ],
+    "note": {
+      "ko": "두 금액을 모두 연봉이나 월급 등 같은 기간과 통화로 입력합니다. 변화액을 기존 급여로 나눠 변화율을 구합니다.",
+      "en": "Use the same pay period and currency for both amounts. The difference is measured relative to current pay.",
+      "ja": "両方とも同じ期間と通貨で入力します。増減額を現在の給与で割って変化率を求めます。",
+      "es": "Introduce ambos importes con el mismo período y moneda. El cambio se calcula respecto al salario actual.",
+      "pt-BR": "Use o mesmo período e a mesma moeda. O cálculo mede a diferença em relação ao salário atual.",
+      "zh-CN": "请使用相同支付周期和币种。变动率以现有工资为基准。"
+    },
+    "aliases": [
+      "연봉 인상률",
+      "월급 상승률"
+    ],
+    "sources": []
+  },
+  {
+    "id": 114,
+    "slug": "job-offer-salary-comparison-calculator",
+    "title": {
+      "ko": "이직 연봉 비교 계산기",
+      "en": "Job Offer Salary Comparison Calculator",
+      "ja": "転職年収比較計算機",
+      "es": "Calculadora comparativa de ofertas salariales",
+      "pt-BR": "Calculadora de comparação de propostas salariais",
+      "zh-CN": "跳槽薪酬比较计算器"
+    },
+    "fields": [
+      {
+        "id": "current",
+        "label": {
+          "ko": "현재 연 기본급",
+          "en": "Current annual base salary",
+          "ja": "現職の年間基本給",
+          "es": "Salario base anual actual",
+          "pt-BR": "Salário-base anual atual",
+          "zh-CN": "现职年基本工资"
+        },
+        "value": 50000000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "offer",
+        "label": {
+          "ko": "제안 연 기본급",
+          "en": "Offered annual base salary",
+          "ja": "提示された年間基本給",
+          "es": "Salario base anual ofrecido",
+          "pt-BR": "Salário-base anual oferecido",
+          "zh-CN": "新职位年基本工资"
+        },
+        "value": 56000000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "currentExtras",
+        "label": {
+          "ko": "현재 연 상여·복지 가치",
+          "en": "Current annual extras",
+          "ja": "現職の年間賞与・福利厚生",
+          "es": "Extras anuales actuales",
+          "pt-BR": "Extras anuais atuais",
+          "zh-CN": "现职年度奖金及福利价值"
+        },
+        "value": 2500000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "offerExtras",
+        "label": {
+          "ko": "제안 연 상여·복지 가치",
+          "en": "Offered annual extras",
+          "ja": "提示された年間賞与・福利厚生",
+          "es": "Extras anuales ofrecidos",
+          "pt-BR": "Extras anuais oferecidos",
+          "zh-CN": "新职位年度奖金及福利价值"
+        },
+        "value": 1800000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "currentCost",
+        "label": {
+          "ko": "현재 연간 직무 관련 비용",
+          "en": "Current yearly work costs",
+          "ja": "現職の年間自己負担費用",
+          "es": "Gastos laborales anuales actuales",
+          "pt-BR": "Custos anuais do trabalho atual",
+          "zh-CN": "现职年度工作支出"
+        },
+        "value": 1500000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "offerCost",
+        "label": {
+          "ko": "이직 후 연간 직무 관련 비용",
+          "en": "New yearly work costs",
+          "ja": "転職後の年間自己負担費用",
+          "es": "Gastos laborales anuales del nuevo puesto",
+          "pt-BR": "Custos anuais do novo trabalho",
+          "zh-CN": "新职位年度工作支出"
+        },
+        "value": 2200000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "currentTotal",
+        "label": {
+          "ko": "현재 비교 금액",
+          "en": "Current adjusted value",
+          "ja": "現職の比較額",
+          "es": "Valor ajustado actual",
+          "pt-BR": "Valor ajustado atual",
+          "zh-CN": "现职调整后金额"
+        }
+      },
+      {
+        "id": "offerTotal",
+        "label": {
+          "ko": "이직 후 비교 금액",
+          "en": "Offer adjusted value",
+          "ja": "転職後の比較額",
+          "es": "Valor ajustado de la oferta",
+          "pt-BR": "Valor ajustado da proposta",
+          "zh-CN": "新职位调整后金额"
+        }
+      },
+      {
+        "id": "difference",
+        "label": {
+          "ko": "이직 시 차액",
+          "en": "Offer difference",
+          "ja": "転職時の差額",
+          "es": "Diferencia entre ofertas",
+          "pt-BR": "Diferença da proposta",
+          "zh-CN": "新旧职位差额"
+        }
+      },
+      {
+        "id": "rate",
+        "label": {
+          "ko": "현재 대비 변화율",
+          "en": "Change vs current value",
+          "ja": "現在額に対する変化率",
+          "es": "Variación frente al valor actual",
+          "pt-BR": "Variação frente ao valor atual",
+          "zh-CN": "相对现职的变动率"
+        },
+        "unit": "%"
+      }
+    ],
+    "note": {
+      "ko": "같은 통화의 연간 세전 기본급, 상여·복지 가치, 본인 부담 직무 비용을 비교합니다. 개인 세금과 불확실한 보상을 제외한 단순 비교입니다.",
+      "en": "Compare annual gross base pay, estimated extras, and out-of-pocket work costs in the same currency. Taxes and uncertain compensation are outside this model.",
+      "ja": "同じ通貨の年間税引前基本給、賞与・福利厚生、自己負担費用を比較します。税金や不確定の報酬は含めません。",
+      "es": "Compara salario bruto anual, beneficios estimados y gastos del puesto en una moneda. El modelo excluye impuestos y compensaciones inciertas.",
+      "pt-BR": "Compare salário bruto anual, benefícios estimados e custos do trabalho na mesma moeda. Impostos e remuneração incerta ficam fora do modelo.",
+      "zh-CN": "按相同币种比较年度税前基本工资、估算福利和自付工作成本。模型不计个人税费及不确定报酬。"
+    },
+    "aliases": [
+      "이직 연봉 비교",
+      "연봉 10% 인상",
+      "이직 조건"
+    ],
+    "sources": []
+  },
+  {
+    "id": 115,
+    "slug": "prorated-salary-calculator",
+    "title": {
+      "ko": "일할 급여 계산기",
+      "en": "Prorated Salary Calculator",
+      "ja": "給与日割り計算機",
+      "es": "Calculadora de salario prorrateado",
+      "pt-BR": "Calculadora de salário proporcional",
+      "zh-CN": "工资按天折算计算器"
+    },
+    "fields": [
+      {
+        "id": "salary",
+        "label": {
+          "ko": "전체 기간 급여",
+          "en": "Full-period salary",
+          "ja": "期間全体の給与",
+          "es": "Salario del período completo",
+          "pt-BR": "Salário do período completo",
+          "zh-CN": "完整周期工资"
+        },
+        "value": 3000000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "total",
+        "label": {
+          "ko": "급여 기간 기준 일수",
+          "en": "Days in pay period",
+          "ja": "給与期間の基準日数",
+          "es": "Días del período de pago",
+          "pt-BR": "Dias do período de pagamento",
+          "zh-CN": "计薪周期天数"
+        },
+        "value": 30,
+        "type": "number",
+        "min": 1,
+        "max": 366,
+        "step": 1
+      },
+      {
+        "id": "active",
+        "label": {
+          "ko": "급여를 받는 일수",
+          "en": "Paid days",
+          "ja": "給与の対象日数",
+          "es": "Días pagados",
+          "pt-BR": "Dias pagos",
+          "zh-CN": "有薪天数"
+        },
+        "value": 15,
+        "type": "number",
+        "min": 0,
+        "max": 366,
+        "step": 1
+      }
+    ],
+    "results": [
+      {
+        "id": "daily",
+        "label": {
+          "ko": "일 기준 금액",
+          "en": "Pay per day",
+          "ja": "1日当たりの給与",
+          "es": "Importe por día",
+          "pt-BR": "Valor por dia",
+          "zh-CN": "每日工资"
+        }
+      },
+      {
+        "id": "fraction",
+        "label": {
+          "ko": "기준 일수 대비 비율",
+          "en": "Share of pay period",
+          "ja": "給与期間に占める割合",
+          "es": "Proporción del período de pago",
+          "pt-BR": "Fração do período de pagamento",
+          "zh-CN": "占计薪周期比例"
+        },
+        "unit": "%"
+      },
+      {
+        "id": "prorated",
+        "label": {
+          "ko": "예상 일할 급여",
+          "en": "Estimated prorated pay",
+          "ja": "日割り給与の目安",
+          "es": "Salario proporcional estimado",
+          "pt-BR": "Salário proporcional estimado",
+          "zh-CN": "预计折算工资"
+        }
+      }
+    ],
+    "note": {
+      "ko": "계약이나 사내 규정의 기준에 맞춰 달력 일수 또는 근무일수를 같은 방식으로 입력하세요. 공제를 반영하기 전 일할 급여입니다.",
+      "en": "Use calendar days or scheduled working days consistently according to your policy. The result is prorated pay before deductions.",
+      "ja": "契約や規程で指定された暦日または所定労働日を一貫して入力します。結果は控除前の日割り額です。",
+      "es": "Usa días naturales o laborables de forma coherente según el contrato. El resultado es el importe prorrateado antes de deducciones.",
+      "pt-BR": "Use dias corridos ou dias de trabalho de forma consistente conforme a regra. O resultado é proporcional antes das deduções.",
+      "zh-CN": "按合同采用统一的自然日或计划工作日口径。结果为扣款前折算工资。"
+    },
+    "aliases": [
+      "중도입사 월급",
+      "중도퇴사 급여",
+      "일할 계산"
+    ],
+    "sources": []
+  },
+  {
+    "id": 116,
+    "slug": "shutdown-allowance-calculator",
+    "title": {
+      "ko": "휴업수당 계산기"
+    },
+    "fields": [
+      {
+        "id": "average",
+        "label": {
+          "ko": "하루 평균임금 (원)"
+        },
+        "value": 120000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": 1
+      },
+      {
+        "id": "ordinary",
+        "label": {
+          "ko": "하루 통상임금 (원)"
+        },
+        "value": 100000,
+        "type": "number",
+        "min": 1,
+        "max": 100000000000000,
+        "step": 1
+      },
+      {
+        "id": "days",
+        "label": {
+          "ko": "수당이 적용되는 휴업일수"
+        },
+        "value": 5,
+        "type": "number",
+        "min": 1,
+        "max": 366,
+        "step": 1
+      }
+    ],
+    "results": [
+      {
+        "id": "averageBasis",
+        "label": {
+          "ko": "하루 평균임금의 70%"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "daily",
+        "label": {
+          "ko": "하루 기준 휴업수당"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "total",
+        "label": {
+          "ko": "기간 기준 휴업수당"
+        },
+        "unit": "원"
+      }
+    ],
+    "note": {
+      "ko": "사용자 귀책 전일 휴업의 기본 계산입니다. 평균임금의 70%를 기준으로 하며, 그 금액이 통상임금을 넘으면 사업장이 통상임금을 적용할 수 있습니다. 소규모 사업장 적용 여부, 일부 휴업, 노동위원회 승인 감액, 합의에 따른 가산은 개별 확인이 필요합니다."
+    },
+    "aliases": [
+      "휴업수당 계산",
+      "휴업급여 얼마"
+    ],
+    "sources": [
+      {
+        "label": "국가법령정보센터 · 근로기준법",
+        "url": "https://www.law.go.kr/법령/근로기준법"
+      }
+    ]
+  },
+  {
+    "id": 117,
+    "slug": "shift-work-premium-calculator",
+    "title": {
+      "ko": "교대근무 수당 계산기"
+    },
+    "fields": [
+      {
+        "id": "hourly",
+        "label": {
+          "ko": "시급 기준 통상임금 (원)"
+        },
+        "value": 12000,
+        "type": "number",
+        "min": 1,
+        "max": 100000000000000,
+        "step": 1
+      },
+      {
+        "id": "hours",
+        "label": {
+          "ko": "월 유급 실근로시간 합계 (시간)"
+        },
+        "value": 184,
+        "type": "number",
+        "min": 0,
+        "max": 744,
+        "step": "any"
+      },
+      {
+        "id": "overtime",
+        "label": {
+          "ko": "휴일이 아닌 연장근로시간"
+        },
+        "value": 10,
+        "type": "number",
+        "min": 0,
+        "max": 744,
+        "step": "any"
+      },
+      {
+        "id": "night",
+        "label": {
+          "ko": "야간근로시간 (22시~06시)"
+        },
+        "value": 40,
+        "type": "number",
+        "min": 0,
+        "max": 744,
+        "step": "any"
+      },
+      {
+        "id": "holiday",
+        "label": {
+          "ko": "휴일근로 8시간 이내 구간 합계"
+        },
+        "value": 8,
+        "type": "number",
+        "min": 0,
+        "max": 744,
+        "step": "any"
+      },
+      {
+        "id": "over8",
+        "label": {
+          "ko": "휴일근로 8시간 초과 구간 합계"
+        },
+        "value": 2,
+        "type": "number",
+        "min": 0,
+        "max": 744,
+        "step": "any"
+      },
+      {
+        "id": "contractual",
+        "label": {
+          "ko": "별도 약정 교대수당 (원)"
+        },
+        "value": 50000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": 1
+      }
+    ],
+    "results": [
+      {
+        "id": "base",
+        "label": {
+          "ko": "실근로시간 기본급"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "extra",
+        "label": {
+          "ko": "연장·야간·휴일 가산액"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "total",
+        "label": {
+          "ko": "약정 교대수당 포함 합계"
+        },
+        "unit": "원"
+      }
+    ],
+    "note": {
+      "ko": "휴게를 뺀 근로시간을 입력합니다. 야간은 연장·휴일과 겹치는 시간에도 가산하고, 휴일과 평일 연장은 중복 입력하지 않습니다. 5인 이상 일반 사업장의 법정 가산 예시이며, 주휴·고정 기본급·세금은 별도입니다."
+    },
+    "aliases": [
+      "3조2교대 월급",
+      "교대근무 수당",
+      "교대조 급여"
+    ],
+    "sources": [
+      {
+        "label": "국가법령정보센터 · 근로기준법",
+        "url": "https://www.law.go.kr/법령/근로기준법"
+      }
+    ]
+  },
+  {
+    "id": 118,
+    "slug": "retirement-income-tax-calculator",
+    "title": {
+      "ko": "퇴직소득세 계산기"
+    },
+    "fields": [
+      {
+        "id": "gross",
+        "label": {
+          "ko": "퇴직급여 총액 (원)"
+        },
+        "value": 50000000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": 1
+      },
+      {
+        "id": "exempt",
+        "label": {
+          "ko": "비과세 퇴직급여 (원)"
+        },
+        "value": 0,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": 1
+      },
+      {
+        "id": "years",
+        "label": {
+          "ko": "정산 근속연수 (1년 미만 올림)"
+        },
+        "value": 10,
+        "type": "number",
+        "min": 1,
+        "max": 100,
+        "step": 1
+      },
+      {
+        "id": "prepaid",
+        "label": {
+          "ko": "차감할 기존 국세 원천징수액 (원)"
+        },
+        "value": 0,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": 1
+      }
+    ],
+    "results": [
+      {
+        "id": "base",
+        "label": {
+          "ko": "환산 과세표준"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "income",
+        "label": {
+          "ko": "예상 납부 소득세"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "local",
+        "label": {
+          "ko": "예상 납부 지방소득세"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "net",
+        "label": {
+          "ko": "해당 세액 차감 후 퇴직급여"
+        },
+        "unit": "원"
+      }
+    ],
+    "note": {
+      "ko": "일시금으로 받는 일반 퇴직급여에 2023년 이후 근속연수공제와 환산급여공제 구조를 적용합니다. IRP 이전·과세이연, 연금 수령, 중간정산 특례와 실제 지방세 정산은 별도로 확인하세요."
+    },
+    "aliases": [
+      "퇴직금 세금",
+      "퇴직소득세 계산",
+      "퇴직금 세후"
+    ],
+    "sources": [
+      {
+        "label": "국세청 · 퇴직소득세 계산방법",
+        "url": "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7880"
+      },
+      {
+        "label": "국가법령정보센터 · 소득세법",
+        "url": "https://www.law.go.kr/법령/소득세법"
+      }
+    ]
+  },
+  {
+    "id": 119,
+    "slug": "part-time-monthly-wage-calculator",
+    "title": {
+      "ko": "아르바이트 월급 계산기",
+      "en": "Part-Time Monthly Wage Calculator",
+      "ja": "アルバイト月給計算機",
+      "es": "Calculadora de sueldo mensual a tiempo parcial",
+      "pt-BR": "Calculadora de salário mensal de meio período",
+      "zh-CN": "兼职月薪计算器"
+    },
+    "fields": [
+      {
+        "id": "rate",
+        "label": {
+          "ko": "시급",
+          "en": "Hourly rate",
+          "ja": "時給",
+          "es": "Pago por hora",
+          "pt-BR": "Valor da hora",
+          "zh-CN": "时薪"
+        },
+        "value": 12000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "shift",
+        "label": {
+          "ko": "1일 유급시간",
+          "en": "Paid hours per shift",
+          "ja": "1日の有給時間",
+          "es": "Horas pagadas por turno",
+          "pt-BR": "Horas pagas por turno",
+          "zh-CN": "每班计薪小时"
+        },
+        "value": 5,
+        "type": "number",
+        "min": 0,
+        "max": 24,
+        "step": "any"
+      },
+      {
+        "id": "perWeek",
+        "label": {
+          "ko": "주 근무일수",
+          "en": "Workdays per week",
+          "ja": "週の勤務日数",
+          "es": "Días trabajados por semana",
+          "pt-BR": "Dias trabalhados por semana",
+          "zh-CN": "每周工作天数"
+        },
+        "value": 3,
+        "type": "number",
+        "min": 0,
+        "max": 7,
+        "step": 1
+      },
+      {
+        "id": "weeks",
+        "label": {
+          "ko": "급여 기간의 주 수",
+          "en": "Weeks in pay period",
+          "ja": "給与期間の週数",
+          "es": "Semanas del período de pago",
+          "pt-BR": "Semanas do período de pagamento",
+          "zh-CN": "计薪周期周数"
+        },
+        "value": 4.345,
+        "type": "number",
+        "min": 0,
+        "max": 52,
+        "step": "any"
+      },
+      {
+        "id": "paidHours",
+        "label": {
+          "ko": "기간 내 별도 유급시간",
+          "en": "Other paid hours in the period",
+          "ja": "期間中のその他の有給時間",
+          "es": "Otras horas pagadas en el período",
+          "pt-BR": "Outras horas pagas no período",
+          "zh-CN": "周期内其他计薪小时"
+        },
+        "value": 0,
+        "type": "number",
+        "min": 0,
+        "max": 1000,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "hours",
+        "label": {
+          "ko": "예상 근무 유급시간",
+          "en": "Paid shift hours",
+          "ja": "勤務有給時間",
+          "es": "Horas de turno pagadas",
+          "pt-BR": "Horas de turno pagas",
+          "zh-CN": "班次计薪小时"
+        }
+      },
+      {
+        "id": "base",
+        "label": {
+          "ko": "기본급",
+          "en": "Base pay",
+          "ja": "基本給",
+          "es": "Salario base",
+          "pt-BR": "Salário-base",
+          "zh-CN": "基本工资"
+        }
+      },
+      {
+        "id": "extra",
+        "label": {
+          "ko": "별도 유급시간 급여",
+          "en": "Pay for other paid hours",
+          "ja": "その他有給時間の賃金",
+          "es": "Pago por otras horas",
+          "pt-BR": "Pagamento pelas outras horas",
+          "zh-CN": "其他计薪小时工资"
+        }
+      },
+      {
+        "id": "total",
+        "label": {
+          "ko": "세전 급여 합계",
+          "en": "Gross total pay",
+          "ja": "税引前給与合計",
+          "es": "Retribución bruta total",
+          "pt-BR": "Remuneração bruta total",
+          "zh-CN": "税前工资合计"
+        }
+      }
+    ],
+    "note": {
+      "ko": "시급과 유급시간으로 세전 급여를 구합니다. 근무 주 수를 4.345로 두면 평균적인 한 달을 가정합니다. 별도 유급시간만 추가로 계산하며, 주휴·가산의 자격은 자동 판정하지 않습니다.",
+      "en": "Uses hourly rate and paid hours to estimate gross pay. The example uses 4.345 weeks as an average month. Enter any other paid hours under your own rules.",
+      "ja": "時給と有給時間で税引前給与を試算します。初期値の4.345週は1か月の平均です。別の有給時間は適用ルールに従って入力してください。",
+      "es": "Estima el sueldo bruto por hora pagada. El ejemplo usa 4,345 semanas como mes promedio. Introduce otras horas pagadas según las reglas aplicables.",
+      "pt-BR": "Estima o salário bruto por horas pagas. O exemplo usa 4,345 semanas como mês médio. Informe outras horas pagas conforme as regras aplicáveis.",
+      "zh-CN": "按时薪和计薪小时估算税前工资。4.345周为平均月周数。其他计薪小时请按适用规则输入。"
+    },
+    "aliases": [
+      "알바 월급 계산",
+      "주 3일 알바 급여",
+      "아르바이트 월급"
+    ],
+    "sources": []
+  },
+  {
+    "id": 120,
+    "slug": "wage-garnishment-calculator-kr",
+    "title": {
+      "ko": "급여 압류 가능액 계산기"
+    },
+    "fields": [
+      {
+        "id": "net",
+        "label": {
+          "ko": "의무 공제 후 월 급여 (원)"
+        },
+        "value": 3400000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": 1
+      }
+    ],
+    "results": [
+      {
+        "id": "protected",
+        "label": {
+          "ko": "월 압류금지 예상액"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "attachable",
+        "label": {
+          "ko": "월 압류 가능 예상액"
+        },
+        "unit": "원"
+      }
+    ],
+    "note": {
+      "ko": "2026년 2월 1일 이후 접수된 압류명령 신청에 적용되는 일반 급여채권 계산입니다. 급여 절반 보호를 기본으로 월 250만 원 최저 보호액과 월 600만 원 초과 구간의 산식을 적용합니다. 실제 압류 범위는 법원 결정에 따릅니다."
+    },
+    "aliases": [
+      "월급 압류 금액",
+      "급여 압류 한도",
+      "월급 압류"
+    ],
+    "sources": [
+      {
+        "label": "국가법령정보센터 · 민사집행법 시행령",
+        "url": "https://www.law.go.kr/LSW/lsInfoR.do?ancYnChk=0&chrClsCd=010202&efYd=20260201&lsiSeq=283025"
+      }
+    ]
+  },
+  {
+    "id": 121,
+    "slug": "comprehensive-income-tax-calculator",
+    "title": {
+      "ko": "종합소득세 계산기"
+    },
+    "fields": [
+      {
+        "id": "income",
+        "label": {
+          "ko": "필요경비 차감 후 종합소득금액 (원)"
+        },
+        "value": 45000000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": 1
+      },
+      {
+        "id": "deductions",
+        "label": {
+          "ko": "소득공제 합계 (원)"
+        },
+        "value": 4000000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": 1
+      },
+      {
+        "id": "credits",
+        "label": {
+          "ko": "국세 세액공제·감면 합계 (원)"
+        },
+        "value": 350000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": 1
+      },
+      {
+        "id": "prepaid",
+        "label": {
+          "ko": "이미 납부한 국세 (원)"
+        },
+        "value": 1000000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": 1
+      }
+    ],
+    "results": [
+      {
+        "id": "base",
+        "label": {
+          "ko": "종합소득 과세표준"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "assessed",
+        "label": {
+          "ko": "국세 산출세액"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "national",
+        "label": {
+          "ko": "국세 결정세액 추정액"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "localTaxEstimate",
+        "label": {
+          "ko": "지방소득세 참고액"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "balance",
+        "label": {
+          "ko": "추가 국세 납부액 (음수는 환급)"
+        },
+        "unit": "원"
+      }
+    ],
+    "note": {
+      "ko": "소득세법 기본 누진세율을 적용하며 장부·경비율에 따른 소득금액 계산은 포함하지 않습니다. 지방소득세는 국세 결정세액의 10% 단순 참고값이고 별도 신고·공제 및 가산세는 실제 신고에서 확인하세요."
+    },
+    "aliases": [
+      "종합소득세 계산",
+      "프리랜서 종소세",
+      "종합소득 과세표준"
+    ],
+    "sources": [
+      {
+        "label": "국세청 · 종합소득세 세율",
+        "url": "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7873&mi=2227"
+      },
+      {
+        "label": "국가법령정보센터 · 소득세법",
+        "url": "https://www.law.go.kr/법령/소득세법"
+      }
+    ]
+  },
+  {
+    "id": 122,
+    "slug": "withholding-tax-calculator",
+    "title": {
+      "ko": "원천징수세액 계산기"
+    },
+    "fields": [
+      {
+        "id": "gross",
+        "label": {
+          "ko": "지급 총액 (원)"
+        },
+        "value": 2000000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": 1
+      },
+      {
+        "id": "exempt",
+        "label": {
+          "ko": "비과세·세율 적용 제외 금액 (원)"
+        },
+        "value": 500000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": 1
+      },
+      {
+        "id": "rate",
+        "label": {
+          "ko": "적용할 소득세율 (%)"
+        },
+        "value": 8.0,
+        "type": "number",
+        "min": 0,
+        "max": 100,
+        "step": "any"
+      },
+      {
+        "id": "localRatio",
+        "label": {
+          "ko": "소득세 대비 지방소득세율 (%)"
+        },
+        "value": 10,
+        "type": "number",
+        "min": 0,
+        "max": 100,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "base",
+        "label": {
+          "ko": "세율 적용 금액"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "national",
+        "label": {
+          "ko": "원천징수 소득세"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "local",
+        "label": {
+          "ko": "원천징수 지방소득세"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "withheld",
+        "label": {
+          "ko": "총 원천징수세액"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "net",
+        "label": {
+          "ko": "원천징수 후 지급액"
+        },
+        "unit": "원"
+      }
+    ],
+    "note": {
+      "ko": "세법에서 확인한 정률과 적용할 금액을 기준으로 한 단일 지급건 추정입니다. 근로소득 간이세액표, 소액부징수, 조세조약, 소득별 필요경비는 자동 적용하지 않습니다."
+    },
+    "aliases": [
+      "원천징수 계산",
+      "소득세 공제액",
+      "원천징수 지급액"
+    ],
+    "sources": [
+      {
+        "label": "국가법령정보센터 · 소득세법",
+        "url": "https://www.law.go.kr/법령/소득세법"
+      }
+    ]
+  },
+  {
+    "id": 123,
+    "slug": "business-net-profit-calculator",
+    "title": {
+      "ko": "사업소득 순이익 계산기",
+      "en": "Business Net Profit Calculator",
+      "ja": "事業純利益計算機",
+      "es": "Calculadora de beneficio neto del negocio",
+      "pt-BR": "Calculadora de lucro líquido do negócio",
+      "zh-CN": "营业净利润计算器"
+    },
+    "fields": [
+      {
+        "id": "revenue",
+        "label": {
+          "ko": "매출 (환불 차감 후)",
+          "en": "Revenue after returns",
+          "ja": "返品控除後の売上",
+          "es": "Ingresos tras devoluciones",
+          "pt-BR": "Receita após devoluções",
+          "zh-CN": "扣除退货后的收入"
+        },
+        "value": 20000000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "costs",
+        "label": {
+          "ko": "상품·재료비",
+          "en": "Goods and materials",
+          "ja": "商品・原材料費",
+          "es": "Costo de productos y materiales",
+          "pt-BR": "Mercadorias e materiais",
+          "zh-CN": "商品和材料成本"
+        },
+        "value": 8000000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "fixed",
+        "label": {
+          "ko": "임차료·인건비 등 운영비",
+          "en": "Operating expenses",
+          "ja": "運営費",
+          "es": "Gastos operativos",
+          "pt-BR": "Despesas operacionais",
+          "zh-CN": "经营开支"
+        },
+        "value": 5500000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "fees",
+        "label": {
+          "ko": "비용에 포함할 기타 수수료",
+          "en": "Other fees to include",
+          "ja": "その他加算する費用",
+          "es": "Otras comisiones",
+          "pt-BR": "Outras taxas a incluir",
+          "zh-CN": "其他计入费用"
+        },
+        "value": 1000000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "expenses",
+        "label": {
+          "ko": "사업비용 합계",
+          "en": "Total business expenses",
+          "ja": "事業費合計",
+          "es": "Gastos totales del negocio",
+          "pt-BR": "Despesas totais",
+          "zh-CN": "经营费用合计"
+        }
+      },
+      {
+        "id": "profit",
+        "label": {
+          "ko": "추정 세전 순이익",
+          "en": "Estimated profit before tax",
+          "ja": "税引前利益の目安",
+          "es": "Beneficio antes de impuestos estimado",
+          "pt-BR": "Lucro antes de impostos estimado",
+          "zh-CN": "预计税前利润"
+        }
+      },
+      {
+        "id": "margin",
+        "label": {
+          "ko": "마진율",
+          "en": "Margin",
+          "ja": "利益率",
+          "es": "Margen",
+          "pt-BR": "Margem",
+          "zh-CN": "利润率"
+        },
+        "unit": "%"
+      }
+    ],
+    "note": {
+      "ko": "같은 기간의 비용을 한 번씩 입력하세요. 이 도구는 소득세 반영 전 경영 수익성이며, 신고용 사업소득금액은 세법상 경비 조정에 따라 달라집니다.",
+      "en": "Use the same period and count each expense once. This is a pre-income-tax business estimate; taxable income can differ.",
+      "ja": "同じ期間で各経費を一度だけ入力します。税引前の経営上の試算で、申告所得とは異なる場合があります。",
+      "es": "Usa el mismo período y cuenta cada gasto una vez. Es una estimación antes del impuesto sobre la renta; la renta fiscal puede variar.",
+      "pt-BR": "Use o mesmo período e conte cada despesa uma vez. A estimativa é anterior ao imposto de renda; o lucro fiscal pode ser diferente.",
+      "zh-CN": "请按同一期间填报，费用只计算一次。这是所得税前经营估算，应税所得可能不同。"
+    },
+    "aliases": [
+      "사업 순이익 계산",
+      "매출 비용 계산",
+      "사업 수익"
+    ],
+    "sources": []
+  },
+  {
+    "id": 124,
+    "slug": "profit-margin-calculator",
+    "title": {
+      "ko": "마진율 계산기",
+      "en": "Profit Margin Calculator",
+      "ja": "利益率計算機",
+      "es": "Calculadora de margen de beneficio",
+      "pt-BR": "Calculadora de margem de lucro",
+      "zh-CN": "利润率计算器"
+    },
+    "fields": [
+      {
+        "id": "price",
+        "label": {
+          "ko": "판매가",
+          "en": "Sale price",
+          "ja": "販売価格",
+          "es": "Precio de venta",
+          "pt-BR": "Preço de venda",
+          "zh-CN": "售价"
+        },
+        "value": 22000,
+        "type": "number",
+        "min": 0.01,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "cost",
+        "label": {
+          "ko": "단위 원가",
+          "en": "Unit cost",
+          "ja": "単位原価",
+          "es": "Costo unitario",
+          "pt-BR": "Custo unitário",
+          "zh-CN": "单位成本"
+        },
+        "value": 13000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "selling",
+        "label": {
+          "ko": "건당 추가 판매비",
+          "en": "Other selling costs per unit",
+          "ja": "1件分の追加販売費",
+          "es": "Otros costos de venta por unidad",
+          "pt-BR": "Outros custos da venda por unidade",
+          "zh-CN": "每件其他销售费用"
+        },
+        "value": 1800,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "profit",
+        "label": {
+          "ko": "이익",
+          "en": "Profit",
+          "ja": "利益",
+          "es": "Beneficio",
+          "pt-BR": "Lucro",
+          "zh-CN": "利润"
+        }
+      },
+      {
+        "id": "margin",
+        "label": {
+          "ko": "마진율",
+          "en": "Margin",
+          "ja": "利益率",
+          "es": "Margen",
+          "pt-BR": "Margem",
+          "zh-CN": "利润率"
+        },
+        "unit": "%"
+      },
+      {
+        "id": "markup",
+        "label": {
+          "ko": "원가 대비 이익률",
+          "en": "Profit as share of unit cost",
+          "ja": "原価に対する利益割合",
+          "es": "Ganancia respecto al costo unitario",
+          "pt-BR": "Lucro sobre o custo unitário",
+          "zh-CN": "利润占单位成本比例"
+        },
+        "unit": "%"
+      }
+    ],
+    "note": {
+      "ko": "판매비를 포함한 이익을 구하고 판매가 대비 마진율과 단위 원가 대비 이익률을 각각 표시합니다.",
+      "en": "Includes the entered selling costs and shows profit as a share of the selling price and of unit cost.",
+      "ja": "追加販売費を含めて利益を求め、販売価格に対する割合と単位原価に対する割合をそれぞれ表示します。",
+      "es": "Incluye los costos de venta indicados y expresa el beneficio sobre el precio de venta y sobre el costo unitario.",
+      "pt-BR": "Inclui as despesas de venda informadas e mostra o lucro como proporção do preço e do custo da unidade.",
+      "zh-CN": "计入输入的销售费用，分别显示利润占售价和占单位成本的比例。"
+    },
+    "aliases": [
+      "판매 마진율",
+      "원가 판매가 계산",
+      "마진 계산"
+    ],
+    "sources": []
+  },
+  {
+    "id": 125,
+    "slug": "break-even-point-calculator",
+    "title": {
+      "ko": "손익분기점 계산기",
+      "en": "Break-Even Point Calculator",
+      "ja": "損益分岐点計算機",
+      "es": "Calculadora del punto de equilibrio",
+      "pt-BR": "Calculadora do ponto de equilíbrio",
+      "zh-CN": "盈亏平衡点计算器"
+    },
+    "fields": [
+      {
+        "id": "price",
+        "label": {
+          "ko": "판매가",
+          "en": "Sale price",
+          "ja": "販売価格",
+          "es": "Precio de venta",
+          "pt-BR": "Preço de venda",
+          "zh-CN": "售价"
+        },
+        "value": 20000,
+        "type": "number",
+        "min": 0.01,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "variable",
+        "label": {
+          "ko": "단위 변동비",
+          "en": "Variable cost per unit",
+          "ja": "単位変動費",
+          "es": "Costo variable por unidad",
+          "pt-BR": "Custo variável unitário",
+          "zh-CN": "单位变动成本"
+        },
+        "value": 12000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "fixed",
+        "label": {
+          "ko": "기간 고정비",
+          "en": "Fixed costs for the period",
+          "ja": "期間固定費",
+          "es": "Costos fijos del período",
+          "pt-BR": "Custos fixos do período",
+          "zh-CN": "期间固定成本"
+        },
+        "value": 1800000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "unit",
+        "label": {
+          "ko": "단위 공헌이익",
+          "en": "Contribution per unit",
+          "ja": "単位貢献利益",
+          "es": "Contribución unitaria",
+          "pt-BR": "Margem de contribuição unitária",
+          "zh-CN": "单位边际贡献"
+        }
+      },
+      {
+        "id": "pieces",
+        "label": {
+          "ko": "손익분기 판매수량",
+          "en": "Break-even units",
+          "ja": "損益分岐販売数",
+          "es": "Unidades para el equilibrio",
+          "pt-BR": "Unidades no ponto de equilíbrio",
+          "zh-CN": "盈亏平衡销量"
+        }
+      },
+      {
+        "id": "revenue",
+        "label": {
+          "ko": "손익분기 판매수량의 매출",
+          "en": "Revenue at break-even units",
+          "ja": "分岐販売数での売上",
+          "es": "Ventas con unidades de equilibrio",
+          "pt-BR": "Receita no ponto de equilíbrio",
+          "zh-CN": "盈亏平衡销售额"
+        }
+      }
+    ],
+    "note": {
+      "ko": "판매가에서 단위 변동비를 뺀 공헌이익으로 고정비를 나눈 후 수량을 올림합니다. 단위 공헌이익이 0 이하이면 판매로 고정비를 회수할 수 없습니다.",
+      "en": "Divide fixed costs by positive unit contribution and round up to whole units. Nonpositive contribution cannot recover fixed costs.",
+      "ja": "固定費を正の単位貢献利益で割り、数量を切り上げます。単位貢献利益が0以下では固定費を回収できません。",
+      "es": "Divide costos fijos entre la contribución unitaria positiva y redondea las unidades hacia arriba. Con contribución no positiva no se recuperan los costos fijos.",
+      "pt-BR": "Divida os custos fixos pela contribuição unitária positiva e arredonde as unidades para cima. Sem contribuição positiva, os custos fixos não são cobertos.",
+      "zh-CN": "固定成本除以正的单位边际贡献后向上取整。单位边际贡献不为正时，销售无法回收固定成本。"
+    },
+    "aliases": [
+      "BEP 계산",
+      "손익분기 매출",
+      "손익분기 판매량"
+    ],
+    "sources": []
+  },
+  {
+    "id": 126,
+    "slug": "target-sale-price-calculator",
+    "title": {
+      "ko": "판매가격 결정 계산기",
+      "en": "Target Sale Price Calculator",
+      "ja": "目標販売価格計算機",
+      "es": "Calculadora de precio de venta objetivo",
+      "pt-BR": "Calculadora de preço de venda alvo",
+      "zh-CN": "目标售价计算器"
+    },
+    "fields": [
+      {
+        "id": "cost",
+        "label": {
+          "ko": "단위 원가",
+          "en": "Unit cost",
+          "ja": "単位原価",
+          "es": "Costo unitario",
+          "pt-BR": "Custo unitário",
+          "zh-CN": "单位成本"
+        },
+        "value": 12000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "fixed",
+        "label": {
+          "ko": "건당 정액 비용",
+          "en": "Fixed costs per sale",
+          "ja": "販売1件の固定額費用",
+          "es": "Costos fijos por venta",
+          "pt-BR": "Custos fixos por venda",
+          "zh-CN": "每单固定费用"
+        },
+        "value": 1500,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "margin",
+        "label": {
+          "ko": "목표 마진율 (%)",
+          "en": "Target margin (%)",
+          "ja": "目標利益率（%）",
+          "es": "Margen objetivo (%)",
+          "pt-BR": "Margem alvo (%)",
+          "zh-CN": "目标利润率（%）"
+        },
+        "value": 20,
+        "type": "number",
+        "min": 0,
+        "max": 100,
+        "step": "any"
+      },
+      {
+        "id": "fee",
+        "label": {
+          "ko": "판매가 연동 수수료율 (%)",
+          "en": "Fee as share of price (%)",
+          "ja": "販売価格に連動する手数料率（%）",
+          "es": "Comisión sobre el precio (%)",
+          "pt-BR": "Comissão sobre o preço (%)",
+          "zh-CN": "按售价计费比例（%）"
+        },
+        "value": 5,
+        "type": "number",
+        "min": 0,
+        "max": 100,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "price",
+        "label": {
+          "ko": "최소 목표 판매가",
+          "en": "Minimum target price",
+          "ja": "目標を満たす最低価格",
+          "es": "Precio objetivo mínimo",
+          "pt-BR": "Preço-alvo mínimo",
+          "zh-CN": "最低目标售价"
+        }
+      },
+      {
+        "id": "platform",
+        "label": {
+          "ko": "수수료",
+          "en": "Fee",
+          "ja": "手数料",
+          "es": "Comisión",
+          "pt-BR": "Taxa",
+          "zh-CN": "手续费"
+        }
+      },
+      {
+        "id": "profit",
+        "label": {
+          "ko": "이익",
+          "en": "Profit",
+          "ja": "利益",
+          "es": "Beneficio",
+          "pt-BR": "Lucro",
+          "zh-CN": "利润"
+        }
+      }
+    ],
+    "note": {
+      "ko": "판매가 기준 마진과 정률 수수료를 함께 반영해 필요한 가격을 역산하고 소수 둘째 자리까지 올림합니다. 세금이나 기타 비용은 입력한 원가에 포함할 수 있습니다.",
+      "en": "Works backward from the price-based margin and fee, rounding the required price up to two decimal places. Include any extra costs in your inputs.",
+      "ja": "販売価格に対する利益率と手数料率から逆算し、小数第2位に切り上げます。必要な追加費用は原価に含めます。",
+      "es": "Calcula el precio a partir del margen y la comisión sobre ventas, redondeando hacia arriba a dos decimales. Incluye costos adicionales en las entradas.",
+      "pt-BR": "Calcula o preço a partir da margem e da comissão sobre vendas e arredonda para cima até duas casas. Inclua outros custos nas entradas.",
+      "zh-CN": "按目标利润率和售价比例费用反推所需价格，向上保留两位小数。额外费用可计入输入成本。"
+    },
+    "aliases": [
+      "원가 판매가 계산",
+      "목표 마진 가격",
+      "판매가격 역산"
+    ],
+    "sources": []
+  },
+  {
+    "id": 127,
+    "slug": "platform-selling-fee-calculator",
+    "title": {
+      "ko": "플랫폼 판매 수수료 계산기",
+      "en": "Marketplace Selling Fee Calculator",
+      "ja": "販売プラットフォーム手数料計算機",
+      "es": "Calculadora de comisiones de plataforma de venta",
+      "pt-BR": "Calculadora de taxas da plataforma de venda",
+      "zh-CN": "电商平台销售手续费计算器"
+    },
+    "fields": [
+      {
+        "id": "price",
+        "label": {
+          "ko": "판매가",
+          "en": "Sale price",
+          "ja": "販売価格",
+          "es": "Precio de venta",
+          "pt-BR": "Preço de venda",
+          "zh-CN": "售价"
+        },
+        "value": 25000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "shipping",
+        "label": {
+          "ko": "판매자 부담 배송비",
+          "en": "Seller-paid shipping",
+          "ja": "販売者負担送料",
+          "es": "Envío pagado por el vendedor",
+          "pt-BR": "Frete pago pelo vendedor",
+          "zh-CN": "卖家承担运费"
+        },
+        "value": 3000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "cost",
+        "label": {
+          "ko": "단위 원가",
+          "en": "Unit cost",
+          "ja": "単位原価",
+          "es": "Costo unitario",
+          "pt-BR": "Custo unitário",
+          "zh-CN": "单位成本"
+        },
+        "value": 11000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "rate",
+        "label": {
+          "ko": "수수료율 (%)",
+          "en": "Fee rate (%)",
+          "ja": "手数料率（%）",
+          "es": "Tasa de comisión (%)",
+          "pt-BR": "Taxa de comissão (%)",
+          "zh-CN": "费率（%）"
+        },
+        "value": 5,
+        "type": "number",
+        "min": 0,
+        "max": 100,
+        "step": "any"
+      },
+      {
+        "id": "fixed",
+        "label": {
+          "ko": "건당 정액 수수료",
+          "en": "Fixed fee per sale",
+          "ja": "販売1件の定額手数料",
+          "es": "Comisión fija por venta",
+          "pt-BR": "Taxa fixa por venda",
+          "zh-CN": "每单固定手续费"
+        },
+        "value": 500,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "taxes",
+        "label": {
+          "ko": "수수료에 추가 부과되는 세율 (%)",
+          "en": "Additional tax rate on fees (%)",
+          "ja": "手数料に加算される税率（%）",
+          "es": "Impuesto adicional sobre comisiones (%)",
+          "pt-BR": "Imposto adicional sobre taxas (%)",
+          "zh-CN": "手续费附加税率（%）"
+        },
+        "value": 10,
+        "type": "number",
+        "min": 0,
+        "max": 100,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "fee",
+        "label": {
+          "ko": "정률·정액 수수료",
+          "en": "Percentage and fixed fees",
+          "ja": "料率・定額手数料",
+          "es": "Comisiones variables y fijas",
+          "pt-BR": "Taxas percentuais e fixas",
+          "zh-CN": "比例与固定手续费"
+        }
+      },
+      {
+        "id": "feeTax",
+        "label": {
+          "ko": "수수료 위 추가 세액",
+          "en": "Additional tax on fees",
+          "ja": "手数料の追加税額",
+          "es": "Impuesto adicional sobre comisiones",
+          "pt-BR": "Imposto adicional sobre taxas",
+          "zh-CN": "手续费附加税额"
+        }
+      },
+      {
+        "id": "settlement",
+        "label": {
+          "ko": "예상 정산액",
+          "en": "Estimated payout",
+          "ja": "入金額の目安",
+          "es": "Liquidación estimada",
+          "pt-BR": "Repasse estimado",
+          "zh-CN": "预计结算额"
+        }
+      },
+      {
+        "id": "profit",
+        "label": {
+          "ko": "판매자 예상 이익",
+          "en": "Estimated seller profit",
+          "ja": "販売利益の目安",
+          "es": "Beneficio estimado del vendedor",
+          "pt-BR": "Lucro estimado do vendedor",
+          "zh-CN": "预计卖家利润"
+        }
+      }
+    ],
+    "note": {
+      "ko": "판매가에 적용되는 수수료와 판매자 비용을 계산합니다. 할인 부담, 결제수수료, 판매세, 가격대별 요율은 플랫폼 조건에 맞춰 입력을 조정하세요.",
+      "en": "Models fees on the selling price and seller costs. Adjust inputs for promotions, payment charges, taxes, and tiered schedules.",
+      "ja": "販売価格にかかる手数料と販売者負担を計算します。割引・決済費用・税・段階別料率に合わせて入力を調整します。",
+      "es": "Calcula las comisiones sobre el precio y los costes del vendedor. Ajusta las entradas por promociones, pagos, impuestos y tramos.",
+      "pt-BR": "Calcula taxas sobre o preço de venda e os custos do vendedor. Ajuste por promoções, tarifas de pagamento, impostos e faixas.",
+      "zh-CN": "按售价和卖家成本估算费用。遇折扣、支付费、税费或阶梯费率时请调整输入。"
+    },
+    "aliases": [
+      "스마트스토어 수수료",
+      "판매 수익 계산",
+      "쇼핑몰 수수료"
+    ],
+    "sources": []
+  },
+  {
+    "id": 128,
+    "slug": "overseas-shopping-import-tax-calculator",
+    "title": {
+      "ko": "해외직구 관부가세 계산기"
+    },
+    "fields": [
+      {
+        "id": "purchase",
+        "label": {
+          "ko": "면세 기준 판단용 물품가격 (USD)"
+        },
+        "value": 195,
+        "type": "number",
+        "min": 0.01,
+        "max": 100000000,
+        "step": "any"
+      },
+      {
+        "id": "rate",
+        "label": {
+          "ko": "해당 신고의 과세환율 (USD 1달러당 원)"
+        },
+        "value": 1380,
+        "type": "number",
+        "min": 0.01,
+        "max": 1000000,
+        "step": "any"
+      },
+      {
+        "id": "freight",
+        "label": {
+          "ko": "과세가격에 더할 국제운임 (원)"
+        },
+        "value": 28000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": 1
+      },
+      {
+        "id": "insurance",
+        "label": {
+          "ko": "과세가격에 더할 보험료 (원)"
+        },
+        "value": 0,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": 1
+      },
+      {
+        "id": "dutyRate",
+        "label": {
+          "ko": "품목별 관세율 (%)"
+        },
+        "value": 8,
+        "type": "number",
+        "min": 0,
+        "max": 300,
+        "step": "any"
+      },
+      {
+        "id": "clearance",
+        "label": {
+          "ko": "자가사용과 통관 유형"
+        },
+        "value": "ordinary",
+        "type": "select",
+        "options": [
+          {
+            "value": "ordinary",
+            "label": {
+              "ko": "일반 자가사용 소액통관 (150달러 기준)"
+            }
+          },
+          {
+            "value": "us",
+            "label": {
+              "ko": "미국발 목록통관 대상 (200달러 기준)"
+            }
+          },
+          {
+            "value": "taxable",
+            "label": {
+              "ko": "면세 대상 아님 (전액 과세)"
+            }
+          }
+        ]
+      }
+    ],
+    "results": [
+      {
+        "id": "base",
+        "label": {
+          "ko": "과세가격 기준액"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "duty",
+        "label": {
+          "ko": "예상 관세"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "vat",
+        "label": {
+          "ko": "예상 수입 부가세"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "tax",
+        "label": {
+          "ko": "관세와 부가세 합계"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "total",
+        "label": {
+          "ko": "과세가격과 관부가세 합계"
+        },
+        "unit": "원"
+      }
+    ],
+    "note": {
+      "ko": "자기 사용 일반품의 소액통관 자격을 확인한 후 유형을 고르세요. 물품가격에는 발송국 내 세금·운임을 포함하고, 해당 기준 초과 시 전체 과세가격에 관세와 10% 부가세를 적용합니다. 주류·담배·개별소비세 등 별도 세목은 제외합니다."
+    },
+    "aliases": [
+      "해외직구 관세",
+      "직구 세금 계산",
+      "직구 부가세"
+    ],
+    "sources": [
+      {
+        "label": "관세청 · 해외직구물품 예상세액 조회",
+        "url": "https://customs.go.kr/kcs/ad/tax/BuyTaxCalculation.do"
+      }
+    ]
+  },
+  {
+    "id": 129,
+    "slug": "landed-cost-calculator",
+    "title": {
+      "ko": "수입 원가 계산기",
+      "en": "Landed Cost Calculator",
+      "ja": "輸入原価計算機",
+      "es": "Calculadora de costo de importación",
+      "pt-BR": "Calculadora de custo de importação",
+      "zh-CN": "进口到岸成本计算器"
+    },
+    "fields": [
+      {
+        "id": "price",
+        "label": {
+          "ko": "외화 상품대금 합계",
+          "en": "Total price in foreign currency",
+          "ja": "外貨建て商品代金の合計",
+          "es": "Precio total en moneda extranjera",
+          "pt-BR": "Preço total em moeda estrangeira",
+          "zh-CN": "外币货款总额"
+        },
+        "value": 1000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "fx",
+        "label": {
+          "ko": "외화 1단위당 국내 통화",
+          "en": "Local currency per foreign unit",
+          "ja": "外貨1単位当たりの国内通貨",
+          "es": "Moneda local por unidad extranjera",
+          "pt-BR": "Moeda local por unidade estrangeira",
+          "zh-CN": "每单位外币折合本币"
+        },
+        "value": 1360,
+        "type": "number",
+        "min": 1e-06,
+        "max": 1000000,
+        "step": "any"
+      },
+      {
+        "id": "freight",
+        "label": {
+          "ko": "운임 (결제 통화 기준)",
+          "en": "Freight (local currency)",
+          "ja": "運賃（国内通貨）",
+          "es": "Flete (moneda local)",
+          "pt-BR": "Frete (moeda local)",
+          "zh-CN": "运费（本币）"
+        },
+        "value": 60000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "insurance",
+        "label": {
+          "ko": "보험료 (결제 통화 기준)",
+          "en": "Insurance (local currency)",
+          "ja": "保険料（国内通貨）",
+          "es": "Seguro (moneda local)",
+          "pt-BR": "Seguro (moeda local)",
+          "zh-CN": "保险费（本币）"
+        },
+        "value": 10000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "dutyRate",
+        "label": {
+          "ko": "관세율 (%)",
+          "en": "Duty rate (%)",
+          "ja": "関税率（%）",
+          "es": "Arancel (%)",
+          "pt-BR": "Alíquota do imposto de importação (%)",
+          "zh-CN": "关税率（%）"
+        },
+        "value": 8,
+        "type": "number",
+        "min": 0,
+        "max": 300,
+        "step": "any"
+      },
+      {
+        "id": "vatRate",
+        "label": {
+          "ko": "수입 부가세율 (%)",
+          "en": "Import VAT rate (%)",
+          "ja": "輸入付加価値税率（%）",
+          "es": "Tipo del IVA de importación (%)",
+          "pt-BR": "Alíquota de imposto sobre importação (%)",
+          "zh-CN": "进口增值税率（%）"
+        },
+        "value": 10,
+        "type": "number",
+        "min": 0,
+        "max": 100,
+        "step": "any"
+      },
+      {
+        "id": "fees",
+        "label": {
+          "ko": "통관 등 기타 비용 (국내 통화)",
+          "en": "Other clearance costs (local currency)",
+          "ja": "通関等のその他費用（国内通貨）",
+          "es": "Otros gastos aduaneros (moneda local)",
+          "pt-BR": "Outras despesas de desembaraço (moeda local)",
+          "zh-CN": "其他清关费用（本币）"
+        },
+        "value": 40000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "units",
+        "label": {
+          "ko": "상품 수량",
+          "en": "Units imported",
+          "ja": "輸入数量",
+          "es": "Unidades importadas",
+          "pt-BR": "Unidades importadas",
+          "zh-CN": "进口件数"
+        },
+        "value": 40,
+        "type": "number",
+        "min": 1,
+        "max": 1000000,
+        "step": 1
+      }
+    ],
+    "results": [
+      {
+        "id": "customsBase",
+        "label": {
+          "ko": "과세가격",
+          "en": "Customs value",
+          "ja": "課税価格",
+          "es": "Valor en aduana",
+          "pt-BR": "Valor aduaneiro",
+          "zh-CN": "完税价格"
+        }
+      },
+      {
+        "id": "duty",
+        "label": {
+          "ko": "관세",
+          "en": "Import duty",
+          "ja": "関税",
+          "es": "Arancel",
+          "pt-BR": "Imposto de importação",
+          "zh-CN": "关税"
+        }
+      },
+      {
+        "id": "vat",
+        "label": {
+          "ko": "부가세",
+          "en": "VAT",
+          "ja": "付加価値税",
+          "es": "IVA",
+          "pt-BR": "Imposto sobre o valor agregado",
+          "zh-CN": "增值税"
+        }
+      },
+      {
+        "id": "total",
+        "label": {
+          "ko": "예상 총 수입원가",
+          "en": "Estimated total landed cost",
+          "ja": "総輸入原価の目安",
+          "es": "Costo total de importación estimado",
+          "pt-BR": "Custo total de importação estimado",
+          "zh-CN": "预计进口总成本"
+        }
+      },
+      {
+        "id": "perUnit",
+        "label": {
+          "ko": "개당 수입원가",
+          "en": "Landed cost per unit",
+          "ja": "1点当たりの輸入原価",
+          "es": "Costo de importación por unidad",
+          "pt-BR": "Custo de importação por unidade",
+          "zh-CN": "每件进口成本"
+        }
+      }
+    ],
+    "note": {
+      "ko": "외화 대금에 환율을 적용한 뒤 운임·보험료·관세·부가세·기타 비용을 합산합니다. 입력 세율은 품목과 지역 기준을 사용하며 환급 가능한 부가세와 별도 세목은 따로 확인하세요.",
+      "en": "Converts the invoice, then adds freight, insurance, duties, import VAT, and fees. Use applicable rates and account separately for recoverable taxes.",
+      "ja": "外貨代金を換算し、運賃、保険料、関税、輸入税、その他費用を加えます。適用税率を使い、還付税や別税は別途確認します。",
+      "es": "Convierte la factura y suma flete, seguro, arancel, IVA y otros gastos. Aplica las tasas pertinentes y revisa aparte los impuestos recuperables.",
+      "pt-BR": "Converte a fatura e soma frete, seguro, tarifas, imposto e outras despesas. Use as alíquotas aplicáveis e avalie à parte tributos recuperáveis.",
+      "zh-CN": "将外币货款换算为本币后加入运费、保险、关税、进口增值税和其他费用。可退税项与其他税种请另行核算。"
+    },
+    "aliases": [
+      "수입상품 원가",
+      "환율 관세 운송비",
+      "수입 단가"
+    ],
+    "sources": []
+  },
+  {
+    "id": 130,
+    "slug": "vat-inclusive-price-converter",
+    "title": {
+      "ko": "부가세 포함·별도 가격 변환기"
+    },
+    "fields": [
+      {
+        "id": "price",
+        "label": {
+          "ko": "상품 단가 (원)"
+        },
+        "value": 11000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": 1
+      },
+      {
+        "id": "quantity",
+        "label": {
+          "ko": "같은 단가의 수량"
+        },
+        "value": 3,
+        "type": "number",
+        "min": 1,
+        "max": 1000000,
+        "step": 1
+      },
+      {
+        "id": "mode",
+        "label": {
+          "ko": "입력 단가 구분"
+        },
+        "value": "total",
+        "type": "select",
+        "options": [
+          {
+            "value": "total",
+            "label": {
+              "ko": "부가세 포함 단가"
+            }
+          },
+          {
+            "value": "supply",
+            "label": {
+              "ko": "부가세 별도 단가"
+            }
+          }
+        ]
+      }
+    ],
+    "results": [
+      {
+        "id": "supply",
+        "label": {
+          "ko": "공급가액 합계"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "tax",
+        "label": {
+          "ko": "부가세 합계"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "total",
+        "label": {
+          "ko": "부가세 포함 합계"
+        },
+        "unit": "원"
+      }
+    ],
+    "note": {
+      "ko": "같은 단가의 수량을 곱한 총액에 한국의 일반 부가가치세율 10%를 적용합니다. 합계 기준 원 단위 반올림이므로 품목별 세금 합과 차이가 날 수 있습니다."
+    },
+    "aliases": [
+      "부가세 포함 가격",
+      "공급가액 역산",
+      "부가세 별도 단가"
+    ],
+    "sources": [
+      {
+        "label": "국가법령정보센터 · 부가가치세법",
+        "url": "https://www.law.go.kr/법령/부가가치세법"
+      }
+    ]
+  }
+]

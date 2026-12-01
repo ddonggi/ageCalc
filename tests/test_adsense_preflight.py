@@ -20,8 +20,8 @@ class AdsensePreflightTests(unittest.TestCase):
         report = run_local_preflight()
 
         self.assertTrue(report.ok, format_report(report))
-        self.assertEqual(603, report.sitemap_urls)
-        self.assertEqual(603, report.checked_pages)
+        self.assertEqual(1103, report.sitemap_urls)
+        self.assertEqual(1103, report.checked_pages)
         self.assertIn('age', PUBLIC_SITEMAP_ENDPOINTS)
         self.assertNotIn('school_entry_year_table', PUBLIC_SITEMAP_ENDPOINTS)
         self.assertNotIn('grade_age_table', PUBLIC_SITEMAP_ENDPOINTS)
@@ -61,7 +61,7 @@ class AdsensePreflightTests(unittest.TestCase):
     def test_operational_preflight_checks_only_sitemap_quality_pages(self):
         report = run_local_preflight()
 
-        self.assertEqual(603, report.sitemap_urls)
+        self.assertEqual(1103, report.sitemap_urls)
         self.assertEqual(0, report.content_quality_failures)
         self.assertTrue(report.ok, format_report(report))
 

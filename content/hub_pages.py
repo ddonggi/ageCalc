@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from content.calculator_catalog import CALCULATORS, HUB_CATALOG_TITLES, HUB_CATALOG_DESCRIPTIONS, NEW_HUB_DESCRIPTIONS, NEW_HUB_TITLES
+from content.locale_config import ALL_LOCALES
 from content.photo_tools import PHOTO_TOOLS
 
 
@@ -605,20 +606,12 @@ HUB_PAGES = tuple(
 )
 
 NAVIGATION_HUBS = tuple(hub for hub in HUB_PAGES if hub["key"] != "new-calculators")
-HEADER_HUBS = tuple(hub for hub in NAVIGATION_HUBS if hub["key"] != "sports")
+HEADER_HUBS = NAVIGATION_HUBS
 
 # Each localized hub has at least one existing calculator in its published locales.
 LOCALIZED_HUB_LOCALES = {
-    **{key: ("en", "ja", "es", "pt-BR", "zh-CN") for key in NEW_HUB_TITLES},
-    "age": ("en", "ja", "es", "pt-BR", "zh-CN"),
-    "anniversary": ("en", "ja", "es", "pt-BR", "zh-CN"),
-    "education": ("ja",),
-    "finance": ("en", "ja", "es", "pt-BR", "zh-CN"),
-    "math": ("en", "ja", "es", "pt-BR", "zh-CN"),
-    "work-time": ("en", "ja", "es", "pt-BR", "zh-CN"),
-    "health-family": ("en", "ja", "es", "pt-BR", "zh-CN"),
-    "daily-tools": ("en", "ja", "es", "pt-BR", "zh-CN"),
-    "new-calculators": ("en", "ja", "es", "pt-BR", "zh-CN"),
+    key: ALL_LOCALES[1:]
+    for key in (*HUB_CATALOG_TITLES, "age", "anniversary", "work-time", "new-calculators")
 }
 
 HUB_PAGE_BY_KEY = {hub["key"]: hub for hub in HUB_PAGES}
