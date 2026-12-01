@@ -26,7 +26,10 @@ CURATION = (
     ('school_grade_calculator', 'school', ('학년', '초등학교 입학', '초등 입학', '중학교 입학', '고등학교 입학', '취학')),
     ('college_entry_year_calculator', 'school', ('대학 학번',)),
     ('grade_birth_year_table', 'school', ('학년별 출생연도',)),
-    ('d_day', 'anniversary', ('디데이', '수능', '시험일', '수능디데이', '수능100일')),
+    ('d_day', 'anniversary', (
+        '디데이', '수능', '시험일', '수능디데이', '수능100일',
+        '수능 성적 통지일', '수능 성적 발표일', '수능 성적표 발표일',
+    )),
     ('birthday_dday_calculator', 'anniversary', ('생일',)),
     ('hundred_day_calculator', 'anniversary', ('백일', '100일', '첫돌', '천일', '1000일')),
     ('dog', 'pets', ('강아지',)),
