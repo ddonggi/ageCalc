@@ -1,0 +1,3132 @@
+[
+  {
+    "id": 261,
+    "slug": "bakers-percentage-calculator",
+    "title": {
+      "ko": "베이커스 퍼센트 계산기",
+      "en": "Baker’s percentage calculator",
+      "ja": "ベーカーズパーセント計算機",
+      "es": "Calculadora de porcentaje panadero",
+      "pt-BR": "Calculadora de porcentagem de padeiro",
+      "zh-CN": "烘焙百分比计算器"
+    },
+    "note": {
+      "ko": "밀가루를 100%로 놓고 물·소금·효모 등 각 재료를 밀가루 중량으로 나눕니다. 비율은 그대로 유지하며 목표 반죽 중량에 맞춰 양을 다시 계산합니다.",
+      "en": "Treat flour as 100%. Divide the mass of each ingredient by flour mass, then scale the recipe to the target dough mass.",
+      "ja": "粉を100%とし、各材料の重さを粉の重さで割ります。割合を変えずに目標の生地重量へ換算します。",
+      "es": "Toma la harina como 100%. Divide el peso de cada ingrediente por el de la harina y ajusta la receta al peso objetivo.",
+      "pt-BR": "Considere a farinha como 100%. Divida a massa de cada ingrediente pela da farinha e ajuste a receita ao peso desejado.",
+      "zh-CN": "面粉作为 100%，用各配料重量除以面粉重量，并保持比例换算到目标面团重量。"
+    },
+    "fields": [
+      {
+        "id": "flour",
+        "label": {
+          "ko": "밀가루 (g)",
+          "en": "Flour (g)",
+          "ja": "粉 (g)",
+          "es": "Harina (g)",
+          "pt-BR": "Farinha (g)",
+          "zh-CN": "面粉（克）"
+        },
+        "type": "number",
+        "value": 500,
+        "min": 0.001,
+        "max": 100000,
+        "step": "any"
+      },
+      {
+        "id": "water",
+        "label": {
+          "ko": "물 (g)",
+          "en": "Water (g)",
+          "ja": "水 (g)",
+          "es": "Agua (g)",
+          "pt-BR": "Água (g)",
+          "zh-CN": "水（克）"
+        },
+        "type": "number",
+        "value": 350,
+        "min": 0,
+        "max": 100000000,
+        "step": "any"
+      },
+      {
+        "id": "salt",
+        "label": {
+          "ko": "소금 (g)",
+          "en": "Salt (g)",
+          "ja": "塩 (g)",
+          "es": "Sal (g)",
+          "pt-BR": "Sal (g)",
+          "zh-CN": "盐（克）"
+        },
+        "type": "number",
+        "value": 10,
+        "min": 0,
+        "max": 100000000,
+        "step": "any"
+      },
+      {
+        "id": "yeast",
+        "label": {
+          "ko": "효모 (g)",
+          "en": "Yeast (g)",
+          "ja": "イースト (g)",
+          "es": "Levadura (g)",
+          "pt-BR": "Fermento (g)",
+          "zh-CN": "酵母（克）"
+        },
+        "type": "number",
+        "value": 5,
+        "min": 0,
+        "max": 100000000,
+        "step": "any"
+      },
+      {
+        "id": "other",
+        "label": {
+          "ko": "기타 재료 (g)",
+          "en": "Other ingredients (g)",
+          "ja": "その他の材料 (g)",
+          "es": "Otros ingredientes (g)",
+          "pt-BR": "Outros ingredientes (g)",
+          "zh-CN": "其他配料（克）"
+        },
+        "type": "number",
+        "value": 0,
+        "min": 0,
+        "max": 100000000,
+        "step": "any"
+      },
+      {
+        "id": "desired",
+        "label": {
+          "ko": "목표 반죽 질량 (g)",
+          "en": "Target dough mass (g)",
+          "ja": "目標生地重量 (g)",
+          "es": "Masa objetivo (g)",
+          "pt-BR": "Massa desejada (g)",
+          "zh-CN": "目标面团重量（克）"
+        },
+        "type": "number",
+        "value": 1000,
+        "min": 0.001,
+        "max": 100000,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "waterPct",
+        "label": {
+          "ko": "물의 베이커스 비율",
+          "en": "Baker’s percentage for water",
+          "ja": "水のベーカーズ比率",
+          "es": "Porcentaje panadero de agua",
+          "pt-BR": "Porcentagem de água",
+          "zh-CN": "水的烘焙占比"
+        },
+        "unit": "%"
+      },
+      {
+        "id": "saltPct",
+        "label": {
+          "ko": "소금의 베이커스 비율",
+          "en": "Baker’s percentage for salt",
+          "ja": "塩のベーカーズ比率",
+          "es": "Porcentaje panadero de sal",
+          "pt-BR": "Porcentagem de sal",
+          "zh-CN": "盐的烘焙占比"
+        },
+        "unit": "%"
+      },
+      {
+        "id": "yeastPct",
+        "label": {
+          "ko": "효모의 베이커스 비율",
+          "en": "Baker’s percentage for yeast",
+          "ja": "イーストのベーカーズ比率",
+          "es": "Porcentaje panadero de levadura",
+          "pt-BR": "Porcentagem de fermento",
+          "zh-CN": "酵母的烘焙占比"
+        },
+        "unit": "%"
+      },
+      {
+        "id": "otherPct",
+        "label": {
+          "ko": "기타 재료의 베이커스 비율",
+          "en": "Baker’s percentage for other ingredients",
+          "ja": "その他材料のベーカーズ比率",
+          "es": "Porcentaje panadero de los demás ingredientes",
+          "pt-BR": "Porcentagem dos outros ingredientes",
+          "zh-CN": "其他配料的烘焙占比"
+        },
+        "unit": "%"
+      },
+      {
+        "id": "totalPct",
+        "label": {
+          "ko": "반죽 전체의 베이커스 비율",
+          "en": "Total baker’s percentage",
+          "ja": "ベーカーズパーセント合計",
+          "es": "Porcentaje panadero total",
+          "pt-BR": "Porcentagem total",
+          "zh-CN": "烘焙百分比合计"
+        },
+        "unit": "%"
+      },
+      {
+        "id": "flourScaled",
+        "label": {
+          "ko": "새 밀가루",
+          "en": "Scaled flour",
+          "ja": "換算した粉",
+          "es": "Harina ajustada",
+          "pt-BR": "Farinha ajustada",
+          "zh-CN": "换算面粉"
+        },
+        "unit": "g"
+      },
+      {
+        "id": "waterScaled",
+        "label": {
+          "ko": "새 물",
+          "en": "Scaled water",
+          "ja": "換算した水",
+          "es": "Agua ajustada",
+          "pt-BR": "Água ajustada",
+          "zh-CN": "换算用水"
+        },
+        "unit": "g"
+      },
+      {
+        "id": "saltScaled",
+        "label": {
+          "ko": "새 소금",
+          "en": "Scaled salt",
+          "ja": "換算した塩",
+          "es": "Sal ajustada",
+          "pt-BR": "Sal ajustado",
+          "zh-CN": "换算用盐"
+        },
+        "unit": "g"
+      },
+      {
+        "id": "yeastScaled",
+        "label": {
+          "ko": "새 효모",
+          "en": "Scaled yeast",
+          "ja": "換算したイースト",
+          "es": "Levadura ajustada",
+          "pt-BR": "Fermento ajustado",
+          "zh-CN": "换算酵母"
+        },
+        "unit": "g"
+      },
+      {
+        "id": "otherScaled",
+        "label": {
+          "ko": "새 기타 재료",
+          "en": "Scaled other ingredients",
+          "ja": "換算したその他の材料",
+          "es": "Otros ingredientes ajustados",
+          "pt-BR": "Outros ingredientes ajustados",
+          "zh-CN": "换算其他配料"
+        },
+        "unit": "g"
+      }
+    ],
+    "aliases": [
+      "베이커스 퍼센트",
+      "baker’s percentage",
+      "제빵 배합 비율"
+    ],
+    "sources": [
+      {
+        "label": "King Arthur Baking · Baker’s math",
+        "url": "https://www.kingarthurbaking.com/blog/2022/04/28/what-is-bakers-math-and-how-can-i-use-it-in-my-everyday-bread-baking"
+      }
+    ]
+  },
+  {
+    "id": 262,
+    "slug": "dough-hydration-calculator",
+    "title": {
+      "ko": "빵 반죽 수분율 계산기",
+      "en": "Bread dough hydration calculator",
+      "ja": "パン生地の加水率計算機",
+      "es": "Calculadora de hidratación de masa de pan",
+      "pt-BR": "Calculadora de hidratação da massa de pão",
+      "zh-CN": "面包面团含水率计算器"
+    },
+    "note": {
+      "ko": "본반죽과 스타터의 밀가루·물을 합산한 수분율을 보여줍니다. 물 조정량에 음수가 나오면 다음 배합에서 그만큼 물을 줄이세요.",
+      "en": "Hydration includes flour and water from the final mix and the starter. A negative adjustment means starting with that much less water next time.",
+      "ja": "本ごねと種に含まれる粉と水を合算します。調整量が負なら次回はその分だけ水を減らします。",
+      "es": "Suma la harina y el agua de la mezcla final y del iniciador. Un ajuste negativo indica cuánta agua reducir en la próxima mezcla.",
+      "pt-BR": "Some a farinha e a água da massa final e do levain. Um ajuste negativo indica quanto reduzir de água na próxima mistura.",
+      "zh-CN": "含水率合计主面团与酵种中的面粉和水。调整量为负时，下次配方应减少相应的用水。"
+    },
+    "fields": [
+      {
+        "id": "flour",
+        "label": {
+          "ko": "밀가루 (g)",
+          "en": "Flour (g)",
+          "ja": "粉 (g)",
+          "es": "Harina (g)",
+          "pt-BR": "Farinha (g)",
+          "zh-CN": "面粉（克）"
+        },
+        "type": "number",
+        "value": 500,
+        "min": 0.001,
+        "max": 100000,
+        "step": "any"
+      },
+      {
+        "id": "water",
+        "label": {
+          "ko": "물 (g)",
+          "en": "Water (g)",
+          "ja": "水 (g)",
+          "es": "Agua (g)",
+          "pt-BR": "Água (g)",
+          "zh-CN": "水（克）"
+        },
+        "type": "number",
+        "value": 320,
+        "min": 0,
+        "max": 100000000,
+        "step": "any"
+      },
+      {
+        "id": "starter",
+        "label": {
+          "ko": "스타터 중량 (g)",
+          "en": "Starter mass (g)",
+          "ja": "種の重量 (g)",
+          "es": "Peso del iniciador (g)",
+          "pt-BR": "Peso do levain (g)",
+          "zh-CN": "酵种重量（克）"
+        },
+        "type": "number",
+        "value": 100,
+        "min": 0,
+        "max": 100000000,
+        "step": "any"
+      },
+      {
+        "id": "starterPct",
+        "label": {
+          "ko": "스타터 수분율 (%)",
+          "en": "Starter hydration (%)",
+          "ja": "種の加水率 (%)",
+          "es": "Hidratación del iniciador (%)",
+          "pt-BR": "Hidratação do levain (%)",
+          "zh-CN": "酵种含水率（%）"
+        },
+        "type": "number",
+        "value": 100,
+        "min": 0,
+        "max": 300,
+        "step": "any"
+      },
+      {
+        "id": "target",
+        "label": {
+          "ko": "목표 수분율 (%)",
+          "en": "Target hydration (%)",
+          "ja": "目標加水率 (%)",
+          "es": "Hidratación deseada (%)",
+          "pt-BR": "Hidratação desejada (%)",
+          "zh-CN": "目标含水率（%）"
+        },
+        "type": "number",
+        "value": 72,
+        "min": 0,
+        "max": 300,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "hydration",
+        "label": {
+          "ko": "현재 수분율",
+          "en": "Current hydration",
+          "ja": "現在の加水率",
+          "es": "Hidratación actual",
+          "pt-BR": "Hidratação atual",
+          "zh-CN": "当前含水率"
+        },
+        "unit": "%"
+      },
+      {
+        "id": "totalFlour",
+        "label": {
+          "ko": "전체 밀가루",
+          "en": "Total flour",
+          "ja": "粉の合計",
+          "es": "Harina total",
+          "pt-BR": "Farinha total",
+          "zh-CN": "面粉总量"
+        },
+        "unit": "g"
+      },
+      {
+        "id": "totalWater",
+        "label": {
+          "ko": "전체 물",
+          "en": "Total water",
+          "ja": "水の合計",
+          "es": "Agua total",
+          "pt-BR": "Água total",
+          "zh-CN": "用水总量"
+        },
+        "unit": "g"
+      },
+      {
+        "id": "adjustment",
+        "label": {
+          "ko": "목표를 위한 물 조정량",
+          "en": "Water adjustment for target",
+          "ja": "目標に向けた水の調整量",
+          "es": "Ajuste de agua hasta el objetivo",
+          "pt-BR": "Ajuste de água para a meta",
+          "zh-CN": "实现目标所需的水量调整"
+        },
+        "unit": "g"
+      }
+    ],
+    "aliases": [
+      "반죽 수분율",
+      "dough hydration",
+      "스타터 가수율"
+    ],
+    "sources": [
+      {
+        "label": "King Arthur Baking · Hydration",
+        "url": "https://www.kingarthurbaking.com/blog/2023/01/11/bread-hydration"
+      },
+      {
+        "label": "King Arthur Baking · Baker’s math",
+        "url": "https://www.kingarthurbaking.com/blog/2022/04/28/what-is-bakers-math-and-how-can-i-use-it-in-my-everyday-bread-baking"
+      }
+    ]
+  },
+  {
+    "id": 263,
+    "slug": "sourdough-starter-feeding-ratio-calculator",
+    "title": {
+      "ko": "사워도우 스타터 비율 계산기",
+      "en": "Sourdough starter feeding ratio calculator",
+      "ja": "サワードウ種の給餌比率計算機",
+      "es": "Calculadora de proporción para masa madre",
+      "pt-BR": "Calculadora da proporção de alimentação do levain",
+      "zh-CN": "酸面团酵种喂养比例计算器"
+    },
+    "note": {
+      "ko": "기존 스타터, 새 밀가루, 새 물의 중량 비율을 입력하면 필요한 최종 스타터 중량에 맞춰 각 재료를 그램으로 계산합니다.",
+      "en": "Set a starter-to-flour-to-water feeding ratio by mass and scale each ingredient to the desired final starter mass.",
+      "ja": "種・新しい粉・水の重量比から、目標の種の重量に合わせて材料をグラムで求めます。",
+      "es": "Elige la proporción en peso entre masa madre, harina y agua. La calculadora ajusta cada ingrediente al peso final deseado.",
+      "pt-BR": "Escolha a proporção por peso de levain, farinha e água. Cada ingrediente é ajustado ao peso final desejado.",
+      "zh-CN": "设置旧酵种、新面粉和水的重量比例，按目标酵种总重计算每项配料的克数。"
+    },
+    "fields": [
+      {
+        "id": "starterRatio",
+        "label": {
+          "ko": "기존 스타터 비율",
+          "en": "Starter parts",
+          "ja": "元種の比率",
+          "es": "Partes de masa madre",
+          "pt-BR": "Partes de levain",
+          "zh-CN": "旧酵种份数"
+        },
+        "type": "number",
+        "value": 1,
+        "min": 0.001,
+        "max": 100,
+        "step": "any"
+      },
+      {
+        "id": "flourRatio",
+        "label": {
+          "ko": "새 밀가루 비율",
+          "en": "Flour parts",
+          "ja": "加える粉の比率",
+          "es": "Partes de harina",
+          "pt-BR": "Partes de farinha",
+          "zh-CN": "新面粉份数"
+        },
+        "type": "number",
+        "value": 2,
+        "min": 0.001,
+        "max": 100,
+        "step": "any"
+      },
+      {
+        "id": "waterRatio",
+        "label": {
+          "ko": "새 물 비율",
+          "en": "Water parts",
+          "ja": "加える水の比率",
+          "es": "Partes de agua",
+          "pt-BR": "Partes de água",
+          "zh-CN": "加水份数"
+        },
+        "type": "number",
+        "value": 2,
+        "min": 0.001,
+        "max": 100,
+        "step": "any"
+      },
+      {
+        "id": "target",
+        "label": {
+          "ko": "목표 스타터 총중량 (g)",
+          "en": "Target starter mass (g)",
+          "ja": "目標の種の重量 (g)",
+          "es": "Peso objetivo de masa madre (g)",
+          "pt-BR": "Peso desejado de levain (g)",
+          "zh-CN": "目标酵种总重（克）"
+        },
+        "type": "number",
+        "value": 150,
+        "min": 0.001,
+        "max": 100000,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "starter",
+        "label": {
+          "ko": "기존 스타터",
+          "en": "Existing starter",
+          "ja": "元種",
+          "es": "Masa madre inicial",
+          "pt-BR": "Levain inicial",
+          "zh-CN": "旧酵种"
+        },
+        "unit": "g"
+      },
+      {
+        "id": "flour",
+        "label": {
+          "ko": "새 밀가루",
+          "en": "Scaled flour",
+          "ja": "換算した粉",
+          "es": "Harina ajustada",
+          "pt-BR": "Farinha ajustada",
+          "zh-CN": "换算面粉"
+        },
+        "unit": "g"
+      },
+      {
+        "id": "water",
+        "label": {
+          "ko": "새 물",
+          "en": "Scaled water",
+          "ja": "換算した水",
+          "es": "Agua ajustada",
+          "pt-BR": "Água ajustada",
+          "zh-CN": "换算用水"
+        },
+        "unit": "g"
+      },
+      {
+        "id": "total",
+        "label": {
+          "ko": "총중량",
+          "en": "Total mass",
+          "ja": "合計重量",
+          "es": "Masa total",
+          "pt-BR": "Massa total",
+          "zh-CN": "总重量"
+        },
+        "unit": "g"
+      }
+    ],
+    "aliases": [
+      "르방 비율",
+      "sourdough starter ratio",
+      "사워도우 먹이 비율"
+    ],
+    "sources": [
+      {
+        "label": "King Arthur Baking · Feeding ratios",
+        "url": "https://www.kingarthurbaking.com/blog/2025/03/13/sourdough-feeding-ratios"
+      }
+    ]
+  },
+  {
+    "id": 264,
+    "slug": "pizza-dough-batch-calculator",
+    "title": {
+      "ko": "피자 반죽 계산기",
+      "en": "Pizza dough calculator",
+      "ja": "ピザ生地の分量計算機",
+      "es": "Calculadora de masa de pizza",
+      "pt-BR": "Calculadora de massa de pizza",
+      "zh-CN": "披萨面团计算器"
+    },
+    "note": {
+      "ko": "반죽 공 개수와 하나의 목표 중량을 넣으세요. 물·소금·효모·기름 비율은 모두 밀가루 중량을 기준으로 합니다.",
+      "en": "Enter the number and size of dough balls. Water, salt, yeast and oil percentages are based on flour mass.",
+      "ja": "生地玉の個数と1個の重さを入力します。水・塩・イースト・油の割合はすべて粉の重量を基準にします。",
+      "es": "Indica cuántas bolas de masa quieres y cuánto pesa cada una. Todos los porcentajes se calculan sobre la harina.",
+      "pt-BR": "Informe a quantidade e o peso das bolas de massa. Os percentuais de água, sal, fermento e óleo usam a farinha como base.",
+      "zh-CN": "输入面团球数量及单个重量。水、盐、酵母和油的百分比均以面粉重量为基准。"
+    },
+    "fields": [
+      {
+        "id": "balls",
+        "label": {
+          "ko": "반죽 공 개수",
+          "en": "Dough balls",
+          "ja": "生地玉の個数",
+          "es": "Bolas de masa",
+          "pt-BR": "Bolas de massa",
+          "zh-CN": "面团球数量"
+        },
+        "type": "number",
+        "value": 4,
+        "min": 1,
+        "max": 1000,
+        "step": 1
+      },
+      {
+        "id": "size",
+        "label": {
+          "ko": "반죽 공 한 개 중량 (g)",
+          "en": "Mass per dough ball (g)",
+          "ja": "生地玉1個の重量 (g)",
+          "es": "Peso de cada bola (g)",
+          "pt-BR": "Peso de cada bola (g)",
+          "zh-CN": "单个面团球重量（克）"
+        },
+        "type": "number",
+        "value": 250,
+        "min": 0.001,
+        "max": 100000,
+        "step": "any"
+      },
+      {
+        "id": "hydration",
+        "label": {
+          "ko": "수분율 (%)",
+          "en": "Hydration (%)",
+          "ja": "加水率 (%)",
+          "es": "Hidratación (%)",
+          "pt-BR": "Hidratação (%)",
+          "zh-CN": "含水率（%）"
+        },
+        "type": "number",
+        "value": 65,
+        "min": 0,
+        "max": 200,
+        "step": "any"
+      },
+      {
+        "id": "salt",
+        "label": {
+          "ko": "소금 비율 (%)",
+          "en": "Salt (%)",
+          "ja": "塩の割合 (%)",
+          "es": "Sal (%)",
+          "pt-BR": "Sal (%)",
+          "zh-CN": "盐比例（%）"
+        },
+        "type": "number",
+        "value": 2.5,
+        "min": 0,
+        "max": 100,
+        "step": "any"
+      },
+      {
+        "id": "yeast",
+        "label": {
+          "ko": "효모 비율 (%)",
+          "en": "Yeast (%)",
+          "ja": "イーストの割合 (%)",
+          "es": "Levadura (%)",
+          "pt-BR": "Fermento (%)",
+          "zh-CN": "酵母比例（%）"
+        },
+        "type": "number",
+        "value": 0.5,
+        "min": 0,
+        "max": 100,
+        "step": "any"
+      },
+      {
+        "id": "oil",
+        "label": {
+          "ko": "기름 비율 (%)",
+          "en": "Oil (%)",
+          "ja": "油の割合 (%)",
+          "es": "Aceite (%)",
+          "pt-BR": "Óleo (%)",
+          "zh-CN": "油比例（%）"
+        },
+        "type": "number",
+        "value": 2,
+        "min": 0,
+        "max": 100,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "total",
+        "label": {
+          "ko": "총중량",
+          "en": "Total mass",
+          "ja": "合計重量",
+          "es": "Masa total",
+          "pt-BR": "Massa total",
+          "zh-CN": "总重量"
+        },
+        "unit": "g"
+      },
+      {
+        "id": "flour",
+        "label": {
+          "ko": "새 밀가루",
+          "en": "Scaled flour",
+          "ja": "換算した粉",
+          "es": "Harina ajustada",
+          "pt-BR": "Farinha ajustada",
+          "zh-CN": "换算面粉"
+        },
+        "unit": "g"
+      },
+      {
+        "id": "water",
+        "label": {
+          "ko": "새 물",
+          "en": "Scaled water",
+          "ja": "換算した水",
+          "es": "Agua ajustada",
+          "pt-BR": "Água ajustada",
+          "zh-CN": "换算用水"
+        },
+        "unit": "g"
+      },
+      {
+        "id": "salt",
+        "label": {
+          "ko": "새 소금",
+          "en": "Scaled salt",
+          "ja": "換算した塩",
+          "es": "Sal ajustada",
+          "pt-BR": "Sal ajustado",
+          "zh-CN": "换算用盐"
+        },
+        "unit": "g"
+      },
+      {
+        "id": "yeast",
+        "label": {
+          "ko": "새 효모",
+          "en": "Scaled yeast",
+          "ja": "換算したイースト",
+          "es": "Levadura ajustada",
+          "pt-BR": "Fermento ajustado",
+          "zh-CN": "换算酵母"
+        },
+        "unit": "g"
+      },
+      {
+        "id": "oil",
+        "label": {
+          "ko": "새 기름",
+          "en": "Scaled oil",
+          "ja": "換算した油",
+          "es": "Aceite ajustado",
+          "pt-BR": "Óleo ajustado",
+          "zh-CN": "换算用油"
+        },
+        "unit": "g"
+      }
+    ],
+    "aliases": [
+      "피자 도우 분량",
+      "pizza dough calculator",
+      "피자 반죽 배합"
+    ],
+    "sources": [
+      {
+        "label": "King Arthur Baking · Baker’s math",
+        "url": "https://www.kingarthurbaking.com/blog/2022/04/28/what-is-bakers-math-and-how-can-i-use-it-in-my-everyday-bread-baking"
+      }
+    ]
+  },
+  {
+    "id": 265,
+    "slug": "yeast-amount-calculator",
+    "title": {
+      "ko": "효모 양 계산기",
+      "en": "Yeast amount calculator",
+      "ja": "イースト量計算機",
+      "es": "Calculadora de cantidad de levadura",
+      "pt-BR": "Calculadora de quantidade de fermento",
+      "zh-CN": "酵母用量计算器"
+    },
+    "note": {
+      "ko": "기존 레시피의 밀가루와 효모 양에서 배합 비율을 구합니다. 새 반죽에도 같은 종류의 효모와 같은 비율을 적용합니다.",
+      "en": "Calculate the yeast percentage in an existing recipe and apply it to a new batch using the same type of yeast.",
+      "ja": "元のレシピの粉とイーストから配合率を求め、同じ種類のイーストを使う新しい生地に適用します。",
+      "es": "Calcula el porcentaje de levadura de la receta original y aplícalo al nuevo lote con el mismo tipo de levadura.",
+      "pt-BR": "Calcule o percentual de fermento da receita original e aplique-o ao novo lote usando o mesmo tipo de fermento.",
+      "zh-CN": "根据原配方的面粉和酵母重量求出比例，并在新配方中继续使用同种酵母和同一比例。"
+    },
+    "fields": [
+      {
+        "id": "originalFlour",
+        "label": {
+          "ko": "기존 밀가루 (g)",
+          "en": "Original flour (g)",
+          "ja": "元の粉 (g)",
+          "es": "Harina original (g)",
+          "pt-BR": "Farinha original (g)",
+          "zh-CN": "原面粉（克）"
+        },
+        "type": "number",
+        "value": 500,
+        "min": 0.001,
+        "max": 100000,
+        "step": "any"
+      },
+      {
+        "id": "originalYeast",
+        "label": {
+          "ko": "기존 효모 (g)",
+          "en": "Original yeast (g)",
+          "ja": "元のイースト (g)",
+          "es": "Levadura original (g)",
+          "pt-BR": "Fermento original (g)",
+          "zh-CN": "原酵母（克）"
+        },
+        "type": "number",
+        "value": 4,
+        "min": 0,
+        "max": 100000000,
+        "step": "any"
+      },
+      {
+        "id": "flour",
+        "label": {
+          "ko": "새 밀가루 (g)",
+          "en": "New flour mass (g)",
+          "ja": "新しい粉 (g)",
+          "es": "Nueva harina (g)",
+          "pt-BR": "Nova quantidade de farinha (g)",
+          "zh-CN": "新面粉（克）"
+        },
+        "type": "number",
+        "value": 750,
+        "min": 0.001,
+        "max": 100000,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "yeastPct",
+        "label": {
+          "ko": "원래 효모 배합률",
+          "en": "Original yeast percentage",
+          "ja": "元のイースト配合率",
+          "es": "Porcentaje original de levadura",
+          "pt-BR": "Percentual original de fermento",
+          "zh-CN": "原酵母添加比例"
+        },
+        "unit": "%"
+      },
+      {
+        "id": "yeast",
+        "label": {
+          "ko": "새 효모",
+          "en": "Scaled yeast",
+          "ja": "換算したイースト",
+          "es": "Levadura ajustada",
+          "pt-BR": "Fermento ajustado",
+          "zh-CN": "换算酵母"
+        },
+        "unit": "g"
+      },
+      {
+        "id": "factor",
+        "label": {
+          "ko": "재료 배율",
+          "en": "Scale factor",
+          "ja": "材料の倍率",
+          "es": "Factor de escala",
+          "pt-BR": "Fator de escala",
+          "zh-CN": "原料缩放倍数"
+        }
+      }
+    ],
+    "aliases": [
+      "이스트 사용량",
+      "yeast calculator",
+      "제빵 효모 계산"
+    ],
+    "sources": [
+      {
+        "label": "King Arthur Baking · Baker’s math",
+        "url": "https://www.kingarthurbaking.com/blog/2022/04/28/what-is-bakers-math-and-how-can-i-use-it-in-my-everyday-bread-baking"
+      }
+    ]
+  },
+  {
+    "id": 266,
+    "slug": "coffee-brew-ratio-calculator",
+    "title": {
+      "ko": "커피 추출 비율 계산기",
+      "en": "Coffee brew ratio calculator",
+      "ja": "コーヒーブリュー比率計算機",
+      "es": "Calculadora de proporción para café",
+      "pt-BR": "Calculadora de proporção de café",
+      "zh-CN": "咖啡冲煮比例计算器"
+    },
+    "note": {
+      "ko": "커피와 투입 물의 중량비 1:n을 사용합니다. 원두량을 넣으면 필요한 물, 물의 양을 넣으면 필요한 원두량을 보여줍니다.",
+      "en": "Use a 1:n coffee-to-water mass ratio. Get water for a coffee dose and the coffee dose for a planned amount of water.",
+      "ja": "コーヒーと投入水の重量比1:nを使います。豆量に必要な水と、予定する水量に必要な豆を計算します。",
+      "es": "Usa una proporción en peso de café y agua de 1:n. Obtén el agua para una dosis y la dosis para el agua prevista.",
+      "pt-BR": "Use a proporção de massa de café para água de 1:n. Calcule a água para uma dose e a dose para a água planejada.",
+      "zh-CN": "按咖啡粉与投入水的重量比 1:n 计算，分别求指定咖啡粉所需的水和指定水量所需的咖啡粉。"
+    },
+    "fields": [
+      {
+        "id": "coffee",
+        "label": {
+          "ko": "커피 원두량 (g)",
+          "en": "Coffee dose (g)",
+          "ja": "コーヒー豆の量 (g)",
+          "es": "Dosis de café (g)",
+          "pt-BR": "Dose de café (g)",
+          "zh-CN": "咖啡粉用量（克）"
+        },
+        "type": "number",
+        "value": 20,
+        "min": 0.001,
+        "max": 100000,
+        "step": "any"
+      },
+      {
+        "id": "ratio",
+        "label": {
+          "ko": "원두 1g당 투입 물 (g)",
+          "en": "Water per gram of coffee (g)",
+          "ja": "豆1gあたりの水 (g)",
+          "es": "Agua por gramo de café (g)",
+          "pt-BR": "Água por grama de café (g)",
+          "zh-CN": "每克咖啡粉用水（克）"
+        },
+        "type": "number",
+        "value": 16,
+        "min": 0.001,
+        "max": 100,
+        "step": "any"
+      },
+      {
+        "id": "plannedWater",
+        "label": {
+          "ko": "별도로 계산할 물 중량 (g)",
+          "en": "Planned water for reverse calculation (g)",
+          "ja": "逆算用の水の重量 (g)",
+          "es": "Agua prevista para cálculo inverso (g)",
+          "pt-BR": "Água planejada para o cálculo inverso (g)",
+          "zh-CN": "用于反算的计划水量（克）"
+        },
+        "type": "number",
+        "value": 480,
+        "min": 0.001,
+        "max": 100000,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "water",
+        "label": {
+          "ko": "입력한 원두량에 필요한 물",
+          "en": "Water for the entered dose",
+          "ja": "入力した豆量に必要な水",
+          "es": "Agua para la dosis indicada",
+          "pt-BR": "Água para a dose informada",
+          "zh-CN": "按输入咖啡粉量所需的水"
+        },
+        "unit": "g"
+      },
+      {
+        "id": "coffee",
+        "label": {
+          "ko": "별도 물 중량에 필요한 원두",
+          "en": "Coffee for the planned water mass",
+          "ja": "逆算用の水量に必要な豆",
+          "es": "Café para el agua prevista",
+          "pt-BR": "Café para a água planejada",
+          "zh-CN": "按计划水量所需的咖啡粉"
+        },
+        "unit": "g"
+      },
+      {
+        "id": "ratio",
+        "label": {
+          "ko": "커피 : 물",
+          "en": "Coffee : water",
+          "ja": "コーヒー : 水",
+          "es": "Café : agua",
+          "pt-BR": "Café : água",
+          "zh-CN": "咖啡粉 : 水"
+        }
+      }
+    ],
+    "aliases": [
+      "커피 물 비율",
+      "coffee ratio calculator",
+      "드립 커피 배합"
+    ],
+    "sources": [
+      {
+        "label": "Specialty Coffee Association · Brewing chart",
+        "url": "https://sca.coffee/sca-news/25/issue-13/towards-a-new-brewing-chart-xpj8t"
+      }
+    ]
+  },
+  {
+    "id": 267,
+    "slug": "espresso-extraction-yield-calculator",
+    "title": {
+      "ko": "에스프레소 추출 수율 계산기",
+      "en": "Espresso extraction yield calculator",
+      "ja": "エスプレッソ抽出収率計算機",
+      "es": "Calculadora de rendimiento de extracción de espresso",
+      "pt-BR": "Calculadora de rendimento da extração de espresso",
+      "zh-CN": "意式浓缩咖啡萃取率计算器"
+    },
+    "note": {
+      "ko": "음료 중량에 실측 TDS를 곱해 용해된 커피 고형분을 구한 뒤 마른 원두 사용량으로 나눕니다. 여과된 시료의 굴절계 측정값을 사용하세요.",
+      "en": "Multiply beverage mass by measured TDS and divide the extracted solids by the dry coffee dose. Use a refractometer reading from a filtered sample.",
+      "ja": "液量の重量と測定したTDSから溶解固形分を求め、乾燥豆量で割ります。ろ過した試料の屈折計測定値を使います。",
+      "es": "Multiplica el peso de la bebida por los TDS medidos y divide los sólidos extraídos por la dosis de café seco. Usa una lectura refractométrica de una muestra filtrada.",
+      "pt-BR": "Multiplique a massa da bebida pelo TDS medido e divida os sólidos extraídos pela dose de café seco. Use a leitura refratométrica de uma amostra filtrada.",
+      "zh-CN": "用饮品重量乘实测 TDS 得到溶出固形物，再除以干咖啡粉重量。请使用过滤样品的折射仪读数。"
+    },
+    "fields": [
+      {
+        "id": "coffee",
+        "label": {
+          "ko": "마른 원두량 (g)",
+          "en": "Dry coffee dose (g)",
+          "ja": "乾燥豆量 (g)",
+          "es": "Dosis de café seco (g)",
+          "pt-BR": "Dose de café seco (g)",
+          "zh-CN": "干咖啡粉用量（克）"
+        },
+        "type": "number",
+        "value": 18,
+        "min": 0.001,
+        "max": 100000,
+        "step": "any"
+      },
+      {
+        "id": "drink",
+        "label": {
+          "ko": "추출 음료 중량 (g)",
+          "en": "Beverage mass (g)",
+          "ja": "抽出液の重量 (g)",
+          "es": "Peso de la bebida (g)",
+          "pt-BR": "Massa da bebida (g)",
+          "zh-CN": "萃取液重量（克）"
+        },
+        "type": "number",
+        "value": 36,
+        "min": 0.001,
+        "max": 100000,
+        "step": "any"
+      },
+      {
+        "id": "tds",
+        "label": {
+          "ko": "실측 TDS (%)",
+          "en": "Measured TDS (%)",
+          "ja": "実測TDS (%)",
+          "es": "TDS medidos (%)",
+          "pt-BR": "TDS medido (%)",
+          "zh-CN": "实测 TDS（%）"
+        },
+        "type": "number",
+        "value": 10,
+        "min": 0,
+        "max": 30,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "yield",
+        "label": {
+          "ko": "추출 수율",
+          "en": "Extraction yield",
+          "ja": "抽出収率",
+          "es": "Rendimiento de extracción",
+          "pt-BR": "Rendimento de extração",
+          "zh-CN": "萃取率"
+        },
+        "unit": "%"
+      },
+      {
+        "id": "solids",
+        "label": {
+          "ko": "용해된 고형분",
+          "en": "Dissolved solids",
+          "ja": "溶解固形分",
+          "es": "Sólidos disueltos",
+          "pt-BR": "Sólidos dissolvidos",
+          "zh-CN": "溶解固形物"
+        },
+        "unit": "g"
+      },
+      {
+        "id": "ratio",
+        "label": {
+          "ko": "원두 1g당 음료 중량",
+          "en": "Beverage mass per gram of coffee",
+          "ja": "豆1gあたりの抽出量",
+          "es": "Bebida por gramo de café",
+          "pt-BR": "Bebida por grama de café",
+          "zh-CN": "每克咖啡粉的饮品重量"
+        },
+        "unit": "g/g"
+      }
+    ],
+    "aliases": [
+      "커피 수율",
+      "espresso extraction yield",
+      "TDS 커피"
+    ],
+    "sources": [
+      {
+        "label": "Specialty Coffee Association · Brewing chart",
+        "url": "https://sca.coffee/sca-news/25/issue-13/towards-a-new-brewing-chart-xpj8t"
+      }
+    ]
+  },
+  {
+    "id": 268,
+    "slug": "cooking-brine-salt-calculator",
+    "title": {
+      "ko": "소금 농도 계산기",
+      "en": "Cooking brine salt calculator",
+      "ja": "調理用の塩水濃度計算機",
+      "es": "Calculadora de salmuera para cocina",
+      "pt-BR": "Calculadora de concentração de salmoura para cozinha",
+      "zh-CN": "烹调用盐水浓度计算器"
+    },
+    "note": {
+      "ko": "조리용 물과 소금의 완성 중량에서 소금이 차지하는 비율을 맞춥니다. 물 970g에 소금 30g을 넣으면 3% 소금물이 됩니다.",
+      "en": "Set the percentage of salt in the final mass of water and salt for cooking. For example, 30 g of salt in 970 g of water gives a 3% brine.",
+      "ja": "調理用の水と塩を合わせた重量に対する塩の割合を合わせます。水970gに塩30gで濃度3%です。",
+      "es": "Ajusta el porcentaje de sal sobre la masa final de agua y sal para cocinar. Por ejemplo, 30 g de sal y 970 g de agua dan un 3%.",
+      "pt-BR": "Ajuste a porcentagem de sal na massa final de sal e água para cozinhar. Por exemplo, 30 g de sal e 970 g de água resultam em 3%.",
+      "zh-CN": "按盐在水和盐的最终总重量中所占的比例计算烹调用盐水。例如，970 克水加 30 克盐得到 3% 盐水。"
+    },
+    "fields": [
+      {
+        "id": "water",
+        "label": {
+          "ko": "물 (g)",
+          "en": "Water (g)",
+          "ja": "水 (g)",
+          "es": "Agua (g)",
+          "pt-BR": "Água (g)",
+          "zh-CN": "水（克）"
+        },
+        "type": "number",
+        "value": 970,
+        "min": 0.001,
+        "max": 100000,
+        "step": "any"
+      },
+      {
+        "id": "concentration",
+        "label": {
+          "ko": "완성 소금물의 농도 (%)",
+          "en": "Desired salt mass percentage (%)",
+          "ja": "完成した塩水の濃度 (%)",
+          "es": "Concentración final de sal (%)",
+          "pt-BR": "Concentração final de sal (%)",
+          "zh-CN": "目标盐水质量浓度（%）"
+        },
+        "type": "number",
+        "value": 3,
+        "min": 0,
+        "max": 25,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "salt",
+        "label": {
+          "ko": "넣을 소금",
+          "en": "Salt to add",
+          "ja": "加える塩",
+          "es": "Sal que debes añadir",
+          "pt-BR": "Sal para adicionar",
+          "zh-CN": "需添加的盐"
+        },
+        "unit": "g"
+      },
+      {
+        "id": "solution",
+        "label": {
+          "ko": "완성 소금물 중량",
+          "en": "Final brine mass",
+          "ja": "塩水の完成重量",
+          "es": "Masa final de salmuera",
+          "pt-BR": "Massa final de salmoura",
+          "zh-CN": "盐水总重量"
+        },
+        "unit": "g"
+      }
+    ],
+    "aliases": [
+      "소금물 농도",
+      "brine calculator",
+      "조리용 염지 소금물"
+    ],
+    "sources": []
+  },
+  {
+    "id": 269,
+    "slug": "chocolate-cocoa-blend-calculator",
+    "title": {
+      "ko": "초콜릿 배합 비율 계산기",
+      "en": "Chocolate blend ratio calculator",
+      "ja": "チョコレート配合比計算機",
+      "es": "Calculadora de mezcla de chocolates",
+      "pt-BR": "Calculadora de mistura de chocolates",
+      "zh-CN": "巧克力混合比例计算器"
+    },
+    "note": {
+      "ko": "포장지에 표시된 카카오 함량이 서로 다른 두 제품을 섞습니다. 목표 함량은 두 함량 사이여야 하며, 맛과 템퍼링은 제품별로 달라질 수 있습니다.",
+      "en": "Blend two chocolates with different labeled cocoa percentages. The target must fall between them. Flavor and tempering still depend on the products.",
+      "ja": "表示カカオ分の異なる2種類を混ぜます。目標は両者の間に設定します。風味やテンパリングは製品により異なります。",
+      "es": "Mezcla dos chocolates con porcentajes de cacao distintos en sus etiquetas. El objetivo queda entre ambos. El sabor y el templado dependen de cada producto.",
+      "pt-BR": "Misture dois chocolates com teores declarados de cacau diferentes. A meta deve ficar entre eles. Sabor e temperagem dependem dos produtos.",
+      "zh-CN": "混合两种包装所标可可含量不同的巧克力。目标含量须在两者之间，风味和调温仍取决于产品。"
+    },
+    "fields": [
+      {
+        "id": "a",
+        "label": {
+          "ko": "초콜릿 A 카카오 함량 (%)",
+          "en": "Chocolate A cocoa (%)",
+          "ja": "Aのカカオ分 (%)",
+          "es": "Cacao del chocolate A (%)",
+          "pt-BR": "Cacau do chocolate A (%)",
+          "zh-CN": "A 巧克力可可含量（%）"
+        },
+        "type": "number",
+        "value": 80,
+        "min": 0,
+        "max": 100,
+        "step": "any"
+      },
+      {
+        "id": "b",
+        "label": {
+          "ko": "초콜릿 B 카카오 함량 (%)",
+          "en": "Chocolate B cocoa (%)",
+          "ja": "Bのカカオ分 (%)",
+          "es": "Cacao del chocolate B (%)",
+          "pt-BR": "Cacau do chocolate B (%)",
+          "zh-CN": "B 巧克力可可含量（%）"
+        },
+        "type": "number",
+        "value": 40,
+        "min": 0,
+        "max": 100,
+        "step": "any"
+      },
+      {
+        "id": "target",
+        "label": {
+          "ko": "목표 카카오 함량 (%)",
+          "en": "Target cocoa (%)",
+          "ja": "目標カカオ分 (%)",
+          "es": "Cacao objetivo (%)",
+          "pt-BR": "Cacau desejado (%)",
+          "zh-CN": "目标可可含量（%）"
+        },
+        "type": "number",
+        "value": 60,
+        "min": 0,
+        "max": 100,
+        "step": "any"
+      },
+      {
+        "id": "targetMass",
+        "label": {
+          "ko": "목표 총중량 (g)",
+          "en": "Target blend mass (g)",
+          "ja": "目標重量 (g)",
+          "es": "Masa objetivo (g)",
+          "pt-BR": "Massa final desejada (g)",
+          "zh-CN": "目标总重（克）"
+        },
+        "type": "number",
+        "value": 250,
+        "min": 0.001,
+        "max": 100000,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "aMass",
+        "label": {
+          "ko": "초콜릿 A 중량",
+          "en": "Chocolate A mass",
+          "ja": "Aの重量",
+          "es": "Masa del chocolate A",
+          "pt-BR": "Massa do chocolate A",
+          "zh-CN": "A 巧克力重量"
+        },
+        "unit": "g"
+      },
+      {
+        "id": "bMass",
+        "label": {
+          "ko": "초콜릿 B 중량",
+          "en": "Chocolate B mass",
+          "ja": "Bの重量",
+          "es": "Masa del chocolate B",
+          "pt-BR": "Massa do chocolate B",
+          "zh-CN": "B 巧克力重量"
+        },
+        "unit": "g"
+      },
+      {
+        "id": "cocoa",
+        "label": {
+          "ko": "카카오 표시량의 합",
+          "en": "Total labeled cocoa content",
+          "ja": "表示上のカカオ分の合計",
+          "es": "Contenido total de cacao declarado",
+          "pt-BR": "Conteúdo total de cacau declarado",
+          "zh-CN": "按标签计算的可可总量"
+        },
+        "unit": "g"
+      }
+    ],
+    "aliases": [
+      "초콜릿 카카오 함량",
+      "chocolate blend",
+      "카카오 퍼센트 배합"
+    ],
+    "sources": []
+  },
+  {
+    "id": 270,
+    "slug": "recipe-ingredient-cost-calculator",
+    "title": {
+      "ko": "요리 원가 계산기",
+      "en": "Recipe cost calculator",
+      "ja": "料理原価計算機",
+      "es": "Calculadora de costo de una receta",
+      "pt-BR": "Calculadora de custo de receita",
+      "zh-CN": "菜谱成本计算器"
+    },
+    "note": {
+      "ko": "재료마다 한 줄에 사용량; 구입량; 구입 가격을 적으세요. 사용량과 구입량은 줄 안에서 같은 단위를 씁니다. 예를 들어 200; 1000; 3000의 재료비는 600입니다.",
+      "en": "On each line enter amount used; package amount; package price. Use the same quantity unit within each line. For example, 200; 1000; 3000 costs 600.",
+      "ja": "各行に使用量; 購入量; 購入価格を入れます。1行では同じ数量単位を使います。例の200; 1000; 3000は原価600です。",
+      "es": "Por línea escribe cantidad usada; cantidad comprada; precio de compra. Usa la misma unidad en cada línea. Por ejemplo, 200; 1000; 3000 cuesta 600.",
+      "pt-BR": "Por linha, informe quantidade usada; quantidade comprada; preço do pacote. Use a mesma unidade na linha. Por exemplo, 200; 1000; 3000 custa 600.",
+      "zh-CN": "每行依次填使用量; 购买量; 购买价格。同一行的使用量与购买量须同单位。例如 200; 1000; 3000 算出的成本为 600。"
+    },
+    "fields": [
+      {
+        "id": "items",
+        "label": {
+          "ko": "사용량; 구입량; 구입 가격 (재료별 한 줄)",
+          "en": "Used amount; package amount; package price (one ingredient per line)",
+          "ja": "使用量; 購入量; 購入価格（材料ごとに1行）",
+          "es": "Cantidad usada; cantidad comprada; precio (un ingrediente por línea)",
+          "pt-BR": "Quantidade usada; quantidade comprada; preço (um ingrediente por linha)",
+          "zh-CN": "使用量；购买量；购买价格（每种配料一行）"
+        },
+        "type": "textarea",
+        "value": "200; 1000; 3000\n150; 1000; 2600",
+        "maxlength": 2000
+      },
+      {
+        "id": "servings",
+        "label": {
+          "ko": "인분",
+          "en": "Servings",
+          "ja": "人数分",
+          "es": "Porciones",
+          "pt-BR": "Porções",
+          "zh-CN": "份数"
+        },
+        "type": "number",
+        "value": 4,
+        "min": 0.001,
+        "max": 10000,
+        "step": "any"
+      },
+      {
+        "id": "extra",
+        "label": {
+          "ko": "기타 비용",
+          "en": "Extra costs",
+          "ja": "その他の原価",
+          "es": "Costos adicionales",
+          "pt-BR": "Outros custos",
+          "zh-CN": "额外成本"
+        },
+        "type": "number",
+        "value": 500,
+        "min": 0,
+        "max": 100000000,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "ingredientsCost",
+        "label": {
+          "ko": "재료비 합계",
+          "en": "Ingredient cost",
+          "ja": "材料費の合計",
+          "es": "Costo de ingredientes",
+          "pt-BR": "Custo dos ingredientes",
+          "zh-CN": "配料总成本"
+        }
+      },
+      {
+        "id": "total",
+        "label": {
+          "ko": "총비용",
+          "en": "Total cost",
+          "ja": "総費用",
+          "es": "Costo total",
+          "pt-BR": "Custo total",
+          "zh-CN": "总成本"
+        }
+      },
+      {
+        "id": "perServing",
+        "label": {
+          "ko": "1인분 원가",
+          "en": "Cost per serving",
+          "ja": "1人分の原価",
+          "es": "Costo por porción",
+          "pt-BR": "Custo por porção",
+          "zh-CN": "每份成本"
+        }
+      },
+      {
+        "id": "count",
+        "label": {
+          "ko": "입력한 재료 수",
+          "en": "Ingredient count",
+          "ja": "材料の数",
+          "es": "Número de ingredientes",
+          "pt-BR": "Quantidade de ingredientes",
+          "zh-CN": "配料种数"
+        }
+      }
+    ],
+    "aliases": [
+      "recipe cost calculator",
+      "1인분 원가 계산",
+      "식재료 비용"
+    ],
+    "sources": []
+  },
+  {
+    "id": 271,
+    "slug": "shipping-box-volume-calculator",
+    "title": {
+      "ko": "택배 상자 부피 계산기",
+      "en": "Shipping box volume calculator",
+      "ja": "配送箱の体積計算機",
+      "es": "Calculadora de volumen de cajas",
+      "pt-BR": "Calculadora de volume de caixa",
+      "zh-CN": "快递箱体积计算器"
+    },
+    "note": {
+      "ko": "상자의 가로·세로·높이를 센티미터로 입력하세요. 한 상자의 부피와 같은 크기 상자 전체의 부피를 세제곱미터(CBM)로 보여줍니다.",
+      "en": "Enter the outer dimensions in centimeters to get the volume of one box and the total volume of identical boxes in cubic meters (CBM).",
+      "ja": "箱の外寸をセンチメートルで入力すると、1箱と同寸の全箱の体積を立方メートル（CBM）で表示します。",
+      "es": "Introduce las medidas exteriores en centímetros. Obtén el volumen de una caja y de todas las cajas iguales en metros cúbicos (CBM).",
+      "pt-BR": "Informe as dimensões externas em centímetros para obter o volume de uma caixa e de todas as caixas iguais em metros cúbicos (CBM).",
+      "zh-CN": "填写外部尺寸（厘米），即可得到单箱及全部同尺寸箱子的体积（立方米，CBM）。"
+    },
+    "fields": [
+      {
+        "id": "length",
+        "label": {
+          "ko": "길이 (cm)",
+          "en": "Length (cm)",
+          "ja": "長さ (cm)",
+          "es": "Largo (cm)",
+          "pt-BR": "Comprimento (cm)",
+          "zh-CN": "长度（厘米）"
+        },
+        "type": "number",
+        "value": 50,
+        "min": 0.001,
+        "max": 10000,
+        "step": "any"
+      },
+      {
+        "id": "width",
+        "label": {
+          "ko": "너비 (cm)",
+          "en": "Width (cm)",
+          "ja": "幅 (cm)",
+          "es": "Ancho (cm)",
+          "pt-BR": "Largura (cm)",
+          "zh-CN": "宽度（厘米）"
+        },
+        "type": "number",
+        "value": 40,
+        "min": 0.001,
+        "max": 10000,
+        "step": "any"
+      },
+      {
+        "id": "height",
+        "label": {
+          "ko": "높이 (cm)",
+          "en": "Height (cm)",
+          "ja": "高さ (cm)",
+          "es": "Alto (cm)",
+          "pt-BR": "Altura (cm)",
+          "zh-CN": "高度（厘米）"
+        },
+        "type": "number",
+        "value": 30,
+        "min": 0.001,
+        "max": 10000,
+        "step": "any"
+      },
+      {
+        "id": "boxes",
+        "label": {
+          "ko": "상자 수",
+          "en": "Number of boxes",
+          "ja": "箱数",
+          "es": "Número de cajas",
+          "pt-BR": "Número de caixas",
+          "zh-CN": "箱数"
+        },
+        "type": "number",
+        "value": 12,
+        "min": 1,
+        "max": 1000000,
+        "step": 1
+      }
+    ],
+    "results": [
+      {
+        "id": "single",
+        "label": {
+          "ko": "한 상자 부피",
+          "en": "Volume per box",
+          "ja": "1箱の体積",
+          "es": "Volumen por caja",
+          "pt-BR": "Volume por caixa",
+          "zh-CN": "单箱体积"
+        },
+        "unit": "m³"
+      },
+      {
+        "id": "liters",
+        "label": {
+          "ko": "한 상자의 리터 환산",
+          "en": "Liters per box",
+          "ja": "1箱のリットル換算",
+          "es": "Litros por caja",
+          "pt-BR": "Litros por caixa",
+          "zh-CN": "单箱升数"
+        },
+        "unit": "L"
+      },
+      {
+        "id": "total",
+        "label": {
+          "ko": "전체 상자 부피",
+          "en": "Total box volume",
+          "ja": "全箱の体積",
+          "es": "Volumen de todas las cajas",
+          "pt-BR": "Volume total das caixas",
+          "zh-CN": "所有箱子总体积"
+        },
+        "unit": "m³"
+      }
+    ],
+    "aliases": [
+      "상자 CBM 계산",
+      "box volume calculator",
+      "요적 계산"
+    ],
+    "sources": []
+  },
+  {
+    "id": 272,
+    "slug": "container-box-loading-calculator",
+    "title": {
+      "ko": "컨테이너 적재량 계산기",
+      "en": "Container loading calculator",
+      "ja": "コンテナ積載箱数計算機",
+      "es": "Calculadora de carga de contenedores",
+      "pt-BR": "Calculadora de carregamento de contêiner",
+      "zh-CN": "集装箱装箱数量计算器"
+    },
+    "note": {
+      "ko": "같은 상자를 한 방향으로 정렬하는 6가지 격자와 입력한 적재 중량 한도를 비교합니다. 문 개구부·혼합 방향·완충재·고정과 하중 배분은 별도로 확인하세요.",
+      "en": "Compare six uniform box orientations and the entered payload limit. Check door openings, mixed orientations, padding, securing and load distribution separately.",
+      "ja": "同寸の箱を同じ向きで並べる6通りの格子と入力した積載重量上限を比較します。扉、向きの混在、緩衝材、固定、荷重分布は別途確認します。",
+      "es": "Compara seis orientaciones uniformes y la carga útil indicada. Comprueba aparte la puerta, las orientaciones mixtas, el relleno, la sujeción y la distribución de la carga.",
+      "pt-BR": "Compare seis orientações uniformes e o limite de carga informado. Verifique separadamente a abertura da porta, rotações mistas, proteção, amarração e distribuição.",
+      "zh-CN": "比较六种统一方向的网格摆放和输入的载重限制。门宽门高、混合方向、缓冲材料、固定及重量分布需另行检查。"
+    },
+    "fields": [
+      {
+        "id": "length",
+        "label": {
+          "ko": "컨테이너 내부 길이 (cm)",
+          "en": "Inside length (cm)",
+          "ja": "コンテナ内寸・長さ (cm)",
+          "es": "Largo interior (cm)",
+          "pt-BR": "Comprimento interno (cm)",
+          "zh-CN": "箱体内部长度（厘米）"
+        },
+        "type": "number",
+        "value": 589,
+        "min": 0.001,
+        "max": 10000,
+        "step": "any"
+      },
+      {
+        "id": "width",
+        "label": {
+          "ko": "컨테이너 내부 너비 (cm)",
+          "en": "Inside width (cm)",
+          "ja": "コンテナ内寸・幅 (cm)",
+          "es": "Ancho interior (cm)",
+          "pt-BR": "Largura interna (cm)",
+          "zh-CN": "箱体内部宽度（厘米）"
+        },
+        "type": "number",
+        "value": 235,
+        "min": 0.001,
+        "max": 10000,
+        "step": "any"
+      },
+      {
+        "id": "height",
+        "label": {
+          "ko": "컨테이너 내부 높이 (cm)",
+          "en": "Inside height (cm)",
+          "ja": "コンテナ内寸・高さ (cm)",
+          "es": "Alto interior (cm)",
+          "pt-BR": "Altura interna (cm)",
+          "zh-CN": "箱体内部高度（厘米）"
+        },
+        "type": "number",
+        "value": 239,
+        "min": 0.001,
+        "max": 10000,
+        "step": "any"
+      },
+      {
+        "id": "boxLength",
+        "label": {
+          "ko": "상자 길이 (cm)",
+          "en": "Box length (cm)",
+          "ja": "箱の長さ (cm)",
+          "es": "Largo de la caja (cm)",
+          "pt-BR": "Comprimento da caixa (cm)",
+          "zh-CN": "箱长（厘米）"
+        },
+        "type": "number",
+        "value": 60,
+        "min": 0.001,
+        "max": 10000,
+        "step": "any"
+      },
+      {
+        "id": "boxWidth",
+        "label": {
+          "ko": "상자 너비 (cm)",
+          "en": "Box width (cm)",
+          "ja": "箱の幅 (cm)",
+          "es": "Ancho de la caja (cm)",
+          "pt-BR": "Largura da caixa (cm)",
+          "zh-CN": "箱宽（厘米）"
+        },
+        "type": "number",
+        "value": 40,
+        "min": 0.001,
+        "max": 10000,
+        "step": "any"
+      },
+      {
+        "id": "boxHeight",
+        "label": {
+          "ko": "상자 높이 (cm)",
+          "en": "Box height (cm)",
+          "ja": "箱の高さ (cm)",
+          "es": "Alto de la caja (cm)",
+          "pt-BR": "Altura da caixa (cm)",
+          "zh-CN": "箱高（厘米）"
+        },
+        "type": "number",
+        "value": 30,
+        "min": 0.001,
+        "max": 10000,
+        "step": "any"
+      },
+      {
+        "id": "boxWeight",
+        "label": {
+          "ko": "상자 한 개의 중량 (kg)",
+          "en": "Weight per box (kg)",
+          "ja": "箱1個の重量 (kg)",
+          "es": "Peso por caja (kg)",
+          "pt-BR": "Peso por caixa (kg)",
+          "zh-CN": "每箱重量（千克）"
+        },
+        "type": "number",
+        "value": 15,
+        "min": 0.001,
+        "max": 100000,
+        "step": "any"
+      },
+      {
+        "id": "payload",
+        "label": {
+          "ko": "화물 적재 중량 한도 (kg)",
+          "en": "Payload limit (kg)",
+          "ja": "貨物の積載重量上限 (kg)",
+          "es": "Carga útil máxima (kg)",
+          "pt-BR": "Limite de carga (kg)",
+          "zh-CN": "货物重量上限（千克）"
+        },
+        "type": "number",
+        "value": 26000,
+        "min": 0,
+        "max": 100000000,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "grid",
+        "label": {
+          "ko": "격자에 들어가는 상자 수",
+          "en": "Boxes in best uniform grid",
+          "ja": "最適な同一向きの箱数",
+          "es": "Cajas en la mejor cuadrícula uniforme",
+          "pt-BR": "Caixas na melhor grade uniforme",
+          "zh-CN": "最佳统一网格箱数"
+        }
+      },
+      {
+        "id": "weightBound",
+        "label": {
+          "ko": "중량 한도로 계산한 상자 수",
+          "en": "Boxes allowed by weight limit",
+          "ja": "重量上限から計算した箱数",
+          "es": "Cajas según el límite de peso",
+          "pt-BR": "Caixas pelo limite de peso",
+          "zh-CN": "按载重限制的箱数"
+        }
+      },
+      {
+        "id": "estimate",
+        "label": {
+          "ko": "두 조건을 반영한 상자 수",
+          "en": "Box count under both limits",
+          "ja": "両条件を満たす箱数",
+          "es": "Cajas dentro de ambos límites",
+          "pt-BR": "Caixas dentro dos dois limites",
+          "zh-CN": "满足两项限制的箱数"
+        }
+      },
+      {
+        "id": "mass",
+        "label": {
+          "ko": "예상 상자 총중량",
+          "en": "Estimated total box weight",
+          "ja": "箱の推定総重量",
+          "es": "Peso total estimado",
+          "pt-BR": "Peso total estimado",
+          "zh-CN": "预计箱子总重量"
+        },
+        "unit": "kg"
+      },
+      {
+        "id": "orientation",
+        "label": {
+          "ko": "배치 방향 (길이 × 너비 × 높이)",
+          "en": "Box orientation (length × width × height)",
+          "ja": "箱の向き（長さ × 幅 × 高さ）",
+          "es": "Orientación (largo × ancho × alto)",
+          "pt-BR": "Orientação (comprimento × largura × altura)",
+          "zh-CN": "箱子摆放方向（长 × 宽 × 高）"
+        },
+        "unit": "cm"
+      }
+    ],
+    "aliases": [
+      "container loading calculator",
+      "컨테이너 박스 적재량",
+      "콘테이너 적재"
+    ],
+    "sources": [
+      {
+        "label": "Hapag-Lloyd · Container specification",
+        "url": "https://static-cf.hapag-lloyd.com/content/dam/website/downloads/local_info/HPL-CONTAINER_SPECIFICATION.pdf"
+      }
+    ]
+  },
+  {
+    "id": 273,
+    "slug": "pallet-box-loading-calculator",
+    "title": {
+      "ko": "팔레트 적재 계산기",
+      "en": "Pallet loading calculator",
+      "ja": "パレット積載計算機",
+      "es": "Calculadora de carga por palé",
+      "pt-BR": "Calculadora de carregamento de palete",
+      "zh-CN": "托盘装箱数量计算器"
+    },
+    "note": {
+      "ko": "상자는 세운 채 바닥에서 90° 회전할 수 있습니다. 같은 배치의 층을 쌓고 입력한 높이·중량 한도를 적용합니다. 상자 압축강도, 고정, 실제 안전하중을 별도로 확인하세요.",
+      "en": "Keep boxes upright and allow a 90° rotation on the pallet. Stack identical layers within the entered height and weight limits. Verify compression strength, securing and safe working load separately.",
+      "ja": "箱を立てたまま平面上で90°回転できます。同じ配置を重ね、入力した高さと重量の上限を適用します。圧縮強度、固定、安全荷重は別途確認します。",
+      "es": "Mantén las cajas verticales y permite un giro de 90° en la base. Apila capas iguales con los límites indicados. Verifica aparte resistencia, sujeción y carga segura.",
+      "pt-BR": "Mantenha as caixas na vertical e permita giro de 90° na base. Empilhe camadas iguais dentro dos limites informados. Verifique resistência, fixação e carga de trabalho segura.",
+      "zh-CN": "箱子保持竖直，可在托盘平面旋转 90°。按输入的高度和重量限制叠放相同层，另行确认抗压强度、固定和安全载荷。"
+    },
+    "fields": [
+      {
+        "id": "length",
+        "label": {
+          "ko": "팔레트 길이 (cm)",
+          "en": "Pallet length (cm)",
+          "ja": "パレットの長さ (cm)",
+          "es": "Largo del palé (cm)",
+          "pt-BR": "Comprimento do palete (cm)",
+          "zh-CN": "托盘长度（厘米）"
+        },
+        "type": "number",
+        "value": 120,
+        "min": 0.001,
+        "max": 10000,
+        "step": "any"
+      },
+      {
+        "id": "width",
+        "label": {
+          "ko": "팔레트 너비 (cm)",
+          "en": "Pallet width (cm)",
+          "ja": "パレットの幅 (cm)",
+          "es": "Ancho del palé (cm)",
+          "pt-BR": "Largura do palete (cm)",
+          "zh-CN": "托盘宽度（厘米）"
+        },
+        "type": "number",
+        "value": 80,
+        "min": 0.001,
+        "max": 10000,
+        "step": "any"
+      },
+      {
+        "id": "remainingHeight",
+        "label": {
+          "ko": "팔레트 자체를 뺀 화물 높이 한도 (cm)",
+          "en": "Height available above the empty pallet (cm)",
+          "ja": "パレット本体を除く貨物高さ上限 (cm)",
+          "es": "Altura disponible sobre el palé vacío (cm)",
+          "pt-BR": "Altura de carga acima do palete vazio (cm)",
+          "zh-CN": "不含空托盘的货物高度上限（厘米）"
+        },
+        "type": "number",
+        "value": 144,
+        "min": 0,
+        "max": 10000,
+        "step": "any"
+      },
+      {
+        "id": "boxLength",
+        "label": {
+          "ko": "상자 길이 (cm)",
+          "en": "Box length (cm)",
+          "ja": "箱の長さ (cm)",
+          "es": "Largo de la caja (cm)",
+          "pt-BR": "Comprimento da caixa (cm)",
+          "zh-CN": "箱长（厘米）"
+        },
+        "type": "number",
+        "value": 30,
+        "min": 0.001,
+        "max": 10000,
+        "step": "any"
+      },
+      {
+        "id": "boxWidth",
+        "label": {
+          "ko": "상자 너비 (cm)",
+          "en": "Box width (cm)",
+          "ja": "箱の幅 (cm)",
+          "es": "Ancho de la caja (cm)",
+          "pt-BR": "Largura da caixa (cm)",
+          "zh-CN": "箱宽（厘米）"
+        },
+        "type": "number",
+        "value": 20,
+        "min": 0.001,
+        "max": 10000,
+        "step": "any"
+      },
+      {
+        "id": "boxHeight",
+        "label": {
+          "ko": "상자 높이 (cm)",
+          "en": "Box height (cm)",
+          "ja": "箱の高さ (cm)",
+          "es": "Alto de la caja (cm)",
+          "pt-BR": "Altura da caixa (cm)",
+          "zh-CN": "箱高（厘米）"
+        },
+        "type": "number",
+        "value": 24,
+        "min": 0.001,
+        "max": 10000,
+        "step": "any"
+      },
+      {
+        "id": "boxWeight",
+        "label": {
+          "ko": "상자 한 개의 중량 (kg)",
+          "en": "Weight per box (kg)",
+          "ja": "箱1個の重量 (kg)",
+          "es": "Peso por caja (kg)",
+          "pt-BR": "Peso por caixa (kg)",
+          "zh-CN": "每箱重量（千克）"
+        },
+        "type": "number",
+        "value": 12,
+        "min": 0.001,
+        "max": 100000,
+        "step": "any"
+      },
+      {
+        "id": "payload",
+        "label": {
+          "ko": "팔레트 자체를 뺀 화물 중량 한도 (kg)",
+          "en": "Cargo weight limit excluding pallet (kg)",
+          "ja": "パレット本体を除く貨物重量上限 (kg)",
+          "es": "Peso límite de la carga sin palé (kg)",
+          "pt-BR": "Limite de peso da carga sem palete (kg)",
+          "zh-CN": "不含托盘的货物重量上限（千克）"
+        },
+        "type": "number",
+        "value": 1300,
+        "min": 0,
+        "max": 100000000,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "perLayer",
+        "label": {
+          "ko": "층당 상자 수",
+          "en": "Boxes per layer",
+          "ja": "1段の箱数",
+          "es": "Cajas por capa",
+          "pt-BR": "Caixas por camada",
+          "zh-CN": "每层箱数"
+        }
+      },
+      {
+        "id": "layers",
+        "label": {
+          "ko": "높이 한도에 따른 전체 층 수",
+          "en": "Layers allowed by height",
+          "ja": "高さで決まる段数",
+          "es": "Capas según la altura",
+          "pt-BR": "Camadas permitidas pela altura",
+          "zh-CN": "高度允许的层数"
+        }
+      },
+      {
+        "id": "estimate",
+        "label": {
+          "ko": "두 한도를 반영한 상자 수",
+          "en": "Box count under both limits",
+          "ja": "両条件を満たす箱数",
+          "es": "Cajas dentro de ambos límites",
+          "pt-BR": "Caixas dentro dos dois limites",
+          "zh-CN": "满足两项限制的箱数"
+        }
+      },
+      {
+        "id": "mass",
+        "label": {
+          "ko": "상자 총중량",
+          "en": "Total box weight",
+          "ja": "箱の総重量",
+          "es": "Peso total de cajas",
+          "pt-BR": "Peso total das caixas",
+          "zh-CN": "箱子总重量"
+        },
+        "unit": "kg"
+      },
+      {
+        "id": "loadHeight",
+        "label": {
+          "ko": "상자 적재 높이",
+          "en": "Loaded box height",
+          "ja": "箱の積み上げ高さ",
+          "es": "Altura de las cajas apiladas",
+          "pt-BR": "Altura da pilha de caixas",
+          "zh-CN": "箱子叠放高度"
+        },
+        "unit": "cm"
+      }
+    ],
+    "aliases": [
+      "파렛트 박스 적재",
+      "pallet calculator",
+      "팔레트 박스 수"
+    ],
+    "sources": [
+      {
+        "label": "EPAL · Euro pallet",
+        "url": "https://www.epal-pallets.org/eu-en/load-carriers/epal-euro-pallet"
+      }
+    ]
+  },
+  {
+    "id": 274,
+    "slug": "freight-density-calculator",
+    "title": {
+      "ko": "화물 밀도 계산기",
+      "en": "Freight density calculator",
+      "ja": "貨物密度計算機",
+      "es": "Calculadora de densidad de carga",
+      "pt-BR": "Calculadora de densidade de carga",
+      "zh-CN": "货物密度计算器"
+    },
+    "note": {
+      "ko": "같은 크기의 포장 단위 전체 총중량을 외부 부피의 합으로 나눕니다. 팔레트를 한 포장 단위로 취급한다면 팔레트까지 포함해 측정하세요.",
+      "en": "Divide the total gross weight by the combined outer volume of identical packages. If a pallet is one package, include it in the measurements.",
+      "ja": "同寸の梱包の合計重量を外寸から求めた総体積で割ります。パレットを1梱包と数える場合はパレットも含めます。",
+      "es": "Divide el peso bruto total por el volumen exterior combinado de bultos iguales. Si un palé cuenta como un bulto, inclúyelo al medir.",
+      "pt-BR": "Divida o peso bruto total pelo volume externo combinado de volumes iguais. Se o palete for um volume, inclua-o nas medidas.",
+      "zh-CN": "用相同包装件的总毛重除以外部总体积。如将托盘视作一个包装件，测量时请包含托盘。"
+    },
+    "fields": [
+      {
+        "id": "length",
+        "label": {
+          "ko": "길이 (cm)",
+          "en": "Length (cm)",
+          "ja": "長さ (cm)",
+          "es": "Largo (cm)",
+          "pt-BR": "Comprimento (cm)",
+          "zh-CN": "长度（厘米）"
+        },
+        "type": "number",
+        "value": 60,
+        "min": 0.001,
+        "max": 10000,
+        "step": "any"
+      },
+      {
+        "id": "width",
+        "label": {
+          "ko": "너비 (cm)",
+          "en": "Width (cm)",
+          "ja": "幅 (cm)",
+          "es": "Ancho (cm)",
+          "pt-BR": "Largura (cm)",
+          "zh-CN": "宽度（厘米）"
+        },
+        "type": "number",
+        "value": 40,
+        "min": 0.001,
+        "max": 10000,
+        "step": "any"
+      },
+      {
+        "id": "height",
+        "label": {
+          "ko": "높이 (cm)",
+          "en": "Height (cm)",
+          "ja": "高さ (cm)",
+          "es": "Alto (cm)",
+          "pt-BR": "Altura (cm)",
+          "zh-CN": "高度（厘米）"
+        },
+        "type": "number",
+        "value": 30,
+        "min": 0.001,
+        "max": 10000,
+        "step": "any"
+      },
+      {
+        "id": "boxes",
+        "label": {
+          "ko": "같은 크기의 포장 단위 수",
+          "en": "Number of identical packages",
+          "ja": "同寸の梱包数",
+          "es": "Cantidad de bultos iguales",
+          "pt-BR": "Quantidade de volumes iguais",
+          "zh-CN": "相同尺寸的包装件数"
+        },
+        "type": "number",
+        "value": 10,
+        "min": 1,
+        "max": 1000000,
+        "step": 1
+      },
+      {
+        "id": "mass",
+        "label": {
+          "ko": "총중량 (kg)",
+          "en": "Total weight (kg)",
+          "ja": "総重量 (kg)",
+          "es": "Peso total (kg)",
+          "pt-BR": "Peso total (kg)",
+          "zh-CN": "总重量（千克）"
+        },
+        "type": "number",
+        "value": 95,
+        "min": 0.001,
+        "max": 100000000,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "volume",
+        "label": {
+          "ko": "화물 전체 부피",
+          "en": "Total freight volume",
+          "ja": "貨物の総体積",
+          "es": "Volumen total de carga",
+          "pt-BR": "Volume total da carga",
+          "zh-CN": "货物总体积"
+        },
+        "unit": "m³"
+      },
+      {
+        "id": "metric",
+        "label": {
+          "ko": "미터법 밀도",
+          "en": "Metric density",
+          "ja": "メートル法の密度",
+          "es": "Densidad métrica",
+          "pt-BR": "Densidade métrica",
+          "zh-CN": "公制密度"
+        },
+        "unit": "kg/m³"
+      },
+      {
+        "id": "imperial",
+        "label": {
+          "ko": "세제곱피트당 파운드",
+          "en": "Pounds per cubic foot",
+          "ja": "立方フィート当たりのポンド",
+          "es": "Libras por pie cúbico",
+          "pt-BR": "Libras por pé cúbico",
+          "zh-CN": "每立方英尺的磅数"
+        },
+        "unit": "lb/ft³"
+      }
+    ],
+    "aliases": [
+      "freight density calculator",
+      "화물 밀도",
+      "운임 밀도"
+    ],
+    "sources": []
+  },
+  {
+    "id": 275,
+    "slug": "delivery-window-lead-time-calculator",
+    "title": {
+      "ko": "배송 리드타임 계산기",
+      "en": "Delivery lead time calculator",
+      "ja": "配送リードタイム計算機",
+      "es": "Calculadora de plazo de entrega",
+      "pt-BR": "Calculadora de prazo de entrega",
+      "zh-CN": "配送提前期计算器"
+    },
+    "note": {
+      "ko": "시작일 다음 날부터 준비 기간과 운송 기간을 셉니다. 영업일을 선택하면 주말과 직접 입력한 휴무일을 제외합니다. 실제 배송일은 운송사 일정에 따릅니다.",
+      "en": "Count preparation and transit days from the day after the start date. Business-day mode excludes weekends and holidays you enter. Actual delivery depends on the carrier.",
+      "ja": "開始日の翌日から準備と輸送の日数を数えます。営業日モードでは土日と入力した休業日を除きます。実際の配送日は運送会社によります。",
+      "es": "Cuenta los días de preparación y tránsito desde el día siguiente al inicio. Los días hábiles excluyen fines de semana y festivos indicados. La entrega real depende del transportista.",
+      "pt-BR": "Conte preparação e transporte a partir do dia após o início. Dias úteis excluem fins de semana e feriados informados. A entrega real depende da transportadora.",
+      "zh-CN": "从起始日的次日开始计算准备与运输天数。工作日模式排除周末及填入的休息日。实际到达时间以承运商为准。"
+    },
+    "fields": [
+      {
+        "id": "start",
+        "label": {
+          "ko": "시작일",
+          "en": "Start date",
+          "ja": "開始日",
+          "es": "Fecha inicial",
+          "pt-BR": "Data inicial",
+          "zh-CN": "起始日"
+        },
+        "type": "date",
+        "value": "today",
+        "min": "1900-01-01",
+        "max": "2100-12-31"
+      },
+      {
+        "id": "prep",
+        "label": {
+          "ko": "발송 준비 일수",
+          "en": "Preparation days",
+          "ja": "発送準備日数",
+          "es": "Días de preparación",
+          "pt-BR": "Dias de preparação",
+          "zh-CN": "准备天数"
+        },
+        "type": "number",
+        "value": 1,
+        "min": 0,
+        "max": 365,
+        "step": 1
+      },
+      {
+        "id": "early",
+        "label": {
+          "ko": "최소 운송 일수",
+          "en": "Minimum transit days",
+          "ja": "最短輸送日数",
+          "es": "Días mínimos de tránsito",
+          "pt-BR": "Dias mínimos de transporte",
+          "zh-CN": "最短运输天数"
+        },
+        "type": "number",
+        "value": 2,
+        "min": 0,
+        "max": 365,
+        "step": 1
+      },
+      {
+        "id": "late",
+        "label": {
+          "ko": "최대 운송 일수",
+          "en": "Maximum transit days",
+          "ja": "最長輸送日数",
+          "es": "Días máximos de tránsito",
+          "pt-BR": "Dias máximos de transporte",
+          "zh-CN": "最长运输天数"
+        },
+        "type": "number",
+        "value": 4,
+        "min": 0,
+        "max": 365,
+        "step": 1
+      },
+      {
+        "id": "days",
+        "label": {
+          "ko": "일수 기준",
+          "en": "Days to count",
+          "ja": "日数の数え方",
+          "es": "Tipo de días",
+          "pt-BR": "Dias a contar",
+          "zh-CN": "计日方式"
+        },
+        "type": "select",
+        "value": "weekdays",
+        "options": [
+          {
+            "value": "weekdays",
+            "label": {
+              "ko": "영업일",
+              "en": "Business days",
+              "ja": "営業日",
+              "es": "Días hábiles",
+              "pt-BR": "Dias úteis",
+              "zh-CN": "工作日"
+            }
+          },
+          {
+            "value": "calendar",
+            "label": {
+              "ko": "달력에 있는 모든 날",
+              "en": "Calendar days",
+              "ja": "暦日",
+              "es": "Días naturales",
+              "pt-BR": "Dias corridos",
+              "zh-CN": "自然日"
+            }
+          }
+        ]
+      },
+      {
+        "id": "holidays",
+        "label": {
+          "ko": "제외할 휴무일 (YYYY-MM-DD, 쉼표로 구분)",
+          "en": "Holidays to skip (YYYY-MM-DD, comma separated)",
+          "ja": "除外する休業日（YYYY-MM-DD、カンマ区切り）",
+          "es": "Festivos excluidos (AAAA-MM-DD, separados por comas)",
+          "pt-BR": "Feriados a excluir (AAAA-MM-DD, separados por vírgulas)",
+          "zh-CN": "跳过的休息日（YYYY-MM-DD，逗号分隔）"
+        },
+        "type": "text",
+        "value": "",
+        "required": false,
+        "maxlength": 1200
+      }
+    ],
+    "results": [
+      {
+        "id": "early",
+        "label": {
+          "ko": "이른 예상 도착일",
+          "en": "Earliest estimated arrival",
+          "ja": "最も早い到着予定日",
+          "es": "Llegada estimada más temprana",
+          "pt-BR": "Chegada estimada mais cedo",
+          "zh-CN": "最早预计到达日期"
+        }
+      },
+      {
+        "id": "late",
+        "label": {
+          "ko": "늦은 예상 도착일",
+          "en": "Latest estimated arrival",
+          "ja": "最も遅い到着予定日",
+          "es": "Llegada estimada más tardía",
+          "pt-BR": "Chegada estimada mais tarde",
+          "zh-CN": "最晚预计到达日期"
+        }
+      },
+      {
+        "id": "minDays",
+        "label": {
+          "ko": "선택한 기준의 최소 일수",
+          "en": "Shortest duration under selected calendar",
+          "ja": "選んだ方式での最短日数",
+          "es": "Duración mínima según el calendario elegido",
+          "pt-BR": "Duração mínima pelo calendário escolhido",
+          "zh-CN": "所选计日方式下的最短天数"
+        }
+      },
+      {
+        "id": "maxDays",
+        "label": {
+          "ko": "선택한 기준의 최대 일수",
+          "en": "Longest duration under selected calendar",
+          "ja": "選んだ方式での最長日数",
+          "es": "Duración máxima según el calendario elegido",
+          "pt-BR": "Duração máxima pelo calendário escolhido",
+          "zh-CN": "所选计日方式下的最长天数"
+        }
+      }
+    ],
+    "aliases": [
+      "delivery lead time calculator",
+      "배송 예상일",
+      "배송 영업일"
+    ],
+    "sources": [
+      {
+        "label": "UPS · Calculate Time and Cost",
+        "url": "https://wwwapps.ups.com/ctc/request?loc=en_US"
+      }
+    ]
+  },
+  {
+    "id": 276,
+    "slug": "inventory-safety-stock-calculator",
+    "title": {
+      "ko": "안전재고 계산기",
+      "en": "Safety stock calculator",
+      "ja": "安全在庫計算機",
+      "es": "Calculadora de stock de seguridad",
+      "pt-BR": "Calculadora de estoque de segurança",
+      "zh-CN": "安全库存计算器"
+    },
+    "note": {
+      "ko": "일일 수요와 리드타임이 서로 독립이고 리드타임 중 수요가 정규분포로 근사된다는 가정입니다. 선택한 서비스 확률에 따른 안전재고를 정수로 올림합니다.",
+      "en": "Assume daily demand and lead time are independent and demand over lead time is approximately normal. Safety stock for the chosen cycle service probability is rounded up.",
+      "ja": "日次需要とリードタイムを独立とし、期間内需要を正規分布で近似します。指定したサイクルサービス確率に対し、安全在庫を整数に切り上げます。",
+      "es": "Supone que la demanda diaria y el plazo son independientes y que la demanda durante ese plazo se aproxima a una normal. Redondea el stock hacia arriba.",
+      "pt-BR": "Supõe independência entre demanda diária e prazo e aproximação normal da demanda durante o prazo. Arredonda o estoque de segurança para cima.",
+      "zh-CN": "假设日需求与提前期相互独立，且提前期内的需求近似正态分布。按所选周期服务概率计算并向上取整安全库存。"
+    },
+    "fields": [
+      {
+        "id": "demand",
+        "label": {
+          "ko": "하루 평균 수요",
+          "en": "Average daily demand",
+          "ja": "1日平均需要",
+          "es": "Demanda diaria media",
+          "pt-BR": "Demanda média diária",
+          "zh-CN": "平均日需求"
+        },
+        "type": "number",
+        "value": 30,
+        "min": 0,
+        "max": 100000000,
+        "step": "any"
+      },
+      {
+        "id": "demandSD",
+        "label": {
+          "ko": "일일 수요의 표준편차",
+          "en": "Daily demand standard deviation",
+          "ja": "日次需要の標準偏差",
+          "es": "Desviación estándar de la demanda diaria",
+          "pt-BR": "Desvio padrão da demanda diária",
+          "zh-CN": "日需求标准差"
+        },
+        "type": "number",
+        "value": 8,
+        "min": 0,
+        "max": 100000000,
+        "step": "any"
+      },
+      {
+        "id": "lead",
+        "label": {
+          "ko": "평균 리드타임 (일)",
+          "en": "Average lead time (days)",
+          "ja": "平均リードタイム（日）",
+          "es": "Plazo medio (días)",
+          "pt-BR": "Prazo médio (dias)",
+          "zh-CN": "平均提前期（天）"
+        },
+        "type": "number",
+        "value": 7,
+        "min": 0,
+        "max": 3650,
+        "step": "any"
+      },
+      {
+        "id": "leadSD",
+        "label": {
+          "ko": "리드타임의 표준편차 (일)",
+          "en": "Lead-time standard deviation (days)",
+          "ja": "リードタイムの標準偏差（日）",
+          "es": "Desviación estándar del plazo (días)",
+          "pt-BR": "Desvio padrão do prazo (dias)",
+          "zh-CN": "提前期标准差（天）"
+        },
+        "type": "number",
+        "value": 1,
+        "min": 0,
+        "max": 3650,
+        "step": "any"
+      },
+      {
+        "id": "service",
+        "label": {
+          "ko": "재고 부족 없이 한 주기를 마칠 확률",
+          "en": "Probability of a cycle without stockout",
+          "ja": "欠品なく1サイクルを終える確率",
+          "es": "Probabilidad de completar un ciclo sin rotura de stock",
+          "pt-BR": "Probabilidade de um ciclo sem falta de estoque",
+          "zh-CN": "一个周期内不缺货的概率"
+        },
+        "type": "select",
+        "value": "1.644853626951",
+        "options": [
+          {
+            "value": "1.281551565545",
+            "label": {
+              "ko": "90%",
+              "en": "90%",
+              "ja": "90%",
+              "es": "90 %",
+              "pt-BR": "90%",
+              "zh-CN": "90%"
+            }
+          },
+          {
+            "value": "1.644853626951",
+            "label": {
+              "ko": "95%",
+              "en": "95%",
+              "ja": "95%",
+              "es": "95 %",
+              "pt-BR": "95%",
+              "zh-CN": "95%"
+            }
+          },
+          {
+            "value": "1.959963984540",
+            "label": {
+              "ko": "97.5%",
+              "en": "97.5%",
+              "ja": "97.5%",
+              "es": "97,5 %",
+              "pt-BR": "97,5%",
+              "zh-CN": "97.5%"
+            }
+          },
+          {
+            "value": "2.326347874041",
+            "label": {
+              "ko": "99%",
+              "en": "99%",
+              "ja": "99%",
+              "es": "99 %",
+              "pt-BR": "99%",
+              "zh-CN": "99%"
+            }
+          }
+        ]
+      }
+    ],
+    "results": [
+      {
+        "id": "safety",
+        "label": {
+          "ko": "안전재고",
+          "en": "Safety stock",
+          "ja": "安全在庫",
+          "es": "Stock de seguridad",
+          "pt-BR": "Estoque de segurança",
+          "zh-CN": "安全库存"
+        }
+      },
+      {
+        "id": "leadDemandSD",
+        "label": {
+          "ko": "리드타임 수요의 표준편차",
+          "en": "Lead-time demand standard deviation",
+          "ja": "期間内需要の標準偏差",
+          "es": "Desviación estándar de la demanda en el plazo",
+          "pt-BR": "Desvio padrão da demanda durante o prazo",
+          "zh-CN": "提前期需求标准差"
+        }
+      },
+      {
+        "id": "reorder",
+        "label": {
+          "ko": "재주문점",
+          "en": "Reorder point",
+          "ja": "発注点",
+          "es": "Punto de pedido",
+          "pt-BR": "Ponto de reposição",
+          "zh-CN": "再订货点"
+        }
+      }
+    ],
+    "aliases": [
+      "safety stock calculator",
+      "안전재고 수량",
+      "서비스 수준 안전재고"
+    ],
+    "sources": [
+      {
+        "label": "Oracle NetSuite · Inventory optimization",
+        "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/article_0702045810.html"
+      }
+    ]
+  },
+  {
+    "id": 277,
+    "slug": "inventory-reorder-point-calculator",
+    "title": {
+      "ko": "재주문점 계산기",
+      "en": "Reorder point calculator",
+      "ja": "発注点計算機",
+      "es": "Calculadora de punto de pedido",
+      "pt-BR": "Calculadora de ponto de reposição",
+      "zh-CN": "再订货点计算器"
+    },
+    "note": {
+      "ko": "하루 평균 수요에 리드타임을 곱하고 안전재고를 더해 재주문점으로 사용합니다. 현재고와 입고 예정량에서 미출고 주문량을 뺀 재고 위치를 재주문점과 비교하세요.",
+      "en": "Multiply daily demand by lead time and add safety stock to get the reorder point. Compare it with stock on hand plus incoming stock minus backorders.",
+      "ja": "日次平均需要にリードタイムを掛け、安全在庫を足すと発注点になります。手持ちに入荷予定を足して未出荷分を引いた在庫ポジションと比較します。",
+      "es": "Multiplica la demanda diaria por el plazo y añade el stock de seguridad. Compara el punto con el stock disponible más las entradas menos los pedidos pendientes.",
+      "pt-BR": "Multiplique a demanda diária pelo prazo e some o estoque de segurança. Compare com o estoque atual mais as entradas menos os pedidos atrasados.",
+      "zh-CN": "日需求乘提前期再加安全库存得到再订货点。用现有库存加待入库量减去未交订单与之比较。"
+    },
+    "fields": [
+      {
+        "id": "demand",
+        "label": {
+          "ko": "하루 평균 수요",
+          "en": "Average daily demand",
+          "ja": "1日平均需要",
+          "es": "Demanda diaria media",
+          "pt-BR": "Demanda média diária",
+          "zh-CN": "平均日需求"
+        },
+        "type": "number",
+        "value": 30,
+        "min": 0,
+        "max": 100000000,
+        "step": "any"
+      },
+      {
+        "id": "lead",
+        "label": {
+          "ko": "평균 리드타임 (일)",
+          "en": "Average lead time (days)",
+          "ja": "平均リードタイム（日）",
+          "es": "Plazo medio (días)",
+          "pt-BR": "Prazo médio (dias)",
+          "zh-CN": "平均提前期（天）"
+        },
+        "type": "number",
+        "value": 7,
+        "min": 0,
+        "max": 3650,
+        "step": "any"
+      },
+      {
+        "id": "safety",
+        "label": {
+          "ko": "안전재고",
+          "en": "Safety stock",
+          "ja": "安全在庫",
+          "es": "Stock de seguridad",
+          "pt-BR": "Estoque de segurança",
+          "zh-CN": "安全库存"
+        },
+        "type": "number",
+        "value": 61,
+        "min": 0,
+        "max": 100000000,
+        "step": 1
+      },
+      {
+        "id": "available",
+        "label": {
+          "ko": "현재고",
+          "en": "On-hand stock",
+          "ja": "手持ち在庫",
+          "es": "Stock disponible",
+          "pt-BR": "Estoque em mãos",
+          "zh-CN": "现有库存"
+        },
+        "type": "number",
+        "value": 220,
+        "min": 0,
+        "max": 100000000,
+        "step": 1
+      },
+      {
+        "id": "incoming",
+        "label": {
+          "ko": "입고 예정 수량",
+          "en": "Incoming stock",
+          "ja": "入荷予定数",
+          "es": "Existencias en camino",
+          "pt-BR": "Estoque a receber",
+          "zh-CN": "待入库量"
+        },
+        "type": "number",
+        "value": 50,
+        "min": 0,
+        "max": 100000000,
+        "step": 1
+      },
+      {
+        "id": "backlog",
+        "label": {
+          "ko": "미출고 주문 수량",
+          "en": "Backorders",
+          "ja": "未出荷受注数",
+          "es": "Pedidos pendientes",
+          "pt-BR": "Pedidos em atraso",
+          "zh-CN": "未交订单量"
+        },
+        "type": "number",
+        "value": 20,
+        "min": 0,
+        "max": 100000000,
+        "step": 1
+      }
+    ],
+    "results": [
+      {
+        "id": "reorder",
+        "label": {
+          "ko": "재주문점",
+          "en": "Reorder point",
+          "ja": "発注点",
+          "es": "Punto de pedido",
+          "pt-BR": "Ponto de reposição",
+          "zh-CN": "再订货点"
+        }
+      },
+      {
+        "id": "duringLead",
+        "label": {
+          "ko": "리드타임 중 예상 수요",
+          "en": "Estimated lead-time demand",
+          "ja": "期間内の予想需要",
+          "es": "Demanda estimada durante el plazo",
+          "pt-BR": "Demanda estimada no prazo",
+          "zh-CN": "提前期预计需求"
+        }
+      },
+      {
+        "id": "position",
+        "label": {
+          "ko": "현재 재고 위치",
+          "en": "Current inventory position",
+          "ja": "現在の在庫ポジション",
+          "es": "Posición actual de inventario",
+          "pt-BR": "Posição atual de estoque",
+          "zh-CN": "当前库存位置"
+        }
+      },
+      {
+        "id": "headroom",
+        "label": {
+          "ko": "재주문점 대비 여유 수량",
+          "en": "Units above reorder point",
+          "ja": "発注点を上回る数",
+          "es": "Unidades por encima del punto de pedido",
+          "pt-BR": "Unidades acima do ponto de reposição",
+          "zh-CN": "高于再订货点的数量"
+        }
+      }
+    ],
+    "aliases": [
+      "reorder point calculator",
+      "발주 시점",
+      "발주점 계산"
+    ],
+    "sources": [
+      {
+        "label": "Oracle NetSuite · Inventory optimization",
+        "url": "https://docs.oracle.com/en/cloud/saas/netsuite/ns-online-help/article_0702045810.html"
+      },
+      {
+        "label": "Oracle Inventory · Reorder point planning",
+        "url": "https://docs.oracle.com/cd/E26401_01/doc.122/e48820/T291651T292324.htm"
+      }
+    ]
+  },
+  {
+    "id": 278,
+    "slug": "economic-order-quantity-calculator",
+    "title": {
+      "ko": "경제적 주문량 EOQ 계산기",
+      "en": "Economic order quantity calculator",
+      "ja": "経済的発注量 EOQ 計算機",
+      "es": "Calculadora de cantidad económica de pedido",
+      "pt-BR": "Calculadora de lote econômico de compra",
+      "zh-CN": "经济订货量计算器"
+    },
+    "note": {
+      "ko": "수요와 비용이 일정하고 품절·수량 할인은 없다고 가정합니다. 주문비와 보유비의 합을 최소화하는 이론 주문량과 연간 비용을 계산합니다.",
+      "en": "Assume constant demand and costs, with no stockouts or quantity discounts. Estimate the theoretical order size that minimizes ordering and holding costs.",
+      "ja": "需要と費用が一定で、欠品・数量割引がないと仮定し、発注費と保管費を最小化する理論発注量を求めます。",
+      "es": "Supone demanda y costos constantes, sin roturas de stock ni descuentos por volumen. Calcula el lote teórico que minimiza los costos de pedido y mantenimiento.",
+      "pt-BR": "Supõe demanda e custos constantes, sem falta de estoque nem descontos. Calcula o lote teórico que minimiza custos de pedido e de manutenção.",
+      "zh-CN": "假设需求与成本恒定，并且无缺货或数量折扣。计算使订货与库存持有成本最低的理论订货量。"
+    },
+    "fields": [
+      {
+        "id": "demand",
+        "label": {
+          "ko": "연간 수요량",
+          "en": "Annual demand",
+          "ja": "年間需要量",
+          "es": "Demanda anual",
+          "pt-BR": "Demanda anual",
+          "zh-CN": "年需求量"
+        },
+        "type": "number",
+        "value": 10000,
+        "min": 0.001,
+        "max": 100000000,
+        "step": "any"
+      },
+      {
+        "id": "orderCost",
+        "label": {
+          "ko": "주문 한 번의 비용",
+          "en": "Cost per order",
+          "ja": "1回当たりの発注費",
+          "es": "Costo por pedido",
+          "pt-BR": "Custo por pedido",
+          "zh-CN": "每次订货成本"
+        },
+        "type": "number",
+        "value": 25,
+        "min": 0.001,
+        "max": 100000000,
+        "step": "any"
+      },
+      {
+        "id": "holdingCost",
+        "label": {
+          "ko": "상품 한 단위의 연간 보유비",
+          "en": "Annual holding cost per unit",
+          "ja": "1単位当たりの年間保管費",
+          "es": "Costo anual de mantenimiento por unidad",
+          "pt-BR": "Custo anual de manutenção por unidade",
+          "zh-CN": "单位商品年持有成本"
+        },
+        "type": "number",
+        "value": 2,
+        "min": 0.001,
+        "max": 100000000,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "quantity",
+        "label": {
+          "ko": "이론상 주문량",
+          "en": "Theoretical quantity per order",
+          "ja": "理論発注量",
+          "es": "Cantidad teórica por pedido",
+          "pt-BR": "Quantidade teórica por pedido",
+          "zh-CN": "理论订货量"
+        }
+      },
+      {
+        "id": "orders",
+        "label": {
+          "ko": "연간 주문 횟수 예상값",
+          "en": "Estimated orders per year",
+          "ja": "年間発注回数の目安",
+          "es": "Pedidos anuales estimados",
+          "pt-BR": "Pedidos anuais estimados",
+          "zh-CN": "预计年订货次数"
+        }
+      },
+      {
+        "id": "total",
+        "label": {
+          "ko": "연간 주문비·보유비 합계",
+          "en": "Annual ordering and holding cost",
+          "ja": "年間発注費・保管費の合計",
+          "es": "Costo anual de pedidos y mantenimiento",
+          "pt-BR": "Custo anual de pedidos e manutenção",
+          "zh-CN": "年订货及库存持有总成本"
+        }
+      }
+    ],
+    "aliases": [
+      "EOQ calculator",
+      "경제적 발주량",
+      "최적 주문량"
+    ],
+    "sources": [
+      {
+        "label": "Oracle Inventory · Reorder point planning",
+        "url": "https://docs.oracle.com/cd/E26401_01/doc.122/e48820/T291651T292324.htm"
+      }
+    ]
+  },
+  {
+    "id": 279,
+    "slug": "inventory-turnover-ratio-calculator",
+    "title": {
+      "ko": "재고 회전율 계산기",
+      "en": "Inventory turnover calculator",
+      "ja": "在庫回転率計算機",
+      "es": "Calculadora de rotación de inventario",
+      "pt-BR": "Calculadora de giro de estoque",
+      "zh-CN": "库存周转率计算器"
+    },
+    "note": {
+      "ko": "같은 기간의 매출원가를 기초재고와 기말재고의 평균으로 나눕니다. 회전율이 양수이면 기간 일수를 회전율로 나눠 재고 보유일을 추정합니다.",
+      "en": "Divide the period’s cost of goods sold by the average of opening and closing inventory. When turnover is positive, divide the period length by turnover to estimate days held.",
+      "ja": "期間の売上原価を期首・期末在庫の平均で割ります。回転率が正なら期間日数を回転率で割り、保有日数を推定します。",
+      "es": "Divide el costo de ventas del período por el promedio de inventario inicial y final. Si la rotación es positiva, divide los días del período por la rotación.",
+      "pt-BR": "Divida o custo das mercadorias vendidas pela média do estoque inicial e final. Com giro positivo, divida os dias do período pelo giro para estimar os dias de estoque.",
+      "zh-CN": "用同期销货成本除以期初和期末库存的平均值。周转率大于零时，用期间天数除以周转率估算库存持有天数。"
+    },
+    "fields": [
+      {
+        "id": "salesCost",
+        "label": {
+          "ko": "기간 매출원가",
+          "en": "Cost of goods sold for the period",
+          "ja": "期間の売上原価",
+          "es": "Costo de ventas del período",
+          "pt-BR": "Custo das mercadorias vendidas no período",
+          "zh-CN": "同期销货成本"
+        },
+        "type": "number",
+        "value": 180000,
+        "min": 0,
+        "max": 100000000,
+        "step": "any"
+      },
+      {
+        "id": "start",
+        "label": {
+          "ko": "기초재고 금액",
+          "en": "Opening inventory value",
+          "ja": "期首在庫額",
+          "es": "Valor inicial del inventario",
+          "pt-BR": "Valor do estoque inicial",
+          "zh-CN": "期初库存金额"
+        },
+        "type": "number",
+        "value": 40000,
+        "min": 0,
+        "max": 100000000,
+        "step": "any"
+      },
+      {
+        "id": "end",
+        "label": {
+          "ko": "기말재고 금액",
+          "en": "Closing inventory value",
+          "ja": "期末在庫額",
+          "es": "Valor final del inventario",
+          "pt-BR": "Valor do estoque final",
+          "zh-CN": "期末库存金额"
+        },
+        "type": "number",
+        "value": 50000,
+        "min": 0,
+        "max": 100000000,
+        "step": "any"
+      },
+      {
+        "id": "period",
+        "label": {
+          "ko": "기간 (일)",
+          "en": "Period (days)",
+          "ja": "期間（日）",
+          "es": "Período (días)",
+          "pt-BR": "Período (dias)",
+          "zh-CN": "期间（天）"
+        },
+        "type": "number",
+        "value": 365,
+        "min": 1,
+        "max": 36500,
+        "step": 1
+      }
+    ],
+    "results": [
+      {
+        "id": "average",
+        "label": {
+          "ko": "평균재고 금액",
+          "en": "Average inventory value",
+          "ja": "平均在庫額",
+          "es": "Valor medio del inventario",
+          "pt-BR": "Valor médio do estoque",
+          "zh-CN": "平均库存金额"
+        }
+      },
+      {
+        "id": "turnover",
+        "label": {
+          "ko": "기간 재고 회전 횟수",
+          "en": "Inventory turns for the period",
+          "ja": "期間中の在庫回転数",
+          "es": "Vueltas del inventario en el período",
+          "pt-BR": "Giros no período",
+          "zh-CN": "期间库存周转次数"
+        }
+      },
+      {
+        "id": "days",
+        "label": {
+          "ko": "평균 재고 보유일",
+          "en": "Estimated days held",
+          "ja": "推定在庫保有日数",
+          "es": "Días estimados de inventario",
+          "pt-BR": "Dias estimados de estoque",
+          "zh-CN": "预计库存持有天数"
+        }
+      }
+    ],
+    "aliases": [
+      "inventory turnover calculator",
+      "재고 회전율",
+      "재고보유일수"
+    ],
+    "sources": [
+      {
+        "label": "OpenStax · Inventory turnover",
+        "url": "https://openstax.org/books/principles-financial-accounting/pages/10-5-examine-the-efficiency-of-inventory-management-using-financial-ratios"
+      }
+    ]
+  },
+  {
+    "id": 280,
+    "slug": "freight-cost-per-unit-calculator",
+    "title": {
+      "ko": "운송비 단가 계산기",
+      "en": "Freight cost per unit calculator",
+      "ja": "運賃単価計算機",
+      "es": "Calculadora de flete por unidad",
+      "pt-BR": "Calculadora de frete por unidade",
+      "zh-CN": "单位运输成本计算器"
+    },
+    "note": {
+      "ko": "기본 운송비와 유류·기타 비용을 같은 통화로 합산해 수량으로 나눕니다. 화물 총중량을 입력하면 kg당 비용도 계산합니다.",
+      "en": "Add the base freight charge, fuel surcharge and extras in the same currency and divide by unit count. Enter total weight for an optional cost per kilogram.",
+      "ja": "基本運賃と燃油・その他費用を同じ通貨で合算し、数量で割ります。貨物の総重量を入力するとkg単価も出ます。",
+      "es": "Suma el flete base, el recargo de combustible y otros cargos en la misma moneda y divide por las unidades. Introduce el peso total para calcular el costo por kg.",
+      "pt-BR": "Some frete base, adicional de combustível e extras na mesma moeda e divida pela quantidade. Informe o peso total para obter o custo por kg.",
+      "zh-CN": "用同一货币合计基本运费、燃油附加费及其他费用，再除以件数。填写总重后还可计算每千克费用。"
+    },
+    "fields": [
+      {
+        "id": "base",
+        "label": {
+          "ko": "기본 운송비",
+          "en": "Base freight charge",
+          "ja": "基本運賃",
+          "es": "Flete base",
+          "pt-BR": "Frete base",
+          "zh-CN": "基本运费"
+        },
+        "type": "number",
+        "value": 240,
+        "min": 0,
+        "max": 100000000,
+        "step": "any"
+      },
+      {
+        "id": "fuel",
+        "label": {
+          "ko": "유류 할증료",
+          "en": "Fuel surcharge",
+          "ja": "燃油加算額",
+          "es": "Recargo de combustible",
+          "pt-BR": "Adicional de combustível",
+          "zh-CN": "燃油附加费"
+        },
+        "type": "number",
+        "value": 30,
+        "min": 0,
+        "max": 100000000,
+        "step": "any"
+      },
+      {
+        "id": "other",
+        "label": {
+          "ko": "기타 비용",
+          "en": "Other charges",
+          "ja": "その他費用",
+          "es": "Otros cargos",
+          "pt-BR": "Outras taxas",
+          "zh-CN": "其他费用"
+        },
+        "type": "number",
+        "value": 10,
+        "min": 0,
+        "max": 100000000,
+        "step": "any"
+      },
+      {
+        "id": "units",
+        "label": {
+          "ko": "운송한 상품 수량",
+          "en": "Units shipped",
+          "ja": "配送した商品数",
+          "es": "Unidades enviadas",
+          "pt-BR": "Unidades enviadas",
+          "zh-CN": "运输件数"
+        },
+        "type": "number",
+        "value": 70,
+        "min": 1,
+        "max": 100000000,
+        "step": 1
+      },
+      {
+        "id": "weight",
+        "label": {
+          "ko": "총중량 (kg)",
+          "en": "Total weight (kg)",
+          "ja": "総重量 (kg)",
+          "es": "Peso total (kg)",
+          "pt-BR": "Peso total (kg)",
+          "zh-CN": "总重量（千克）"
+        },
+        "type": "number",
+        "value": 140,
+        "min": 0,
+        "max": 100000000,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "total",
+        "label": {
+          "ko": "총비용",
+          "en": "Total cost",
+          "ja": "総費用",
+          "es": "Costo total",
+          "pt-BR": "Custo total",
+          "zh-CN": "总成本"
+        }
+      },
+      {
+        "id": "perUnit",
+        "label": {
+          "ko": "상품 한 개당 운송비",
+          "en": "Cost per unit",
+          "ja": "商品1個当たりの運賃",
+          "es": "Costo por unidad",
+          "pt-BR": "Custo por unidade",
+          "zh-CN": "每件运输费"
+        }
+      },
+      {
+        "id": "perKg",
+        "label": {
+          "ko": "1kg당 운송비",
+          "en": "Cost per kilogram",
+          "ja": "1kg当たりの運賃",
+          "es": "Costo por kg",
+          "pt-BR": "Custo por kg",
+          "zh-CN": "每千克运输费"
+        }
+      }
+    ],
+    "aliases": [
+      "freight cost per unit",
+      "개당 배송비",
+      "운송비 배부"
+    ],
+    "sources": []
+  }
+]

@@ -1,0 +1,3687 @@
+[
+  {
+    "id": 211,
+    "slug": "rectangle-area-perimeter-calculator",
+    "title": {
+      "ko": "직사각형 넓이·둘레 계산기",
+      "en": "Rectangle area and perimeter calculator",
+      "ja": "長方形の面積・周長計算機",
+      "es": "Calculadora de área y perímetro del rectángulo",
+      "pt-BR": "Calculadora de área e perímetro do retângulo",
+      "zh-CN": "矩形面积与周长计算器"
+    },
+    "note": {
+      "ko": "가로와 세로를 같은 단위로 입력하세요. 둘레와 대각선은 입력 길이 단위, 넓이는 그 제곱 단위입니다.",
+      "en": "Use one length unit for both sides. The perimeter and diagonal keep that unit, and the area uses its square.",
+      "ja": "縦と横を同じ単位で入力します。周長と対角線は同じ単位、面積はその二乗です。",
+      "es": "Usa la misma unidad en ambos lados. El perímetro y la diagonal mantienen la unidad; el área usa su cuadrado.",
+      "pt-BR": "Use a mesma unidade nos dois lados. O perímetro e a diagonal mantêm a unidade; a área usa seu quadrado.",
+      "zh-CN": "两条边使用相同单位。周长与对角线沿用长度单位，面积使用平方单位。"
+    },
+    "fields": [
+      {
+        "id": "width",
+        "label": {
+          "ko": "가로 길이",
+          "en": "Width",
+          "ja": "幅",
+          "es": "Anchura",
+          "pt-BR": "Largura",
+          "zh-CN": "宽度"
+        },
+        "type": "number",
+        "value": 8,
+        "min": 1e-06,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "height",
+        "label": {
+          "ko": "수직 높이",
+          "en": "Perpendicular height",
+          "ja": "垂直な高さ",
+          "es": "Altura perpendicular",
+          "pt-BR": "Altura perpendicular",
+          "zh-CN": "垂直高度"
+        },
+        "type": "number",
+        "value": 5,
+        "min": 1e-06,
+        "max": 1000000000000.0
+      }
+    ],
+    "results": [
+      {
+        "id": "area",
+        "label": {
+          "ko": "넓이",
+          "en": "Area",
+          "ja": "面積",
+          "es": "Área",
+          "pt-BR": "Área",
+          "zh-CN": "面积"
+        }
+      },
+      {
+        "id": "perimeter",
+        "label": {
+          "ko": "둘레",
+          "en": "Perimeter",
+          "ja": "周長",
+          "es": "Perímetro",
+          "pt-BR": "Perímetro",
+          "zh-CN": "周长"
+        }
+      },
+      {
+        "id": "diagonal",
+        "label": {
+          "ko": "대각선 길이",
+          "en": "Diagonal length",
+          "ja": "対角線の長さ",
+          "es": "Longitud de la diagonal",
+          "pt-BR": "Comprimento da diagonal",
+          "zh-CN": "对角线长度"
+        }
+      }
+    ],
+    "aliases": [
+      "직사각형 넓이",
+      "rectangle calculator"
+    ],
+    "sources": []
+  },
+  {
+    "id": 212,
+    "slug": "trapezoid-area-calculator",
+    "title": {
+      "ko": "사다리꼴 넓이 계산기",
+      "en": "Trapezoid area calculator",
+      "ja": "台形の面積計算機",
+      "es": "Calculadora del área del trapecio",
+      "pt-BR": "Calculadora da área do trapézio",
+      "zh-CN": "梯形面积计算器"
+    },
+    "note": {
+      "ko": "서로 평행한 두 변의 평균에 수직 높이를 곱해 넓이를 구합니다.",
+      "en": "Multiply the average of the two parallel sides by the perpendicular height.",
+      "ja": "平行な二辺の平均に垂直な高さを掛けると面積が求まります。",
+      "es": "Multiplica el promedio de los lados paralelos por la altura perpendicular.",
+      "pt-BR": "Multiplique a média dos lados paralelos pela altura perpendicular.",
+      "zh-CN": "平行两边的平均值乘以垂直高度，得到梯形面积。"
+    },
+    "fields": [
+      {
+        "id": "first",
+        "label": {
+          "ko": "첫 번째 평행변",
+          "en": "First parallel side",
+          "ja": "一方の平行辺",
+          "es": "Primer lado paralelo",
+          "pt-BR": "Primeiro lado paralelo",
+          "zh-CN": "第一条平行边"
+        },
+        "type": "number",
+        "value": 6,
+        "min": 1e-06,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "second",
+        "label": {
+          "ko": "두 번째 평행변",
+          "en": "Second parallel side",
+          "ja": "もう一方の平行辺",
+          "es": "Segundo lado paralelo",
+          "pt-BR": "Segundo lado paralelo",
+          "zh-CN": "第二条平行边"
+        },
+        "type": "number",
+        "value": 10,
+        "min": 1e-06,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "height",
+        "label": {
+          "ko": "수직 높이",
+          "en": "Perpendicular height",
+          "ja": "垂直な高さ",
+          "es": "Altura perpendicular",
+          "pt-BR": "Altura perpendicular",
+          "zh-CN": "垂直高度"
+        },
+        "type": "number",
+        "value": 4,
+        "min": 1e-06,
+        "max": 1000000000000.0
+      }
+    ],
+    "results": [
+      {
+        "id": "area",
+        "label": {
+          "ko": "넓이",
+          "en": "Area",
+          "ja": "面積",
+          "es": "Área",
+          "pt-BR": "Área",
+          "zh-CN": "面积"
+        }
+      },
+      {
+        "id": "mean",
+        "label": {
+          "ko": "평행변 평균",
+          "en": "Average of parallel sides",
+          "ja": "平行辺の平均",
+          "es": "Promedio de los lados paralelos",
+          "pt-BR": "Média dos lados paralelos",
+          "zh-CN": "平行边平均长度"
+        }
+      }
+    ],
+    "aliases": [
+      "사다리꼴 넓이 공식",
+      "trapezoid calculator"
+    ],
+    "sources": []
+  },
+  {
+    "id": 213,
+    "slug": "cylinder-volume-calculator",
+    "title": {
+      "ko": "원기둥 부피 계산기",
+      "en": "Cylinder volume calculator",
+      "ja": "円柱の体積計算機",
+      "es": "Calculadora del volumen del cilindro",
+      "pt-BR": "Calculadora de volume do cilindro",
+      "zh-CN": "圆柱体积计算器"
+    },
+    "note": {
+      "ko": "원기둥의 반지름과 높이를 같은 단위로 입력하면 부피와 양쪽 밑면을 포함한 겉넓이를 계산합니다.",
+      "en": "Use the same units for radius and height to find the right cylinder volume and surface area including both ends.",
+      "ja": "半径と高さを同じ単位で入力すると、直円柱の体積と両端を含む表面積が求まります。",
+      "es": "Usa la misma unidad para radio y altura y calcula el volumen y la superficie de un cilindro recto con sus dos bases.",
+      "pt-BR": "Use a mesma unidade no raio e na altura para calcular o volume e a área total do cilindro reto com as duas bases.",
+      "zh-CN": "半径和高度使用同一单位，计算直圆柱体积及包含两个底面的表面积。"
+    },
+    "fields": [
+      {
+        "id": "radius",
+        "label": {
+          "ko": "반지름",
+          "en": "Radius",
+          "ja": "半径",
+          "es": "Radio",
+          "pt-BR": "Raio",
+          "zh-CN": "半径"
+        },
+        "type": "number",
+        "value": 3,
+        "min": 1e-06,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "height",
+        "label": {
+          "ko": "수직 높이",
+          "en": "Perpendicular height",
+          "ja": "垂直な高さ",
+          "es": "Altura perpendicular",
+          "pt-BR": "Altura perpendicular",
+          "zh-CN": "垂直高度"
+        },
+        "type": "number",
+        "value": 5,
+        "min": 1e-06,
+        "max": 1000000000000.0
+      }
+    ],
+    "results": [
+      {
+        "id": "volume",
+        "label": {
+          "ko": "부피",
+          "en": "Volume",
+          "ja": "体積",
+          "es": "Volumen",
+          "pt-BR": "Volume",
+          "zh-CN": "体积"
+        }
+      },
+      {
+        "id": "base",
+        "label": {
+          "ko": "밑면 넓이",
+          "en": "Base area",
+          "ja": "底面積",
+          "es": "Área de la base",
+          "pt-BR": "Área da base",
+          "zh-CN": "底面积"
+        }
+      },
+      {
+        "id": "surface",
+        "label": {
+          "ko": "겉넓이",
+          "en": "Surface area",
+          "ja": "表面積",
+          "es": "Área de superficie",
+          "pt-BR": "Área da superfície",
+          "zh-CN": "表面积"
+        }
+      }
+    ],
+    "aliases": [
+      "원기둥 부피",
+      "cylinder volume"
+    ],
+    "sources": []
+  },
+  {
+    "id": 214,
+    "slug": "sphere-volume-surface-calculator",
+    "title": {
+      "ko": "구 부피·표면적 계산기",
+      "en": "Sphere volume and surface area calculator",
+      "ja": "球の体積・表面積計算機",
+      "es": "Calculadora de volumen y superficie de la esfera",
+      "pt-BR": "Calculadora de volume e área da esfera",
+      "zh-CN": "球体积与表面积计算器"
+    },
+    "note": {
+      "ko": "구의 반지름을 입력하면 4πr³/3으로 부피를, 4πr²으로 표면적을 계산합니다.",
+      "en": "From the radius, compute volume with 4πr³/3 and surface area with 4πr².",
+      "ja": "半径から、体積を4πr³/3、表面積を4πr²で求めます。",
+      "es": "Calcula el volumen con 4πr³/3 y la superficie con 4πr² a partir del radio.",
+      "pt-BR": "Calcule o volume com 4πr³/3 e a área da superfície com 4πr² a partir do raio.",
+      "zh-CN": "输入半径，使用 4πr³/3 计算体积，使用 4πr² 计算表面积。"
+    },
+    "fields": [
+      {
+        "id": "radius",
+        "label": {
+          "ko": "반지름",
+          "en": "Radius",
+          "ja": "半径",
+          "es": "Radio",
+          "pt-BR": "Raio",
+          "zh-CN": "半径"
+        },
+        "type": "number",
+        "value": 3,
+        "min": 1e-06,
+        "max": 1000000000000.0
+      }
+    ],
+    "results": [
+      {
+        "id": "volume",
+        "label": {
+          "ko": "부피",
+          "en": "Volume",
+          "ja": "体積",
+          "es": "Volumen",
+          "pt-BR": "Volume",
+          "zh-CN": "体积"
+        }
+      },
+      {
+        "id": "surface",
+        "label": {
+          "ko": "겉넓이",
+          "en": "Surface area",
+          "ja": "表面積",
+          "es": "Área de superficie",
+          "pt-BR": "Área da superfície",
+          "zh-CN": "表面积"
+        }
+      }
+    ],
+    "aliases": [
+      "구 부피",
+      "sphere volume calculator"
+    ],
+    "sources": []
+  },
+  {
+    "id": 215,
+    "slug": "cone-volume-calculator",
+    "title": {
+      "ko": "원뿔 부피 계산기",
+      "en": "Cone volume calculator",
+      "ja": "円すいの体積計算機",
+      "es": "Calculadora del volumen del cono",
+      "pt-BR": "Calculadora de volume do cone",
+      "zh-CN": "圆锥体积计算器"
+    },
+    "note": {
+      "ko": "직원뿔의 밑면 반지름과 수직 높이로 부피, 모선 길이, 밑면을 포함한 겉넓이를 계산합니다.",
+      "en": "Use the base radius and perpendicular height to find the right cone volume, slant height, and area including the base.",
+      "ja": "底面の半径と垂直な高さから、直円すいの体積、母線の長さ、底面を含む表面積を求めます。",
+      "es": "Usa el radio de la base y la altura perpendicular para obtener el volumen, la generatriz y el área total del cono recto.",
+      "pt-BR": "Use o raio da base e a altura perpendicular para encontrar volume, geratriz e área total do cone reto.",
+      "zh-CN": "根据底面半径和垂直高度，计算直圆锥体积、母线长与包含底面的表面积。"
+    },
+    "fields": [
+      {
+        "id": "radius",
+        "label": {
+          "ko": "반지름",
+          "en": "Radius",
+          "ja": "半径",
+          "es": "Radio",
+          "pt-BR": "Raio",
+          "zh-CN": "半径"
+        },
+        "type": "number",
+        "value": 3,
+        "min": 1e-06,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "height",
+        "label": {
+          "ko": "수직 높이",
+          "en": "Perpendicular height",
+          "ja": "垂直な高さ",
+          "es": "Altura perpendicular",
+          "pt-BR": "Altura perpendicular",
+          "zh-CN": "垂直高度"
+        },
+        "type": "number",
+        "value": 4,
+        "min": 1e-06,
+        "max": 1000000000000.0
+      }
+    ],
+    "results": [
+      {
+        "id": "volume",
+        "label": {
+          "ko": "부피",
+          "en": "Volume",
+          "ja": "体積",
+          "es": "Volumen",
+          "pt-BR": "Volume",
+          "zh-CN": "体积"
+        }
+      },
+      {
+        "id": "slant",
+        "label": {
+          "ko": "모선 길이",
+          "en": "Slant height",
+          "ja": "母線の長さ",
+          "es": "Generatriz",
+          "pt-BR": "Geratriz",
+          "zh-CN": "母线长"
+        }
+      },
+      {
+        "id": "surface",
+        "label": {
+          "ko": "겉넓이",
+          "en": "Surface area",
+          "ja": "表面積",
+          "es": "Área de superficie",
+          "pt-BR": "Área da superfície",
+          "zh-CN": "表面积"
+        }
+      }
+    ],
+    "aliases": [
+      "원뿔 부피",
+      "cone volume calculator"
+    ],
+    "sources": []
+  },
+  {
+    "id": 216,
+    "slug": "pythagorean-calculator",
+    "title": {
+      "ko": "피타고라스 정리 계산기",
+      "en": "Pythagorean theorem calculator",
+      "ja": "ピタゴラスの定理計算機",
+      "es": "Calculadora del teorema de Pitágoras",
+      "pt-BR": "Calculadora do teorema de Pitágoras",
+      "zh-CN": "勾股定理计算器"
+    },
+    "note": {
+      "ko": "빗변 모드에서는 직각을 이루는 두 변을 입력하세요. 다른 변 모드에서는 빗변을 먼저 입력합니다.",
+      "en": "To find the hypotenuse, enter both legs. To find a leg, enter the hypotenuse first and the known leg second.",
+      "ja": "斜辺を求める場合は直角を挟む二辺を入力します。直角辺を求める場合は斜辺を先に入力します。",
+      "es": "Para hallar la hipotenusa introduce los dos catetos. Para hallar un cateto, escribe primero la hipotenusa.",
+      "pt-BR": "Para achar a hipotenusa, digite os dois catetos. Para achar um cateto, informe a hipotenusa primeiro.",
+      "zh-CN": "计算斜边时输入两条直角边。计算直角边时，先输入斜边，再输入已知直角边。"
+    },
+    "fields": [
+      {
+        "id": "mode",
+        "label": {
+          "ko": "계산 방향",
+          "en": "Calculation direction",
+          "ja": "計算方向",
+          "es": "Dirección del cálculo",
+          "pt-BR": "Direção do cálculo",
+          "zh-CN": "计算方向"
+        },
+        "type": "select",
+        "value": "hypotenuse",
+        "options": [
+          {
+            "value": "hypotenuse",
+            "label": {
+              "ko": "빗변 구하기",
+              "en": "Find hypotenuse",
+              "ja": "斜辺を求める",
+              "es": "Hallar hipotenusa",
+              "pt-BR": "Calcular hipotenusa",
+              "zh-CN": "计算斜边"
+            }
+          },
+          {
+            "value": "leg",
+            "label": {
+              "ko": "다른 직각변 구하기",
+              "en": "Find a leg",
+              "ja": "直角辺を求める",
+              "es": "Hallar cateto",
+              "pt-BR": "Calcular cateto",
+              "zh-CN": "计算直角边"
+            }
+          }
+        ]
+      },
+      {
+        "id": "first",
+        "label": {
+          "ko": "첫 번째 길이",
+          "en": "First length",
+          "ja": "一つ目の長さ",
+          "es": "Primera longitud",
+          "pt-BR": "Primeiro comprimento",
+          "zh-CN": "第一条边长度"
+        },
+        "type": "number",
+        "value": 3,
+        "min": 1e-06,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "second",
+        "label": {
+          "ko": "두 번째 길이",
+          "en": "Second length",
+          "ja": "二つ目の長さ",
+          "es": "Segunda longitud",
+          "pt-BR": "Segundo comprimento",
+          "zh-CN": "第二条边长度"
+        },
+        "type": "number",
+        "value": 4,
+        "min": 1e-06,
+        "max": 1000000000000.0
+      }
+    ],
+    "results": [
+      {
+        "id": "hypotenuse",
+        "label": {
+          "ko": "빗변",
+          "en": "Hypotenuse",
+          "ja": "斜辺",
+          "es": "Hipotenusa",
+          "pt-BR": "Hipotenusa",
+          "zh-CN": "斜边"
+        }
+      },
+      {
+        "id": "leg",
+        "label": {
+          "ko": "직각변",
+          "en": "Leg",
+          "ja": "直角辺",
+          "es": "Cateto",
+          "pt-BR": "Cateto",
+          "zh-CN": "直角边"
+        }
+      }
+    ],
+    "aliases": [
+      "직각삼각형 빗변",
+      "Pythagorean calculator"
+    ],
+    "sources": []
+  },
+  {
+    "id": 217,
+    "slug": "trigonometric-functions-calculator",
+    "title": {
+      "ko": "삼각함수 계산기",
+      "en": "Trigonometric functions calculator",
+      "ja": "三角関数計算機",
+      "es": "Calculadora de funciones trigonométricas",
+      "pt-BR": "Calculadora de funções trigonométricas",
+      "zh-CN": "三角函数计算器"
+    },
+    "note": {
+      "ko": "도 또는 라디안으로 각도를 입력해 사인, 코사인, 탄젠트를 구합니다. 코사인이 0인 각에서는 탄젠트가 정의되지 않습니다.",
+      "en": "Enter an angle in degrees or radians. Tangent is undefined when cosine equals zero.",
+      "ja": "度またはラジアンで角を入力すると sin・cos・tan を求めます。cos が 0 のとき tan は定義されません。",
+      "es": "Introduce un ángulo en grados o radianes. La tangente queda indefinida cuando el coseno es cero.",
+      "pt-BR": "Digite o ângulo em graus ou radianos. A tangente é indefinida quando o cosseno vale zero.",
+      "zh-CN": "输入角度或弧度，计算正弦、余弦和正切。余弦为零时正切无定义。"
+    },
+    "fields": [
+      {
+        "id": "angle",
+        "label": {
+          "ko": "각도",
+          "en": "Angle",
+          "ja": "角度",
+          "es": "Ángulo",
+          "pt-BR": "Ângulo",
+          "zh-CN": "角度"
+        },
+        "type": "number",
+        "value": 30,
+        "min": -1000000000000.0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "unit",
+        "label": {
+          "ko": "각도 단위",
+          "en": "Angle unit",
+          "ja": "角度の単位",
+          "es": "Unidad angular",
+          "pt-BR": "Unidade angular",
+          "zh-CN": "角度单位"
+        },
+        "type": "select",
+        "value": "degrees",
+        "options": [
+          {
+            "value": "degrees",
+            "label": {
+              "ko": "도",
+              "en": "Degrees",
+              "ja": "度",
+              "es": "Grados",
+              "pt-BR": "Graus",
+              "zh-CN": "度"
+            }
+          },
+          {
+            "value": "radians",
+            "label": {
+              "ko": "라디안",
+              "en": "Radians",
+              "ja": "ラジアン",
+              "es": "Radianes",
+              "pt-BR": "Radianos",
+              "zh-CN": "弧度"
+            }
+          }
+        ]
+      }
+    ],
+    "results": [
+      {
+        "id": "sine",
+        "label": {
+          "ko": "sin",
+          "en": "sin",
+          "ja": "sin",
+          "es": "sin",
+          "pt-BR": "sin",
+          "zh-CN": "sin"
+        }
+      },
+      {
+        "id": "cosine",
+        "label": {
+          "ko": "cos",
+          "en": "cos",
+          "ja": "cos",
+          "es": "cos",
+          "pt-BR": "cos",
+          "zh-CN": "cos"
+        }
+      },
+      {
+        "id": "tangent",
+        "label": {
+          "ko": "tan",
+          "en": "tan",
+          "ja": "tan",
+          "es": "tan",
+          "pt-BR": "tan",
+          "zh-CN": "tan"
+        }
+      }
+    ],
+    "aliases": [
+      "sin cos tan 계산",
+      "trigonometry calculator"
+    ],
+    "sources": []
+  },
+  {
+    "id": 218,
+    "slug": "slope-calculator",
+    "title": {
+      "ko": "기울기 계산기",
+      "en": "Line slope calculator",
+      "ja": "直線の傾き計算機",
+      "es": "Calculadora de pendiente de una recta",
+      "pt-BR": "Calculadora de inclinação de reta",
+      "zh-CN": "直线斜率计算器"
+    },
+    "note": {
+      "ko": "서로 다른 두 점의 좌표를 입력하면 y 변화량을 x 변화량으로 나눠 기울기를 구합니다. 수직선의 기울기는 정의되지 않습니다.",
+      "en": "Enter two distinct points. Slope is the change in y divided by the change in x. A vertical line has undefined slope.",
+      "ja": "異なる二点を入力します。傾きは y の変化を x の変化で割った値です。垂直線の傾きは定義されません。",
+      "es": "Introduce dos puntos distintos. La pendiente divide el cambio de y por el de x. Una recta vertical tiene pendiente indefinida.",
+      "pt-BR": "Informe dois pontos distintos. A inclinação é a variação em y dividida pela variação em x. Retas verticais têm inclinação indefinida.",
+      "zh-CN": "输入两个不同的点。斜率为 y 的变化量除以 x 的变化量。垂直直线的斜率无定义。"
+    },
+    "fields": [
+      {
+        "id": "x1",
+        "label": {
+          "ko": "x₁",
+          "en": "x₁",
+          "ja": "x₁",
+          "es": "x₁",
+          "pt-BR": "x₁",
+          "zh-CN": "x₁"
+        },
+        "type": "number",
+        "value": 0,
+        "min": -1000000000000.0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "y1",
+        "label": {
+          "ko": "y₁",
+          "en": "y₁",
+          "ja": "y₁",
+          "es": "y₁",
+          "pt-BR": "y₁",
+          "zh-CN": "y₁"
+        },
+        "type": "number",
+        "value": 0,
+        "min": -1000000000000.0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "x2",
+        "label": {
+          "ko": "x₂",
+          "en": "x₂",
+          "ja": "x₂",
+          "es": "x₂",
+          "pt-BR": "x₂",
+          "zh-CN": "x₂"
+        },
+        "type": "number",
+        "value": 3,
+        "min": -1000000000000.0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "y2",
+        "label": {
+          "ko": "y₂",
+          "en": "y₂",
+          "ja": "y₂",
+          "es": "y₂",
+          "pt-BR": "y₂",
+          "zh-CN": "y₂"
+        },
+        "type": "number",
+        "value": 4,
+        "min": -1000000000000.0,
+        "max": 1000000000000.0
+      }
+    ],
+    "results": [
+      {
+        "id": "dx",
+        "label": {
+          "ko": "Δx",
+          "en": "Δx",
+          "ja": "Δx",
+          "es": "Δx",
+          "pt-BR": "Δx",
+          "zh-CN": "Δx"
+        }
+      },
+      {
+        "id": "dy",
+        "label": {
+          "ko": "Δy",
+          "en": "Δy",
+          "ja": "Δy",
+          "es": "Δy",
+          "pt-BR": "Δy",
+          "zh-CN": "Δy"
+        }
+      },
+      {
+        "id": "slope",
+        "label": {
+          "ko": "기울기",
+          "en": "Slope",
+          "ja": "傾き",
+          "es": "Pendiente",
+          "pt-BR": "Inclinação",
+          "zh-CN": "斜率"
+        }
+      },
+      {
+        "id": "angle",
+        "label": {
+          "ko": "수평선 기준 각도",
+          "en": "Angle from horizontal",
+          "ja": "水平線からの角度",
+          "es": "Ángulo con la horizontal",
+          "pt-BR": "Ângulo com a horizontal",
+          "zh-CN": "与水平线的夹角"
+        },
+        "unit": "°"
+      }
+    ],
+    "aliases": [
+      "직선 기울기",
+      "slope calculator"
+    ],
+    "sources": []
+  },
+  {
+    "id": 219,
+    "slug": "two-point-distance-calculator",
+    "title": {
+      "ko": "두 점 사이 거리 계산기",
+      "en": "Distance between two points calculator",
+      "ja": "二点間距離計算機",
+      "es": "Calculadora de distancia entre dos puntos",
+      "pt-BR": "Calculadora de distância entre dois pontos",
+      "zh-CN": "两点距离计算器"
+    },
+    "note": {
+      "ko": "평면 위 두 점의 좌표로 유클리드 거리와 선분의 중점 좌표를 구합니다.",
+      "en": "Enter two points on a plane to find their Euclidean distance and midpoint.",
+      "ja": "平面上の二点の座標から、ユークリッド距離と線分の中点座標を求めます。",
+      "es": "Introduce dos puntos del plano para hallar su distancia euclídea y su punto medio.",
+      "pt-BR": "Informe dois pontos do plano para obter a distância euclidiana e o ponto médio.",
+      "zh-CN": "输入平面上两点的坐标，计算欧氏距离和线段中点坐标。"
+    },
+    "fields": [
+      {
+        "id": "x1",
+        "label": {
+          "ko": "x₁",
+          "en": "x₁",
+          "ja": "x₁",
+          "es": "x₁",
+          "pt-BR": "x₁",
+          "zh-CN": "x₁"
+        },
+        "type": "number",
+        "value": 0,
+        "min": -1000000000000.0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "y1",
+        "label": {
+          "ko": "y₁",
+          "en": "y₁",
+          "ja": "y₁",
+          "es": "y₁",
+          "pt-BR": "y₁",
+          "zh-CN": "y₁"
+        },
+        "type": "number",
+        "value": 0,
+        "min": -1000000000000.0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "x2",
+        "label": {
+          "ko": "x₂",
+          "en": "x₂",
+          "ja": "x₂",
+          "es": "x₂",
+          "pt-BR": "x₂",
+          "zh-CN": "x₂"
+        },
+        "type": "number",
+        "value": 3,
+        "min": -1000000000000.0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "y2",
+        "label": {
+          "ko": "y₂",
+          "en": "y₂",
+          "ja": "y₂",
+          "es": "y₂",
+          "pt-BR": "y₂",
+          "zh-CN": "y₂"
+        },
+        "type": "number",
+        "value": 4,
+        "min": -1000000000000.0,
+        "max": 1000000000000.0
+      }
+    ],
+    "results": [
+      {
+        "id": "distance",
+        "label": {
+          "ko": "거리",
+          "en": "Distance",
+          "ja": "距離",
+          "es": "Distancia",
+          "pt-BR": "Distância",
+          "zh-CN": "距离"
+        }
+      },
+      {
+        "id": "midpointX",
+        "label": {
+          "ko": "중점 x",
+          "en": "Midpoint x",
+          "ja": "中点 x",
+          "es": "Punto medio x",
+          "pt-BR": "Ponto médio x",
+          "zh-CN": "中点 x"
+        }
+      },
+      {
+        "id": "midpointY",
+        "label": {
+          "ko": "중점 y",
+          "en": "Midpoint y",
+          "ja": "中点 y",
+          "es": "Punto medio y",
+          "pt-BR": "Ponto médio y",
+          "zh-CN": "中点 y"
+        }
+      }
+    ],
+    "aliases": [
+      "좌표 거리 공식",
+      "distance formula calculator"
+    ],
+    "sources": []
+  },
+  {
+    "id": 220,
+    "slug": "logarithm-calculator",
+    "title": {
+      "ko": "로그 계산기",
+      "en": "Logarithm calculator",
+      "ja": "対数計算機",
+      "es": "Calculadora de logaritmos",
+      "pt-BR": "Calculadora de logaritmos",
+      "zh-CN": "对数计算器"
+    },
+    "note": {
+      "ko": "양수인 진수와 1이 아닌 양수인 밑을 입력하면 지정한 밑, 자연로그와 상용로그를 함께 계산합니다.",
+      "en": "Use a positive argument and a positive base other than 1. Compare your chosen base with the natural and base-ten logs.",
+      "ja": "真数は正、底は1以外の正の数を使います。指定した底の対数、自然対数、常用対数を計算します。",
+      "es": "Usa un argumento positivo y una base positiva distinta de 1. Compara con el logaritmo natural y el decimal.",
+      "pt-BR": "Use um argumento positivo e base positiva diferente de 1. Compare com o logaritmo natural e o decimal.",
+      "zh-CN": "真数为正数，底数为不等于 1 的正数。显示自定义底、自然对数与常用对数。"
+    },
+    "fields": [
+      {
+        "id": "argument",
+        "label": {
+          "ko": "진수",
+          "en": "Argument",
+          "ja": "真数",
+          "es": "Argumento",
+          "pt-BR": "Argumento",
+          "zh-CN": "真数"
+        },
+        "type": "number",
+        "value": 8,
+        "min": 1e-06,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "base",
+        "label": {
+          "ko": "밑",
+          "en": "Base",
+          "ja": "底",
+          "es": "Base",
+          "pt-BR": "Base",
+          "zh-CN": "底数"
+        },
+        "type": "number",
+        "value": 2,
+        "min": 1e-06,
+        "max": 1000000000000.0
+      }
+    ],
+    "results": [
+      {
+        "id": "custom",
+        "label": {
+          "ko": "사용자 밑의 로그",
+          "en": "Log to chosen base",
+          "ja": "指定した底の対数",
+          "es": "Logaritmo en la base elegida",
+          "pt-BR": "Logaritmo na base escolhida",
+          "zh-CN": "指定底数的对数"
+        }
+      },
+      {
+        "id": "natural",
+        "label": {
+          "ko": "ln",
+          "en": "ln",
+          "ja": "ln",
+          "es": "ln",
+          "pt-BR": "ln",
+          "zh-CN": "ln"
+        }
+      },
+      {
+        "id": "decimal",
+        "label": {
+          "ko": "log₁₀",
+          "en": "log₁₀",
+          "ja": "log₁₀",
+          "es": "log₁₀",
+          "pt-BR": "log₁₀",
+          "zh-CN": "log₁₀"
+        }
+      }
+    ],
+    "aliases": [
+      "log 계산",
+      "logarithm calculator"
+    ],
+    "sources": []
+  },
+  {
+    "id": 221,
+    "slug": "z-score-calculator",
+    "title": {
+      "ko": "Z점수 계산기",
+      "en": "Z-score calculator",
+      "ja": "Zスコア計算機",
+      "es": "Calculadora de puntuación Z",
+      "pt-BR": "Calculadora de escore Z",
+      "zh-CN": "Z 分数计算器"
+    },
+    "note": {
+      "ko": "관측값에서 평균을 빼고 표준편차로 나눕니다. 백분위는 정규분포를 가정한 경우의 값입니다.",
+      "en": "Subtract the mean from the observation and divide by the standard deviation. The percentile assumes a normal distribution.",
+      "ja": "観測値から平均を引いて標準偏差で割ります。パーセンタイルは正規分布を仮定した値です。",
+      "es": "Resta la media al valor observado y divide entre la desviación estándar. El percentil supone una distribución normal.",
+      "pt-BR": "Subtraia a média do valor observado e divida pelo desvio-padrão. O percentil assume distribuição normal.",
+      "zh-CN": "用观测值减去均值并除以标准差。百分位以正态分布为假设。"
+    },
+    "fields": [
+      {
+        "id": "score",
+        "label": {
+          "ko": "관측값",
+          "en": "Observed value",
+          "ja": "観測値",
+          "es": "Valor observado",
+          "pt-BR": "Valor observado",
+          "zh-CN": "观测值"
+        },
+        "type": "number",
+        "value": 85,
+        "min": -1000000000000.0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "mean",
+        "label": {
+          "ko": "평균",
+          "en": "Mean",
+          "ja": "平均",
+          "es": "Media",
+          "pt-BR": "Média",
+          "zh-CN": "均值"
+        },
+        "type": "number",
+        "value": 75,
+        "min": -1000000000000.0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "deviation",
+        "label": {
+          "ko": "모표준편차 σ",
+          "en": "Population standard deviation σ",
+          "ja": "母標準偏差 σ",
+          "es": "Desviación estándar poblacional σ",
+          "pt-BR": "Desvio-padrão populacional σ",
+          "zh-CN": "总体标准差 σ"
+        },
+        "type": "number",
+        "value": 10,
+        "min": 1e-06,
+        "max": 1000000000000.0
+      }
+    ],
+    "results": [
+      {
+        "id": "z",
+        "label": {
+          "ko": "Z점수",
+          "en": "Z-score",
+          "ja": "Zスコア",
+          "es": "Puntuación Z",
+          "pt-BR": "Escore Z",
+          "zh-CN": "Z 分数"
+        }
+      },
+      {
+        "id": "percentile",
+        "label": {
+          "ko": "정규분포 백분위",
+          "en": "Normal percentile",
+          "ja": "正規分布のパーセンタイル",
+          "es": "Percentil normal",
+          "pt-BR": "Percentil normal",
+          "zh-CN": "正态分布百分位"
+        },
+        "unit": "%"
+      }
+    ],
+    "aliases": [
+      "표준점수 계산",
+      "Z score 계산"
+    ],
+    "sources": [
+      {
+        "label": "NIST · Normal distribution",
+        "url": "https://www.itl.nist.gov/div898/handbook/eda/section3/eda3661.htm"
+      }
+    ]
+  },
+  {
+    "id": 222,
+    "slug": "confidence-interval-calculator",
+    "title": {
+      "ko": "신뢰구간 계산기",
+      "en": "Confidence interval calculator",
+      "ja": "信頼区間計算機",
+      "es": "Calculadora de intervalo de confianza",
+      "pt-BR": "Calculadora de intervalo de confiança",
+      "zh-CN": "置信区间计算器"
+    },
+    "note": {
+      "ko": "모표준편차를 알고 독립적인 무작위 표본의 평균에 정규모형을 적용할 수 있을 때 양측 Z 신뢰구간을 계산합니다.",
+      "en": "Find a two-sided Z interval for a mean when the population standard deviation is known and a normal model applies to the independent random sample mean.",
+      "ja": "母標準偏差が既知で、独立な無作為標本の平均に正規モデルを適用できる場合の両側Z信頼区間を求めます。",
+      "es": "Calcula un intervalo Z bilateral de la media si conoces la desviación poblacional y el modelo normal se aplica a la media muestral aleatoria e independiente.",
+      "pt-BR": "Calcule um intervalo Z bilateral para a média quando o desvio-padrão populacional é conhecido e o modelo normal se aplica à média da amostra aleatória independente.",
+      "zh-CN": "总体标准差已知且独立随机样本均值适用正态模型时，计算总体均值的双侧 Z 置信区间。"
+    },
+    "fields": [
+      {
+        "id": "mean",
+        "label": {
+          "ko": "표본 평균",
+          "en": "Sample mean",
+          "ja": "標本平均",
+          "es": "Media muestral",
+          "pt-BR": "Média amostral",
+          "zh-CN": "样本均值"
+        },
+        "type": "number",
+        "value": 50,
+        "min": -1000000000000.0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "deviation",
+        "label": {
+          "ko": "모표준편차 σ",
+          "en": "Population standard deviation σ",
+          "ja": "母標準偏差 σ",
+          "es": "Desviación estándar poblacional σ",
+          "pt-BR": "Desvio-padrão populacional σ",
+          "zh-CN": "总体标准差 σ"
+        },
+        "type": "number",
+        "value": 10,
+        "min": 1e-06,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "sample",
+        "label": {
+          "ko": "표본 크기",
+          "en": "Sample size",
+          "ja": "標本サイズ",
+          "es": "Tamaño de la muestra",
+          "pt-BR": "Tamanho da amostra",
+          "zh-CN": "样本量"
+        },
+        "type": "number",
+        "value": 100,
+        "min": 1,
+        "max": 10000000,
+        "step": 1
+      },
+      {
+        "id": "level",
+        "label": {
+          "ko": "신뢰 수준",
+          "en": "Confidence level",
+          "ja": "信頼水準",
+          "es": "Nivel de confianza",
+          "pt-BR": "Nível de confiança",
+          "zh-CN": "置信水平"
+        },
+        "type": "select",
+        "value": "95",
+        "options": [
+          {
+            "value": "90",
+            "label": {
+              "ko": "90%",
+              "en": "90%",
+              "ja": "90%",
+              "es": "90%",
+              "pt-BR": "90%",
+              "zh-CN": "90%"
+            }
+          },
+          {
+            "value": "95",
+            "label": {
+              "ko": "95%",
+              "en": "95%",
+              "ja": "95%",
+              "es": "95%",
+              "pt-BR": "95%",
+              "zh-CN": "95%"
+            }
+          },
+          {
+            "value": "99",
+            "label": {
+              "ko": "99%",
+              "en": "99%",
+              "ja": "99%",
+              "es": "99%",
+              "pt-BR": "99%",
+              "zh-CN": "99%"
+            }
+          }
+        ]
+      }
+    ],
+    "results": [
+      {
+        "id": "lower",
+        "label": {
+          "ko": "하한",
+          "en": "Lower bound",
+          "ja": "下限",
+          "es": "Límite inferior",
+          "pt-BR": "Limite inferior",
+          "zh-CN": "下限"
+        }
+      },
+      {
+        "id": "upper",
+        "label": {
+          "ko": "상한",
+          "en": "Upper bound",
+          "ja": "上限",
+          "es": "Límite superior",
+          "pt-BR": "Limite superior",
+          "zh-CN": "上限"
+        }
+      },
+      {
+        "id": "margin",
+        "label": {
+          "ko": "오차 한계",
+          "en": "Margin of error",
+          "ja": "誤差幅",
+          "es": "Margen de error",
+          "pt-BR": "Margem de erro",
+          "zh-CN": "误差幅度"
+        }
+      },
+      {
+        "id": "error",
+        "label": {
+          "ko": "표준오차",
+          "en": "Standard error",
+          "ja": "標準誤差",
+          "es": "Error estándar",
+          "pt-BR": "Erro-padrão",
+          "zh-CN": "标准误"
+        }
+      }
+    ],
+    "aliases": [
+      "95% 신뢰구간",
+      "confidence interval calculator"
+    ],
+    "sources": [
+      {
+        "label": "NIST · Confidence intervals",
+        "url": "https://www.itl.nist.gov/div898/handbook/prc/section1/prc14.htm"
+      }
+    ]
+  },
+  {
+    "id": 223,
+    "slug": "survey-sample-size-calculator",
+    "title": {
+      "ko": "표본 크기 계산기",
+      "en": "Survey sample size calculator",
+      "ja": "アンケートの標本サイズ計算機",
+      "es": "Calculadora de tamaño de muestra para encuestas",
+      "pt-BR": "Calculadora de tamanho da amostra de pesquisas",
+      "zh-CN": "问卷调查样本量计算器"
+    },
+    "note": {
+      "ko": "비율을 추정하는 단순무작위 설문에 적용합니다. 사전 비율을 모르면 50%를 입력하세요. 모집단 크기가 있으면 유한모집단 보정을 적용합니다.",
+      "en": "Plan a simple random survey to estimate a proportion. Use 50% when you have no prior estimate. Enter a population size to apply the finite population correction.",
+      "ja": "比率を推定する単純無作為調査に使います。事前の比率が不明なら50%を入力します。母集団サイズを入力すると有限母集団補正を行います。",
+      "es": "Planifica un muestreo aleatorio simple para estimar una proporción. Usa 50% sin una estimación previa. Introduce el tamaño poblacional para corregir por población finita.",
+      "pt-BR": "Planeje uma amostra aleatória simples para estimar uma proporção. Use 50% sem estimativa anterior. Informe o tamanho populacional para aplicar a correção finita.",
+      "zh-CN": "用于简单随机调查的比例估计。未知预期比例时可输入 50%。输入总体规模会应用有限总体校正。"
+    },
+    "fields": [
+      {
+        "id": "share",
+        "label": {
+          "ko": "예상 비율 (%)",
+          "en": "Expected proportion (%)",
+          "ja": "予想される比率 (%)",
+          "es": "Proporción esperada (%)",
+          "pt-BR": "Proporção esperada (%)",
+          "zh-CN": "预期比例 (%)"
+        },
+        "type": "number",
+        "value": 50,
+        "min": 0.01,
+        "max": 99.99
+      },
+      {
+        "id": "margin",
+        "label": {
+          "ko": "허용 오차 (%p)",
+          "en": "Margin of error (percentage points)",
+          "ja": "許容誤差 (ポイント)",
+          "es": "Margen de error (puntos porcentuales)",
+          "pt-BR": "Margem de erro (pontos percentuais)",
+          "zh-CN": "允许误差（百分点）"
+        },
+        "type": "number",
+        "value": 5,
+        "min": 0.01,
+        "max": 99
+      },
+      {
+        "id": "population",
+        "label": {
+          "ko": "모집단 크기 (0 = 미상)",
+          "en": "Population size (0 = unknown)",
+          "ja": "母集団サイズ (不明は0)",
+          "es": "Tamaño de la población (0 = desconocido)",
+          "pt-BR": "Tamanho da população (0 = desconhecido)",
+          "zh-CN": "总体规模（未知填 0）"
+        },
+        "type": "number",
+        "value": 0,
+        "min": 0,
+        "max": 1000000000000.0,
+        "step": 1
+      },
+      {
+        "id": "level",
+        "label": {
+          "ko": "신뢰 수준",
+          "en": "Confidence level",
+          "ja": "信頼水準",
+          "es": "Nivel de confianza",
+          "pt-BR": "Nível de confiança",
+          "zh-CN": "置信水平"
+        },
+        "type": "select",
+        "value": "95",
+        "options": [
+          {
+            "value": "90",
+            "label": {
+              "ko": "90%",
+              "en": "90%",
+              "ja": "90%",
+              "es": "90%",
+              "pt-BR": "90%",
+              "zh-CN": "90%"
+            }
+          },
+          {
+            "value": "95",
+            "label": {
+              "ko": "95%",
+              "en": "95%",
+              "ja": "95%",
+              "es": "95%",
+              "pt-BR": "95%",
+              "zh-CN": "95%"
+            }
+          },
+          {
+            "value": "99",
+            "label": {
+              "ko": "99%",
+              "en": "99%",
+              "ja": "99%",
+              "es": "99%",
+              "pt-BR": "99%",
+              "zh-CN": "99%"
+            }
+          }
+        ]
+      }
+    ],
+    "results": [
+      {
+        "id": "required",
+        "label": {
+          "ko": "필요 응답 수",
+          "en": "Required responses",
+          "ja": "必要な回答数",
+          "es": "Respuestas necesarias",
+          "pt-BR": "Respostas necessárias",
+          "zh-CN": "所需有效答卷"
+        }
+      },
+      {
+        "id": "unlimited",
+        "label": {
+          "ko": "모집단 보정 전 응답 수",
+          "en": "Responses before population correction",
+          "ja": "母集団補正前の回答数",
+          "es": "Respuestas antes de la corrección",
+          "pt-BR": "Respostas antes da correção",
+          "zh-CN": "总体校正前答卷数"
+        }
+      }
+    ],
+    "aliases": [
+      "설문 표본수",
+      "sample size calculator"
+    ],
+    "sources": [
+      {
+        "label": "OpenStax · A population proportion",
+        "url": "https://openstax.org/books/introductory-statistics/pages/8-3-a-population-proportion"
+      }
+    ]
+  },
+  {
+    "id": 224,
+    "slug": "pearson-correlation-calculator",
+    "title": {
+      "ko": "상관계수 계산기",
+      "en": "Pearson correlation calculator",
+      "ja": "ピアソン相関係数計算機",
+      "es": "Calculadora de correlación de Pearson",
+      "pt-BR": "Calculadora de correlação de Pearson",
+      "zh-CN": "皮尔逊相关系数计算器"
+    },
+    "note": {
+      "ko": "짝을 이루는 x와 y를 각각 공백 또는 세미콜론으로 나누세요. 두 목록이 같은 길이여야 하며 어느 쪽이든 값이 모두 같으면 상관계수가 정의되지 않습니다.",
+      "en": "Enter paired x and y lists separated by spaces or semicolons. Both lists must have equal length; correlation is undefined for a constant list.",
+      "ja": "対応する x と y を空白かセミコロンで区切ります。リストの長さをそろえ、片方が定数の場合は相関を求められません。",
+      "es": "Separa los pares de x e y con espacios o puntos y coma. Las listas deben medir lo mismo; con una lista constante la correlación no está definida.",
+      "pt-BR": "Separe os pares de x e y com espaços ou ponto e vírgula. As listas têm o mesmo tamanho; com uma variável constante a correlação é indefinida.",
+      "zh-CN": "分别输入配对的 x、y 列表，以空格或分号分隔。列表须等长；任一组为常数时相关系数无定义。"
+    },
+    "fields": [
+      {
+        "id": "x",
+        "label": {
+          "ko": "x 값 목록",
+          "en": "List of x values",
+          "ja": "x 値の一覧",
+          "es": "Lista de valores x",
+          "pt-BR": "Lista de valores x",
+          "zh-CN": "x 值列表"
+        },
+        "type": "text",
+        "value": "1; 2; 3; 4"
+      },
+      {
+        "id": "y",
+        "label": {
+          "ko": "y 값 목록",
+          "en": "List of y values",
+          "ja": "y 値の一覧",
+          "es": "Lista de valores y",
+          "pt-BR": "Lista de valores y",
+          "zh-CN": "y 值列表"
+        },
+        "type": "text",
+        "value": "2; 5; 5; 8"
+      }
+    ],
+    "results": [
+      {
+        "id": "r",
+        "label": {
+          "ko": "피어슨 상관계수 r",
+          "en": "Pearson correlation r",
+          "ja": "ピアソン相関係数 r",
+          "es": "Correlación de Pearson r",
+          "pt-BR": "Correlação de Pearson r",
+          "zh-CN": "皮尔逊相关系数 r"
+        }
+      },
+      {
+        "id": "squared",
+        "label": {
+          "ko": "상관계수 제곱 r²",
+          "en": "Squared correlation r²",
+          "ja": "相関係数の二乗 r²",
+          "es": "Correlación al cuadrado r²",
+          "pt-BR": "Correlação ao quadrado r²",
+          "zh-CN": "相关系数平方 r²"
+        }
+      },
+      {
+        "id": "count",
+        "label": {
+          "ko": "자료 개수",
+          "en": "Number of observations",
+          "ja": "データの個数",
+          "es": "Número de observaciones",
+          "pt-BR": "Número de observações",
+          "zh-CN": "观测值个数"
+        }
+      }
+    ],
+    "aliases": [
+      "피어슨 상관계수",
+      "correlation calculator"
+    ],
+    "sources": [
+      {
+        "label": "NIST · Correlation",
+        "url": "https://www.itl.nist.gov/div898/software/dataplot/refman2/ch2/correlat.pdf"
+      }
+    ]
+  },
+  {
+    "id": 225,
+    "slug": "linear-regression-calculator",
+    "title": {
+      "ko": "선형회귀 계산기",
+      "en": "Linear regression calculator",
+      "ja": "線形回帰計算機",
+      "es": "Calculadora de regresión lineal",
+      "pt-BR": "Calculadora de regressão linear",
+      "zh-CN": "线性回归计算器"
+    },
+    "note": {
+      "ko": "x와 y의 관측값을 같은 순서로 입력하고 공백 또는 세미콜론으로 구분하세요. 최소제곱 직선과 지정한 x의 예측 y를 계산합니다.",
+      "en": "Enter matched x and y observations separated by spaces or semicolons. Find the least-squares line and predict y at a chosen x.",
+      "ja": "対応する x と y を同じ順で空白またはセミコロンで区切ります。最小二乗の回帰直線と指定 x の予測値を求めます。",
+      "es": "Introduce x e y en el mismo orden, separados por espacios o punto y coma. Calcula la recta de mínimos cuadrados y predice y para un x dado.",
+      "pt-BR": "Informe x e y na mesma ordem, separados por espaços ou ponto e vírgula. Calcule a reta de mínimos quadrados e preveja y para um x escolhido.",
+      "zh-CN": "按同一顺序输入配对的 x 与 y，以空格或分号分隔。计算最小二乘直线及指定 x 的预测 y。"
+    },
+    "fields": [
+      {
+        "id": "x",
+        "label": {
+          "ko": "x 값 목록",
+          "en": "List of x values",
+          "ja": "x 値の一覧",
+          "es": "Lista de valores x",
+          "pt-BR": "Lista de valores x",
+          "zh-CN": "x 值列表"
+        },
+        "type": "text",
+        "value": "1; 2; 3; 4"
+      },
+      {
+        "id": "y",
+        "label": {
+          "ko": "y 값 목록",
+          "en": "List of y values",
+          "ja": "y 値の一覧",
+          "es": "Lista de valores y",
+          "pt-BR": "Lista de valores y",
+          "zh-CN": "y 值列表"
+        },
+        "type": "text",
+        "value": "2; 5; 5; 8"
+      },
+      {
+        "id": "predict",
+        "label": {
+          "ko": "예측할 관측점 x",
+          "en": "x for prediction",
+          "ja": "予測する x",
+          "es": "x para predecir",
+          "pt-BR": "x para previsão",
+          "zh-CN": "用于预测的 x"
+        },
+        "type": "number",
+        "value": 5,
+        "min": -1000000000000.0,
+        "max": 1000000000000.0
+      }
+    ],
+    "results": [
+      {
+        "id": "slope",
+        "label": {
+          "ko": "기울기",
+          "en": "Slope",
+          "ja": "傾き",
+          "es": "Pendiente",
+          "pt-BR": "Inclinação",
+          "zh-CN": "斜率"
+        }
+      },
+      {
+        "id": "intercept",
+        "label": {
+          "ko": "y 절편",
+          "en": "y-intercept",
+          "ja": "y 切片",
+          "es": "Intersección con y",
+          "pt-BR": "Intercepto em y",
+          "zh-CN": "y 截距"
+        }
+      },
+      {
+        "id": "rsq",
+        "label": {
+          "ko": "결정계수 R²",
+          "en": "Coefficient of determination R²",
+          "ja": "決定係数 R²",
+          "es": "Coeficiente de determinación R²",
+          "pt-BR": "Coeficiente de determinação R²",
+          "zh-CN": "决定系数 R²"
+        }
+      },
+      {
+        "id": "prediction",
+        "label": {
+          "ko": "예측값 y",
+          "en": "Predicted y",
+          "ja": "予測値 y",
+          "es": "y pronosticado",
+          "pt-BR": "y previsto",
+          "zh-CN": "预测值 y"
+        }
+      }
+    ],
+    "aliases": [
+      "회귀직선 구하기",
+      "linear regression calculator"
+    ],
+    "sources": [
+      {
+        "label": "NIST · Linear least squares regression",
+        "url": "https://www.itl.nist.gov/div898/handbook/pmd/section1/pmd141.htm"
+      }
+    ]
+  },
+  {
+    "id": 226,
+    "slug": "quartile-calculator",
+    "title": {
+      "ko": "사분위수 계산기",
+      "en": "Quartile calculator",
+      "ja": "四分位数計算機",
+      "es": "Calculadora de cuartiles",
+      "pt-BR": "Calculadora de quartis",
+      "zh-CN": "四分位数计算器"
+    },
+    "note": {
+      "ko": "공백 또는 세미콜론으로 입력한 값을 정렬합니다. 표본 위치 1+(n−1)p에서 선형 보간하는 R 유형 7로 사분위수를 구합니다.",
+      "en": "Values separated by spaces or semicolons are sorted. Quartiles use R type 7, linearly interpolating the sample position 1+(n−1)p.",
+      "ja": "空白やセミコロンで区切った数値を並べ替えます。標本位置1+(n−1)pを線形補間するRタイプ7を使います。",
+      "es": "Ordena los valores separados por espacios o punto y coma. Usa el tipo 7 de R, con interpolación lineal de la posición 1+(n−1)p.",
+      "pt-BR": "Ordena valores separados por espaços ou ponto e vírgula. Usa o tipo 7 do R, com interpolação linear na posição 1+(n−1)p.",
+      "zh-CN": "按空格或分号分隔的数据排序。使用 R 第 7 型，在样本位置 1+(n−1)p 线性插值。"
+    },
+    "fields": [
+      {
+        "id": "data",
+        "label": {
+          "ko": "숫자 목록",
+          "en": "List of numbers",
+          "ja": "数値リスト",
+          "es": "Lista de números",
+          "pt-BR": "Lista de números",
+          "zh-CN": "数字列表"
+        },
+        "type": "text",
+        "value": "10; 12; 15; 18; 21; 25; 28; 32"
+      }
+    ],
+    "results": [
+      {
+        "id": "minimum",
+        "label": {
+          "ko": "최소값",
+          "en": "Minimum",
+          "ja": "最小値",
+          "es": "Mínimo",
+          "pt-BR": "Mínimo",
+          "zh-CN": "最小值"
+        }
+      },
+      {
+        "id": "q1",
+        "label": {
+          "ko": "제1사분위수 Q1",
+          "en": "First quartile Q1",
+          "ja": "第1四分位数 Q1",
+          "es": "Primer cuartil Q1",
+          "pt-BR": "Primeiro quartil Q1",
+          "zh-CN": "第一四分位数 Q1"
+        }
+      },
+      {
+        "id": "median",
+        "label": {
+          "ko": "중앙값 Q2",
+          "en": "Median Q2",
+          "ja": "中央値 Q2",
+          "es": "Mediana Q2",
+          "pt-BR": "Mediana Q2",
+          "zh-CN": "中位数 Q2"
+        }
+      },
+      {
+        "id": "q3",
+        "label": {
+          "ko": "제3사분위수 Q3",
+          "en": "Third quartile Q3",
+          "ja": "第3四分位数 Q3",
+          "es": "Tercer cuartil Q3",
+          "pt-BR": "Terceiro quartil Q3",
+          "zh-CN": "第三四分位数 Q3"
+        }
+      },
+      {
+        "id": "maximum",
+        "label": {
+          "ko": "최대값",
+          "en": "Maximum",
+          "ja": "最大値",
+          "es": "Máximo",
+          "pt-BR": "Máximo",
+          "zh-CN": "最大值"
+        }
+      },
+      {
+        "id": "iqr",
+        "label": {
+          "ko": "사분위 범위 IQR",
+          "en": "Interquartile range IQR",
+          "ja": "四分位範囲 IQR",
+          "es": "Rango intercuartílico IQR",
+          "pt-BR": "Intervalo interquartil IQR",
+          "zh-CN": "四分位距 IQR"
+        }
+      }
+    ],
+    "aliases": [
+      "Q1 Q3 계산",
+      "quartile calculator"
+    ],
+    "sources": [
+      {
+        "label": "R Documentation · Sample quantiles",
+        "url": "https://www.stat.ethz.ch/R-manual/R-patched/RHOME/library/stats/help/quantile.html"
+      }
+    ]
+  },
+  {
+    "id": 227,
+    "slug": "iqr-outlier-calculator",
+    "title": {
+      "ko": "이상치 판별 계산기",
+      "en": "IQR outlier calculator",
+      "ja": "IQR外れ値計算機",
+      "es": "Calculadora de valores atípicos por IQR",
+      "pt-BR": "Calculadora de valores atípicos por IQR",
+      "zh-CN": "四分位距异常值计算器"
+    },
+    "note": {
+      "ko": "공백이나 세미콜론으로 값을 입력합니다. R 유형 7 사분위수를 구한 뒤 Q1−배수×IQR보다 작거나 Q3+배수×IQR보다 큰 값만 표시합니다.",
+      "en": "Separate observations with spaces or semicolons. Using R type 7, flag values strictly below Q1−multiplier×IQR or above Q3+multiplier×IQR.",
+      "ja": "空白またはセミコロンで値を入力します。Rタイプ7の四分位数から、Q1−倍率×IQR未満とQ3+倍率×IQR超の値を表示します。",
+      "es": "Separa los datos por espacios o punto y coma. Usa cuartiles de R tipo 7 y marca los valores por debajo de Q1−factor×IQR o por encima de Q3+factor×IQR.",
+      "pt-BR": "Separe os valores por espaços ou ponto e vírgula. Com quartis do tipo 7 do R, marque valores abaixo de Q1−fator×IQR ou acima de Q3+fator×IQR.",
+      "zh-CN": "用空格或分号分隔数据。使用 R 第 7 型四分位数，只标记严格低于 Q1−倍数×IQR 或高于 Q3+倍数×IQR 的数值。"
+    },
+    "fields": [
+      {
+        "id": "data",
+        "label": {
+          "ko": "숫자 목록",
+          "en": "List of numbers",
+          "ja": "数値リスト",
+          "es": "Lista de números",
+          "pt-BR": "Lista de números",
+          "zh-CN": "数字列表"
+        },
+        "type": "text",
+        "value": "8; 9; 10; 10; 11; 12; 13; 21"
+      },
+      {
+        "id": "multiplier",
+        "label": {
+          "ko": "IQR 배수",
+          "en": "IQR multiplier",
+          "ja": "IQR倍率",
+          "es": "Factor del IQR",
+          "pt-BR": "Fator do IQR",
+          "zh-CN": "IQR 倍数"
+        },
+        "type": "number",
+        "value": 1.5,
+        "min": 0,
+        "max": 100
+      }
+    ],
+    "results": [
+      {
+        "id": "lower",
+        "label": {
+          "ko": "하한",
+          "en": "Lower bound",
+          "ja": "下限",
+          "es": "Límite inferior",
+          "pt-BR": "Limite inferior",
+          "zh-CN": "下限"
+        }
+      },
+      {
+        "id": "upper",
+        "label": {
+          "ko": "상한",
+          "en": "Upper bound",
+          "ja": "上限",
+          "es": "Límite superior",
+          "pt-BR": "Limite superior",
+          "zh-CN": "上限"
+        }
+      },
+      {
+        "id": "iqr",
+        "label": {
+          "ko": "사분위 범위 IQR",
+          "en": "Interquartile range IQR",
+          "ja": "四分位範囲 IQR",
+          "es": "Rango intercuartílico IQR",
+          "pt-BR": "Intervalo interquartil IQR",
+          "zh-CN": "四分位距 IQR"
+        }
+      },
+      {
+        "id": "count",
+        "label": {
+          "ko": "이상치 개수",
+          "en": "Number of outliers",
+          "ja": "外れ値の個数",
+          "es": "Número de valores atípicos",
+          "pt-BR": "Número de valores atípicos",
+          "zh-CN": "异常值个数"
+        }
+      },
+      {
+        "id": "outliers",
+        "label": {
+          "ko": "이상치 값",
+          "en": "Outlying values",
+          "ja": "外れ値",
+          "es": "Valores atípicos",
+          "pt-BR": "Valores atípicos",
+          "zh-CN": "异常值"
+        }
+      }
+    ],
+    "aliases": [
+      "IQR 이상치",
+      "outlier calculator"
+    ],
+    "sources": [
+      {
+        "label": "R Documentation · Sample quantiles",
+        "url": "https://www.stat.ethz.ch/R-manual/R-patched/RHOME/library/stats/help/quantile.html"
+      },
+      {
+        "label": "NIST · Box plot",
+        "url": "https://www.itl.nist.gov/div898/handbook/eda/section3/boxplot.htm"
+      }
+    ]
+  },
+  {
+    "id": 228,
+    "slug": "binomial-probability-range-calculator",
+    "title": {
+      "ko": "이항확률 계산기",
+      "en": "Binomial range probability calculator",
+      "ja": "二項分布の区間確率計算機",
+      "es": "Calculadora de probabilidad binomial por intervalo",
+      "pt-BR": "Calculadora de intervalo de probabilidade binomial",
+      "zh-CN": "二项分布区间概率计算器"
+    },
+    "note": {
+      "ko": "성공률이 일정한 독립 시행에서 두 경계의 성공 횟수를 모두 포함하는 구간 확률과 누적 꼬리 확률을 계산합니다.",
+      "en": "Compute an inclusive range and cumulative tail probabilities for independent trials with a constant success probability.",
+      "ja": "成功率が一定の独立試行で、境界の成功回数を両方含む区間確率と累積裾確率を求めます。",
+      "es": "Calcula probabilidades acumuladas y de un intervalo inclusivo para ensayos independientes con una probabilidad de éxito constante.",
+      "pt-BR": "Calcule probabilidades acumuladas e de um intervalo inclusivo para tentativas independentes com probabilidade de sucesso constante.",
+      "zh-CN": "对于成功率恒定的独立试验，计算包含两个边界的成功次数区间概率及累积尾概率。"
+    },
+    "fields": [
+      {
+        "id": "trials",
+        "label": {
+          "ko": "시행 횟수",
+          "en": "Trial count",
+          "ja": "試行回数",
+          "es": "Número de ensayos",
+          "pt-BR": "Número de tentativas",
+          "zh-CN": "试验次数"
+        },
+        "type": "number",
+        "value": 10,
+        "min": 1,
+        "max": 2000,
+        "step": 1
+      },
+      {
+        "id": "chance",
+        "label": {
+          "ko": "한 번의 성공률 (%)",
+          "en": "Success probability per trial (%)",
+          "ja": "各回の成功率 (%)",
+          "es": "Probabilidad de éxito por ensayo (%)",
+          "pt-BR": "Probabilidade de sucesso por tentativa (%)",
+          "zh-CN": "单次成功概率 (%)"
+        },
+        "type": "number",
+        "value": 30,
+        "min": 0,
+        "max": 100
+      },
+      {
+        "id": "low",
+        "label": {
+          "ko": "최소 성공 횟수",
+          "en": "Minimum successes",
+          "ja": "成功回数の下限",
+          "es": "Mínimo de éxitos",
+          "pt-BR": "Mínimo de sucessos",
+          "zh-CN": "最少成功次数"
+        },
+        "type": "number",
+        "value": 2,
+        "min": 0,
+        "max": 2000,
+        "step": 1
+      },
+      {
+        "id": "high",
+        "label": {
+          "ko": "최대 성공 횟수",
+          "en": "Maximum successes",
+          "ja": "成功回数の上限",
+          "es": "Máximo de éxitos",
+          "pt-BR": "Máximo de sucessos",
+          "zh-CN": "最多成功次数"
+        },
+        "type": "number",
+        "value": 4,
+        "min": 0,
+        "max": 2000,
+        "step": 1
+      }
+    ],
+    "results": [
+      {
+        "id": "range",
+        "label": {
+          "ko": "구간 내 확률",
+          "en": "Probability within range",
+          "ja": "区間内確率",
+          "es": "Probabilidad dentro del intervalo",
+          "pt-BR": "Probabilidade dentro do intervalo",
+          "zh-CN": "区间内概率"
+        },
+        "unit": "%"
+      },
+      {
+        "id": "atMost",
+        "label": {
+          "ko": "최대 횟수 이하",
+          "en": "At most the maximum",
+          "ja": "上限回数以下",
+          "es": "Como máximo el límite superior",
+          "pt-BR": "No máximo o limite superior",
+          "zh-CN": "至多达到上限"
+        },
+        "unit": "%"
+      },
+      {
+        "id": "atLeast",
+        "label": {
+          "ko": "최소 횟수 이상",
+          "en": "At least the minimum",
+          "ja": "下限回数以上",
+          "es": "Al menos el límite inferior",
+          "pt-BR": "Pelo menos o limite inferior",
+          "zh-CN": "至少达到下限"
+        },
+        "unit": "%"
+      }
+    ],
+    "aliases": [
+      "이항분포 확률",
+      "binomial calculator"
+    ],
+    "sources": [
+      {
+        "label": "NIST · Binomial distribution",
+        "url": "https://www.itl.nist.gov/div898/handbook/eda/section3/eda366i.htm"
+      }
+    ]
+  },
+  {
+    "id": 229,
+    "slug": "normal-distribution-probability-calculator",
+    "title": {
+      "ko": "정규분포 확률 계산기",
+      "en": "Normal distribution probability calculator",
+      "ja": "正規分布の確率計算機",
+      "es": "Calculadora de probabilidad normal",
+      "pt-BR": "Calculadora de probabilidade normal",
+      "zh-CN": "正态分布概率计算器"
+    },
+    "note": {
+      "ko": "평균과 양의 표준편차, 두 경계값을 입력하면 정규분포를 세 구간으로 나눈 확률을 계산합니다.",
+      "en": "Enter the mean, a positive standard deviation, and two bounds to find the three normal probability regions.",
+      "ja": "平均、正の標準偏差、二つの境界値を入力して、正規分布の三つの領域の確率を求めます。",
+      "es": "Introduce la media, una desviación estándar positiva y dos valores límite para hallar las tres regiones de probabilidad normal.",
+      "pt-BR": "Informe a média, um desvio-padrão positivo e dois limites para calcular as três regiões de probabilidade normal.",
+      "zh-CN": "输入均值、正标准差和两个边界，计算正态分布三个区域各自的概率。"
+    },
+    "fields": [
+      {
+        "id": "mean",
+        "label": {
+          "ko": "평균",
+          "en": "Mean",
+          "ja": "平均",
+          "es": "Media",
+          "pt-BR": "Média",
+          "zh-CN": "均值"
+        },
+        "type": "number",
+        "value": 100,
+        "min": -1000000000000.0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "deviation",
+        "label": {
+          "ko": "모표준편차 σ",
+          "en": "Population standard deviation σ",
+          "ja": "母標準偏差 σ",
+          "es": "Desviación estándar poblacional σ",
+          "pt-BR": "Desvio-padrão populacional σ",
+          "zh-CN": "总体标准差 σ"
+        },
+        "type": "number",
+        "value": 15,
+        "min": 1e-06,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "low",
+        "label": {
+          "ko": "하한",
+          "en": "Lower bound",
+          "ja": "下限",
+          "es": "Límite inferior",
+          "pt-BR": "Limite inferior",
+          "zh-CN": "下限"
+        },
+        "type": "number",
+        "value": 85,
+        "min": -1000000000000.0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "high",
+        "label": {
+          "ko": "상한",
+          "en": "Upper bound",
+          "ja": "上限",
+          "es": "Límite superior",
+          "pt-BR": "Limite superior",
+          "zh-CN": "上限"
+        },
+        "type": "number",
+        "value": 115,
+        "min": -1000000000000.0,
+        "max": 1000000000000.0
+      }
+    ],
+    "results": [
+      {
+        "id": "below",
+        "label": {
+          "ko": "하한보다 낮은 확률",
+          "en": "Probability below lower bound",
+          "ja": "下限未満の確率",
+          "es": "Probabilidad bajo el límite inferior",
+          "pt-BR": "Probabilidade abaixo do limite inferior",
+          "zh-CN": "低于下界的概率"
+        },
+        "unit": "%"
+      },
+      {
+        "id": "between",
+        "label": {
+          "ko": "두 값 사이 확률",
+          "en": "Probability between bounds",
+          "ja": "区間内確率",
+          "es": "Probabilidad entre límites",
+          "pt-BR": "Probabilidade entre limites",
+          "zh-CN": "两界之间的概率"
+        },
+        "unit": "%"
+      },
+      {
+        "id": "above",
+        "label": {
+          "ko": "상한보다 높은 확률",
+          "en": "Probability above upper bound",
+          "ja": "上限超の確率",
+          "es": "Probabilidad sobre el límite superior",
+          "pt-BR": "Probabilidade acima do limite superior",
+          "zh-CN": "高于上界的概率"
+        },
+        "unit": "%"
+      }
+    ],
+    "aliases": [
+      "정규분포 확률",
+      "normal distribution calculator"
+    ],
+    "sources": [
+      {
+        "label": "NIST · Normal distribution",
+        "url": "https://www.itl.nist.gov/div898/handbook/eda/section3/eda3661.htm"
+      }
+    ]
+  },
+  {
+    "id": 230,
+    "slug": "ab-test-significance-calculator",
+    "title": {
+      "ko": "A/B 테스트 유의성 계산기",
+      "en": "A/B test significance calculator",
+      "ja": "A/Bテスト有意性計算機",
+      "es": "Calculadora de significación para pruebas A/B",
+      "pt-BR": "Calculadora de significância para testes A/B",
+      "zh-CN": "A/B 测试显著性计算器"
+    },
+    "note": {
+      "ko": "독립적인 고정 표본 A와 B의 전환율을 양측 합동 비율 Z검정으로 비교합니다. 각 그룹에 성공과 실패가 각각 5건 이상일 때 p값을 표시합니다.",
+      "en": "Compare independent, fixed A and B conversion samples with a two-sided pooled-proportion Z test. The p-value is shown only when each group has at least 5 successes and 5 failures.",
+      "ja": "独立した固定標本 A と B の転換率を、比率をプールした両側Z検定で比較します。各群に成功・失敗が5件以上ある場合にp値を表示します。",
+      "es": "Compara muestras fijas e independientes con una prueba Z bilateral de proporción combinada. El valor p requiere al menos 5 éxitos y 5 fallos por grupo.",
+      "pt-BR": "Compare amostras fixas e independentes com um teste Z bilateral de proporção combinada. O valor p exige ao menos 5 sucessos e 5 falhas em cada grupo.",
+      "zh-CN": "用双侧合并比例 Z 检验比较独立固定的 A、B 样本转化率。各组成功和失败均不少于 5 次才显示 p 值。"
+    },
+    "fields": [
+      {
+        "id": "nA",
+        "label": {
+          "ko": "A 전체 수",
+          "en": "A total observations",
+          "ja": "Aの全観測数",
+          "es": "Total de A",
+          "pt-BR": "Total de A",
+          "zh-CN": "A 组总数"
+        },
+        "type": "number",
+        "value": 1000,
+        "min": 1,
+        "max": 1000000000.0,
+        "step": 1
+      },
+      {
+        "id": "countA",
+        "label": {
+          "ko": "A 전환 수",
+          "en": "A conversions",
+          "ja": "Aの転換数",
+          "es": "Conversiones de A",
+          "pt-BR": "Conversões de A",
+          "zh-CN": "A 组转化数"
+        },
+        "type": "number",
+        "value": 100,
+        "min": 0,
+        "max": 1000000000.0,
+        "step": 1
+      },
+      {
+        "id": "nB",
+        "label": {
+          "ko": "B 전체 수",
+          "en": "B total observations",
+          "ja": "Bの全観測数",
+          "es": "Total de B",
+          "pt-BR": "Total de B",
+          "zh-CN": "B 组总数"
+        },
+        "type": "number",
+        "value": 1000,
+        "min": 1,
+        "max": 1000000000.0,
+        "step": 1
+      },
+      {
+        "id": "countB",
+        "label": {
+          "ko": "B 전환 수",
+          "en": "B conversions",
+          "ja": "Bの転換数",
+          "es": "Conversiones de B",
+          "pt-BR": "Conversões de B",
+          "zh-CN": "B 组转化数"
+        },
+        "type": "number",
+        "value": 135,
+        "min": 0,
+        "max": 1000000000.0,
+        "step": 1
+      },
+      {
+        "id": "alpha",
+        "label": {
+          "ko": "유의수준 α",
+          "en": "Significance level α",
+          "ja": "有意水準 α",
+          "es": "Nivel de significación α",
+          "pt-BR": "Nível de significância α",
+          "zh-CN": "显著性水平 α"
+        },
+        "type": "select",
+        "value": "5",
+        "options": [
+          {
+            "value": "1",
+            "label": {
+              "ko": "1%",
+              "en": "1%",
+              "ja": "1%",
+              "es": "1%",
+              "pt-BR": "1%",
+              "zh-CN": "1%"
+            }
+          },
+          {
+            "value": "5",
+            "label": {
+              "ko": "5%",
+              "en": "5%",
+              "ja": "5%",
+              "es": "5%",
+              "pt-BR": "5%",
+              "zh-CN": "5%"
+            }
+          },
+          {
+            "value": "10",
+            "label": {
+              "ko": "10%",
+              "en": "10%",
+              "ja": "10%",
+              "es": "10%",
+              "pt-BR": "10%",
+              "zh-CN": "10%"
+            }
+          }
+        ]
+      }
+    ],
+    "results": [
+      {
+        "id": "a",
+        "label": {
+          "ko": "A 전환율",
+          "en": "A conversion rate",
+          "ja": "A転換率",
+          "es": "Tasa de conversión A",
+          "pt-BR": "Taxa de conversão A",
+          "zh-CN": "A 组转化率"
+        },
+        "unit": "%"
+      },
+      {
+        "id": "b",
+        "label": {
+          "ko": "B 전환율",
+          "en": "B conversion rate",
+          "ja": "B転換率",
+          "es": "Tasa de conversión B",
+          "pt-BR": "Taxa de conversão B",
+          "zh-CN": "B 组转化率"
+        },
+        "unit": "%"
+      },
+      {
+        "id": "diff",
+        "label": {
+          "ko": "전환율 차이 (B−A)",
+          "en": "Conversion difference (B−A)",
+          "ja": "転換率差 (B−A)",
+          "es": "Diferencia de conversión (B−A)",
+          "pt-BR": "Diferença de conversão (B−A)",
+          "zh-CN": "转化率之差 (B−A)"
+        },
+        "unit": "pp"
+      },
+      {
+        "id": "z",
+        "label": {
+          "ko": "Z",
+          "en": "Z",
+          "ja": "Z",
+          "es": "Z",
+          "pt-BR": "Z",
+          "zh-CN": "Z"
+        }
+      },
+      {
+        "id": "p",
+        "label": {
+          "ko": "양측 p값",
+          "en": "Two-sided p-value",
+          "ja": "両側 p 値",
+          "es": "Valor p bilateral",
+          "pt-BR": "Valor p bilateral",
+          "zh-CN": "双侧 p 值"
+        },
+        "unit": "%"
+      },
+      {
+        "id": "status",
+        "label": {
+          "ko": "검정 결과",
+          "en": "Test result",
+          "ja": "検定結果",
+          "es": "Resultado de la prueba",
+          "pt-BR": "Resultado do teste",
+          "zh-CN": "检验结果"
+        }
+      }
+    ],
+    "aliases": [
+      "AB test calculator",
+      "전환율 유의성 검정"
+    ],
+    "sources": [
+      {
+        "label": "OpenStax · Two independent proportions",
+        "url": "https://openstax.org/books/introductory-statistics-2e/pages/10-3-comparing-two-independent-population-proportions"
+      }
+    ]
+  },
+  {
+    "id": 251,
+    "slug": "camera-field-of-view-calculator",
+    "title": {
+      "ko": "카메라 화각 계산기",
+      "en": "Camera field of view calculator",
+      "ja": "カメラ画角計算機",
+      "es": "Calculadora de ángulo de visión de cámara",
+      "pt-BR": "Calculadora de ângulo de visão da câmera",
+      "zh-CN": "相机视角计算器"
+    },
+    "note": {
+      "ko": "센서 또는 실제로 사용된 크롭 영역과 렌즈 초점거리로 가로·세로·대각선 화각을 추정합니다. 어안 렌즈는 이 직선 투영 모델과 다릅니다.",
+      "en": "Estimate horizontal, vertical, and diagonal angles from the active sensor area and focal length. This rectilinear model differs from fisheye projection.",
+      "ja": "実際に使用するセンサー領域と焦点距離から水平・垂直・対角画角を推定します。直線投影モデルなので魚眼レンズとは計算が異なります。",
+      "es": "Estima los ángulos horizontal, vertical y diagonal a partir del área activa y la distancia focal. Esta proyección rectilínea difiere de la de ojo de pez.",
+      "pt-BR": "Estime os ângulos horizontal, vertical e diagonal pela área ativa do sensor e a distância focal. Este modelo retilíneo difere de uma lente olho de peixe.",
+      "zh-CN": "根据有效传感器区域和焦距估算水平、垂直与对角视角。此直线投影模型与鱼眼镜头的投影不同。"
+    },
+    "fields": [
+      {
+        "id": "width",
+        "label": {
+          "ko": "센서 가로 (mm)",
+          "en": "Sensor width (mm)",
+          "ja": "センサー幅 (mm)",
+          "es": "Anchura del sensor (mm)",
+          "pt-BR": "Largura do sensor (mm)",
+          "zh-CN": "传感器宽度 (mm)"
+        },
+        "type": "number",
+        "value": 36,
+        "min": 1e-06,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "height",
+        "label": {
+          "ko": "센서 세로 (mm)",
+          "en": "Sensor height (mm)",
+          "ja": "センサー高さ (mm)",
+          "es": "Altura del sensor (mm)",
+          "pt-BR": "Altura do sensor (mm)",
+          "zh-CN": "传感器高度 (mm)"
+        },
+        "type": "number",
+        "value": 24,
+        "min": 1e-06,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "focal",
+        "label": {
+          "ko": "실제 초점거리 (mm)",
+          "en": "Actual focal length (mm)",
+          "ja": "実焦点距離 (mm)",
+          "es": "Distancia focal real (mm)",
+          "pt-BR": "Distância focal real (mm)",
+          "zh-CN": "实际焦距 (mm)"
+        },
+        "type": "number",
+        "value": 50,
+        "min": 1e-06,
+        "max": 1000000000000.0
+      }
+    ],
+    "results": [
+      {
+        "id": "horizontal",
+        "label": {
+          "ko": "가로 화각",
+          "en": "Horizontal angle",
+          "ja": "水平画角",
+          "es": "Ángulo horizontal",
+          "pt-BR": "Ângulo horizontal",
+          "zh-CN": "水平视角"
+        },
+        "unit": "°"
+      },
+      {
+        "id": "vertical",
+        "label": {
+          "ko": "세로 화각",
+          "en": "Vertical angle",
+          "ja": "垂直画角",
+          "es": "Ángulo vertical",
+          "pt-BR": "Ângulo vertical",
+          "zh-CN": "垂直视角"
+        },
+        "unit": "°"
+      },
+      {
+        "id": "diagonal",
+        "label": {
+          "ko": "대각선 화각",
+          "en": "Diagonal angle",
+          "ja": "対角画角",
+          "es": "Ángulo diagonal",
+          "pt-BR": "Ângulo diagonal",
+          "zh-CN": "对角视角"
+        },
+        "unit": "°"
+      }
+    ],
+    "aliases": [
+      "렌즈 화각",
+      "field of view calculator"
+    ],
+    "sources": [
+      {
+        "label": "Canon · Angle of view",
+        "url": "https://www.usa.canon.com/pro/electronic-range-calculators/angle-of-view"
+      }
+    ]
+  },
+  {
+    "id": 252,
+    "slug": "equivalent-focal-length-calculator",
+    "title": {
+      "ko": "렌즈 환산 초점거리 계산기",
+      "en": "35 mm equivalent focal length calculator",
+      "ja": "35 mm判換算焦点距離計算機",
+      "es": "Calculadora de distancia focal equivalente a 35 mm",
+      "pt-BR": "Calculadora de distância focal equivalente a 35 mm",
+      "zh-CN": "35 毫米等效焦距计算器"
+    },
+    "note": {
+      "ko": "36×24 mm 기준과 사용 센서의 대각선 비율로 크롭 계수와 환산 초점거리를 계산합니다. 화면비가 다르면 같은 가로 화각을 뜻하지 않습니다.",
+      "en": "Use the ratio of 36×24 mm and active sensor diagonals for the crop factor and equivalent focal length. Different aspect ratios can have different horizontal framing.",
+      "ja": "36×24 mm判と使用センサーの対角線の比から、クロップ倍率と換算焦点距離を求めます。縦横比が異なると水平画角も変わることがあります。",
+      "es": "Usa la relación de diagonales entre 36×24 mm y el sensor activo. Las relaciones de aspecto distintas pueden tener encuadres horizontales diferentes.",
+      "pt-BR": "Use a razão entre as diagonais de 36×24 mm e do sensor ativo. Proporções de quadro diferentes podem mudar o enquadramento horizontal.",
+      "zh-CN": "用 36×24 毫米画幅与有效传感器对角线之比计算裁切系数和等效焦距。不同长宽比的水平视角可能不同。"
+    },
+    "fields": [
+      {
+        "id": "width",
+        "label": {
+          "ko": "센서 가로 (mm)",
+          "en": "Sensor width (mm)",
+          "ja": "センサー幅 (mm)",
+          "es": "Anchura del sensor (mm)",
+          "pt-BR": "Largura do sensor (mm)",
+          "zh-CN": "传感器宽度 (mm)"
+        },
+        "type": "number",
+        "value": 23.6,
+        "min": 1e-06,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "height",
+        "label": {
+          "ko": "센서 세로 (mm)",
+          "en": "Sensor height (mm)",
+          "ja": "センサー高さ (mm)",
+          "es": "Altura del sensor (mm)",
+          "pt-BR": "Altura do sensor (mm)",
+          "zh-CN": "传感器高度 (mm)"
+        },
+        "type": "number",
+        "value": 15.8,
+        "min": 1e-06,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "focal",
+        "label": {
+          "ko": "실제 초점거리 (mm)",
+          "en": "Actual focal length (mm)",
+          "ja": "実焦点距離 (mm)",
+          "es": "Distancia focal real (mm)",
+          "pt-BR": "Distância focal real (mm)",
+          "zh-CN": "实际焦距 (mm)"
+        },
+        "type": "number",
+        "value": 35,
+        "min": 1e-06,
+        "max": 1000000000000.0
+      }
+    ],
+    "results": [
+      {
+        "id": "crop",
+        "label": {
+          "ko": "대각선 크롭 계수",
+          "en": "Diagonal crop factor",
+          "ja": "対角線クロップ倍率",
+          "es": "Factor de recorte diagonal",
+          "pt-BR": "Fator de corte diagonal",
+          "zh-CN": "对角线裁切系数"
+        },
+        "unit": "×"
+      },
+      {
+        "id": "equivalent",
+        "label": {
+          "ko": "35 mm 환산 초점거리",
+          "en": "35 mm equivalent focal length",
+          "ja": "35 mm判換算焦点距離",
+          "es": "Distancia focal equivalente a 35 mm",
+          "pt-BR": "Distância focal equivalente a 35 mm",
+          "zh-CN": "35 毫米等效焦距"
+        },
+        "unit": "mm"
+      }
+    ],
+    "aliases": [
+      "크롭 환산 화각",
+      "focal length equivalent"
+    ],
+    "sources": [
+      {
+        "label": "Nikon · DX and FX formats",
+        "url": "https://www.nikonusa.com/learn-and-explore/c/tips-and-techniques/the-dx-and-fx-formats"
+      }
+    ]
+  },
+  {
+    "id": 253,
+    "slug": "depth-of-field-calculator",
+    "title": {
+      "ko": "피사계 심도 계산기",
+      "en": "Depth of field calculator",
+      "ja": "被写界深度計算機",
+      "es": "Calculadora de profundidad de campo",
+      "pt-BR": "Calculadora de profundidade de campo",
+      "zh-CN": "景深计算器"
+    },
+    "note": {
+      "ko": "얇은 렌즈 근사에서 실제 초점거리와 허용 착란원을 사용합니다. 초점 거리는 렌즈 기준면부터 재며, 착란원은 인화 크기와 관람 조건에 따라 조정하세요.",
+      "en": "Use actual focal length and an acceptable circle of confusion in a thin-lens approximation. Measure focus distance from the lens reference plane and choose a blur limit suited to the output.",
+      "ja": "薄レンズ近似で実焦点距離と許容錯乱円を使います。合焦距離はレンズの基準面から測り、錯乱円は出力条件に合わせます。",
+      "es": "Usa distancia focal real y círculo de confusión aceptable en el modelo de lente delgada. Mide el enfoque desde el plano de referencia del objetivo y ajusta el desenfoque admisible a la salida.",
+      "pt-BR": "Use a distância focal real e o círculo de confusão aceitável na aproximação de lente fina. Meça o foco a partir do plano de referência da lente e ajuste o desfoque aceitável à saída.",
+      "zh-CN": "使用实际焦距与允许弥散圆的薄透镜近似。对焦距离从透镜参考平面量起，弥散圆应根据输出和观看条件选择。"
+    },
+    "fields": [
+      {
+        "id": "focal",
+        "label": {
+          "ko": "실제 초점거리 (mm)",
+          "en": "Actual focal length (mm)",
+          "ja": "実焦点距離 (mm)",
+          "es": "Distancia focal real (mm)",
+          "pt-BR": "Distância focal real (mm)",
+          "zh-CN": "实际焦距 (mm)"
+        },
+        "type": "number",
+        "value": 50,
+        "min": 1e-06,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "aperture",
+        "label": {
+          "ko": "조리개값 f/N",
+          "en": "Aperture f-number",
+          "ja": "絞り値 F値",
+          "es": "Número f de apertura",
+          "pt-BR": "Número f de abertura",
+          "zh-CN": "光圈 f 值"
+        },
+        "type": "number",
+        "value": 8,
+        "min": 1e-06,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "circle",
+        "label": {
+          "ko": "허용 착란원 (mm)",
+          "en": "Circle of confusion (mm)",
+          "ja": "許容錯乱円径 (mm)",
+          "es": "Círculo de confusión (mm)",
+          "pt-BR": "Círculo de confusão (mm)",
+          "zh-CN": "弥散圆直径 (mm)"
+        },
+        "type": "number",
+        "value": 0.03,
+        "min": 1e-06,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "subject",
+        "label": {
+          "ko": "피사체까지 초점 거리 (m)",
+          "en": "Focus distance to subject (m)",
+          "ja": "被写体への合焦距離 (m)",
+          "es": "Distancia de enfoque al sujeto (m)",
+          "pt-BR": "Distância de foco do assunto (m)",
+          "zh-CN": "主体对焦距离 (m)"
+        },
+        "type": "number",
+        "value": 5,
+        "min": 1e-06,
+        "max": 1000000000000.0
+      }
+    ],
+    "results": [
+      {
+        "id": "near",
+        "label": {
+          "ko": "가까운 초점 허용 한계",
+          "en": "Near focus limit",
+          "ja": "近側の許容限界",
+          "es": "Límite cercano de enfoque",
+          "pt-BR": "Limite próximo de foco",
+          "zh-CN": "近景深极限"
+        },
+        "unit": "m"
+      },
+      {
+        "id": "far",
+        "label": {
+          "ko": "먼 초점 허용 한계",
+          "en": "Far focus limit",
+          "ja": "遠側の許容限界",
+          "es": "Límite lejano de enfoque",
+          "pt-BR": "Limite distante de foco",
+          "zh-CN": "远景深极限"
+        },
+        "unit": "m"
+      },
+      {
+        "id": "depth",
+        "label": {
+          "ko": "피사계 심도 폭",
+          "en": "Depth of field span",
+          "ja": "被写界深度の幅",
+          "es": "Extensión de la profundidad de campo",
+          "pt-BR": "Extensão da profundidade de campo",
+          "zh-CN": "景深范围长度"
+        },
+        "unit": "m"
+      },
+      {
+        "id": "hyperfocal",
+        "label": {
+          "ko": "하이퍼포컬 거리",
+          "en": "Hyperfocal distance",
+          "ja": "過焦点距離",
+          "es": "Distancia hiperfocal",
+          "pt-BR": "Distância hiperfocal",
+          "zh-CN": "超焦距"
+        },
+        "unit": "m"
+      }
+    ],
+    "aliases": [
+      "DOF calculator",
+      "피사계 심도 계산"
+    ],
+    "sources": [
+      {
+        "label": "ZEISS · Depth of field and bokeh",
+        "url": "https://lenspire.zeiss.com/photo/app/uploads/2022/02/technical-article-depth-of-field-and-bokeh.pdf"
+      }
+    ]
+  },
+  {
+    "id": 254,
+    "slug": "hyperfocal-distance-calculator",
+    "title": {
+      "ko": "하이퍼포컬 거리 계산기",
+      "en": "Hyperfocal distance calculator",
+      "ja": "過焦点距離計算機",
+      "es": "Calculadora de distancia hiperfocal",
+      "pt-BR": "Calculadora de distância hiperfocal",
+      "zh-CN": "超焦距计算器"
+    },
+    "note": {
+      "ko": "실제 초점거리 f, 조리개값 N, 착란원 c로 H=f²/(Nc)+f를 계산합니다. 이 거리에 초점을 맞추면 허용 범위는 대략 H/2부터 무한대까지입니다.",
+      "en": "Calculate H=f²/(Nc)+f from actual focal length, aperture, and circle of confusion. Focusing there gives an acceptable range from about H/2 to infinity.",
+      "ja": "実焦点距離 f、絞り値 N、錯乱円 c から H=f²/(Nc)+f を計算します。そこに合焦すると許容範囲はおよそ H/2 から無限遠です。",
+      "es": "Calcula H=f²/(Nc)+f con la distancia focal real, la apertura y el círculo de confusión. Al enfocar a H, el intervalo aceptable va de aproximadamente H/2 a infinito.",
+      "pt-BR": "Calcule H=f²/(Nc)+f pela distância focal real, abertura e círculo de confusão. Ao focar em H, a faixa aceitável começa em cerca de H/2 e vai até o infinito.",
+      "zh-CN": "根据实际焦距 f、光圈值 N 与弥散圆 c 计算 H=f²/(Nc)+f。对焦于此时，允许清晰的范围约为 H/2 至无穷远。"
+    },
+    "fields": [
+      {
+        "id": "focal",
+        "label": {
+          "ko": "실제 초점거리 (mm)",
+          "en": "Actual focal length (mm)",
+          "ja": "実焦点距離 (mm)",
+          "es": "Distancia focal real (mm)",
+          "pt-BR": "Distância focal real (mm)",
+          "zh-CN": "实际焦距 (mm)"
+        },
+        "type": "number",
+        "value": 50,
+        "min": 1e-06,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "aperture",
+        "label": {
+          "ko": "조리개값 f/N",
+          "en": "Aperture f-number",
+          "ja": "絞り値 F値",
+          "es": "Número f de apertura",
+          "pt-BR": "Número f de abertura",
+          "zh-CN": "光圈 f 值"
+        },
+        "type": "number",
+        "value": 8,
+        "min": 1e-06,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "circle",
+        "label": {
+          "ko": "허용 착란원 (mm)",
+          "en": "Circle of confusion (mm)",
+          "ja": "許容錯乱円径 (mm)",
+          "es": "Círculo de confusión (mm)",
+          "pt-BR": "Círculo de confusão (mm)",
+          "zh-CN": "弥散圆直径 (mm)"
+        },
+        "type": "number",
+        "value": 0.03,
+        "min": 1e-06,
+        "max": 1000000000000.0
+      }
+    ],
+    "results": [
+      {
+        "id": "hyperfocal",
+        "label": {
+          "ko": "하이퍼포컬 거리",
+          "en": "Hyperfocal distance",
+          "ja": "過焦点距離",
+          "es": "Distancia hiperfocal",
+          "pt-BR": "Distância hiperfocal",
+          "zh-CN": "超焦距"
+        },
+        "unit": "m"
+      },
+      {
+        "id": "near",
+        "label": {
+          "ko": "가까운 초점 허용 한계",
+          "en": "Near focus limit",
+          "ja": "近側の許容限界",
+          "es": "Límite cercano de enfoque",
+          "pt-BR": "Limite próximo de foco",
+          "zh-CN": "近景深极限"
+        },
+        "unit": "m"
+      },
+      {
+        "id": "far",
+        "label": {
+          "ko": "먼 초점 허용 한계",
+          "en": "Far focus limit",
+          "ja": "遠側の許容限界",
+          "es": "Límite lejano de enfoque",
+          "pt-BR": "Limite distante de foco",
+          "zh-CN": "远景深极限"
+        },
+        "unit": "m"
+      }
+    ],
+    "aliases": [
+      "hyperfocal distance calculator",
+      "과초점거리"
+    ],
+    "sources": [
+      {
+        "label": "ZEISS · Depth of field and bokeh",
+        "url": "https://lenspire.zeiss.com/photo/app/uploads/2022/02/technical-article-depth-of-field-and-bokeh.pdf"
+      }
+    ]
+  },
+  {
+    "id": 255,
+    "slug": "camera-exposure-value-calculator",
+    "title": {
+      "ko": "노출값 EV 계산기",
+      "en": "Camera exposure value EV calculator",
+      "ja": "カメラ露出値 EV 計算機",
+      "es": "Calculadora del valor de exposición EV",
+      "pt-BR": "Calculadora de valor de exposição EV",
+      "zh-CN": "相机曝光值 EV 计算器"
+    },
+    "note": {
+      "ko": "조리개와 셔터시간으로 EV=log₂(N²/t)를 구합니다. 같은 장면 밝기의 ISO 100 환산값에는 입력 ISO의 스톱 차이를 반영합니다.",
+      "en": "Calculate EV=log₂(N²/t) from aperture and shutter time. The ISO 100 equivalent for the same scene brightness adjusts for the entered ISO in stops.",
+      "ja": "絞りとシャッター時間から EV=log₂(N²/t) を求めます。同じ明るさでの ISO100 換算値は入力ISOの段数で補正します。",
+      "es": "Calcula EV=log₂(N²/t) con apertura y tiempo. El equivalente a ISO 100 para la misma luminosidad ajusta los pasos del ISO indicado.",
+      "pt-BR": "Calcule EV=log₂(N²/t) pela abertura e pelo tempo. O valor equivalente em ISO 100 para a mesma luminosidade ajusta os pontos do ISO informado.",
+      "zh-CN": "用光圈和快门时间计算 EV=log₂(N²/t)。在相同场景亮度下，ISO 100 等效值会按所填 ISO 的曝光档数修正。"
+    },
+    "fields": [
+      {
+        "id": "aperture",
+        "label": {
+          "ko": "조리개값 f/N",
+          "en": "Aperture f-number",
+          "ja": "絞り値 F値",
+          "es": "Número f de apertura",
+          "pt-BR": "Número f de abertura",
+          "zh-CN": "光圈 f 值"
+        },
+        "type": "number",
+        "value": 8,
+        "min": 1e-06,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "denominator",
+        "label": {
+          "ko": "셔터 분모 (1/x초의 x)",
+          "en": "Shutter denominator (x in 1/x s)",
+          "ja": "シャッター分母 (1/x 秒の x)",
+          "es": "Denominador de obturación (x en 1/x s)",
+          "pt-BR": "Denominador do obturador (x em 1/x s)",
+          "zh-CN": "快门分母（1/x 秒中的 x）"
+        },
+        "type": "number",
+        "value": 125,
+        "min": 1e-06,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "iso",
+        "label": {
+          "ko": "ISO 감도",
+          "en": "ISO sensitivity",
+          "ja": "ISO感度",
+          "es": "Sensibilidad ISO",
+          "pt-BR": "Sensibilidade ISO",
+          "zh-CN": "ISO 感光度"
+        },
+        "type": "number",
+        "value": 200,
+        "min": 1e-06,
+        "max": 1000000000000.0
+      }
+    ],
+    "results": [
+      {
+        "id": "ev",
+        "label": {
+          "ko": "조리개·셔터 EV",
+          "en": "Aperture/shutter EV",
+          "ja": "絞り・シャッターEV",
+          "es": "EV de apertura y obturación",
+          "pt-BR": "EV de abertura e obturador",
+          "zh-CN": "光圈与快门 EV"
+        }
+      },
+      {
+        "id": "ev100",
+        "label": {
+          "ko": "ISO 100 환산 EV",
+          "en": "ISO 100 equivalent EV",
+          "ja": "ISO100換算EV",
+          "es": "EV equivalente a ISO 100",
+          "pt-BR": "EV equivalente em ISO 100",
+          "zh-CN": "ISO 100 等效 EV"
+        }
+      },
+      {
+        "id": "seconds",
+        "label": {
+          "ko": "노출 시간",
+          "en": "Exposure time",
+          "ja": "露光時間",
+          "es": "Tiempo de exposición",
+          "pt-BR": "Tempo de exposição",
+          "zh-CN": "曝光时间"
+        },
+        "unit": "s"
+      }
+    ],
+    "aliases": [
+      "exposure value calculator",
+      "카메라 EV"
+    ],
+    "sources": [
+      {
+        "label": "Nikon · A basic look at the basics of exposure",
+        "url": "https://www.nikonusa.com/learn-and-explore/c/tips-and-techniques/a-basic-look-at-the-basics-of-exposure"
+      }
+    ]
+  },
+  {
+    "id": 256,
+    "slug": "shutter-speed-stop-calculator",
+    "title": {
+      "ko": "셔터속도 환산 계산기",
+      "en": "Shutter speed stop calculator",
+      "ja": "シャッター速度の段数換算機",
+      "es": "Calculadora de pasos de obturación",
+      "pt-BR": "Calculadora de pontos de velocidade do obturador",
+      "zh-CN": "快门速度档位计算器"
+    },
+    "note": {
+      "ko": "스톱이 양수이면 노출이 길어지고 음수이면 짧아집니다. 연속 계산값이 카메라에 설정 가능한 값과 다를 수 있습니다.",
+      "en": "Positive stops lengthen exposure and negative stops shorten it. The continuous result may differ from supported camera settings.",
+      "ja": "段数が正なら露光が長くなり、負なら短くなります。計算値がカメラの設定値と異なる場合があります。",
+      "es": "Los pasos positivos alargan la exposición y los negativos la acortan. El resultado continuo puede diferir de los ajustes de cámara.",
+      "pt-BR": "Pontos positivos alongam a exposição e negativos a encurtam. O valor contínuo pode diferir dos ajustes da câmera.",
+      "zh-CN": "正的档位变化延长曝光，负值缩短曝光。连续计算值可能与相机提供的档位不同。"
+    },
+    "fields": [
+      {
+        "id": "denominator",
+        "label": {
+          "ko": "셔터 분모 (1/x초의 x)",
+          "en": "Shutter denominator (x in 1/x s)",
+          "ja": "シャッター分母 (1/x 秒の x)",
+          "es": "Denominador de obturación (x en 1/x s)",
+          "pt-BR": "Denominador do obturador (x em 1/x s)",
+          "zh-CN": "快门分母（1/x 秒中的 x）"
+        },
+        "type": "number",
+        "value": 125,
+        "min": 1e-06,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "stops",
+        "label": {
+          "ko": "늘릴 노출 스톱",
+          "en": "Exposure change in stops",
+          "ja": "露光の変化段数",
+          "es": "Cambio de exposición en pasos",
+          "pt-BR": "Mudança de exposição em pontos",
+          "zh-CN": "曝光变化档数"
+        },
+        "type": "number",
+        "value": 2,
+        "min": -30,
+        "max": 30
+      }
+    ],
+    "results": [
+      {
+        "id": "seconds",
+        "label": {
+          "ko": "노출 시간",
+          "en": "Exposure time",
+          "ja": "露光時間",
+          "es": "Tiempo de exposición",
+          "pt-BR": "Tempo de exposição",
+          "zh-CN": "曝光时间"
+        },
+        "unit": "s"
+      },
+      {
+        "id": "denominator",
+        "label": {
+          "ko": "새 1/x초의 분모 x",
+          "en": "New denominator x in 1/x s",
+          "ja": "換算後の分母 x (1/x秒)",
+          "es": "Nuevo denominador x en 1/x s",
+          "pt-BR": "Novo denominador x em 1/x s",
+          "zh-CN": "换算后 1/x 秒的分母 x"
+        }
+      },
+      {
+        "id": "factor",
+        "label": {
+          "ko": "시간 배수",
+          "en": "Time multiplier",
+          "ja": "時間倍率",
+          "es": "Factor de tiempo",
+          "pt-BR": "Fator de tempo",
+          "zh-CN": "曝光时间倍数"
+        },
+        "unit": "×"
+      }
+    ],
+    "aliases": [
+      "노출 스톱 계산",
+      "shutter speed calculator"
+    ],
+    "sources": [
+      {
+        "label": "Nikon · A basic look at the basics of exposure",
+        "url": "https://www.nikonusa.com/learn-and-explore/c/tips-and-techniques/a-basic-look-at-the-basics-of-exposure"
+      }
+    ]
+  },
+  {
+    "id": 257,
+    "slug": "video-frames-time-calculator",
+    "title": {
+      "ko": "영상 프레임·시간 계산기",
+      "en": "Video frames and time calculator",
+      "ja": "動画フレーム・時間換算機",
+      "es": "Calculadora de tiempo y fotogramas de video",
+      "pt-BR": "Calculadora de tempo e quadros de vídeo",
+      "zh-CN": "视频帧数与时间计算器"
+    },
+    "note": {
+      "ko": "일정한 프레임률에서 프레임 수와 재생 초를 서로 바꿉니다. 23.976, 29.97, 59.94에는 1001 분모의 표준 비율을 쓰며, 타임코드 표기와 구분합니다.",
+      "en": "Convert frames and elapsed seconds at a constant frame rate. The 23.976, 29.97, and 59.94 presets use denominator 1001. Results show duration rather than timecodes.",
+      "ja": "固定フレームレートでフレーム数と再生秒を変換します。23.976、29.97、59.94には分母1001の比率を使い、タイムコードとは区別します。",
+      "es": "Convierte fotogramas y segundos a una velocidad constante. Los valores 23.976, 29.97 y 59.94 usan denominador 1001. La salida es duración en segundos.",
+      "pt-BR": "Converta quadros e segundos com taxa constante. As taxas 23.976, 29.97 e 59.94 usam denominador 1001. O resultado é duração, separado de timecode.",
+      "zh-CN": "在恒定帧率下换算帧数和播放秒数。23.976、29.97 和 59.94 使用分母为 1001 的比率；结果是时长，区别于时间码。"
+    },
+    "fields": [
+      {
+        "id": "mode",
+        "label": {
+          "ko": "계산 방향",
+          "en": "Calculation direction",
+          "ja": "計算方向",
+          "es": "Dirección del cálculo",
+          "pt-BR": "Direção do cálculo",
+          "zh-CN": "计算方向"
+        },
+        "type": "select",
+        "value": "frames",
+        "options": [
+          {
+            "value": "frames",
+            "label": {
+              "ko": "프레임 → 초",
+              "en": "Frames to seconds",
+              "ja": "フレーム → 秒",
+              "es": "Fotogramas a segundos",
+              "pt-BR": "Quadros para segundos",
+              "zh-CN": "帧数转秒"
+            }
+          },
+          {
+            "value": "seconds",
+            "label": {
+              "ko": "초 → 프레임",
+              "en": "Seconds to frames",
+              "ja": "秒 → フレーム",
+              "es": "Segundos a fotogramas",
+              "pt-BR": "Segundos para quadros",
+              "zh-CN": "秒转帧数"
+            }
+          }
+        ]
+      },
+      {
+        "id": "amount",
+        "label": {
+          "ko": "원본 값 (프레임 또는 초)",
+          "en": "Input value (frames or seconds)",
+          "ja": "元の値 (フレームまたは秒)",
+          "es": "Valor de entrada (fotogramas o segundos)",
+          "pt-BR": "Valor de entrada (quadros ou segundos)",
+          "zh-CN": "输入值（帧或秒）"
+        },
+        "type": "number",
+        "value": 240,
+        "min": 0,
+        "max": 1000000000.0
+      },
+      {
+        "id": "rate",
+        "label": {
+          "ko": "프레임률 프리셋",
+          "en": "Frame-rate preset",
+          "ja": "フレームレート設定",
+          "es": "Frecuencia de imagen",
+          "pt-BR": "Taxa de quadros",
+          "zh-CN": "帧率预设"
+        },
+        "type": "select",
+        "value": "24",
+        "options": [
+          {
+            "value": "23.976",
+            "label": {
+              "ko": "23.976 fps",
+              "en": "23.976 fps",
+              "ja": "23.976 fps",
+              "es": "23.976 fps",
+              "pt-BR": "23.976 fps",
+              "zh-CN": "23.976 fps"
+            }
+          },
+          {
+            "value": "24",
+            "label": {
+              "ko": "24 fps",
+              "en": "24 fps",
+              "ja": "24 fps",
+              "es": "24 fps",
+              "pt-BR": "24 fps",
+              "zh-CN": "24 fps"
+            }
+          },
+          {
+            "value": "25",
+            "label": {
+              "ko": "25 fps",
+              "en": "25 fps",
+              "ja": "25 fps",
+              "es": "25 fps",
+              "pt-BR": "25 fps",
+              "zh-CN": "25 fps"
+            }
+          },
+          {
+            "value": "29.97",
+            "label": {
+              "ko": "29.97 fps",
+              "en": "29.97 fps",
+              "ja": "29.97 fps",
+              "es": "29.97 fps",
+              "pt-BR": "29.97 fps",
+              "zh-CN": "29.97 fps"
+            }
+          },
+          {
+            "value": "30",
+            "label": {
+              "ko": "30 fps",
+              "en": "30 fps",
+              "ja": "30 fps",
+              "es": "30 fps",
+              "pt-BR": "30 fps",
+              "zh-CN": "30 fps"
+            }
+          },
+          {
+            "value": "50",
+            "label": {
+              "ko": "50 fps",
+              "en": "50 fps",
+              "ja": "50 fps",
+              "es": "50 fps",
+              "pt-BR": "50 fps",
+              "zh-CN": "50 fps"
+            }
+          },
+          {
+            "value": "59.94",
+            "label": {
+              "ko": "59.94 fps",
+              "en": "59.94 fps",
+              "ja": "59.94 fps",
+              "es": "59.94 fps",
+              "pt-BR": "59.94 fps",
+              "zh-CN": "59.94 fps"
+            }
+          },
+          {
+            "value": "60",
+            "label": {
+              "ko": "60 fps",
+              "en": "60 fps",
+              "ja": "60 fps",
+              "es": "60 fps",
+              "pt-BR": "60 fps",
+              "zh-CN": "60 fps"
+            }
+          },
+          {
+            "value": "custom",
+            "label": {
+              "ko": "직접 입력",
+              "en": "Custom",
+              "ja": "カスタム",
+              "es": "Personalizada",
+              "pt-BR": "Personalizada",
+              "zh-CN": "自定义"
+            }
+          }
+        ]
+      },
+      {
+        "id": "custom",
+        "label": {
+          "ko": "직접 프레임률 (직접 선택 시)",
+          "en": "Custom fps (when selected)",
+          "ja": "カスタム fps (選択時)",
+          "es": "FPS personalizados (si se elige)",
+          "pt-BR": "FPS personalizado (se selecionado)",
+          "zh-CN": "自定义帧率（选用时）"
+        },
+        "type": "number",
+        "value": 24,
+        "min": 0.001,
+        "max": 100000.0
+      }
+    ],
+    "results": [
+      {
+        "id": "seconds",
+        "label": {
+          "ko": "재생 시간",
+          "en": "Elapsed duration",
+          "ja": "再生時間",
+          "es": "Duración",
+          "pt-BR": "Duração",
+          "zh-CN": "播放时长"
+        },
+        "unit": "s"
+      },
+      {
+        "id": "frames",
+        "label": {
+          "ko": "반올림 프레임 수",
+          "en": "Rounded frame count",
+          "ja": "丸めたフレーム数",
+          "es": "Número redondeado de fotogramas",
+          "pt-BR": "Número arredondado de quadros",
+          "zh-CN": "四舍五入后的帧数"
+        }
+      },
+      {
+        "id": "exact",
+        "label": {
+          "ko": "계산상 프레임 수",
+          "en": "Calculated frame count",
+          "ja": "計算上のフレーム数",
+          "es": "Número calculado de fotogramas",
+          "pt-BR": "Número calculado de quadros",
+          "zh-CN": "计算帧数"
+        }
+      },
+      {
+        "id": "fps",
+        "label": {
+          "ko": "적용 프레임률",
+          "en": "Applied frame rate",
+          "ja": "適用フレームレート",
+          "es": "Frecuencia aplicada",
+          "pt-BR": "Taxa aplicada",
+          "zh-CN": "实际使用帧率"
+        },
+        "unit": "fps"
+      }
+    ],
+    "aliases": [
+      "frame to time calculator",
+      "240프레임 몇 초"
+    ],
+    "sources": [
+      {
+        "label": "ITU-T J.280 · Rational video frame rates",
+        "url": "https://www.itu.int/rec/dologin_pub.asp?id=T-REC-J.280-201303-I!!PDF-E&lang=s&type=items#page=46"
+      }
+    ]
+  },
+  {
+    "id": 258,
+    "slug": "video-bitrate-from-size-calculator",
+    "title": {
+      "ko": "영상 비트레이트 계산기",
+      "en": "Target video bitrate calculator",
+      "ja": "動画ビットレート計算機",
+      "es": "Calculadora de tasa de bits de vídeo",
+      "pt-BR": "Calculadora de taxa de bits de vídeo",
+      "zh-CN": "视频目标码率计算器"
+    },
+    "note": {
+      "ko": "목표 파일 크기에서 컨테이너 여유분과 오디오 비트레이트를 제외해 평균 영상 비트레이트를 추정합니다. MB는 100만 바이트입니다.",
+      "en": "Estimate average video bitrate after reserving container overhead and audio bitrate. MB means one million bytes.",
+      "ja": "目標ファイル容量からコンテナの余裕と音声のビットレートを差し引き、映像の平均ビットレートを推定します。MBは100万バイトです。",
+      "es": "Estima la tasa media del video reservando espacio para el contenedor y el audio. Un MB equivale a un millón de bytes.",
+      "pt-BR": "Estime a taxa média de vídeo reservando espaço para o contêiner e o áudio. Um MB equivale a um milhão de bytes.",
+      "zh-CN": "先为容器开销和音频码率留出空间，再估算平均视频码率。MB 指 100 万字节。"
+    },
+    "fields": [
+      {
+        "id": "size",
+        "label": {
+          "ko": "목표 파일 크기 (MB)",
+          "en": "Target file size (MB)",
+          "ja": "目標ファイル容量 (MB)",
+          "es": "Tamaño deseado del archivo (MB)",
+          "pt-BR": "Tamanho desejado do arquivo (MB)",
+          "zh-CN": "目标文件大小 (MB)"
+        },
+        "type": "number",
+        "value": 500,
+        "min": 1e-06,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "duration",
+        "label": {
+          "ko": "시간 (초)",
+          "en": "Time (seconds)",
+          "ja": "時間 (秒)",
+          "es": "Tiempo (segundos)",
+          "pt-BR": "Tempo (segundos)",
+          "zh-CN": "时间（秒）"
+        },
+        "type": "number",
+        "value": 600,
+        "min": 1e-06,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "audio",
+        "label": {
+          "ko": "전체 오디오 비트레이트 (kbps)",
+          "en": "Combined audio bitrate (kbps)",
+          "ja": "合計音声ビットレート (kbps)",
+          "es": "Tasa de audio total (kbps)",
+          "pt-BR": "Taxa total de áudio (kbps)",
+          "zh-CN": "总音频码率 (kbps)"
+        },
+        "type": "number",
+        "value": 192,
+        "min": 0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "overhead",
+        "label": {
+          "ko": "컨테이너 여유분 (%)",
+          "en": "Container reserve (%)",
+          "ja": "コンテナの予約分 (%)",
+          "es": "Reserva del contenedor (%)",
+          "pt-BR": "Reserva do contêiner (%)",
+          "zh-CN": "容器预留比例 (%)"
+        },
+        "type": "number",
+        "value": 2,
+        "min": 0,
+        "max": 99.99
+      }
+    ],
+    "results": [
+      {
+        "id": "video",
+        "label": {
+          "ko": "평균 영상 비트레이트",
+          "en": "Average video bitrate",
+          "ja": "平均映像ビットレート",
+          "es": "Tasa media de video",
+          "pt-BR": "Taxa média de vídeo",
+          "zh-CN": "平均视频码率"
+        },
+        "unit": "Mbps"
+      },
+      {
+        "id": "streams",
+        "label": {
+          "ko": "영상·오디오 합계",
+          "en": "Combined video and audio",
+          "ja": "映像・音声の合計",
+          "es": "Video y audio combinados",
+          "pt-BR": "Áudio e vídeo combinados",
+          "zh-CN": "视频与音频合计"
+        },
+        "unit": "Mbps"
+      },
+      {
+        "id": "total",
+        "label": {
+          "ko": "파일 전체 평균 비트레이트",
+          "en": "Average whole-file bitrate",
+          "ja": "ファイル全体の平均ビットレート",
+          "es": "Tasa media del archivo",
+          "pt-BR": "Taxa média do arquivo",
+          "zh-CN": "整个文件的平均码率"
+        },
+        "unit": "Mbps"
+      }
+    ],
+    "aliases": [
+      "video bitrate calculator",
+      "목표 용량 비트레이트"
+    ],
+    "sources": []
+  },
+  {
+    "id": 259,
+    "slug": "image-print-size-calculator",
+    "title": {
+      "ko": "이미지 인쇄 크기 계산기",
+      "en": "Image print size calculator",
+      "ja": "画像の印刷サイズ計算機",
+      "es": "Calculadora de tamaño de impresión de imágenes",
+      "pt-BR": "Calculadora de tamanho de impressão de imagens",
+      "zh-CN": "图片打印尺寸计算器"
+    },
+    "note": {
+      "ko": "가로·세로 픽셀과 목표 PPI로 편집이나 리샘플링 없이 인쇄할 때의 두 변 길이를 구합니다.",
+      "en": "Find both print dimensions from pixel width, pixel height, and target PPI, keeping the original pixel count.",
+      "ja": "画像の縦横ピクセル数と目標PPIから、画素数を維持した場合の印刷寸法を求めます。",
+      "es": "Calcula ambos lados impresos con las dimensiones en píxeles y los PPI, manteniendo el recuento de píxeles original.",
+      "pt-BR": "Calcule os dois lados impressos pelas dimensões em pixels e pelo PPI desejado, mantendo os pixels originais.",
+      "zh-CN": "用横纵像素数和目标 PPI 计算打印的两边尺寸，保留原始像素数量。"
+    },
+    "fields": [
+      {
+        "id": "width",
+        "label": {
+          "ko": "가로 픽셀",
+          "en": "Pixel width",
+          "ja": "幅のピクセル数",
+          "es": "Anchura en píxeles",
+          "pt-BR": "Largura em pixels",
+          "zh-CN": "宽度像素"
+        },
+        "type": "number",
+        "value": 3000,
+        "min": 1,
+        "max": 10000000.0,
+        "step": 1
+      },
+      {
+        "id": "height",
+        "label": {
+          "ko": "세로 픽셀",
+          "en": "Pixel height",
+          "ja": "高さのピクセル数",
+          "es": "Altura en píxeles",
+          "pt-BR": "Altura em pixels",
+          "zh-CN": "高度像素"
+        },
+        "type": "number",
+        "value": 2000,
+        "min": 1,
+        "max": 10000000.0,
+        "step": 1
+      },
+      {
+        "id": "ppi",
+        "label": {
+          "ko": "목표 인쇄 PPI",
+          "en": "Target print PPI",
+          "ja": "目標印刷PPI",
+          "es": "PPI de impresión deseados",
+          "pt-BR": "PPI de impressão desejado",
+          "zh-CN": "目标打印 PPI"
+        },
+        "type": "number",
+        "value": 300,
+        "min": 1e-06,
+        "max": 1000000000000.0
+      }
+    ],
+    "results": [
+      {
+        "id": "widthIn",
+        "label": {
+          "ko": "가로 길이",
+          "en": "Print width",
+          "ja": "印刷幅",
+          "es": "Anchura impresa",
+          "pt-BR": "Largura impressa",
+          "zh-CN": "打印宽度"
+        },
+        "unit": "in"
+      },
+      {
+        "id": "heightIn",
+        "label": {
+          "ko": "세로 길이",
+          "en": "Print height",
+          "ja": "印刷高さ",
+          "es": "Altura impresa",
+          "pt-BR": "Altura impressa",
+          "zh-CN": "打印高度"
+        },
+        "unit": "in"
+      },
+      {
+        "id": "widthCm",
+        "label": {
+          "ko": "가로 길이",
+          "en": "Print width",
+          "ja": "印刷幅",
+          "es": "Anchura impresa",
+          "pt-BR": "Largura impressa",
+          "zh-CN": "打印宽度"
+        },
+        "unit": "cm"
+      },
+      {
+        "id": "heightCm",
+        "label": {
+          "ko": "세로 길이",
+          "en": "Print height",
+          "ja": "印刷高さ",
+          "es": "Altura impresa",
+          "pt-BR": "Altura impressa",
+          "zh-CN": "打印高度"
+        },
+        "unit": "cm"
+      }
+    ],
+    "aliases": [
+      "사진 인쇄 사이즈",
+      "print size calculator"
+    ],
+    "sources": [
+      {
+        "label": "Adobe · Printed image resolution",
+        "url": "https://helpx.adobe.com/photoshop/desktop/crop-resize-transform/resize-adjust-resolution/printed-image-resolution.html"
+      }
+    ]
+  },
+  {
+    "id": 260,
+    "slug": "wcag-color-contrast-calculator",
+    "title": {
+      "ko": "색상 대비율 계산기",
+      "en": "WCAG color contrast calculator",
+      "ja": "WCAG色コントラスト計算機",
+      "es": "Calculadora de contraste de color WCAG",
+      "pt-BR": "Calculadora de contraste de cores WCAG",
+      "zh-CN": "WCAG 颜色对比度计算器"
+    },
+    "note": {
+      "ko": "불투명 sRGB 단색 두 개를 입력하세요. 일반 텍스트의 AA 기준은 4.5:1, 큰 텍스트는 3:1입니다. AAA 기준은 각각 7:1과 4.5:1입니다.",
+      "en": "Compare two opaque sRGB colors. AA text thresholds are 4.5:1 for normal and 3:1 for large. AAA thresholds are 7:1 and 4.5:1 respectively.",
+      "ja": "不透明なsRGBの単色二つを比較します。AA基準は通常文字4.5:1、大きな文字3:1です。AAAはそれぞれ7:1と4.5:1です。",
+      "es": "Compara dos colores sRGB opacos. AA exige 4,5:1 para texto normal y 3:1 para texto grande. AAA exige 7:1 y 4,5:1 respectivamente.",
+      "pt-BR": "Compare duas cores sRGB opacas. Para AA, texto normal exige 4,5:1 e texto grande 3:1. Para AAA, os limites são 7:1 e 4,5:1.",
+      "zh-CN": "比较两种不透明 sRGB 纯色。AA 普通文字要求 4.5:1，大文字要求 3:1；AAA 分别要求 7:1 与 4.5:1。"
+    },
+    "fields": [
+      {
+        "id": "foreground",
+        "label": {
+          "ko": "글자색 HEX",
+          "en": "Text color HEX",
+          "ja": "文字色のHEX",
+          "es": "HEX del texto",
+          "pt-BR": "HEX do texto",
+          "zh-CN": "文字颜色 HEX"
+        },
+        "type": "text",
+        "value": "#222222"
+      },
+      {
+        "id": "background",
+        "label": {
+          "ko": "배경색 HEX",
+          "en": "Background color HEX",
+          "ja": "背景色のHEX",
+          "es": "HEX del fondo",
+          "pt-BR": "HEX do fundo",
+          "zh-CN": "背景颜色 HEX"
+        },
+        "type": "text",
+        "value": "#ffffff"
+      }
+    ],
+    "results": [
+      {
+        "id": "ratio",
+        "label": {
+          "ko": "명도 대비율",
+          "en": "Contrast ratio",
+          "ja": "コントラスト比",
+          "es": "Relación de contraste",
+          "pt-BR": "Relação de contraste",
+          "zh-CN": "对比度"
+        },
+        "unit": ":1"
+      },
+      {
+        "id": "normalAA",
+        "label": {
+          "ko": "일반 글자 AA",
+          "en": "Normal text AA",
+          "ja": "通常文字 AA",
+          "es": "Texto normal AA",
+          "pt-BR": "Texto normal AA",
+          "zh-CN": "普通文字 AA"
+        }
+      },
+      {
+        "id": "largeAA",
+        "label": {
+          "ko": "큰 글자 AA",
+          "en": "Large text AA",
+          "ja": "大きな文字 AA",
+          "es": "Texto grande AA",
+          "pt-BR": "Texto grande AA",
+          "zh-CN": "大文字 AA"
+        }
+      },
+      {
+        "id": "normalAAA",
+        "label": {
+          "ko": "일반 글자 AAA",
+          "en": "Normal text AAA",
+          "ja": "通常文字 AAA",
+          "es": "Texto normal AAA",
+          "pt-BR": "Texto normal AAA",
+          "zh-CN": "普通文字 AAA"
+        }
+      },
+      {
+        "id": "largeAAA",
+        "label": {
+          "ko": "큰 글자 AAA",
+          "en": "Large text AAA",
+          "ja": "大きな文字 AAA",
+          "es": "Texto grande AAA",
+          "pt-BR": "Texto grande AAA",
+          "zh-CN": "大文字 AAA"
+        }
+      }
+    ],
+    "aliases": [
+      "WCAG contrast checker",
+      "색상 명도 대비"
+    ],
+    "sources": [
+      {
+        "label": "W3C · WCAG 2.2",
+        "url": "https://www.w3.org/TR/WCAG22/"
+      }
+    ]
+  }
+]

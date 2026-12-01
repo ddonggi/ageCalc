@@ -1,0 +1,3493 @@
+[
+  {
+    "id": 281,
+    "slug": "work-time-allocation-calculator",
+    "title": {
+      "ko": "업무 시간 배분 계산기",
+      "en": "Work time allocation calculator",
+      "ja": "作業時間配分計算機",
+      "es": "Calculadora de reparto de horas de trabajo",
+      "pt-BR": "Calculadora de distribuição de tempo de trabalho",
+      "zh-CN": "工作时间分配计算器"
+    },
+    "note": {
+      "ko": "업무 A·B·C의 가중치 합을 기준으로 전체 시간을 나눕니다. 가중치 0인 업무에는 시간을 배정하지 않습니다.",
+      "en": "Split available hours among up to three tasks in proportion to their weights. A weight of zero gets no time.",
+      "ja": "合計時間を作業ごとの重みの比率で配分します。重みが0の作業には時間を割り当てません。",
+      "es": "Reparte las horas entre hasta tres tareas según sus pesos. Una tarea con peso cero no recibe tiempo.",
+      "pt-BR": "Distribua as horas entre até três tarefas conforme seus pesos. Uma tarefa com peso zero não recebe tempo.",
+      "zh-CN": "按权重分配总工时到最多三项任务。权重为零的任务分配零工时。"
+    },
+    "fields": [
+      {
+        "id": "total",
+        "label": {
+          "ko": "총 가용 시간 (시간)",
+          "en": "Available time (hours)",
+          "ja": "合計作業時間 (時間)",
+          "es": "Tiempo disponible (horas)",
+          "pt-BR": "Tempo disponível (horas)",
+          "zh-CN": "总可用时间（小时）"
+        },
+        "value": 8,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "a",
+        "label": {
+          "ko": "업무 A 가중치",
+          "en": "Task A weight",
+          "ja": "作業Aの重み",
+          "es": "Peso de la tarea A",
+          "pt-BR": "Peso da tarefa A",
+          "zh-CN": "任务 A 权重"
+        },
+        "value": 5,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "b",
+        "label": {
+          "ko": "업무 B 가중치",
+          "en": "Task B weight",
+          "ja": "作業Bの重み",
+          "es": "Peso de la tarea B",
+          "pt-BR": "Peso da tarefa B",
+          "zh-CN": "任务 B 权重"
+        },
+        "value": 3,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "c",
+        "label": {
+          "ko": "업무 C 가중치",
+          "en": "Task C weight",
+          "ja": "作業Cの重み",
+          "es": "Peso de la tarea C",
+          "pt-BR": "Peso da tarefa C",
+          "zh-CN": "任务 C 权重"
+        },
+        "value": 2,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000000.0
+      }
+    ],
+    "results": [
+      {
+        "id": "a",
+        "label": {
+          "ko": "업무 A 배정 시간",
+          "en": "Hours for task A",
+          "ja": "作業Aの配分時間",
+          "es": "Horas para la tarea A",
+          "pt-BR": "Horas para a tarefa A",
+          "zh-CN": "任务 A 分配时间"
+        },
+        "unit": "h"
+      },
+      {
+        "id": "b",
+        "label": {
+          "ko": "업무 B 배정 시간",
+          "en": "Hours for task B",
+          "ja": "作業Bの配分時間",
+          "es": "Horas para la tarea B",
+          "pt-BR": "Horas para a tarefa B",
+          "zh-CN": "任务 B 分配时间"
+        },
+        "unit": "h"
+      },
+      {
+        "id": "c",
+        "label": {
+          "ko": "업무 C 배정 시간",
+          "en": "Hours for task C",
+          "ja": "作業Cの配分時間",
+          "es": "Horas para la tarea C",
+          "pt-BR": "Horas para a tarefa C",
+          "zh-CN": "任务 C 分配时间"
+        },
+        "unit": "h"
+      }
+    ],
+    "aliases": [
+      "업무별 시간 배분",
+      "시간 배분"
+    ],
+    "sources": []
+  },
+  {
+    "id": 282,
+    "slug": "meeting-cost-calculator",
+    "title": {
+      "ko": "회의 비용 계산기",
+      "en": "Meeting cost calculator",
+      "ja": "会議コスト計算機",
+      "es": "Calculadora del costo de una reunión",
+      "pt-BR": "Calculadora de custo de reunião",
+      "zh-CN": "会议成本计算器"
+    },
+    "note": {
+      "ko": "참석 인원과 회의 시간, 참석자 평균 시간당 인건비를 곱합니다. 장소 비용 등 별도 비용이 있다면 더하세요.",
+      "en": "Multiply attendees, meeting duration and average hourly labor cost. Add room charges and other fixed costs if applicable.",
+      "ja": "参加人数、会議時間、平均の時間あたり人件費を掛けます。会場費などがあれば追加します。",
+      "es": "Multiplica participantes, duración y costo laboral medio por hora. Añade sala y otros gastos fijos que correspondan.",
+      "pt-BR": "Multiplique participantes, duração e custo médio de mão de obra por hora. Some a sala e outros custos fixos aplicáveis.",
+      "zh-CN": "用参会人数乘会议时长与平均每小时人工成本。场地等固定费用可另行计入。"
+    },
+    "fields": [
+      {
+        "id": "people",
+        "label": {
+          "ko": "인원",
+          "en": "People",
+          "ja": "人数",
+          "es": "Personas",
+          "pt-BR": "Pessoas",
+          "zh-CN": "人数"
+        },
+        "value": 6,
+        "type": "number",
+        "min": 1,
+        "max": 100000,
+        "step": 1
+      },
+      {
+        "id": "minutes",
+        "label": {
+          "ko": "회의 시간 (분)",
+          "en": "Meeting duration (minutes)",
+          "ja": "会議時間 (分)",
+          "es": "Duración (minutos)",
+          "pt-BR": "Duração (minutos)",
+          "zh-CN": "会议时长（分钟）"
+        },
+        "value": 45,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "rate",
+        "label": {
+          "ko": "시간당 인건비",
+          "en": "Labor cost per hour",
+          "ja": "1時間あたりの人件費",
+          "es": "Costo laboral por hora",
+          "pt-BR": "Custo de mão de obra por hora",
+          "zh-CN": "每小时人工成本"
+        },
+        "value": 35000,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "fixed",
+        "label": {
+          "ko": "기타 비용",
+          "en": "Other costs",
+          "ja": "その他費用",
+          "es": "Otros gastos",
+          "pt-BR": "Outros custos",
+          "zh-CN": "其他费用"
+        },
+        "value": 0,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000000.0
+      }
+    ],
+    "results": [
+      {
+        "id": "hours",
+        "label": {
+          "ko": "전체 인시",
+          "en": "Person-hours",
+          "ja": "延べ人時",
+          "es": "Horas-persona",
+          "pt-BR": "Horas-pessoa",
+          "zh-CN": "总人时"
+        },
+        "unit": "h"
+      },
+      {
+        "id": "labor",
+        "label": {
+          "ko": "인건비",
+          "en": "Labor cost",
+          "ja": "人件費",
+          "es": "Costo laboral",
+          "pt-BR": "Custo de mão de obra",
+          "zh-CN": "人工成本"
+        }
+      },
+      {
+        "id": "total",
+        "label": {
+          "ko": "합계",
+          "en": "Total",
+          "ja": "合計",
+          "es": "Total",
+          "pt-BR": "Total",
+          "zh-CN": "合计"
+        }
+      }
+    ],
+    "aliases": [
+      "회의 인건비",
+      "회의 비용"
+    ],
+    "sources": []
+  },
+  {
+    "id": 283,
+    "slug": "productivity-improvement-calculator",
+    "title": {
+      "ko": "생산성 향상률 계산기",
+      "en": "Productivity improvement calculator",
+      "ja": "生産性向上率計算機",
+      "es": "Calculadora de mejora de productividad",
+      "pt-BR": "Calculadora de melhoria de produtividade",
+      "zh-CN": "生产率提升计算器"
+    },
+    "note": {
+      "ko": "변경 전과 후의 시간당 처리량을 각각 계산합니다. 이전 생산성이 0보다 클 때 변화율을 표시합니다.",
+      "en": "Calculate units per hour before and after the change. The percentage change uses a positive baseline rate.",
+      "ja": "変更前と変更後の時間当たり処理量を計算します。増減率は正の変更前処理量を基準にします。",
+      "es": "Calcula unidades por hora antes y después del cambio. El porcentaje usa una tasa inicial positiva.",
+      "pt-BR": "Calcule unidades por hora antes e depois da mudança. A variação percentual parte de uma taxa inicial positiva.",
+      "zh-CN": "计算变更前后的每小时处理量。百分比变化以前期正值为基准。"
+    },
+    "fields": [
+      {
+        "id": "beforeUnits",
+        "label": {
+          "ko": "이전 처리 건수",
+          "en": "Previous units",
+          "ja": "変更前の件数",
+          "es": "Unidades anteriores",
+          "pt-BR": "Unidades anteriores",
+          "zh-CN": "变更前数量"
+        },
+        "value": 100,
+        "type": "number",
+        "min": 1,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "beforeHours",
+        "label": {
+          "ko": "이전 시간 (시간)",
+          "en": "Previous time (hours)",
+          "ja": "変更前の時間 (時間)",
+          "es": "Tiempo anterior (horas)",
+          "pt-BR": "Tempo anterior (horas)",
+          "zh-CN": "变更前时间（小时）"
+        },
+        "value": 8,
+        "type": "number",
+        "min": 0.01,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "afterUnits",
+        "label": {
+          "ko": "현재 처리 건수",
+          "en": "New units",
+          "ja": "変更後の件数",
+          "es": "Unidades nuevas",
+          "pt-BR": "Unidades novas",
+          "zh-CN": "变更后数量"
+        },
+        "value": 120,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "afterHours",
+        "label": {
+          "ko": "현재 시간 (시간)",
+          "en": "New time (hours)",
+          "ja": "変更後の時間 (時間)",
+          "es": "Tiempo nuevo (horas)",
+          "pt-BR": "Tempo novo (horas)",
+          "zh-CN": "变更后时间（小时）"
+        },
+        "value": 7,
+        "type": "number",
+        "min": 0.01,
+        "max": 1000000000000.0
+      }
+    ],
+    "results": [
+      {
+        "id": "previous",
+        "label": {
+          "ko": "이전 시간당 처리량",
+          "en": "Previous units per hour",
+          "ja": "変更前の時間あたり処理量",
+          "es": "Unidades anteriores por hora",
+          "pt-BR": "Unidades anteriores por hora",
+          "zh-CN": "变更前每小时数量"
+        }
+      },
+      {
+        "id": "current",
+        "label": {
+          "ko": "현재 시간당 처리량",
+          "en": "New units per hour",
+          "ja": "変更後の時間あたり処理量",
+          "es": "Unidades nuevas por hora",
+          "pt-BR": "Unidades novas por hora",
+          "zh-CN": "变更后每小时数量"
+        }
+      },
+      {
+        "id": "increase",
+        "label": {
+          "ko": "시간당 생산성 변화율",
+          "en": "Change in hourly productivity",
+          "ja": "時間あたり生産性の増減率",
+          "es": "Variación de productividad por hora",
+          "pt-BR": "Variação de produtividade por hora",
+          "zh-CN": "每小时生产率变化"
+        },
+        "unit": "%"
+      }
+    ],
+    "aliases": [
+      "업무 효율",
+      "생산성 증가율"
+    ],
+    "sources": []
+  },
+  {
+    "id": 284,
+    "slug": "project-completion-date-calculator",
+    "title": {
+      "ko": "프로젝트 완료일 계산기",
+      "en": "Project completion date calculator",
+      "ja": "プロジェクト完了日計算機",
+      "es": "Calculadora de fecha de finalización",
+      "pt-BR": "Calculadora da data de conclusão do projeto",
+      "zh-CN": "项目完成日期计算器"
+    },
+    "note": {
+      "ko": "남은 작업시간을 하루 가용시간으로 나눠 필요한 작업일을 올림합니다. 완료일 계산에 시작일을 포함하며, 평일 모드는 토·일만 건너뜁니다.",
+      "en": "Divide remaining work by daily capacity and round up to workdays. Count the start date if it is eligible. Weekday mode skips Saturday and Sunday.",
+      "ja": "残りの作業時間を1日の作業時間で割って切り上げます。該当する開始日は初日に数え、平日モードは土日を除きます。",
+      "es": "Divide las horas pendientes entre la capacidad diaria y redondea hacia arriba. Incluye la fecha de inicio si corresponde. El modo laborable omite sábados y domingos.",
+      "pt-BR": "Divida o trabalho restante pelas horas diárias e arredonde para dias. Conte a data inicial quando aplicável. Dias úteis aqui excluem sábados e domingos.",
+      "zh-CN": "将剩余工时除以每天可用工时并向上取整。符合条件时计入开始日。工作日模式仅跳过周六和周日。"
+    },
+    "fields": [
+      {
+        "id": "start",
+        "label": {
+          "ko": "시작일",
+          "en": "Start date",
+          "ja": "開始日",
+          "es": "Fecha de inicio",
+          "pt-BR": "Data de início",
+          "zh-CN": "开始日期"
+        },
+        "value": "2026-12-04",
+        "type": "date",
+        "min": "2000-01-01",
+        "max": "2099-12-31"
+      },
+      {
+        "id": "hours",
+        "label": {
+          "ko": "남은 작업시간 (시간)",
+          "en": "Remaining work (hours)",
+          "ja": "残りの作業時間 (時間)",
+          "es": "Trabajo pendiente (horas)",
+          "pt-BR": "Trabalho restante (horas)",
+          "zh-CN": "剩余工时（小时）"
+        },
+        "value": 24,
+        "type": "number",
+        "min": 0.25,
+        "max": 4000
+      },
+      {
+        "id": "daily",
+        "label": {
+          "ko": "하루 작업시간 (시간)",
+          "en": "Daily capacity (hours)",
+          "ja": "1日の作業時間 (時間)",
+          "es": "Capacidad diaria (horas)",
+          "pt-BR": "Capacidade diária (horas)",
+          "zh-CN": "每日工时（小时）"
+        },
+        "value": 6,
+        "type": "number",
+        "min": 0.25,
+        "max": 24
+      },
+      {
+        "id": "schedule",
+        "label": {
+          "ko": "작업 일정",
+          "en": "Work schedule",
+          "ja": "作業する日",
+          "es": "Calendario de trabajo",
+          "pt-BR": "Calendário de trabalho",
+          "zh-CN": "工作日程"
+        },
+        "value": "weekdays",
+        "type": "select",
+        "options": [
+          {
+            "value": "weekdays",
+            "label": {
+              "ko": "월~금",
+              "en": "Monday to Friday",
+              "ja": "月〜金",
+              "es": "De lunes a viernes",
+              "pt-BR": "Segunda a sexta",
+              "zh-CN": "周一至周五"
+            }
+          },
+          {
+            "value": "all",
+            "label": {
+              "ko": "매일",
+              "en": "Every day",
+              "ja": "毎日",
+              "es": "Todos los días",
+              "pt-BR": "Todos os dias",
+              "zh-CN": "每天"
+            }
+          }
+        ]
+      }
+    ],
+    "results": [
+      {
+        "id": "date",
+        "label": {
+          "ko": "예상 완료일",
+          "en": "Estimated completion date",
+          "ja": "完了予定日",
+          "es": "Fecha estimada de finalización",
+          "pt-BR": "Data estimada de conclusão",
+          "zh-CN": "预计完成日期"
+        }
+      },
+      {
+        "id": "days",
+        "label": {
+          "ko": "필요 작업일",
+          "en": "Workdays needed",
+          "ja": "必要な作業日数",
+          "es": "Días de trabajo",
+          "pt-BR": "Dias de trabalho",
+          "zh-CN": "所需工作日"
+        }
+      },
+      {
+        "id": "elapsed",
+        "label": {
+          "ko": "일정 기간 (시작일 포함)",
+          "en": "Calendar days including start",
+          "ja": "開始日を含む日数",
+          "es": "Días naturales con inicio incluido",
+          "pt-BR": "Dias corridos com o início",
+          "zh-CN": "含开始日的日历天数"
+        }
+      }
+    ],
+    "aliases": [
+      "작업 완료 예상일",
+      "프로젝트 마감일"
+    ],
+    "sources": []
+  },
+  {
+    "id": 285,
+    "slug": "project-buffer-calculator",
+    "title": {
+      "ko": "프로젝트 버퍼 계산기",
+      "en": "Project buffer calculator",
+      "ja": "プロジェクト予備日計算機",
+      "es": "Calculadora de margen del proyecto",
+      "pt-BR": "Calculadora de folga do projeto",
+      "zh-CN": "项目缓冲期计算器"
+    },
+    "note": {
+      "ko": "기본 일정에 여유율을 곱한 뒤 올림해 예비일을 계산합니다. 입력한 기준이 작업일이면 예비일도 작업일 단위입니다.",
+      "en": "Multiply the baseline duration by your buffer percentage and round up. The buffer uses the same kind of days as your baseline.",
+      "ja": "基本日程に余裕率を掛けて切り上げ、予備日を求めます。作業日で入力した場合は予備日も作業日です。",
+      "es": "Multiplica la duración base por el porcentaje de margen y redondea hacia arriba. El margen usa el mismo tipo de días.",
+      "pt-BR": "Multiplique a duração base pela margem e arredonde para cima. A folga usa o mesmo tipo de dias do cronograma base.",
+      "zh-CN": "基本工期乘缓冲比例后向上取整。缓冲期沿用输入工期的日期类型。"
+    },
+    "fields": [
+      {
+        "id": "days",
+        "label": {
+          "ko": "기본 일정 일수",
+          "en": "Baseline days",
+          "ja": "基本日数",
+          "es": "Días base",
+          "pt-BR": "Dias base",
+          "zh-CN": "基本工期天数"
+        },
+        "value": 23,
+        "type": "number",
+        "min": 0,
+        "max": 10000,
+        "step": 1
+      },
+      {
+        "id": "reserve",
+        "label": {
+          "ko": "여유율 (%)",
+          "en": "Buffer (%)",
+          "ja": "余裕率 (%)",
+          "es": "Margen (%)",
+          "pt-BR": "Folga (%)",
+          "zh-CN": "缓冲比例（%）"
+        },
+        "value": 15,
+        "type": "number",
+        "min": 0,
+        "max": 500
+      }
+    ],
+    "results": [
+      {
+        "id": "buffer",
+        "label": {
+          "ko": "추가 예비일",
+          "en": "Extra buffer days",
+          "ja": "追加の予備日数",
+          "es": "Días adicionales",
+          "pt-BR": "Dias extras",
+          "zh-CN": "额外缓冲天数"
+        }
+      },
+      {
+        "id": "total",
+        "label": {
+          "ko": "예비일 포함 일정",
+          "en": "Duration including buffer",
+          "ja": "予備日を含む日数",
+          "es": "Duración con margen",
+          "pt-BR": "Duração com folga",
+          "zh-CN": "含缓冲期的总天数"
+        }
+      }
+    ],
+    "aliases": [
+      "일정 여유율",
+      "예비일 계산"
+    ],
+    "sources": []
+  },
+  {
+    "id": 286,
+    "slug": "work-throughput-calculator",
+    "title": {
+      "ko": "작업 처리량 계산기",
+      "en": "Work throughput calculator",
+      "ja": "作業処理量計算機",
+      "es": "Calculadora de rendimiento operativo",
+      "pt-BR": "Calculadora de vazão de trabalho",
+      "zh-CN": "工作吞吐量计算器"
+    },
+    "note": {
+      "ko": "측정 시간에서 제외할 중단 시간을 빼고, 남은 시간으로 완료 건수를 나눕니다.",
+      "en": "Subtract downtime you want to exclude from the observation window and divide completed units by active time.",
+      "ja": "計測時間から除外する中断時間を引き、実作業時間で完了件数を割ります。",
+      "es": "Resta las interrupciones que quieras excluir y divide las unidades terminadas por el tiempo activo.",
+      "pt-BR": "Desconte as paradas a excluir e divida as unidades concluídas pelo tempo ativo.",
+      "zh-CN": "从统计时长中扣除停工时间，再用完成量除以有效时间。"
+    },
+    "fields": [
+      {
+        "id": "units",
+        "label": {
+          "ko": "처리 건수",
+          "en": "Units processed",
+          "ja": "処理件数",
+          "es": "Unidades procesadas",
+          "pt-BR": "Unidades processadas",
+          "zh-CN": "处理数量"
+        },
+        "value": 240,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000000.0,
+        "step": 1
+      },
+      {
+        "id": "minutes",
+        "label": {
+          "ko": "전체 측정 시간 (분)",
+          "en": "Observed time (minutes)",
+          "ja": "計測時間 (分)",
+          "es": "Tiempo observado (minutos)",
+          "pt-BR": "Tempo observado (minutos)",
+          "zh-CN": "统计时长（分钟）"
+        },
+        "value": 150,
+        "type": "number",
+        "min": 0.01,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "idle",
+        "label": {
+          "ko": "제외할 중단 시간 (분)",
+          "en": "Downtime to exclude (minutes)",
+          "ja": "除外する中断時間 (分)",
+          "es": "Interrupciones a excluir (minutos)",
+          "pt-BR": "Tempo parado a excluir (minutos)",
+          "zh-CN": "扣除停工时长（分钟）"
+        },
+        "value": 30,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000000.0
+      }
+    ],
+    "results": [
+      {
+        "id": "active",
+        "label": {
+          "ko": "실제 처리 시간",
+          "en": "Active processing time",
+          "ja": "実作業時間",
+          "es": "Tiempo activo",
+          "pt-BR": "Tempo ativo",
+          "zh-CN": "有效处理时间"
+        },
+        "unit": "min"
+      },
+      {
+        "id": "perHour",
+        "label": {
+          "ko": "시간당 처리 건수",
+          "en": "Units per hour",
+          "ja": "時間あたり件数",
+          "es": "Unidades por hora",
+          "pt-BR": "Unidades por hora",
+          "zh-CN": "每小时数量"
+        }
+      },
+      {
+        "id": "perMinute",
+        "label": {
+          "ko": "분당 처리 건수",
+          "en": "Units per minute",
+          "ja": "分あたり件数",
+          "es": "Unidades por minuto",
+          "pt-BR": "Unidades por minuto",
+          "zh-CN": "每分钟数量"
+        }
+      }
+    ],
+    "aliases": [
+      "시간당 처리 건수",
+      "throughput"
+    ],
+    "sources": []
+  },
+  {
+    "id": 287,
+    "slug": "goal-achievement-calculator",
+    "title": {
+      "ko": "목표 달성률 계산기",
+      "en": "Goal achievement calculator",
+      "ja": "目標達成率計算機",
+      "es": "Calculadora de cumplimiento de metas",
+      "pt-BR": "Calculadora de alcance de metas",
+      "zh-CN": "目标达成率计算器"
+    },
+    "note": {
+      "ko": "실적을 목표로 나눠 달성률을 구합니다. 목표보다 많으면 초과량을, 목표까지 부족하면 남은 양을 표시합니다.",
+      "en": "Divide actual progress by the target. See the amount remaining or the amount above the goal.",
+      "ja": "実績を目標で割って達成率を求め、不足分と超過分を表示します。",
+      "es": "Divide el avance real por la meta. Consulta cuánto falta o cuánto supera la meta.",
+      "pt-BR": "Divida o realizado pela meta. Veja quanto falta ou quanto foi superado.",
+      "zh-CN": "将实际进度除以目标值，显示达成率以及尚差或超出的数量。"
+    },
+    "fields": [
+      {
+        "id": "target",
+        "label": {
+          "ko": "목표",
+          "en": "Target",
+          "ja": "目標",
+          "es": "Meta",
+          "pt-BR": "Meta",
+          "zh-CN": "目标值"
+        },
+        "value": 150,
+        "type": "number",
+        "min": 0.01,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "current",
+        "label": {
+          "ko": "현재 실적",
+          "en": "Actual amount",
+          "ja": "実績",
+          "es": "Valor real",
+          "pt-BR": "Realizado",
+          "zh-CN": "实际值"
+        },
+        "value": 120,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000000.0
+      }
+    ],
+    "results": [
+      {
+        "id": "achievement",
+        "label": {
+          "ko": "달성률",
+          "en": "Achievement rate",
+          "ja": "達成率",
+          "es": "Tasa de cumplimiento",
+          "pt-BR": "Taxa de alcance",
+          "zh-CN": "达成率"
+        },
+        "unit": "%"
+      },
+      {
+        "id": "remaining",
+        "label": {
+          "ko": "남은 양",
+          "en": "Remaining",
+          "ja": "残り",
+          "es": "Restante",
+          "pt-BR": "Restante",
+          "zh-CN": "尚差数量"
+        }
+      },
+      {
+        "id": "beyond",
+        "label": {
+          "ko": "초과량",
+          "en": "Amount above goal",
+          "ja": "超過量",
+          "es": "Exceso",
+          "pt-BR": "Excedente",
+          "zh-CN": "超额数量"
+        }
+      }
+    ],
+    "aliases": [
+      "목표 대비 실적",
+      "목표 대비 비율"
+    ],
+    "sources": []
+  },
+  {
+    "id": 288,
+    "slug": "weighted-progress-calculator",
+    "title": {
+      "ko": "누적 진행률 계산기",
+      "en": "Weighted progress calculator",
+      "ja": "加重進捗率計算機",
+      "es": "Calculadora de avance ponderado",
+      "pt-BR": "Calculadora de progresso ponderado",
+      "zh-CN": "加权进度计算器"
+    },
+    "note": {
+      "ko": "각 작업의 가중치와 완료율을 곱해 합한 뒤 전체 가중치 합으로 나눕니다. 미사용 작업은 가중치를 0으로 두세요.",
+      "en": "Multiply each task’s weight by its completion rate and divide their sum by the total weight. Set unused tasks to zero weight.",
+      "ja": "各タスクの重みと完了率を掛けた合計を全体の重みで割ります。使わないタスクは重みを0にします。",
+      "es": "Multiplica el peso de cada tarea por su avance y divide la suma por el peso total. Deja en cero las tareas sin usar.",
+      "pt-BR": "Multiplique o peso de cada tarefa pela sua conclusão e divida a soma pelo peso total. Use peso zero nas tarefas não usadas.",
+      "zh-CN": "各任务的权重乘完成率后相加，再除以总权重。未使用的任务将权重设为零。"
+    },
+    "fields": [
+      {
+        "id": "aWeight",
+        "label": {
+          "ko": "작업 A 가중치",
+          "en": "Task A weight",
+          "ja": "タスクAの重み",
+          "es": "Peso de tarea A",
+          "pt-BR": "Peso da tarefa A",
+          "zh-CN": "任务 A 权重"
+        },
+        "value": 5,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "aProgress",
+        "label": {
+          "ko": "작업 A 완료율 (%)",
+          "en": "Task A completion (%)",
+          "ja": "タスクAの完了率 (%)",
+          "es": "Avance de tarea A (%)",
+          "pt-BR": "Conclusão da tarefa A (%)",
+          "zh-CN": "任务 A 完成率（%）"
+        },
+        "value": 100,
+        "type": "number",
+        "min": 0,
+        "max": 100
+      },
+      {
+        "id": "bWeight",
+        "label": {
+          "ko": "작업 B 가중치",
+          "en": "Task B weight",
+          "ja": "タスクBの重み",
+          "es": "Peso de tarea B",
+          "pt-BR": "Peso da tarefa B",
+          "zh-CN": "任务 B 权重"
+        },
+        "value": 3,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "bProgress",
+        "label": {
+          "ko": "작업 B 완료율 (%)",
+          "en": "Task B completion (%)",
+          "ja": "タスクBの完了率 (%)",
+          "es": "Avance de tarea B (%)",
+          "pt-BR": "Conclusão da tarefa B (%)",
+          "zh-CN": "任务 B 完成率（%）"
+        },
+        "value": 40,
+        "type": "number",
+        "min": 0,
+        "max": 100
+      },
+      {
+        "id": "cWeight",
+        "label": {
+          "ko": "작업 C 가중치",
+          "en": "Task C weight",
+          "ja": "タスクCの重み",
+          "es": "Peso de tarea C",
+          "pt-BR": "Peso da tarefa C",
+          "zh-CN": "任务 C 权重"
+        },
+        "value": 2,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "cProgress",
+        "label": {
+          "ko": "작업 C 완료율 (%)",
+          "en": "Task C completion (%)",
+          "ja": "タスクCの完了率 (%)",
+          "es": "Avance de tarea C (%)",
+          "pt-BR": "Conclusão da tarefa C (%)",
+          "zh-CN": "任务 C 完成率（%）"
+        },
+        "value": 20,
+        "type": "number",
+        "min": 0,
+        "max": 100
+      }
+    ],
+    "results": [
+      {
+        "id": "progress",
+        "label": {
+          "ko": "가중 진행률",
+          "en": "Weighted progress",
+          "ja": "加重進捗率",
+          "es": "Avance ponderado",
+          "pt-BR": "Progresso ponderado",
+          "zh-CN": "加权进度"
+        },
+        "unit": "%"
+      },
+      {
+        "id": "complete",
+        "label": {
+          "ko": "완료 가중치",
+          "en": "Completed weighted units",
+          "ja": "完了した重み",
+          "es": "Peso completado",
+          "pt-BR": "Peso concluído",
+          "zh-CN": "已完成权重"
+        }
+      },
+      {
+        "id": "remaining",
+        "label": {
+          "ko": "남은 가중치",
+          "en": "Remaining weighted units",
+          "ja": "残りの重み",
+          "es": "Peso restante",
+          "pt-BR": "Peso restante",
+          "zh-CN": "剩余权重"
+        }
+      }
+    ],
+    "aliases": [
+      "프로젝트 진척률",
+      "weighted progress"
+    ],
+    "sources": []
+  },
+  {
+    "id": 289,
+    "slug": "automation-roi-calculator",
+    "title": {
+      "ko": "업무 자동화 ROI 계산기",
+      "en": "Automation ROI calculator",
+      "ja": "業務自動化のROI計算機",
+      "es": "Calculadora de ROI de automatización",
+      "pt-BR": "Calculadora de ROI da automação",
+      "zh-CN": "自动化投资回报计算器"
+    },
+    "note": {
+      "ko": "자동화 전후의 시간 차이를 월 실행 횟수와 인건비에 적용합니다. 첫해 수익률에 초기 투자비와 월 운영비를 반영합니다. 회수기간은 월 순절감액이 양수일 때 표시합니다.",
+      "en": "Apply monthly frequency and labor cost to time saved per run. First-year ROI includes setup and recurring costs. Payback requires positive monthly savings.",
+      "ja": "実行時間の差に毎月の回数と人件費を適用します。初年度ROIに初期費用と運用費を含め、月次純節約額が正なら回収期間を表示します。",
+      "es": "Aplica la frecuencia y el costo laboral al tiempo ahorrado. El ROI anual incluye instalación y gastos recurrentes. La recuperación requiere un ahorro mensual positivo.",
+      "pt-BR": "Aplique frequência mensal e mão de obra ao tempo economizado. O ROI do primeiro ano inclui implantação e custos recorrentes. O retorno exige economia mensal positiva.",
+      "zh-CN": "按每次节省时间、月运行次数和人工成本计算。首年回报计入初始投入与月运营成本；月净节省为正时显示回收期。"
+    },
+    "fields": [
+      {
+        "id": "frequency",
+        "label": {
+          "ko": "월 실행 횟수",
+          "en": "Runs per month",
+          "ja": "月間実行回数",
+          "es": "Ejecuciones al mes",
+          "pt-BR": "Execuções por mês",
+          "zh-CN": "每月运行次数"
+        },
+        "value": 120,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000000.0,
+        "step": 1
+      },
+      {
+        "id": "before",
+        "label": {
+          "ko": "자동화 전 (분/회)",
+          "en": "Before automation (min/run)",
+          "ja": "自動化前 (分/回)",
+          "es": "Antes (min/ejecución)",
+          "pt-BR": "Antes (min/execução)",
+          "zh-CN": "自动化前（分钟/次）"
+        },
+        "value": 25,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "after",
+        "label": {
+          "ko": "자동화 후 (분/회)",
+          "en": "After automation (min/run)",
+          "ja": "自動化後 (分/回)",
+          "es": "Después (min/ejecución)",
+          "pt-BR": "Depois (min/execução)",
+          "zh-CN": "自动化后（分钟/次）"
+        },
+        "value": 5,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "rate",
+        "label": {
+          "ko": "시간당 인건비",
+          "en": "Labor cost per hour",
+          "ja": "1時間あたりの人件費",
+          "es": "Costo laboral por hora",
+          "pt-BR": "Custo de mão de obra por hora",
+          "zh-CN": "每小时人工成本"
+        },
+        "value": 30000,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "recurring",
+        "label": {
+          "ko": "월 운영비",
+          "en": "Monthly operating cost",
+          "ja": "月間運用費",
+          "es": "Costo mensual",
+          "pt-BR": "Custo mensal",
+          "zh-CN": "月运营成本"
+        },
+        "value": 50000,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "setup",
+        "label": {
+          "ko": "초기 투자비",
+          "en": "Setup investment",
+          "ja": "初期投資額",
+          "es": "Inversión inicial",
+          "pt-BR": "Investimento inicial",
+          "zh-CN": "初始投入"
+        },
+        "value": 2000000,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000000.0
+      }
+    ],
+    "results": [
+      {
+        "id": "hours",
+        "label": {
+          "ko": "월 절감 시간",
+          "en": "Monthly hours saved",
+          "ja": "月間節約時間",
+          "es": "Horas ahorradas al mes",
+          "pt-BR": "Horas poupadas no mês",
+          "zh-CN": "每月节省时间"
+        },
+        "unit": "h"
+      },
+      {
+        "id": "monthly",
+        "label": {
+          "ko": "월 순절감액",
+          "en": "Net monthly savings",
+          "ja": "月間純節約額",
+          "es": "Ahorro mensual neto",
+          "pt-BR": "Economia mensal líquida",
+          "zh-CN": "每月净节省"
+        }
+      },
+      {
+        "id": "annual",
+        "label": {
+          "ko": "첫해 순효과",
+          "en": "First-year net benefit",
+          "ja": "初年度の純効果",
+          "es": "Beneficio neto del primer año",
+          "pt-BR": "Benefício líquido no primeiro ano",
+          "zh-CN": "首年净收益"
+        }
+      },
+      {
+        "id": "roi",
+        "label": {
+          "ko": "첫해 수익률",
+          "en": "First-year ROI",
+          "ja": "初年度ROI",
+          "es": "ROI del primer año",
+          "pt-BR": "ROI do primeiro ano",
+          "zh-CN": "首年投资回报率"
+        },
+        "unit": "%"
+      },
+      {
+        "id": "payback",
+        "label": {
+          "ko": "회수기간 (개월)",
+          "en": "Payback (months)",
+          "ja": "回収期間 (か月)",
+          "es": "Recuperación (meses)",
+          "pt-BR": "Retorno (meses)",
+          "zh-CN": "回收期（月）"
+        }
+      }
+    ],
+    "aliases": [
+      "자동화 절감 시간",
+      "업무 자동화 투자수익률"
+    ],
+    "sources": []
+  },
+  {
+    "id": 290,
+    "slug": "labor-productivity-calculator",
+    "title": {
+      "ko": "인건비 대비 생산량 계산기",
+      "en": "Labor productivity calculator",
+      "ja": "労働生産性計算機",
+      "es": "Calculadora de productividad laboral",
+      "pt-BR": "Calculadora de produtividade da mão de obra",
+      "zh-CN": "劳动生产率计算器"
+    },
+    "note": {
+      "ko": "같은 기간의 생산량, 인원, 총 노동시간과 인건비를 넣으세요. 사람당·인시당 생산량과 제품 한 개당 인건비를 계산합니다.",
+      "en": "Use output, workers, total person-hours, and labor cost from the same period. See output per worker, output per labor hour, and labor cost per unit.",
+      "ja": "同じ期間の生産量、人数、総労働時間、人件費を入力します。人員・労働時間あたり生産量と製品1単位あたり人件費を求めます。",
+      "es": "Usa producción, personal, horas-persona y costo laboral del mismo periodo. Calcula producción por persona, por hora y costo por unidad.",
+      "pt-BR": "Informe produção, pessoas, horas-pessoa e custo de mão de obra do mesmo período. Veja produção por pessoa e por hora e custo por unidade.",
+      "zh-CN": "输入同一期间的产量、人员、总人时与人工成本，计算人均产量、每人时产量和单位人工成本。"
+    },
+    "fields": [
+      {
+        "id": "units",
+        "label": {
+          "ko": "생산량",
+          "en": "Units produced",
+          "ja": "生産量",
+          "es": "Unidades producidas",
+          "pt-BR": "Unidades produzidas",
+          "zh-CN": "产量"
+        },
+        "value": 500,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "people",
+        "label": {
+          "ko": "인원",
+          "en": "People",
+          "ja": "人数",
+          "es": "Personas",
+          "pt-BR": "Pessoas",
+          "zh-CN": "人数"
+        },
+        "value": 5,
+        "type": "number",
+        "min": 1,
+        "max": 1000000.0,
+        "step": 1
+      },
+      {
+        "id": "hours",
+        "label": {
+          "ko": "전체 노동시간 (인시)",
+          "en": "Total labor hours",
+          "ja": "総労働時間 (人時)",
+          "es": "Horas-persona totales",
+          "pt-BR": "Horas-pessoa totais",
+          "zh-CN": "总人工时"
+        },
+        "value": 40,
+        "type": "number",
+        "min": 0.01,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "cost",
+        "label": {
+          "ko": "총 인건비",
+          "en": "Total labor cost",
+          "ja": "総人件費",
+          "es": "Costo laboral total",
+          "pt-BR": "Custo de mão de obra total",
+          "zh-CN": "总人工成本"
+        },
+        "value": 800000,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000000.0
+      }
+    ],
+    "results": [
+      {
+        "id": "perPerson",
+        "label": {
+          "ko": "1인당 생산량",
+          "en": "Units per worker",
+          "ja": "1人あたり生産量",
+          "es": "Unidades por trabajador",
+          "pt-BR": "Unidades por trabalhador",
+          "zh-CN": "人均产量"
+        }
+      },
+      {
+        "id": "perHour",
+        "label": {
+          "ko": "인시당 생산량",
+          "en": "Units per labor hour",
+          "ja": "労働1時間あたり生産量",
+          "es": "Unidades por hora-persona",
+          "pt-BR": "Unidades por hora-pessoa",
+          "zh-CN": "每人时产量"
+        }
+      },
+      {
+        "id": "costEach",
+        "label": {
+          "ko": "단위당 인건비",
+          "en": "Labor cost per unit",
+          "ja": "1単位あたり人件費",
+          "es": "Costo laboral por unidad",
+          "pt-BR": "Custo de mão de obra unitário",
+          "zh-CN": "单位人工成本"
+        }
+      },
+      {
+        "id": "perCost",
+        "label": {
+          "ko": "인건비 1당 생산량",
+          "en": "Units per currency unit",
+          "ja": "人件費1あたり生産量",
+          "es": "Unidades por unidad monetaria",
+          "pt-BR": "Unidades por unidade monetária",
+          "zh-CN": "每单位货币产量"
+        }
+      }
+    ],
+    "aliases": [
+      "인당 생산성",
+      "인건비 대비 생산량"
+    ],
+    "sources": []
+  },
+  {
+    "id": 291,
+    "slug": "iana-time-zone-converter",
+    "title": {
+      "ko": "세계 시간대 변환기",
+      "en": "World time zone converter",
+      "ja": "世界タイムゾーン変換",
+      "es": "Conversor mundial de zonas horarias",
+      "pt-BR": "Conversor mundial de fusos horários",
+      "zh-CN": "全球时区换算器"
+    },
+    "note": {
+      "ko": "입력한 현지 날짜와 시각을 해당 날짜의 일광절약시간 규칙에 따라 변환합니다. 시계가 뒤로 가면서 같은 시각이 두 번 있으면 앞이나 뒤를 고르세요. 건너뛴 시각은 다시 입력해야 합니다. 목록에 없는 시간대는 IANA 이름을 입력하면 선택한 도시보다 우선합니다.",
+      "en": "Convert a local date and time using the applicable daylight-saving rules. Choose the earlier or later occurrence when clocks repeat a time. Skipped local times require a new input. Enter an IANA zone name to override either city selection.",
+      "ja": "入力した現地日時を、その日に適用される夏時間の規則で変換します。時刻が重なる場合は早い方か遅い方を選び、存在しない時刻は入力し直します。 リストにない場合はIANA名を入力すると都市の選択より優先されます。",
+      "es": "Convierte la fecha y hora local con las reglas de horario de verano aplicables. Si una hora se repite, elige la primera o la segunda. Vuelve a introducir las horas omitidas. Escribe un nombre de zona IANA si quieres sustituir una ciudad seleccionada.",
+      "pt-BR": "Converta a data e a hora local com as regras de horário de verão. Escolha a ocorrência anterior ou posterior se a hora se repetir. Informe outra hora se ela for pulada. Informe um nome de fuso IANA para substituir a cidade selecionada.",
+      "zh-CN": "按输入日期适用的夏令时规则转换当地时间。若某时刻出现两次，可选较早或较晚的一次。跳过的时刻需要重新输入。 输入 IANA 时区名称可覆盖所选城市。"
+    },
+    "fields": [
+      {
+        "id": "from",
+        "label": {
+          "ko": "기준 시간대",
+          "en": "Origin time zone",
+          "ja": "基準タイムゾーン",
+          "es": "Zona horaria de origen",
+          "pt-BR": "Fuso horário de origem",
+          "zh-CN": "源时区"
+        },
+        "value": "Asia/Seoul",
+        "type": "select",
+        "options": [
+          {
+            "value": "Asia/Seoul",
+            "label": {
+              "ko": "서울",
+              "en": "Seoul",
+              "ja": "ソウル",
+              "es": "Seúl",
+              "pt-BR": "Seul",
+              "zh-CN": "首尔"
+            }
+          },
+          {
+            "value": "Asia/Tokyo",
+            "label": {
+              "ko": "도쿄",
+              "en": "Tokyo",
+              "ja": "東京",
+              "es": "Tokio",
+              "pt-BR": "Tóquio",
+              "zh-CN": "东京"
+            }
+          },
+          {
+            "value": "Asia/Shanghai",
+            "label": {
+              "ko": "상하이",
+              "en": "Shanghai",
+              "ja": "上海",
+              "es": "Shanghái",
+              "pt-BR": "Xangai",
+              "zh-CN": "上海"
+            }
+          },
+          {
+            "value": "Asia/Singapore",
+            "label": {
+              "ko": "싱가포르",
+              "en": "Singapore",
+              "ja": "シンガポール",
+              "es": "Singapur",
+              "pt-BR": "Singapura",
+              "zh-CN": "新加坡"
+            }
+          },
+          {
+            "value": "Asia/Kolkata",
+            "label": {
+              "ko": "콜카타",
+              "en": "Kolkata",
+              "ja": "コルカタ",
+              "es": "Calcuta",
+              "pt-BR": "Calcutá",
+              "zh-CN": "加尔各答"
+            }
+          },
+          {
+            "value": "Asia/Dubai",
+            "label": {
+              "ko": "두바이",
+              "en": "Dubai",
+              "ja": "ドバイ",
+              "es": "Dubái",
+              "pt-BR": "Dubai",
+              "zh-CN": "迪拜"
+            }
+          },
+          {
+            "value": "Europe/London",
+            "label": {
+              "ko": "런던",
+              "en": "London",
+              "ja": "ロンドン",
+              "es": "Londres",
+              "pt-BR": "Londres",
+              "zh-CN": "伦敦"
+            }
+          },
+          {
+            "value": "Europe/Paris",
+            "label": {
+              "ko": "파리",
+              "en": "Paris",
+              "ja": "パリ",
+              "es": "París",
+              "pt-BR": "Paris",
+              "zh-CN": "巴黎"
+            }
+          },
+          {
+            "value": "Europe/Madrid",
+            "label": {
+              "ko": "마드리드",
+              "en": "Madrid",
+              "ja": "マドリード",
+              "es": "Madrid",
+              "pt-BR": "Madri",
+              "zh-CN": "马德里"
+            }
+          },
+          {
+            "value": "America/New_York",
+            "label": {
+              "ko": "뉴욕",
+              "en": "New York",
+              "ja": "ニューヨーク",
+              "es": "Nueva York",
+              "pt-BR": "Nova York",
+              "zh-CN": "纽约"
+            }
+          },
+          {
+            "value": "America/Chicago",
+            "label": {
+              "ko": "시카고",
+              "en": "Chicago",
+              "ja": "シカゴ",
+              "es": "Chicago",
+              "pt-BR": "Chicago",
+              "zh-CN": "芝加哥"
+            }
+          },
+          {
+            "value": "America/Los_Angeles",
+            "label": {
+              "ko": "로스앤젤레스",
+              "en": "Los Angeles",
+              "ja": "ロサンゼルス",
+              "es": "Los Ángeles",
+              "pt-BR": "Los Angeles",
+              "zh-CN": "洛杉矶"
+            }
+          },
+          {
+            "value": "America/Mexico_City",
+            "label": {
+              "ko": "멕시코시티",
+              "en": "Mexico City",
+              "ja": "メキシコシティ",
+              "es": "Ciudad de México",
+              "pt-BR": "Cidade do México",
+              "zh-CN": "墨西哥城"
+            }
+          },
+          {
+            "value": "America/Sao_Paulo",
+            "label": {
+              "ko": "상파울루",
+              "en": "São Paulo",
+              "ja": "サンパウロ",
+              "es": "São Paulo",
+              "pt-BR": "São Paulo",
+              "zh-CN": "圣保罗"
+            }
+          },
+          {
+            "value": "Australia/Sydney",
+            "label": {
+              "ko": "시드니",
+              "en": "Sydney",
+              "ja": "シドニー",
+              "es": "Sídney",
+              "pt-BR": "Sydney",
+              "zh-CN": "悉尼"
+            }
+          },
+          {
+            "value": "Pacific/Auckland",
+            "label": {
+              "ko": "오클랜드",
+              "en": "Auckland",
+              "ja": "オークランド",
+              "es": "Auckland",
+              "pt-BR": "Auckland",
+              "zh-CN": "奥克兰"
+            }
+          },
+          {
+            "value": "UTC",
+            "label": {
+              "ko": "UTC",
+              "en": "UTC",
+              "ja": "UTC",
+              "es": "UTC",
+              "pt-BR": "UTC",
+              "zh-CN": "UTC"
+            }
+          }
+        ]
+      },
+      {
+        "id": "to",
+        "label": {
+          "ko": "비교 시간대",
+          "en": "Destination time zone",
+          "ja": "比較タイムゾーン",
+          "es": "Zona horaria de destino",
+          "pt-BR": "Fuso horário de destino",
+          "zh-CN": "目标时区"
+        },
+        "value": "America/New_York",
+        "type": "select",
+        "options": [
+          {
+            "value": "Asia/Seoul",
+            "label": {
+              "ko": "서울",
+              "en": "Seoul",
+              "ja": "ソウル",
+              "es": "Seúl",
+              "pt-BR": "Seul",
+              "zh-CN": "首尔"
+            }
+          },
+          {
+            "value": "Asia/Tokyo",
+            "label": {
+              "ko": "도쿄",
+              "en": "Tokyo",
+              "ja": "東京",
+              "es": "Tokio",
+              "pt-BR": "Tóquio",
+              "zh-CN": "东京"
+            }
+          },
+          {
+            "value": "Asia/Shanghai",
+            "label": {
+              "ko": "상하이",
+              "en": "Shanghai",
+              "ja": "上海",
+              "es": "Shanghái",
+              "pt-BR": "Xangai",
+              "zh-CN": "上海"
+            }
+          },
+          {
+            "value": "Asia/Singapore",
+            "label": {
+              "ko": "싱가포르",
+              "en": "Singapore",
+              "ja": "シンガポール",
+              "es": "Singapur",
+              "pt-BR": "Singapura",
+              "zh-CN": "新加坡"
+            }
+          },
+          {
+            "value": "Asia/Kolkata",
+            "label": {
+              "ko": "콜카타",
+              "en": "Kolkata",
+              "ja": "コルカタ",
+              "es": "Calcuta",
+              "pt-BR": "Calcutá",
+              "zh-CN": "加尔各答"
+            }
+          },
+          {
+            "value": "Asia/Dubai",
+            "label": {
+              "ko": "두바이",
+              "en": "Dubai",
+              "ja": "ドバイ",
+              "es": "Dubái",
+              "pt-BR": "Dubai",
+              "zh-CN": "迪拜"
+            }
+          },
+          {
+            "value": "Europe/London",
+            "label": {
+              "ko": "런던",
+              "en": "London",
+              "ja": "ロンドン",
+              "es": "Londres",
+              "pt-BR": "Londres",
+              "zh-CN": "伦敦"
+            }
+          },
+          {
+            "value": "Europe/Paris",
+            "label": {
+              "ko": "파리",
+              "en": "Paris",
+              "ja": "パリ",
+              "es": "París",
+              "pt-BR": "Paris",
+              "zh-CN": "巴黎"
+            }
+          },
+          {
+            "value": "Europe/Madrid",
+            "label": {
+              "ko": "마드리드",
+              "en": "Madrid",
+              "ja": "マドリード",
+              "es": "Madrid",
+              "pt-BR": "Madri",
+              "zh-CN": "马德里"
+            }
+          },
+          {
+            "value": "America/New_York",
+            "label": {
+              "ko": "뉴욕",
+              "en": "New York",
+              "ja": "ニューヨーク",
+              "es": "Nueva York",
+              "pt-BR": "Nova York",
+              "zh-CN": "纽约"
+            }
+          },
+          {
+            "value": "America/Chicago",
+            "label": {
+              "ko": "시카고",
+              "en": "Chicago",
+              "ja": "シカゴ",
+              "es": "Chicago",
+              "pt-BR": "Chicago",
+              "zh-CN": "芝加哥"
+            }
+          },
+          {
+            "value": "America/Los_Angeles",
+            "label": {
+              "ko": "로스앤젤레스",
+              "en": "Los Angeles",
+              "ja": "ロサンゼルス",
+              "es": "Los Ángeles",
+              "pt-BR": "Los Angeles",
+              "zh-CN": "洛杉矶"
+            }
+          },
+          {
+            "value": "America/Mexico_City",
+            "label": {
+              "ko": "멕시코시티",
+              "en": "Mexico City",
+              "ja": "メキシコシティ",
+              "es": "Ciudad de México",
+              "pt-BR": "Cidade do México",
+              "zh-CN": "墨西哥城"
+            }
+          },
+          {
+            "value": "America/Sao_Paulo",
+            "label": {
+              "ko": "상파울루",
+              "en": "São Paulo",
+              "ja": "サンパウロ",
+              "es": "São Paulo",
+              "pt-BR": "São Paulo",
+              "zh-CN": "圣保罗"
+            }
+          },
+          {
+            "value": "Australia/Sydney",
+            "label": {
+              "ko": "시드니",
+              "en": "Sydney",
+              "ja": "シドニー",
+              "es": "Sídney",
+              "pt-BR": "Sydney",
+              "zh-CN": "悉尼"
+            }
+          },
+          {
+            "value": "Pacific/Auckland",
+            "label": {
+              "ko": "오클랜드",
+              "en": "Auckland",
+              "ja": "オークランド",
+              "es": "Auckland",
+              "pt-BR": "Auckland",
+              "zh-CN": "奥克兰"
+            }
+          },
+          {
+            "value": "UTC",
+            "label": {
+              "ko": "UTC",
+              "en": "UTC",
+              "ja": "UTC",
+              "es": "UTC",
+              "pt-BR": "UTC",
+              "zh-CN": "UTC"
+            }
+          }
+        ]
+      },
+      {
+        "id": "day",
+        "label": {
+          "ko": "날짜",
+          "en": "Date",
+          "ja": "日付",
+          "es": "Fecha",
+          "pt-BR": "Data",
+          "zh-CN": "日期"
+        },
+        "value": "2026-12-01",
+        "type": "date",
+        "min": "2000-01-01",
+        "max": "2099-12-31"
+      },
+      {
+        "id": "time",
+        "label": {
+          "ko": "기준 지역 시각",
+          "en": "Local time at origin",
+          "ja": "基準都市の現地時刻",
+          "es": "Hora local de origen",
+          "pt-BR": "Hora local de origem",
+          "zh-CN": "源地区当地时间"
+        },
+        "value": "09:00",
+        "type": "time"
+      },
+      {
+        "id": "overlap",
+        "label": {
+          "ko": "중복 시각 선택",
+          "en": "When a local time repeats",
+          "ja": "重複時刻の選択",
+          "es": "Cuando se repite una hora",
+          "pt-BR": "Quando a hora se repete",
+          "zh-CN": "重复时刻的选项"
+        },
+        "value": "earlier",
+        "type": "select",
+        "options": [
+          {
+            "value": "earlier",
+            "label": {
+              "ko": "앞선 시각",
+              "en": "Earlier occurrence",
+              "ja": "早い方",
+              "es": "Primera ocurrencia",
+              "pt-BR": "Primeira ocorrência",
+              "zh-CN": "较早时刻"
+            }
+          },
+          {
+            "value": "later",
+            "label": {
+              "ko": "뒤의 시각",
+              "en": "Later occurrence",
+              "ja": "遅い方",
+              "es": "Segunda ocurrencia",
+              "pt-BR": "Segunda ocorrência",
+              "zh-CN": "较晚时刻"
+            }
+          }
+        ]
+      },
+      {
+        "id": "fromCustom",
+        "label": {
+          "ko": "다른 기준 IANA 시간대 (선택)",
+          "en": "Other origin IANA zone (optional)",
+          "ja": "別の基準IANAタイムゾーン（任意）",
+          "es": "Otra zona IANA de origen (opcional)",
+          "pt-BR": "Outro fuso IANA de origem (opcional)",
+          "zh-CN": "其他源 IANA 时区（可选）"
+        },
+        "type": "text",
+        "value": "",
+        "required": false,
+        "maxlength": 80,
+        "placeholder": "Asia/Bangkok"
+      },
+      {
+        "id": "toCustom",
+        "label": {
+          "ko": "다른 비교 IANA 시간대 (선택)",
+          "en": "Other destination IANA zone (optional)",
+          "ja": "別の比較IANAタイムゾーン（任意）",
+          "es": "Otra zona IANA de destino (opcional)",
+          "pt-BR": "Outro fuso IANA de destino (opcional)",
+          "zh-CN": "其他目标 IANA 时区（可选）"
+        },
+        "type": "text",
+        "value": "",
+        "required": false,
+        "maxlength": 80,
+        "placeholder": "Pacific/Honolulu"
+      }
+    ],
+    "results": [
+      {
+        "id": "target",
+        "label": {
+          "ko": "비교 지역 날짜와 시각",
+          "en": "Destination local datetime",
+          "ja": "比較先の現地日時",
+          "es": "Fecha y hora del destino",
+          "pt-BR": "Data e hora local de destino",
+          "zh-CN": "目标当地日期和时间"
+        }
+      },
+      {
+        "id": "utc",
+        "label": {
+          "ko": "UTC 날짜와 시각",
+          "en": "UTC datetime",
+          "ja": "UTC日時",
+          "es": "Fecha y hora UTC",
+          "pt-BR": "Data e hora UTC",
+          "zh-CN": "UTC 日期和时间"
+        }
+      },
+      {
+        "id": "difference",
+        "label": {
+          "ko": "비교 지역 시차 (기준 대비)",
+          "en": "Destination offset relative to origin",
+          "ja": "基準との差（比較先）",
+          "es": "Diferencia del destino respecto al origen",
+          "pt-BR": "Diferença do destino em relação à origem",
+          "zh-CN": "目标相对源时区时差"
+        },
+        "unit": "h"
+      }
+    ],
+    "aliases": [
+      "한국 미국 시간 변환",
+      "time zone converter"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "IANA Time Zone Database",
+          "en": "IANA Time Zone Database",
+          "ja": "IANA Time Zone Database",
+          "es": "IANA Time Zone Database",
+          "pt-BR": "IANA Time Zone Database",
+          "zh-CN": "IANA Time Zone Database"
+        },
+        "url": "https://www.iana.org/time-zones"
+      }
+    ]
+  },
+  {
+    "id": 292,
+    "slug": "time-zone-difference-calculator",
+    "title": {
+      "ko": "시차 계산기",
+      "en": "Time zone difference calculator",
+      "ja": "時差計算機",
+      "es": "Calculadora de diferencia horaria",
+      "pt-BR": "Calculadora de diferença de fuso horário",
+      "zh-CN": "时差计算器"
+    },
+    "note": {
+      "ko": "선택한 UTC 날짜·시각에 두 지역의 시간대를 비교합니다. 결과가 음수면 비교 지역 시계가 기준 지역보다 뒤입니다. 목록에 없는 시간대는 IANA 이름을 입력하면 선택한 도시보다 우선합니다.",
+      "en": "Compare the two zones at a specified UTC date and time. A negative result means the destination clock is behind the origin clock. Enter an IANA zone name to override either city selection.",
+      "ja": "指定したUTC日時で、2地域のオフセットを比較します。結果が負なら比較先の時計が遅れています。 リストにない場合はIANA名を入力すると都市の選択より優先されます。",
+      "es": "Compara las dos zonas en una fecha y hora UTC. Un resultado negativo significa que el destino va por detrás del origen. Escribe un nombre de zona IANA si quieres sustituir una ciudad seleccionada.",
+      "pt-BR": "Compare os fusos em uma data e hora UTC. Um resultado negativo indica que o destino está atrás da origem. Informe um nome de fuso IANA para substituir a cidade selecionada.",
+      "zh-CN": "在指定 UTC 日期和时刻比较两个时区。负值表示目标地区时间落后于源地区。 输入 IANA 时区名称可覆盖所选城市。"
+    },
+    "fields": [
+      {
+        "id": "from",
+        "label": {
+          "ko": "기준 시간대",
+          "en": "Origin time zone",
+          "ja": "基準タイムゾーン",
+          "es": "Zona horaria de origen",
+          "pt-BR": "Fuso horário de origem",
+          "zh-CN": "源时区"
+        },
+        "value": "Asia/Seoul",
+        "type": "select",
+        "options": [
+          {
+            "value": "Asia/Seoul",
+            "label": {
+              "ko": "서울",
+              "en": "Seoul",
+              "ja": "ソウル",
+              "es": "Seúl",
+              "pt-BR": "Seul",
+              "zh-CN": "首尔"
+            }
+          },
+          {
+            "value": "Asia/Tokyo",
+            "label": {
+              "ko": "도쿄",
+              "en": "Tokyo",
+              "ja": "東京",
+              "es": "Tokio",
+              "pt-BR": "Tóquio",
+              "zh-CN": "东京"
+            }
+          },
+          {
+            "value": "Asia/Shanghai",
+            "label": {
+              "ko": "상하이",
+              "en": "Shanghai",
+              "ja": "上海",
+              "es": "Shanghái",
+              "pt-BR": "Xangai",
+              "zh-CN": "上海"
+            }
+          },
+          {
+            "value": "Asia/Singapore",
+            "label": {
+              "ko": "싱가포르",
+              "en": "Singapore",
+              "ja": "シンガポール",
+              "es": "Singapur",
+              "pt-BR": "Singapura",
+              "zh-CN": "新加坡"
+            }
+          },
+          {
+            "value": "Asia/Kolkata",
+            "label": {
+              "ko": "콜카타",
+              "en": "Kolkata",
+              "ja": "コルカタ",
+              "es": "Calcuta",
+              "pt-BR": "Calcutá",
+              "zh-CN": "加尔各答"
+            }
+          },
+          {
+            "value": "Asia/Dubai",
+            "label": {
+              "ko": "두바이",
+              "en": "Dubai",
+              "ja": "ドバイ",
+              "es": "Dubái",
+              "pt-BR": "Dubai",
+              "zh-CN": "迪拜"
+            }
+          },
+          {
+            "value": "Europe/London",
+            "label": {
+              "ko": "런던",
+              "en": "London",
+              "ja": "ロンドン",
+              "es": "Londres",
+              "pt-BR": "Londres",
+              "zh-CN": "伦敦"
+            }
+          },
+          {
+            "value": "Europe/Paris",
+            "label": {
+              "ko": "파리",
+              "en": "Paris",
+              "ja": "パリ",
+              "es": "París",
+              "pt-BR": "Paris",
+              "zh-CN": "巴黎"
+            }
+          },
+          {
+            "value": "Europe/Madrid",
+            "label": {
+              "ko": "마드리드",
+              "en": "Madrid",
+              "ja": "マドリード",
+              "es": "Madrid",
+              "pt-BR": "Madri",
+              "zh-CN": "马德里"
+            }
+          },
+          {
+            "value": "America/New_York",
+            "label": {
+              "ko": "뉴욕",
+              "en": "New York",
+              "ja": "ニューヨーク",
+              "es": "Nueva York",
+              "pt-BR": "Nova York",
+              "zh-CN": "纽约"
+            }
+          },
+          {
+            "value": "America/Chicago",
+            "label": {
+              "ko": "시카고",
+              "en": "Chicago",
+              "ja": "シカゴ",
+              "es": "Chicago",
+              "pt-BR": "Chicago",
+              "zh-CN": "芝加哥"
+            }
+          },
+          {
+            "value": "America/Los_Angeles",
+            "label": {
+              "ko": "로스앤젤레스",
+              "en": "Los Angeles",
+              "ja": "ロサンゼルス",
+              "es": "Los Ángeles",
+              "pt-BR": "Los Angeles",
+              "zh-CN": "洛杉矶"
+            }
+          },
+          {
+            "value": "America/Mexico_City",
+            "label": {
+              "ko": "멕시코시티",
+              "en": "Mexico City",
+              "ja": "メキシコシティ",
+              "es": "Ciudad de México",
+              "pt-BR": "Cidade do México",
+              "zh-CN": "墨西哥城"
+            }
+          },
+          {
+            "value": "America/Sao_Paulo",
+            "label": {
+              "ko": "상파울루",
+              "en": "São Paulo",
+              "ja": "サンパウロ",
+              "es": "São Paulo",
+              "pt-BR": "São Paulo",
+              "zh-CN": "圣保罗"
+            }
+          },
+          {
+            "value": "Australia/Sydney",
+            "label": {
+              "ko": "시드니",
+              "en": "Sydney",
+              "ja": "シドニー",
+              "es": "Sídney",
+              "pt-BR": "Sydney",
+              "zh-CN": "悉尼"
+            }
+          },
+          {
+            "value": "Pacific/Auckland",
+            "label": {
+              "ko": "오클랜드",
+              "en": "Auckland",
+              "ja": "オークランド",
+              "es": "Auckland",
+              "pt-BR": "Auckland",
+              "zh-CN": "奥克兰"
+            }
+          },
+          {
+            "value": "UTC",
+            "label": {
+              "ko": "UTC",
+              "en": "UTC",
+              "ja": "UTC",
+              "es": "UTC",
+              "pt-BR": "UTC",
+              "zh-CN": "UTC"
+            }
+          }
+        ]
+      },
+      {
+        "id": "to",
+        "label": {
+          "ko": "비교 시간대",
+          "en": "Destination time zone",
+          "ja": "比較タイムゾーン",
+          "es": "Zona horaria de destino",
+          "pt-BR": "Fuso horário de destino",
+          "zh-CN": "目标时区"
+        },
+        "value": "America/New_York",
+        "type": "select",
+        "options": [
+          {
+            "value": "Asia/Seoul",
+            "label": {
+              "ko": "서울",
+              "en": "Seoul",
+              "ja": "ソウル",
+              "es": "Seúl",
+              "pt-BR": "Seul",
+              "zh-CN": "首尔"
+            }
+          },
+          {
+            "value": "Asia/Tokyo",
+            "label": {
+              "ko": "도쿄",
+              "en": "Tokyo",
+              "ja": "東京",
+              "es": "Tokio",
+              "pt-BR": "Tóquio",
+              "zh-CN": "东京"
+            }
+          },
+          {
+            "value": "Asia/Shanghai",
+            "label": {
+              "ko": "상하이",
+              "en": "Shanghai",
+              "ja": "上海",
+              "es": "Shanghái",
+              "pt-BR": "Xangai",
+              "zh-CN": "上海"
+            }
+          },
+          {
+            "value": "Asia/Singapore",
+            "label": {
+              "ko": "싱가포르",
+              "en": "Singapore",
+              "ja": "シンガポール",
+              "es": "Singapur",
+              "pt-BR": "Singapura",
+              "zh-CN": "新加坡"
+            }
+          },
+          {
+            "value": "Asia/Kolkata",
+            "label": {
+              "ko": "콜카타",
+              "en": "Kolkata",
+              "ja": "コルカタ",
+              "es": "Calcuta",
+              "pt-BR": "Calcutá",
+              "zh-CN": "加尔各答"
+            }
+          },
+          {
+            "value": "Asia/Dubai",
+            "label": {
+              "ko": "두바이",
+              "en": "Dubai",
+              "ja": "ドバイ",
+              "es": "Dubái",
+              "pt-BR": "Dubai",
+              "zh-CN": "迪拜"
+            }
+          },
+          {
+            "value": "Europe/London",
+            "label": {
+              "ko": "런던",
+              "en": "London",
+              "ja": "ロンドン",
+              "es": "Londres",
+              "pt-BR": "Londres",
+              "zh-CN": "伦敦"
+            }
+          },
+          {
+            "value": "Europe/Paris",
+            "label": {
+              "ko": "파리",
+              "en": "Paris",
+              "ja": "パリ",
+              "es": "París",
+              "pt-BR": "Paris",
+              "zh-CN": "巴黎"
+            }
+          },
+          {
+            "value": "Europe/Madrid",
+            "label": {
+              "ko": "마드리드",
+              "en": "Madrid",
+              "ja": "マドリード",
+              "es": "Madrid",
+              "pt-BR": "Madri",
+              "zh-CN": "马德里"
+            }
+          },
+          {
+            "value": "America/New_York",
+            "label": {
+              "ko": "뉴욕",
+              "en": "New York",
+              "ja": "ニューヨーク",
+              "es": "Nueva York",
+              "pt-BR": "Nova York",
+              "zh-CN": "纽约"
+            }
+          },
+          {
+            "value": "America/Chicago",
+            "label": {
+              "ko": "시카고",
+              "en": "Chicago",
+              "ja": "シカゴ",
+              "es": "Chicago",
+              "pt-BR": "Chicago",
+              "zh-CN": "芝加哥"
+            }
+          },
+          {
+            "value": "America/Los_Angeles",
+            "label": {
+              "ko": "로스앤젤레스",
+              "en": "Los Angeles",
+              "ja": "ロサンゼルス",
+              "es": "Los Ángeles",
+              "pt-BR": "Los Angeles",
+              "zh-CN": "洛杉矶"
+            }
+          },
+          {
+            "value": "America/Mexico_City",
+            "label": {
+              "ko": "멕시코시티",
+              "en": "Mexico City",
+              "ja": "メキシコシティ",
+              "es": "Ciudad de México",
+              "pt-BR": "Cidade do México",
+              "zh-CN": "墨西哥城"
+            }
+          },
+          {
+            "value": "America/Sao_Paulo",
+            "label": {
+              "ko": "상파울루",
+              "en": "São Paulo",
+              "ja": "サンパウロ",
+              "es": "São Paulo",
+              "pt-BR": "São Paulo",
+              "zh-CN": "圣保罗"
+            }
+          },
+          {
+            "value": "Australia/Sydney",
+            "label": {
+              "ko": "시드니",
+              "en": "Sydney",
+              "ja": "シドニー",
+              "es": "Sídney",
+              "pt-BR": "Sydney",
+              "zh-CN": "悉尼"
+            }
+          },
+          {
+            "value": "Pacific/Auckland",
+            "label": {
+              "ko": "오클랜드",
+              "en": "Auckland",
+              "ja": "オークランド",
+              "es": "Auckland",
+              "pt-BR": "Auckland",
+              "zh-CN": "奥克兰"
+            }
+          },
+          {
+            "value": "UTC",
+            "label": {
+              "ko": "UTC",
+              "en": "UTC",
+              "ja": "UTC",
+              "es": "UTC",
+              "pt-BR": "UTC",
+              "zh-CN": "UTC"
+            }
+          }
+        ]
+      },
+      {
+        "id": "day",
+        "label": {
+          "ko": "UTC 날짜",
+          "en": "UTC date",
+          "ja": "UTC日付",
+          "es": "Fecha UTC",
+          "pt-BR": "Data UTC",
+          "zh-CN": "UTC 日期"
+        },
+        "value": "2026-12-01",
+        "type": "date",
+        "min": "2000-01-01",
+        "max": "2099-12-31"
+      },
+      {
+        "id": "time",
+        "label": {
+          "ko": "UTC 시각",
+          "en": "UTC time",
+          "ja": "UTC時刻",
+          "es": "Hora UTC",
+          "pt-BR": "Hora UTC",
+          "zh-CN": "UTC 时间"
+        },
+        "value": "12:00",
+        "type": "time"
+      },
+      {
+        "id": "fromCustom",
+        "label": {
+          "ko": "다른 기준 IANA 시간대 (선택)",
+          "en": "Other origin IANA zone (optional)",
+          "ja": "別の基準IANAタイムゾーン（任意）",
+          "es": "Otra zona IANA de origen (opcional)",
+          "pt-BR": "Outro fuso IANA de origem (opcional)",
+          "zh-CN": "其他源 IANA 时区（可选）"
+        },
+        "type": "text",
+        "value": "",
+        "required": false,
+        "maxlength": 80,
+        "placeholder": "Asia/Bangkok"
+      },
+      {
+        "id": "toCustom",
+        "label": {
+          "ko": "다른 비교 IANA 시간대 (선택)",
+          "en": "Other destination IANA zone (optional)",
+          "ja": "別の比較IANAタイムゾーン（任意）",
+          "es": "Otra zona IANA de destino (opcional)",
+          "pt-BR": "Outro fuso IANA de destino (opcional)",
+          "zh-CN": "其他目标 IANA 时区（可选）"
+        },
+        "type": "text",
+        "value": "",
+        "required": false,
+        "maxlength": 80,
+        "placeholder": "Pacific/Honolulu"
+      }
+    ],
+    "results": [
+      {
+        "id": "difference",
+        "label": {
+          "ko": "비교 지역 시차 (기준 대비)",
+          "en": "Destination offset relative to origin",
+          "ja": "基準との差（比較先）",
+          "es": "Diferencia del destino respecto al origen",
+          "pt-BR": "Diferença do destino em relação à origem",
+          "zh-CN": "目标相对源时区时差"
+        },
+        "unit": "h"
+      },
+      {
+        "id": "fromOffset",
+        "label": {
+          "ko": "기준 지역의 UTC 오프셋",
+          "en": "Origin UTC offset",
+          "ja": "基準のUTCオフセット",
+          "es": "Diferencia UTC del origen",
+          "pt-BR": "Deslocamento UTC da origem",
+          "zh-CN": "源地区 UTC 偏移"
+        },
+        "unit": "h"
+      },
+      {
+        "id": "toOffset",
+        "label": {
+          "ko": "비교 지역의 UTC 오프셋",
+          "en": "Destination UTC offset",
+          "ja": "比較先のUTCオフセット",
+          "es": "Diferencia UTC del destino",
+          "pt-BR": "Deslocamento UTC do destino",
+          "zh-CN": "目标地区 UTC 偏移"
+        },
+        "unit": "h"
+      },
+      {
+        "id": "from",
+        "label": {
+          "ko": "기준 현지 시각",
+          "en": "Origin local datetime",
+          "ja": "基準の現地日時",
+          "es": "Fecha y hora local de origen",
+          "pt-BR": "Data e hora local de origem",
+          "zh-CN": "源地区当地时间"
+        }
+      },
+      {
+        "id": "to",
+        "label": {
+          "ko": "비교 현지 시각",
+          "en": "Destination local datetime",
+          "ja": "比較先の現地日時",
+          "es": "Fecha y hora local del destino",
+          "pt-BR": "Data e hora local do destino",
+          "zh-CN": "目标地区当地时间"
+        }
+      }
+    ],
+    "aliases": [
+      "서울 뉴욕 시차",
+      "time difference calculator"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "IANA Time Zone Database",
+          "en": "IANA Time Zone Database",
+          "ja": "IANA Time Zone Database",
+          "es": "IANA Time Zone Database",
+          "pt-BR": "IANA Time Zone Database",
+          "zh-CN": "IANA Time Zone Database"
+        },
+        "url": "https://www.iana.org/time-zones"
+      }
+    ]
+  },
+  {
+    "id": 293,
+    "slug": "trip-nights-days-calculator",
+    "title": {
+      "ko": "여행 일정 날짜 계산기",
+      "en": "Trip nights and days calculator",
+      "ja": "旅行日程の日数計算機",
+      "es": "Calculadora de noches y días de viaje",
+      "pt-BR": "Calculadora de noites e dias de viagem",
+      "zh-CN": "旅行天数与晚数计算器"
+    },
+    "note": {
+      "ko": "두 날짜 사이의 달력 일수로 숙박일을 구합니다. 여행 일수에는 시작일과 종료일을 포함합니다.",
+      "en": "The difference between the two calendar dates gives the number of nights. Trip days include both the start and end dates.",
+      "ja": "2つの暦日の差から宿泊数を求めます。旅行日数は開始日と終了日の両方を含めます。",
+      "es": "La diferencia entre las dos fechas da las noches. Los días de viaje incluyen las fechas inicial y final.",
+      "pt-BR": "A diferença de calendário entre as datas dá o número de noites. Os dias da viagem incluem início e fim.",
+      "zh-CN": "两个日历日期之差为晚数。旅行天数同时计入开始日和结束日。"
+    },
+    "fields": [
+      {
+        "id": "start",
+        "label": {
+          "ko": "시작일",
+          "en": "Start date",
+          "ja": "開始日",
+          "es": "Fecha de inicio",
+          "pt-BR": "Data de início",
+          "zh-CN": "开始日期"
+        },
+        "value": "2026-12-23",
+        "type": "date",
+        "min": "2000-01-01",
+        "max": "2099-12-31"
+      },
+      {
+        "id": "end",
+        "label": {
+          "ko": "종료일",
+          "en": "End date",
+          "ja": "終了日",
+          "es": "Fecha de fin",
+          "pt-BR": "Data de término",
+          "zh-CN": "结束日期"
+        },
+        "value": "2026-12-26",
+        "type": "date",
+        "min": "2000-01-01",
+        "max": "2099-12-31"
+      }
+    ],
+    "results": [
+      {
+        "id": "nights",
+        "label": {
+          "ko": "숙박일",
+          "en": "Nights",
+          "ja": "泊数",
+          "es": "Noches",
+          "pt-BR": "Noites",
+          "zh-CN": "晚数"
+        }
+      },
+      {
+        "id": "days",
+        "label": {
+          "ko": "여행 일수",
+          "en": "Trip days",
+          "ja": "旅行日数",
+          "es": "Días de viaje",
+          "pt-BR": "Dias de viagem",
+          "zh-CN": "旅行天数"
+        }
+      }
+    ],
+    "aliases": [
+      "여행 몇 박 며칠",
+      "trip duration calculator"
+    ],
+    "sources": []
+  },
+  {
+    "id": 294,
+    "slug": "airline-miles-value-calculator",
+    "title": {
+      "ko": "항공 마일리지 가치 계산기",
+      "en": "Airline miles value calculator",
+      "ja": "航空マイル価値計算機",
+      "es": "Calculadora de valor de millas aéreas",
+      "pt-BR": "Calculadora do valor de milhas aéreas",
+      "zh-CN": "航空里程价值计算器"
+    },
+    "note": {
+      "ko": "같은 여정의 현금가에서 마일 발권 시 별도로 내는 세금과 수수료를 뺍니다. 순절감액을 사용 마일로 나눠 단위 가치를 구합니다.",
+      "en": "Subtract the taxes and fees due on an award ticket from the cash fare for the same trip. Divide the net savings by the miles redeemed.",
+      "ja": "同じ旅程の現金運賃から、特典航空券で支払う税・手数料を引きます。節約額を使うマイル数で割ります。",
+      "es": "Resta del precio en efectivo los impuestos y cargos del billete con millas para el mismo viaje. Divide el ahorro neto entre las millas usadas.",
+      "pt-BR": "Subtraia do preço em dinheiro taxas e encargos da passagem com milhas para a mesma viagem. Divida a economia pelas milhas usadas.",
+      "zh-CN": "从同一行程的现金票价扣除里程票仍需支付的税费，净节省除以消耗里程就是单位里程价值。"
+    },
+    "fields": [
+      {
+        "id": "cash",
+        "label": {
+          "ko": "현금 항공권 가격",
+          "en": "Cash fare",
+          "ja": "現金運賃",
+          "es": "Precio en efectivo",
+          "pt-BR": "Tarifa em dinheiro",
+          "zh-CN": "现金机票价格"
+        },
+        "value": 600000,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "charges",
+        "label": {
+          "ko": "마일 발권 시 세금·수수료",
+          "en": "Award taxes and fees",
+          "ja": "特典航空券の税・手数料",
+          "es": "Impuestos y cargos del canje",
+          "pt-BR": "Taxas e encargos do resgate",
+          "zh-CN": "里程票税费"
+        },
+        "value": 95000,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "miles",
+        "label": {
+          "ko": "사용할 마일",
+          "en": "Miles redeemed",
+          "ja": "利用マイル",
+          "es": "Millas canjeadas",
+          "pt-BR": "Milhas resgatadas",
+          "zh-CN": "兑换里程"
+        },
+        "value": 35000,
+        "type": "number",
+        "min": 1,
+        "max": 10000000000.0,
+        "step": 1
+      }
+    ],
+    "results": [
+      {
+        "id": "saved",
+        "label": {
+          "ko": "순절감액",
+          "en": "Net cash savings",
+          "ja": "現金の節約額",
+          "es": "Ahorro neto",
+          "pt-BR": "Economia líquida",
+          "zh-CN": "现金净节省"
+        }
+      },
+      {
+        "id": "perMile",
+        "label": {
+          "ko": "1마일 가치",
+          "en": "Value per mile",
+          "ja": "1マイルあたりの価値",
+          "es": "Valor por milla",
+          "pt-BR": "Valor por milha",
+          "zh-CN": "每里程价值"
+        }
+      },
+      {
+        "id": "perThousand",
+        "label": {
+          "ko": "1,000마일 가치",
+          "en": "Value per 1,000 miles",
+          "ja": "1,000マイルあたりの価値",
+          "es": "Valor por 1.000 millas",
+          "pt-BR": "Valor por 1.000 milhas",
+          "zh-CN": "每千里程价值"
+        }
+      }
+    ],
+    "aliases": [
+      "마일리지 가치",
+      "airline miles"
+    ],
+    "sources": []
+  },
+  {
+    "id": 295,
+    "slug": "luggage-weight-distribution-calculator",
+    "title": {
+      "ko": "항공 수하물 무게 분배 계산기",
+      "en": "Luggage weight distribution calculator",
+      "ja": "航空手荷物の重量配分計算機",
+      "es": "Calculadora de reparto de peso del equipaje",
+      "pt-BR": "Calculadora de distribuição de peso de bagagem",
+      "zh-CN": "航空行李重量分配计算器"
+    },
+    "note": {
+      "ko": "모든 가방에 같은 무게 한도가 적용되는 경우의 평균과 초과량을 계산합니다. 항공사 한도와 실제 개별 물건을 넣을 수 있는지 확인하세요.",
+      "en": "Estimate an equal split and excess weight when all bags have the same limit. Check your airline’s policy and whether individual items can actually be split.",
+      "ja": "すべての荷物に同じ重量制限がある場合の平均と超過重量を求めます。航空会社の条件と実際の荷物の分け方を確認します。",
+      "es": "Estima un reparto uniforme y el exceso cuando todas las maletas tienen el mismo límite. Comprueba las reglas de la aerolínea y el reparto real.",
+      "pt-BR": "Estime a divisão uniforme e o excesso quando todas as malas têm o mesmo limite. Confira as regras da companhia e a divisão real dos itens.",
+      "zh-CN": "所有行李箱采用同一上限时，估算平均分配和超重。请核对航司规则以及实际物品能否分开装。"
+    },
+    "fields": [
+      {
+        "id": "weight",
+        "label": {
+          "ko": "수하물 합계 무게 (kg)",
+          "en": "Total luggage weight (kg)",
+          "ja": "荷物の総重量 (kg)",
+          "es": "Peso total del equipaje (kg)",
+          "pt-BR": "Peso total da bagagem (kg)",
+          "zh-CN": "行李总重（kg）"
+        },
+        "value": 40,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "bags",
+        "label": {
+          "ko": "가방 개수",
+          "en": "Number of bags",
+          "ja": "荷物の個数",
+          "es": "Número de maletas",
+          "pt-BR": "Número de malas",
+          "zh-CN": "行李箱数量"
+        },
+        "value": 2,
+        "type": "number",
+        "min": 1,
+        "max": 10000,
+        "step": 1
+      },
+      {
+        "id": "limit",
+        "label": {
+          "ko": "가방당 허용 무게 (kg)",
+          "en": "Limit per bag (kg)",
+          "ja": "1個あたりの制限 (kg)",
+          "es": "Límite por maleta (kg)",
+          "pt-BR": "Limite por mala (kg)",
+          "zh-CN": "单箱重量上限（kg）"
+        },
+        "value": 23,
+        "type": "number",
+        "min": 0.01,
+        "max": 1000000000000.0
+      }
+    ],
+    "results": [
+      {
+        "id": "each",
+        "label": {
+          "ko": "균등 분배 시 가방당 무게",
+          "en": "Equal weight per bag",
+          "ja": "均等配分時の1個重量",
+          "es": "Peso por maleta en reparto uniforme",
+          "pt-BR": "Peso por mala na divisão igual",
+          "zh-CN": "平均分配单箱重量"
+        },
+        "unit": "kg"
+      },
+      {
+        "id": "capacity",
+        "label": {
+          "ko": "총 허용 무게",
+          "en": "Total allowance",
+          "ja": "総許容量",
+          "es": "Franquicia total",
+          "pt-BR": "Franquia total",
+          "zh-CN": "总重量上限"
+        },
+        "unit": "kg"
+      },
+      {
+        "id": "surplus",
+        "label": {
+          "ko": "초과 무게",
+          "en": "Excess weight",
+          "ja": "超過重量",
+          "es": "Exceso de peso",
+          "pt-BR": "Excesso de peso",
+          "zh-CN": "超重"
+        },
+        "unit": "kg"
+      },
+      {
+        "id": "minimum",
+        "label": {
+          "ko": "계산상 최소 가방 수",
+          "en": "Minimum bags by weight",
+          "ja": "重量上の最少個数",
+          "es": "Maletas mínimas por peso",
+          "pt-BR": "Mínimo de malas pelo peso",
+          "zh-CN": "按重量所需最少箱数"
+        }
+      }
+    ],
+    "aliases": [
+      "수하물 무게 분배",
+      "luggage weight calculator"
+    ],
+    "sources": []
+  },
+  {
+    "id": 296,
+    "slug": "flight-emissions-estimator",
+    "title": {
+      "ko": "항공편 탄소배출량 추정 계산기",
+      "en": "Flight emissions estimator",
+      "ja": "航空便の排出量推定計算機",
+      "es": "Estimador de emisiones de vuelos",
+      "pt-BR": "Estimador de emissões de voo",
+      "zh-CN": "航班碳排放估算器"
+    },
+    "note": {
+      "ko": "편도 거리, 편수, 승객 수와 승객·km당 배출계수를 곱합니다. 예시 0.0637은 영국 정부 2026 장거리 이코노미 직접 온실가스 계수이며 거리 보정·복사강제력은 제외됩니다. 노선별 자료가 있으면 해당 계수를 사용하세요.",
+      "en": "Multiply distance per leg, number of legs, passengers, and the emissions factor per passenger-km. The 0.0637 example is the UK 2026 long-haul economy direct GHG factor before distance and radiative forcing uplifts. Use your route factor when available.",
+      "ja": "片道距離、便数、人数、1人kmあたりの排出係数を掛けます。例の0.0637は英国政府2026年の長距離エコノミー直接排出係数で、距離・放射強制力の補正前です。路線固有値があれば入力します。",
+      "es": "Multiplica distancia por tramo, tramos, pasajeros y factor por pasajero-km. El ejemplo 0,0637 es el factor directo británico de 2026 para larga distancia en clase económica, antes de ajustes de distancia y forzamiento radiativo.",
+      "pt-BR": "Multiplique distância por trecho, trechos, passageiros e fator por passageiro-km. O exemplo 0,0637 é o fator direto britânico de 2026 para longa distância em econômica, sem ajustes de distância e forçamento radiativo.",
+      "zh-CN": "用单段距离、航段数、人数和每客公里排放系数相乘。示例 0.0637 为英国 2026 年长途经济舱直接温室气体因子，未含距离与辐射强迫修正。有航线因子时请使用对应值。"
+    },
+    "fields": [
+      {
+        "id": "distance",
+        "label": {
+          "ko": "편도 거리 (km)",
+          "en": "Distance per leg (km)",
+          "ja": "片道距離 (km)",
+          "es": "Distancia por tramo (km)",
+          "pt-BR": "Distância por trecho (km)",
+          "zh-CN": "单段距离（km）"
+        },
+        "value": 8000,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "legs",
+        "label": {
+          "ko": "같은 거리 편수 (왕복 2)",
+          "en": "Legs of this distance (return: 2)",
+          "ja": "同距離の便数（往復2）",
+          "es": "Tramos de esta distancia (ida y vuelta: 2)",
+          "pt-BR": "Trechos da mesma distância (ida e volta: 2)",
+          "zh-CN": "同距离航段数（往返为 2）"
+        },
+        "value": 2,
+        "type": "number",
+        "min": 1,
+        "max": 10000,
+        "step": 1
+      },
+      {
+        "id": "people",
+        "label": {
+          "ko": "인원",
+          "en": "People",
+          "ja": "人数",
+          "es": "Personas",
+          "pt-BR": "Pessoas",
+          "zh-CN": "人数"
+        },
+        "value": 1,
+        "type": "number",
+        "min": 1,
+        "max": 10000,
+        "step": 1
+      },
+      {
+        "id": "factor",
+        "label": {
+          "ko": "승객·km당 배출계수 (kg CO₂e)",
+          "en": "Emissions per passenger-km (kg CO₂e)",
+          "ja": "1人kmあたり排出係数 (kg CO₂e)",
+          "es": "Factor por pasajero-km (kg CO₂e)",
+          "pt-BR": "Fator por passageiro-km (kg CO₂e)",
+          "zh-CN": "每客公里排放因子（kg CO₂e）"
+        },
+        "value": 0.0637,
+        "type": "number",
+        "min": 0,
+        "max": 20
+      }
+    ],
+    "results": [
+      {
+        "id": "distance",
+        "label": {
+          "ko": "전체 여행 거리",
+          "en": "Total trip distance",
+          "ja": "全行程の距離",
+          "es": "Distancia total del viaje",
+          "pt-BR": "Distância total da viagem",
+          "zh-CN": "总行程距离"
+        },
+        "unit": "km"
+      },
+      {
+        "id": "perPerson",
+        "label": {
+          "ko": "1인 배출량 추정",
+          "en": "Estimated emissions per person",
+          "ja": "1人あたり推定排出量",
+          "es": "Emisiones estimadas por persona",
+          "pt-BR": "Emissões estimadas por pessoa",
+          "zh-CN": "每人预计排放量"
+        },
+        "unit": "kg CO₂e"
+      },
+      {
+        "id": "total",
+        "label": {
+          "ko": "총 배출량 추정",
+          "en": "Total estimated emissions",
+          "ja": "推定総排出量",
+          "es": "Emisiones totales estimadas",
+          "pt-BR": "Emissões totais estimadas",
+          "zh-CN": "预计总排放量"
+        },
+        "unit": "kg CO₂e"
+      }
+    ],
+    "aliases": [
+      "항공 탄소배출",
+      "flight carbon calculator"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "UK 2026 GHG methodology · Table 43",
+          "en": "UK 2026 GHG methodology · Table 43",
+          "ja": "UK 2026 GHG methodology · Table 43",
+          "es": "UK 2026 GHG methodology · Table 43",
+          "pt-BR": "UK 2026 GHG methodology · Table 43",
+          "zh-CN": "UK 2026 GHG methodology · Table 43"
+        },
+        "url": "https://assets.publishing.service.gov.uk/media/6a2940543b15d05a7ce3202e/2026-GHG-conversion-factors-methodology-report.pdf#page=104"
+      }
+    ]
+  },
+  {
+    "id": 297,
+    "slug": "travel-cash-allocation-calculator",
+    "title": {
+      "ko": "여행 환전 금액 배분 계산기",
+      "en": "Travel cash allocation calculator",
+      "ja": "旅行用の両替金配分計算機",
+      "es": "Calculadora de reparto de efectivo para viajes",
+      "pt-BR": "Calculadora de divisão de dinheiro para viagem",
+      "zh-CN": "旅行换汇现金分配计算器"
+    },
+    "note": {
+      "ko": "출발 통화에서 고정 수수료를 먼저 빼고 입력한 환율을 적용합니다. 현지 통화 금액을 식비·교통·기타 비율로 나누고 남은 금액도 표시합니다.",
+      "en": "Subtract the fixed fee in the source currency, then apply your exchange rate. Split the local cash among food, transport, other costs, and unallocated funds.",
+      "ja": "元の通貨で固定手数料を引いてから入力したレートで換算します。現地通貨を食費・交通費・その他に配分し、残額も表示します。",
+      "es": "Resta la comisión fija en la moneda de origen y aplica el tipo de cambio indicado. Reparte el efectivo local y muestra el sobrante.",
+      "pt-BR": "Subtraia a taxa fixa na moeda original e aplique o câmbio informado. Reparta o dinheiro local e veja o saldo sem destinação.",
+      "zh-CN": "先从源币金额扣除固定费用，再按输入汇率换算。将当地货币按餐饮、交通、其他比例分配并显示余额。"
+    },
+    "fields": [
+      {
+        "id": "cash",
+        "label": {
+          "ko": "환전 전 금액",
+          "en": "Amount before exchange",
+          "ja": "両替前の金額",
+          "es": "Importe antes del cambio",
+          "pt-BR": "Valor antes do câmbio",
+          "zh-CN": "兑换前金额"
+        },
+        "value": 700000,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "fee",
+        "label": {
+          "ko": "고정 환전 수수료 (출발 통화)",
+          "en": "Fixed exchange fee (source currency)",
+          "ja": "固定手数料（元の通貨）",
+          "es": "Comisión fija (moneda de origen)",
+          "pt-BR": "Taxa fixa (moeda original)",
+          "zh-CN": "固定换汇费（源币）"
+        },
+        "value": 3000,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "rate",
+        "label": {
+          "ko": "출발 통화 1당 현지 통화",
+          "en": "Local currency per source unit",
+          "ja": "元の通貨1単位あたりの現地通貨",
+          "es": "Moneda local por unidad de origen",
+          "pt-BR": "Moeda local por unidade original",
+          "zh-CN": "每单位源币可换当地货币"
+        },
+        "value": 0.11,
+        "type": "number",
+        "min": 1e-08,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "food",
+        "label": {
+          "ko": "식비 비율 (%)",
+          "en": "Food share (%)",
+          "ja": "食費割合 (%)",
+          "es": "Parte de comida (%)",
+          "pt-BR": "Parcela de alimentação (%)",
+          "zh-CN": "餐饮比例（%）"
+        },
+        "value": 40,
+        "type": "number",
+        "min": 0,
+        "max": 100
+      },
+      {
+        "id": "transport",
+        "label": {
+          "ko": "교통비 비율 (%)",
+          "en": "Transport share (%)",
+          "ja": "交通費割合 (%)",
+          "es": "Parte de transporte (%)",
+          "pt-BR": "Parcela de transporte (%)",
+          "zh-CN": "交通比例（%）"
+        },
+        "value": 25,
+        "type": "number",
+        "min": 0,
+        "max": 100
+      },
+      {
+        "id": "other",
+        "label": {
+          "ko": "기타 비율 (%)",
+          "en": "Other share (%)",
+          "ja": "その他の割合 (%)",
+          "es": "Otros (%)",
+          "pt-BR": "Outros (%)",
+          "zh-CN": "其他比例（%）"
+        },
+        "value": 20,
+        "type": "number",
+        "min": 0,
+        "max": 100
+      }
+    ],
+    "results": [
+      {
+        "id": "local",
+        "label": {
+          "ko": "받을 현지 통화",
+          "en": "Local cash received",
+          "ja": "受取現地通貨",
+          "es": "Efectivo local recibido",
+          "pt-BR": "Dinheiro local a receber",
+          "zh-CN": "可得当地货币"
+        }
+      },
+      {
+        "id": "food",
+        "label": {
+          "ko": "식비",
+          "en": "Food",
+          "ja": "食費",
+          "es": "Comida",
+          "pt-BR": "Alimentação",
+          "zh-CN": "餐饮"
+        }
+      },
+      {
+        "id": "transport",
+        "label": {
+          "ko": "교통비",
+          "en": "Transport",
+          "ja": "交通費",
+          "es": "Transporte",
+          "pt-BR": "Transporte",
+          "zh-CN": "交通"
+        }
+      },
+      {
+        "id": "other",
+        "label": {
+          "ko": "기타 비용",
+          "en": "Other costs",
+          "ja": "その他費用",
+          "es": "Otros gastos",
+          "pt-BR": "Outros custos",
+          "zh-CN": "其他费用"
+        }
+      },
+      {
+        "id": "spare",
+        "label": {
+          "ko": "미배정 금액",
+          "en": "Unallocated cash",
+          "ja": "未配分の残額",
+          "es": "Efectivo sin asignar",
+          "pt-BR": "Dinheiro sem destinação",
+          "zh-CN": "未分配金额"
+        }
+      }
+    ],
+    "aliases": [
+      "여행 현금 예산",
+      "환전 배분"
+    ],
+    "sources": []
+  },
+  {
+    "id": 298,
+    "slug": "roaming-data-calculator",
+    "title": {
+      "ko": "해외 로밍 데이터 사용량 계산기",
+      "en": "Roaming data calculator",
+      "ja": "海外ローミング通信量計算機",
+      "es": "Calculadora de datos en roaming",
+      "pt-BR": "Calculadora de dados em roaming",
+      "zh-CN": "国际漫游流量计算器"
+    },
+    "note": {
+      "ko": "동영상과 오디오의 하루 이용 시간에 앱별 시간당 데이터량을 곱합니다. 기타 사용량과 예비 비율을 더하며, GB는 십진 단위입니다.",
+      "en": "Multiply daily video and audio time by their data rates. Add other activity and a buffer. GB uses decimal units.",
+      "ja": "動画・音声の1日あたり利用時間とアプリの通信量を掛けます。他の利用分と予備分も加えます。GBは10進単位です。",
+      "es": "Multiplica tiempo diario de video y audio por sus tasas de consumo. Añade otros usos y un margen. GB se usa en base decimal.",
+      "pt-BR": "Multiplique o tempo diário de vídeo e áudio pelas taxas de dados. Some os outros usos e uma margem. GB tem base decimal.",
+      "zh-CN": "每天观看视频和收听音频的时间乘对应流量速率，再计入其他流量和余量。GB 采用十进制单位。"
+    },
+    "fields": [
+      {
+        "id": "days",
+        "label": {
+          "ko": "일수",
+          "en": "Days",
+          "ja": "日数",
+          "es": "Días",
+          "pt-BR": "Dias",
+          "zh-CN": "天数"
+        },
+        "value": 7,
+        "type": "number",
+        "min": 1,
+        "max": 366,
+        "step": 1
+      },
+      {
+        "id": "video",
+        "label": {
+          "ko": "동영상 시청 (분/일)",
+          "en": "Video viewing (min/day)",
+          "ja": "動画視聴 (分/日)",
+          "es": "Video (min/día)",
+          "pt-BR": "Vídeo (min/dia)",
+          "zh-CN": "视频时间（分钟/天）"
+        },
+        "value": 35,
+        "type": "number",
+        "min": 0,
+        "max": 1440
+      },
+      {
+        "id": "videoRate",
+        "label": {
+          "ko": "동영상 사용량 (GB/h)",
+          "en": "Video data rate (GB/h)",
+          "ja": "動画の通信量 (GB/h)",
+          "es": "Consumo de video (GB/h)",
+          "pt-BR": "Consumo de vídeo (GB/h)",
+          "zh-CN": "视频流量（GB/h）"
+        },
+        "value": 1.2,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "audio",
+        "label": {
+          "ko": "오디오 재생 (분/일)",
+          "en": "Audio listening (min/day)",
+          "ja": "音声再生 (分/日)",
+          "es": "Audio (min/día)",
+          "pt-BR": "Áudio (min/dia)",
+          "zh-CN": "音频时间（分钟/天）"
+        },
+        "value": 45,
+        "type": "number",
+        "min": 0,
+        "max": 1440
+      },
+      {
+        "id": "audioRate",
+        "label": {
+          "ko": "오디오 사용량 (GB/h)",
+          "en": "Audio data rate (GB/h)",
+          "ja": "音声の通信量 (GB/h)",
+          "es": "Consumo de audio (GB/h)",
+          "pt-BR": "Consumo de áudio (GB/h)",
+          "zh-CN": "音频流量（GB/h）"
+        },
+        "value": 0.08,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "other",
+        "label": {
+          "ko": "기타 사용량 (GB/일)",
+          "en": "Other data (GB/day)",
+          "ja": "その他の通信量 (GB/日)",
+          "es": "Otros datos (GB/día)",
+          "pt-BR": "Outros dados (GB/dia)",
+          "zh-CN": "其他流量（GB/天）"
+        },
+        "value": 0.4,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "buffer",
+        "label": {
+          "ko": "데이터 예비 비율 (%)",
+          "en": "Data buffer (%)",
+          "ja": "予備率 (%)",
+          "es": "Margen de datos (%)",
+          "pt-BR": "Margem de dados (%)",
+          "zh-CN": "流量余量比例（%）"
+        },
+        "value": 20,
+        "type": "number",
+        "min": 0,
+        "max": 500
+      }
+    ],
+    "results": [
+      {
+        "id": "daily",
+        "label": {
+          "ko": "하루 데이터",
+          "en": "Data per day",
+          "ja": "1日の通信量",
+          "es": "Datos diarios",
+          "pt-BR": "Dados diários",
+          "zh-CN": "每日流量"
+        },
+        "unit": "GB"
+      },
+      {
+        "id": "trip",
+        "label": {
+          "ko": "전체 여행 데이터",
+          "en": "Data for the trip",
+          "ja": "旅行中の通信量",
+          "es": "Datos del viaje",
+          "pt-BR": "Dados da viagem",
+          "zh-CN": "行程总流量"
+        },
+        "unit": "GB"
+      },
+      {
+        "id": "reserve",
+        "label": {
+          "ko": "예비량 포함 데이터",
+          "en": "Data including buffer",
+          "ja": "予備を含む通信量",
+          "es": "Datos con margen",
+          "pt-BR": "Dados com margem",
+          "zh-CN": "含余量总流量"
+        },
+        "unit": "GB"
+      }
+    ],
+    "aliases": [
+      "여행 데이터 사용량",
+      "해외 로밍 데이터"
+    ],
+    "sources": []
+  },
+  {
+    "id": 299,
+    "slug": "rental-car-cost-split-calculator",
+    "title": {
+      "ko": "여행 차량 렌트비 분담 계산기",
+      "en": "Rental car cost splitter",
+      "ja": "旅行のレンタカー代割り勘計算機",
+      "es": "Divisor del costo de un auto de alquiler",
+      "pt-BR": "Divisor do custo de carro alugado",
+      "zh-CN": "旅行租车费用分摊计算器"
+    },
+    "note": {
+      "ko": "일일 대여료와 대여 일수를 곱한 뒤 보험·주유·통행료·기타 비용을 더합니다. 총액과 1인당 금액을 같은 통화로 표시합니다.",
+      "en": "Multiply daily rental by the number of days, then add insurance, fuel, tolls, and other expenses. The split uses one currency throughout.",
+      "ja": "日額と利用日数を掛け、保険・燃料・通行料・その他の費用を加えます。同じ通貨で合計と1人分を表示します。",
+      "es": "Multiplica la tarifa diaria por los días y añade seguro, combustible, peajes y otros gastos. El reparto usa una sola moneda.",
+      "pt-BR": "Multiplique a diária pelos dias e some seguro, combustível, pedágios e outros gastos. A divisão usa uma só moeda.",
+      "zh-CN": "每日租金乘天数，加上保险、燃油、通行费及其他开销。总额和人均费用使用同一货币。"
+    },
+    "fields": [
+      {
+        "id": "days",
+        "label": {
+          "ko": "일수",
+          "en": "Days",
+          "ja": "日数",
+          "es": "Días",
+          "pt-BR": "Dias",
+          "zh-CN": "天数"
+        },
+        "value": 4,
+        "type": "number",
+        "min": 1,
+        "max": 366,
+        "step": 1
+      },
+      {
+        "id": "people",
+        "label": {
+          "ko": "인원",
+          "en": "People",
+          "ja": "人数",
+          "es": "Personas",
+          "pt-BR": "Pessoas",
+          "zh-CN": "人数"
+        },
+        "value": 3,
+        "type": "number",
+        "min": 1,
+        "max": 10000,
+        "step": 1
+      },
+      {
+        "id": "daily",
+        "label": {
+          "ko": "하루 차량 렌트비",
+          "en": "Daily rental",
+          "ja": "1日のレンタル料",
+          "es": "Alquiler diario",
+          "pt-BR": "Diária do aluguel",
+          "zh-CN": "每日租金"
+        },
+        "value": 65000,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "insurance",
+        "label": {
+          "ko": "전체 보험료",
+          "en": "Total insurance",
+          "ja": "保険料の合計",
+          "es": "Seguro total",
+          "pt-BR": "Seguro total",
+          "zh-CN": "保险总额"
+        },
+        "value": 70000,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "fuel",
+        "label": {
+          "ko": "전체 주유비",
+          "en": "Total fuel",
+          "ja": "燃料代の合計",
+          "es": "Combustible total",
+          "pt-BR": "Combustível total",
+          "zh-CN": "燃油总额"
+        },
+        "value": 85000,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "tolls",
+        "label": {
+          "ko": "전체 통행료·주차비",
+          "en": "Total tolls and parking",
+          "ja": "通行料・駐車料の合計",
+          "es": "Peajes y estacionamiento",
+          "pt-BR": "Pedágios e estacionamento",
+          "zh-CN": "通行费和停车费"
+        },
+        "value": 30000,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "other",
+        "label": {
+          "ko": "기타 비용",
+          "en": "Other costs",
+          "ja": "その他費用",
+          "es": "Otros gastos",
+          "pt-BR": "Outros custos",
+          "zh-CN": "其他费用"
+        },
+        "value": 0,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000000.0
+      }
+    ],
+    "results": [
+      {
+        "id": "rental",
+        "label": {
+          "ko": "합계 차량 비용",
+          "en": "Total car costs",
+          "ja": "車両費用の合計",
+          "es": "Costo total del auto",
+          "pt-BR": "Custo total do carro",
+          "zh-CN": "车辆总费用"
+        }
+      },
+      {
+        "id": "each",
+        "label": {
+          "ko": "1인당 금액",
+          "en": "Cost per person",
+          "ja": "1人あたり費用",
+          "es": "Costo por persona",
+          "pt-BR": "Custo por pessoa",
+          "zh-CN": "人均费用"
+        }
+      },
+      {
+        "id": "eachDaily",
+        "label": {
+          "ko": "1인 하루 비용",
+          "en": "Daily cost per person",
+          "ja": "1人1日あたり費用",
+          "es": "Costo diario por persona",
+          "pt-BR": "Custo diário por pessoa",
+          "zh-CN": "人均每日费用"
+        }
+      }
+    ],
+    "aliases": [
+      "렌터카 비용 분담",
+      "rental car split"
+    ],
+    "sources": []
+  },
+  {
+    "id": 300,
+    "slug": "daily-travel-budget-calculator",
+    "title": {
+      "ko": "해외여행 일일 예산 계산기",
+      "en": "Daily travel budget calculator",
+      "ja": "海外旅行の1日予算計算機",
+      "es": "Calculadora de presupuesto diario de viaje",
+      "pt-BR": "Calculadora de orçamento diário de viagem",
+      "zh-CN": "海外旅行每日预算计算器"
+    },
+    "note": {
+      "ko": "총예산에서 항공권·숙소 등 전체 고정 지출을 빼고 여행일과 인원으로 나눕니다. 총예산과 고정 지출은 같은 통화로 입력하세요.",
+      "en": "Subtract fixed trip costs such as flights and accommodation, then divide by trip days and travelers. Enter both amounts in the same currency.",
+      "ja": "総予算から航空券や宿泊などの固定費を引き、日数と人数で割ります。予算と費用は同じ通貨で入力します。",
+      "es": "Resta los gastos fijos, como vuelos y alojamiento, y divide por los días y viajeros. Usa la misma moneda.",
+      "pt-BR": "Subtraia os custos fixos, como voos e hospedagem, e divida pelos dias e viajantes. Use a mesma moeda.",
+      "zh-CN": "总预算扣除机票及住宿等固定开销后，按旅行天数和人数分摊。各金额使用同一货币。"
+    },
+    "fields": [
+      {
+        "id": "budget",
+        "label": {
+          "ko": "여행 총예산",
+          "en": "Total trip budget",
+          "ja": "旅行総予算",
+          "es": "Presupuesto total",
+          "pt-BR": "Orçamento total",
+          "zh-CN": "总旅行预算"
+        },
+        "value": 2300000,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "fixed",
+        "label": {
+          "ko": "전체 고정 지출",
+          "en": "Total fixed expenses",
+          "ja": "総固定費",
+          "es": "Gastos fijos totales",
+          "pt-BR": "Custos fixos totais",
+          "zh-CN": "固定开支总额"
+        },
+        "value": 1350000,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "days",
+        "label": {
+          "ko": "일수",
+          "en": "Days",
+          "ja": "日数",
+          "es": "Días",
+          "pt-BR": "Dias",
+          "zh-CN": "天数"
+        },
+        "value": 5,
+        "type": "number",
+        "min": 1,
+        "max": 366,
+        "step": 1
+      },
+      {
+        "id": "people",
+        "label": {
+          "ko": "인원",
+          "en": "People",
+          "ja": "人数",
+          "es": "Personas",
+          "pt-BR": "Pessoas",
+          "zh-CN": "人数"
+        },
+        "value": 2,
+        "type": "number",
+        "min": 1,
+        "max": 10000,
+        "step": 1
+      }
+    ],
+    "results": [
+      {
+        "id": "available",
+        "label": {
+          "ko": "고정 지출 후 잔액",
+          "en": "Budget after fixed costs",
+          "ja": "固定費控除後の残額",
+          "es": "Saldo tras gastos fijos",
+          "pt-BR": "Saldo após custos fixos",
+          "zh-CN": "扣除固定费用后的余额"
+        }
+      },
+      {
+        "id": "groupDaily",
+        "label": {
+          "ko": "일행 하루 예산",
+          "en": "Daily group budget",
+          "ja": "全員の1日予算",
+          "es": "Presupuesto diario del grupo",
+          "pt-BR": "Orçamento diário do grupo",
+          "zh-CN": "团队每日预算"
+        }
+      },
+      {
+        "id": "personDaily",
+        "label": {
+          "ko": "1인 하루 예산",
+          "en": "Daily budget per traveler",
+          "ja": "1人1日あたりの予算",
+          "es": "Presupuesto diario por viajero",
+          "pt-BR": "Orçamento diário por viajante",
+          "zh-CN": "人均每日预算"
+        }
+      }
+    ],
+    "aliases": [
+      "하루 여행 경비",
+      "daily travel budget"
+    ],
+    "sources": []
+  }
+]

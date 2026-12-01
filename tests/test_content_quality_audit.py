@@ -191,7 +191,7 @@ class ContentQualityAuditTests(unittest.TestCase):
         from content.calculator_catalog import CALCULATORS
 
         catalog_paths = {"/" + item["slug"] for item in CALCULATORS}
-        self.assertEqual(276, len(report.results))
+        self.assertEqual(376, len(report.results))
         self.assertEqual(0, report.error_count)
         for result in report.results:
             if result.path not in catalog_paths:

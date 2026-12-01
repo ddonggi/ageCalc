@@ -1,0 +1,4394 @@
+[
+  {
+    "id": 201,
+    "slug": "paint-coverage-calculator",
+    "title": {
+      "ko": "페인트 소요량 계산기",
+      "en": "Paint calculator",
+      "ja": "塗料必要量計算機",
+      "es": "Calculadora de pintura",
+      "pt-BR": "Calculadora de tinta",
+      "zh-CN": "油漆用量计算器"
+    },
+    "note": {
+      "ko": "방 네 벽에서 문·창 면적을 빼고 천장은 선택에 따라 더합니다. 제품의 1회 도장 면적과 도장 횟수로 리터와 통 수를 구합니다.",
+      "en": "Subtract doors and windows from four walls and optionally add the ceiling. Use your product coverage per coat to estimate liters and cans.",
+      "ja": "4面の壁から窓とドアを引き、必要なら天井を足します。製品の1回塗り面積から必要量と缶数を計算します。",
+      "es": "Resta puertas y ventanas de cuatro paredes y añade el techo si procede. Usa el rendimiento del producto por mano para estimar litros y botes.",
+      "pt-BR": "Desconte portas e janelas das quatro paredes e inclua o teto se necessário. Use o rendimento por demão do produto para estimar litros e latas.",
+      "zh-CN": "从四面墙扣去门窗面积，并按需加入天花板。根据产品每遍涂布率计算升数和桶数。"
+    },
+    "fields": [
+      {
+        "id": "length",
+        "label": {
+          "ko": "길이 (m)",
+          "en": "Length (m)",
+          "ja": "長さ (m)",
+          "es": "Largo (m)",
+          "pt-BR": "Comprimento (m)",
+          "zh-CN": "长度 (m)"
+        },
+        "type": "number",
+        "value": 4,
+        "min": 1e-06,
+        "max": 10000000
+      },
+      {
+        "id": "width",
+        "label": {
+          "ko": "너비 (m)",
+          "en": "Width (m)",
+          "ja": "幅 (m)",
+          "es": "Ancho (m)",
+          "pt-BR": "Largura (m)",
+          "zh-CN": "宽度 (m)"
+        },
+        "type": "number",
+        "value": 3,
+        "min": 1e-06,
+        "max": 10000000
+      },
+      {
+        "id": "height",
+        "label": {
+          "ko": "높이 (m)",
+          "en": "Height (m)",
+          "ja": "高さ (m)",
+          "es": "Altura (m)",
+          "pt-BR": "Altura (m)",
+          "zh-CN": "高度 (m)"
+        },
+        "type": "number",
+        "value": 2.4,
+        "min": 1e-06,
+        "max": 10000000
+      },
+      {
+        "id": "openings",
+        "label": {
+          "ko": "문·창 면적 합계 (m²)",
+          "en": "Area of all openings (m²)",
+          "ja": "開口面積の合計 (m²)",
+          "es": "Superficie total de huecos (m²)",
+          "pt-BR": "Área total das aberturas (m²)",
+          "zh-CN": "门窗总面积 (m²)"
+        },
+        "type": "number",
+        "value": 3,
+        "min": 0,
+        "max": 10000000
+      },
+      {
+        "id": "ceiling",
+        "label": {
+          "ko": "천장 도장",
+          "en": "Paint the ceiling",
+          "ja": "天井も塗る",
+          "es": "Pintar el techo",
+          "pt-BR": "Pintar o teto",
+          "zh-CN": "涂刷天花板"
+        },
+        "type": "select",
+        "value": "no",
+        "options": [
+          {
+            "value": "yes",
+            "label": {
+              "ko": "포함",
+              "en": "Include",
+              "ja": "含める",
+              "es": "Incluir",
+              "pt-BR": "Incluir",
+              "zh-CN": "计入"
+            }
+          },
+          {
+            "value": "no",
+            "label": {
+              "ko": "제외",
+              "en": "Exclude",
+              "ja": "除く",
+              "es": "Excluir",
+              "pt-BR": "Excluir",
+              "zh-CN": "不计"
+            }
+          }
+        ]
+      },
+      {
+        "id": "coats",
+        "label": {
+          "ko": "도장 횟수",
+          "en": "Coats",
+          "ja": "塗り回数",
+          "es": "Capas",
+          "pt-BR": "Demãos",
+          "zh-CN": "涂刷遍数"
+        },
+        "type": "number",
+        "value": 2,
+        "min": 1,
+        "max": 20,
+        "step": 1
+      },
+      {
+        "id": "coverage",
+        "label": {
+          "ko": "1회 도장 면적 (m²/L)",
+          "en": "Coverage per coat (m²/L)",
+          "ja": "1回の塗装面積 (m²/L)",
+          "es": "Rendimiento por mano (m²/L)",
+          "pt-BR": "Rendimento por demão (m²/L)",
+          "zh-CN": "每遍涂布率 (m²/L)"
+        },
+        "type": "number",
+        "value": 10,
+        "min": 1e-06,
+        "max": 10000000
+      },
+      {
+        "id": "can",
+        "label": {
+          "ko": "페인트 한 통 용량 (L)",
+          "en": "Volume per can (L)",
+          "ja": "1缶の容量 (L)",
+          "es": "Volumen por bote (L)",
+          "pt-BR": "Volume por lata (L)",
+          "zh-CN": "每桶容量 (L)"
+        },
+        "type": "number",
+        "value": 4,
+        "min": 1e-06,
+        "max": 10000000
+      },
+      {
+        "id": "extra",
+        "label": {
+          "ko": "여유율 (%)",
+          "en": "Allowance (%)",
+          "ja": "余裕率 (%)",
+          "es": "Margen (%)",
+          "pt-BR": "Margem (%)",
+          "zh-CN": "余量 (%)"
+        },
+        "type": "number",
+        "value": 10,
+        "min": 0,
+        "max": 100
+      }
+    ],
+    "results": [
+      {
+        "id": "area",
+        "label": {
+          "ko": "도장 면적",
+          "en": "Painted area",
+          "ja": "塗装面積",
+          "es": "Área a pintar",
+          "pt-BR": "Área a pintar",
+          "zh-CN": "涂刷面积"
+        },
+        "unit": "m²"
+      },
+      {
+        "id": "litres",
+        "label": {
+          "ko": "예상 페인트",
+          "en": "Estimated paint",
+          "ja": "塗料の目安",
+          "es": "Pintura estimada",
+          "pt-BR": "Tinta estimada",
+          "zh-CN": "估计油漆用量"
+        },
+        "unit": "L"
+      },
+      {
+        "id": "cans",
+        "label": {
+          "ko": "구매할 통 수",
+          "en": "Cans to buy",
+          "ja": "購入缶数",
+          "es": "Botes a comprar",
+          "pt-BR": "Latas a comprar",
+          "zh-CN": "购买桶数"
+        }
+      }
+    ],
+    "aliases": [
+      "페인트 몇 리터",
+      "paint calculator"
+    ],
+    "sources": [
+      {
+        "label": "Sherwin-Williams · Paint calculator",
+        "url": "https://www.sherwin-williams.com/en-us/color/color-tools/paint-calculator"
+      }
+    ]
+  },
+  {
+    "id": 202,
+    "slug": "wallpaper-roll-calculator",
+    "title": {
+      "ko": "벽지 소요량 계산기",
+      "en": "Wallpaper calculator",
+      "ja": "壁紙ロール必要量計算機",
+      "es": "Calculadora de papel pintado",
+      "pt-BR": "Calculadora de papel de parede",
+      "zh-CN": "壁纸卷数计算器"
+    },
+    "note": {
+      "ko": "높이가 같은 벽의 가로 길이를 합해 입력하세요. 벽을 전체 높이로 덮는 폭 수를 세고 자투리와 일자 맞춤 무늬를 반영합니다. 엇갈림 무늬와 코너는 제품 안내에 따라 여유를 더하세요.",
+      "en": "Enter the combined width of walls of the same height. Count full-height strips including trim and straight-match repeat. Allow extra for corners and offset patterns according to the product.",
+      "ja": "同じ高さの壁の横幅を合計します。切りしろとストレート柄合わせを含む全高の枚数を計算します。段違い柄や角は製品指示に従って調整してください。",
+      "es": "Suma el ancho de paredes de igual altura. Se cuentan tiras completas con recorte y repetición recta. Añade margen en las esquinas y los diseños desplazados según el producto.",
+      "pt-BR": "Some a largura das paredes de mesma altura. As faixas inteiras consideram a sobra de corte e a repetição reta. Considere margens para cantos e padrões deslocados conforme o produto.",
+      "zh-CN": "输入等高墙面的总宽度。按整条墙高计算，并加入裁切余量及直对花重复。转角和错位对花请按产品说明另留余量。"
+    },
+    "fields": [
+      {
+        "id": "width",
+        "label": {
+          "ko": "벽 가로 길이 합계 (m)",
+          "en": "Combined wall width (m)",
+          "ja": "壁幅の合計 (m)",
+          "es": "Ancho total de paredes (m)",
+          "pt-BR": "Largura total das paredes (m)",
+          "zh-CN": "墙面总宽度 (m)"
+        },
+        "type": "number",
+        "value": 14,
+        "min": 1e-06,
+        "max": 10000000
+      },
+      {
+        "id": "height",
+        "label": {
+          "ko": "높이 (m)",
+          "en": "Height (m)",
+          "ja": "高さ (m)",
+          "es": "Altura (m)",
+          "pt-BR": "Altura (m)",
+          "zh-CN": "高度 (m)"
+        },
+        "type": "number",
+        "value": 2.4,
+        "min": 1e-06,
+        "max": 10000000
+      },
+      {
+        "id": "rollWidth",
+        "label": {
+          "ko": "롤 너비 (m)",
+          "en": "Roll width (m)",
+          "ja": "ロール幅 (m)",
+          "es": "Ancho del rollo (m)",
+          "pt-BR": "Largura do rolo (m)",
+          "zh-CN": "卷宽 (m)"
+        },
+        "type": "number",
+        "value": 0.53,
+        "min": 1e-06,
+        "max": 10000000
+      },
+      {
+        "id": "rollLength",
+        "label": {
+          "ko": "롤 길이 (m)",
+          "en": "Roll length (m)",
+          "ja": "ロール長 (m)",
+          "es": "Largo del rollo (m)",
+          "pt-BR": "Comprimento do rolo (m)",
+          "zh-CN": "卷长 (m)"
+        },
+        "type": "number",
+        "value": 10,
+        "min": 1e-06,
+        "max": 10000000
+      },
+      {
+        "id": "repeat",
+        "label": {
+          "ko": "무늬 반복 길이 (cm)",
+          "en": "Pattern repeat (cm)",
+          "ja": "柄リピート (cm)",
+          "es": "Repetición del patrón (cm)",
+          "pt-BR": "Repetição da estampa (cm)",
+          "zh-CN": "花纹重复长度 (cm)"
+        },
+        "type": "number",
+        "value": 32,
+        "min": 0,
+        "max": 10000000
+      },
+      {
+        "id": "trim",
+        "label": {
+          "ko": "한 폭 절단 여유 (cm)",
+          "en": "Trim per strip (cm)",
+          "ja": "1枚の切りしろ (cm)",
+          "es": "Recorte por tira (cm)",
+          "pt-BR": "Sobra de corte por faixa (cm)",
+          "zh-CN": "每条裁切余量 (cm)"
+        },
+        "type": "number",
+        "value": 10,
+        "min": 0,
+        "max": 10000000
+      },
+      {
+        "id": "extra",
+        "label": {
+          "ko": "여유율 (%)",
+          "en": "Allowance (%)",
+          "ja": "余裕率 (%)",
+          "es": "Margen (%)",
+          "pt-BR": "Margem (%)",
+          "zh-CN": "余量 (%)"
+        },
+        "type": "number",
+        "value": 5,
+        "min": 0,
+        "max": 100
+      }
+    ],
+    "results": [
+      {
+        "id": "cut",
+        "label": {
+          "ko": "한 폭 절단 길이",
+          "en": "Cut length per strip",
+          "ja": "1枚の裁断長",
+          "es": "Largo de corte por tira",
+          "pt-BR": "Comprimento do corte por faixa",
+          "zh-CN": "每条裁切长度"
+        },
+        "unit": "m"
+      },
+      {
+        "id": "drops",
+        "label": {
+          "ko": "필요한 벽지 폭 수",
+          "en": "Strips needed",
+          "ja": "必要な枚数",
+          "es": "Tiras necesarias",
+          "pt-BR": "Faixas necessárias",
+          "zh-CN": "所需条数"
+        }
+      },
+      {
+        "id": "usable",
+        "label": {
+          "ko": "한 롤에서 나오는 폭 수",
+          "en": "Strips per roll",
+          "ja": "1ロールの枚数",
+          "es": "Tiras por rollo",
+          "pt-BR": "Faixas por rolo",
+          "zh-CN": "每卷条数"
+        }
+      },
+      {
+        "id": "rolls",
+        "label": {
+          "ko": "구매할 롤 수",
+          "en": "Rolls to buy",
+          "ja": "購入ロール数",
+          "es": "Rollos a comprar",
+          "pt-BR": "Rolos a comprar",
+          "zh-CN": "购买卷数"
+        }
+      }
+    ],
+    "aliases": [
+      "벽지 몇 롤",
+      "wallpaper calculator"
+    ],
+    "sources": [
+      {
+        "label": "Graham & Brown · Wallpaper FAQ",
+        "url": "https://images.homedepot.ca/pdf/1001006835_FAQ-pdf.pdf"
+      }
+    ]
+  },
+  {
+    "id": 203,
+    "slug": "tile-quantity-calculator",
+    "title": {
+      "ko": "타일 수량 계산기",
+      "en": "Tile calculator",
+      "ja": "タイル枚数計算機",
+      "es": "Calculadora de baldosas",
+      "pt-BR": "Calculadora de pisos cerâmicos",
+      "zh-CN": "瓷砖用量计算器"
+    },
+    "note": {
+      "ko": "시공 면적을 타일 한 장의 면적으로 나눠 장수를 구합니다. 절단 손실과 파손 여유를 입력하고, 한 상자에 든 장수로 구매 상자를 계산합니다.",
+      "en": "Divide the project area by the area of one tile. Include a margin for cutting and breakage, then round to whole boxes.",
+      "ja": "施工面積を1枚の面積で割ります。切断や破損の余裕を加えて、必要な箱数に切り上げます。",
+      "es": "Divide el área entre la superficie de una baldosa. Añade un margen para cortes y roturas y redondea a cajas completas.",
+      "pt-BR": "Divida a área pela superfície de uma peça. Some a margem para cortes e quebras e arredonde para caixas inteiras.",
+      "zh-CN": "用铺设面积除以单块面积，再加入裁切和破损余量，向上取整到整箱。"
+    },
+    "fields": [
+      {
+        "id": "area",
+        "label": {
+          "ko": "면적 (m²)",
+          "en": "Area (m²)",
+          "ja": "面積 (m²)",
+          "es": "Área (m²)",
+          "pt-BR": "Área (m²)",
+          "zh-CN": "面积 (m²)"
+        },
+        "type": "number",
+        "value": 20,
+        "min": 1e-06,
+        "max": 10000000
+      },
+      {
+        "id": "tileLength",
+        "label": {
+          "ko": "타일 길이 (cm)",
+          "en": "Tile length (cm)",
+          "ja": "タイルの長さ (cm)",
+          "es": "Largo de la baldosa (cm)",
+          "pt-BR": "Comprimento da peça (cm)",
+          "zh-CN": "瓷砖长度 (cm)"
+        },
+        "type": "number",
+        "value": 60,
+        "min": 1e-06,
+        "max": 10000000
+      },
+      {
+        "id": "tileWidth",
+        "label": {
+          "ko": "타일 너비 (cm)",
+          "en": "Tile width (cm)",
+          "ja": "タイルの幅 (cm)",
+          "es": "Ancho de la baldosa (cm)",
+          "pt-BR": "Largura da peça (cm)",
+          "zh-CN": "瓷砖宽度 (cm)"
+        },
+        "type": "number",
+        "value": 60,
+        "min": 1e-06,
+        "max": 10000000
+      },
+      {
+        "id": "pack",
+        "label": {
+          "ko": "묶음당 수량",
+          "en": "Units per pack",
+          "ja": "1箱の枚数",
+          "es": "Unidades por caja",
+          "pt-BR": "Unidades por caixa",
+          "zh-CN": "每包数量"
+        },
+        "type": "number",
+        "value": 4,
+        "min": 1,
+        "max": 1000000,
+        "step": 1
+      },
+      {
+        "id": "extra",
+        "label": {
+          "ko": "여유율 (%)",
+          "en": "Allowance (%)",
+          "ja": "余裕率 (%)",
+          "es": "Margen (%)",
+          "pt-BR": "Margem (%)",
+          "zh-CN": "余量 (%)"
+        },
+        "type": "number",
+        "value": 10,
+        "min": 0,
+        "max": 100
+      }
+    ],
+    "results": [
+      {
+        "id": "purchaseArea",
+        "label": {
+          "ko": "여유분 포함 면적",
+          "en": "Area with allowance",
+          "ja": "余裕分を含む面積",
+          "es": "Área con margen",
+          "pt-BR": "Área com margem",
+          "zh-CN": "含余量面积"
+        },
+        "unit": "m²"
+      },
+      {
+        "id": "units",
+        "label": {
+          "ko": "필요한 장수",
+          "en": "Tiles needed",
+          "ja": "必要枚数",
+          "es": "Baldosas necesarias",
+          "pt-BR": "Peças necessárias",
+          "zh-CN": "需求块数"
+        }
+      },
+      {
+        "id": "packs",
+        "label": {
+          "ko": "구매할 묶음 수",
+          "en": "Packs to buy",
+          "ja": "購入箱数",
+          "es": "Cajas a comprar",
+          "pt-BR": "Caixas a comprar",
+          "zh-CN": "购买包数"
+        }
+      },
+      {
+        "id": "purchased",
+        "label": {
+          "ko": "구매 장수",
+          "en": "Tiles purchased",
+          "ja": "購入枚数",
+          "es": "Baldosas compradas",
+          "pt-BR": "Peças compradas",
+          "zh-CN": "购买块数"
+        }
+      }
+    ],
+    "aliases": [
+      "타일 몇 장",
+      "tile calculator"
+    ],
+    "sources": []
+  },
+  {
+    "id": 204,
+    "slug": "flooring-quantity-calculator",
+    "title": {
+      "ko": "바닥재 수량 계산기",
+      "en": "Flooring calculator",
+      "ja": "床材必要量計算機",
+      "es": "Calculadora de revestimiento de suelo",
+      "pt-BR": "Calculadora de quantidade de piso",
+      "zh-CN": "地板用量计算器"
+    },
+    "note": {
+      "ko": "직사각형 바닥에서 시공하지 않는 면적을 뺍니다. 절단 여유와 제품 상자에 표시된 시공 면적을 적용합니다.",
+      "en": "Subtract areas to be left uncovered from a rectangular floor. Apply the cutting allowance and the coverage printed on each flooring box.",
+      "ja": "長方形の床から施工しない部分を差し引きます。切断の余裕と床材1箱の施工面積を使います。",
+      "es": "Resta la parte que quedará sin cubrir del suelo rectangular. Aplica el margen de corte y el rendimiento indicado en cada caja.",
+      "pt-BR": "Desconte o trecho que ficará sem revestimento do piso retangular. Aplique a margem de corte e a cobertura indicada na caixa.",
+      "zh-CN": "从矩形地板面积扣除不铺设的部分，再应用裁切余量和包装标注的覆盖面积。"
+    },
+    "fields": [
+      {
+        "id": "length",
+        "label": {
+          "ko": "길이 (m)",
+          "en": "Length (m)",
+          "ja": "長さ (m)",
+          "es": "Largo (m)",
+          "pt-BR": "Comprimento (m)",
+          "zh-CN": "长度 (m)"
+        },
+        "type": "number",
+        "value": 4.8,
+        "min": 1e-06,
+        "max": 10000000
+      },
+      {
+        "id": "width",
+        "label": {
+          "ko": "너비 (m)",
+          "en": "Width (m)",
+          "ja": "幅 (m)",
+          "es": "Ancho (m)",
+          "pt-BR": "Largura (m)",
+          "zh-CN": "宽度 (m)"
+        },
+        "type": "number",
+        "value": 3.2,
+        "min": 1e-06,
+        "max": 10000000
+      },
+      {
+        "id": "excluded",
+        "label": {
+          "ko": "시공 제외 면적 (m²)",
+          "en": "Excluded area (m²)",
+          "ja": "施工しない面積 (m²)",
+          "es": "Área excluida (m²)",
+          "pt-BR": "Área excluída (m²)",
+          "zh-CN": "不铺设面积 (m²)"
+        },
+        "type": "number",
+        "value": 1.2,
+        "min": 0,
+        "max": 10000000
+      },
+      {
+        "id": "packArea",
+        "label": {
+          "ko": "상자당 시공 면적 (m²)",
+          "en": "Area per box (m²)",
+          "ja": "1箱の施工面積 (m²)",
+          "es": "Área por caja (m²)",
+          "pt-BR": "Área por caixa (m²)",
+          "zh-CN": "每箱覆盖面积 (m²)"
+        },
+        "type": "number",
+        "value": 2.2,
+        "min": 1e-06,
+        "max": 10000000
+      },
+      {
+        "id": "extra",
+        "label": {
+          "ko": "여유율 (%)",
+          "en": "Allowance (%)",
+          "ja": "余裕率 (%)",
+          "es": "Margen (%)",
+          "pt-BR": "Margem (%)",
+          "zh-CN": "余量 (%)"
+        },
+        "type": "number",
+        "value": 10,
+        "min": 0,
+        "max": 100
+      }
+    ],
+    "results": [
+      {
+        "id": "purchaseArea",
+        "label": {
+          "ko": "여유분 포함 면적",
+          "en": "Area with allowance",
+          "ja": "余裕分を含む面積",
+          "es": "Área con margen",
+          "pt-BR": "Área com margem",
+          "zh-CN": "含余量面积"
+        },
+        "unit": "m²"
+      },
+      {
+        "id": "packs",
+        "label": {
+          "ko": "구매할 묶음 수",
+          "en": "Packs to buy",
+          "ja": "購入箱数",
+          "es": "Cajas a comprar",
+          "pt-BR": "Caixas a comprar",
+          "zh-CN": "购买包数"
+        }
+      },
+      {
+        "id": "purchasedArea",
+        "label": {
+          "ko": "구매 총면적",
+          "en": "Total purchased area",
+          "ja": "購入面積の合計",
+          "es": "Área total comprada",
+          "pt-BR": "Área total comprada",
+          "zh-CN": "购买总面积"
+        },
+        "unit": "m²"
+      }
+    ],
+    "aliases": [
+      "마루 시공 수량",
+      "flooring calculator"
+    ],
+    "sources": []
+  },
+  {
+    "id": 205,
+    "slug": "concrete-volume-calculator",
+    "title": {
+      "ko": "콘크리트 부피 계산기",
+      "en": "Concrete volume calculator",
+      "ja": "コンクリート体積計算機",
+      "es": "Calculadora de volumen de hormigón",
+      "pt-BR": "Calculadora de volume de concreto",
+      "zh-CN": "混凝土体积计算器"
+    },
+    "note": {
+      "ko": "직사각형 타설부의 길이·너비·두께로 부피를 구합니다. 여유율과 포대당 완성 부피로 예상 주문량을 계산합니다.",
+      "en": "Find the volume of a rectangular pour using length, width, and depth. Estimate the order amount using a margin and the product yield per bag.",
+      "ja": "長方形の打設箇所の長さ、幅、厚さから体積を計算します。余裕率と製品1袋の出来上がり量で発注量を見積もります。",
+      "es": "Calcula el volumen rectangular con largo, ancho y espesor. Estima el pedido con el margen y el rendimiento por saco.",
+      "pt-BR": "Calcule o volume retangular pelo comprimento, largura e espessura. Estime o pedido com a margem e o rendimento por saco.",
+      "zh-CN": "用长度、宽度及厚度计算矩形浇筑体积。结合余量和产品每袋成品量估算采购量。"
+    },
+    "fields": [
+      {
+        "id": "length",
+        "label": {
+          "ko": "길이 (m)",
+          "en": "Length (m)",
+          "ja": "長さ (m)",
+          "es": "Largo (m)",
+          "pt-BR": "Comprimento (m)",
+          "zh-CN": "长度 (m)"
+        },
+        "type": "number",
+        "value": 4,
+        "min": 1e-06,
+        "max": 10000000
+      },
+      {
+        "id": "width",
+        "label": {
+          "ko": "너비 (m)",
+          "en": "Width (m)",
+          "ja": "幅 (m)",
+          "es": "Ancho (m)",
+          "pt-BR": "Largura (m)",
+          "zh-CN": "宽度 (m)"
+        },
+        "type": "number",
+        "value": 3,
+        "min": 1e-06,
+        "max": 10000000
+      },
+      {
+        "id": "depth",
+        "label": {
+          "ko": "타설 두께 (cm)",
+          "en": "Pour depth (cm)",
+          "ja": "打設厚 (cm)",
+          "es": "Espesor de vertido (cm)",
+          "pt-BR": "Espessura de concretagem (cm)",
+          "zh-CN": "浇筑厚度 (cm)"
+        },
+        "type": "number",
+        "value": 12,
+        "min": 1e-06,
+        "max": 10000000
+      },
+      {
+        "id": "yield",
+        "label": {
+          "ko": "포대당 완성 부피 (L)",
+          "en": "Yield per bag (L)",
+          "ja": "1袋の出来上がり量 (L)",
+          "es": "Rendimiento por saco (L)",
+          "pt-BR": "Rendimento por saco (L)",
+          "zh-CN": "每袋成品体积 (L)"
+        },
+        "type": "number",
+        "value": 12,
+        "min": 1e-06,
+        "max": 10000000
+      },
+      {
+        "id": "extra",
+        "label": {
+          "ko": "여유율 (%)",
+          "en": "Allowance (%)",
+          "ja": "余裕率 (%)",
+          "es": "Margen (%)",
+          "pt-BR": "Margem (%)",
+          "zh-CN": "余量 (%)"
+        },
+        "type": "number",
+        "value": 5,
+        "min": 0,
+        "max": 100
+      }
+    ],
+    "results": [
+      {
+        "id": "volume",
+        "label": {
+          "ko": "부피",
+          "en": "Volume",
+          "ja": "体積",
+          "es": "Volumen",
+          "pt-BR": "Volume",
+          "zh-CN": "体积"
+        },
+        "unit": "m³"
+      },
+      {
+        "id": "order",
+        "label": {
+          "ko": "여유분 포함 부피",
+          "en": "Volume with allowance",
+          "ja": "余裕分を含む体積",
+          "es": "Volumen con margen",
+          "pt-BR": "Volume com margem",
+          "zh-CN": "含余量体积"
+        },
+        "unit": "m³"
+      },
+      {
+        "id": "litres",
+        "label": {
+          "ko": "리터로 환산",
+          "en": "Equivalent volume",
+          "ja": "L換算値",
+          "es": "Volumen equivalente",
+          "pt-BR": "Volume equivalente",
+          "zh-CN": "换算升数"
+        },
+        "unit": "L"
+      },
+      {
+        "id": "bags",
+        "label": {
+          "ko": "포대 수",
+          "en": "Bags",
+          "ja": "必要袋数",
+          "es": "Sacos",
+          "pt-BR": "Sacos",
+          "zh-CN": "袋数"
+        }
+      }
+    ],
+    "aliases": [
+      "콘크리트 루베 계산",
+      "concrete calculator"
+    ],
+    "sources": [
+      {
+        "label": "QUIKRETE · Material calculator",
+        "url": "https://www.quikrete.com/calculator/main.asp"
+      }
+    ]
+  },
+  {
+    "id": 206,
+    "slug": "cement-sand-mix-calculator",
+    "title": {
+      "ko": "시멘트·모래 배합 계산기",
+      "en": "Cement and sand mix calculator",
+      "ja": "セメント・砂の配合量計算機",
+      "es": "Calculadora de mezcla de cemento y arena",
+      "pt-BR": "Calculadora de mistura de cimento e areia",
+      "zh-CN": "水泥和沙配比计算器"
+    },
+    "note": {
+      "ko": "사용자가 정한 모르타르 건조 부피비로 재료량을 나눕니다. 완성 부피에는 건조 부피 환산 배수를 적용합니다. 예시 배합은 구조용 강도나 물 배합 기준을 제시하지 않습니다.",
+      "en": "Estimate mortar ingredient volumes from your specified dry-volume ratio and yield factor. The example does not specify structural strength or a water ratio.",
+      "ja": "指定したモルタルの乾燥容積比と換算係数から材料量を計算します。入力例は構造強度や水の配合を指定しません。",
+      "es": "Estima los componentes del mortero según tu relación seca y factor de rendimiento. El ejemplo no fija la resistencia estructural ni la proporción de agua.",
+      "pt-BR": "Estime os componentes da argamassa com a proporção seca e o fator informado. O exemplo não especifica resistência estrutural ou proporção de água.",
+      "zh-CN": "按所填砂浆干料体积比和换算系数估算用量。示例配比不提供结构强度或加水量要求。"
+    },
+    "fields": [
+      {
+        "id": "volume",
+        "label": {
+          "ko": "완성 모르타르 부피 (m³)",
+          "en": "Finished mortar volume (m³)",
+          "ja": "出来上がりのモルタル体積 (m³)",
+          "es": "Volumen de mortero terminado (m³)",
+          "pt-BR": "Volume de argamassa pronta (m³)",
+          "zh-CN": "成品砂浆体积 (m³)"
+        },
+        "type": "number",
+        "value": 0.4,
+        "min": 1e-06,
+        "max": 10000000
+      },
+      {
+        "id": "dryFactor",
+        "label": {
+          "ko": "건조 부피 환산 배수",
+          "en": "Dry-volume factor",
+          "ja": "乾燥容積への換算係数",
+          "es": "Factor de volumen seco",
+          "pt-BR": "Fator de volume seco",
+          "zh-CN": "干料体积系数"
+        },
+        "type": "number",
+        "value": 1.25,
+        "min": 1e-06,
+        "max": 20
+      },
+      {
+        "id": "sandParts",
+        "label": {
+          "ko": "시멘트 1부에 대한 모래 부수",
+          "en": "Sand parts per one cement part",
+          "ja": "セメント1に対する砂の割合",
+          "es": "Partes de arena por una de cemento",
+          "pt-BR": "Partes de areia para uma de cimento",
+          "zh-CN": "每一份水泥对应沙子份数"
+        },
+        "type": "number",
+        "value": 3,
+        "min": 1e-06,
+        "max": 100
+      },
+      {
+        "id": "density",
+        "label": {
+          "ko": "시멘트 벌크 밀도 (kg/m³)",
+          "en": "Bulk density of cement (kg/m³)",
+          "ja": "セメントのかさ密度 (kg/m³)",
+          "es": "Densidad aparente del cemento (kg/m³)",
+          "pt-BR": "Densidade aparente do cimento (kg/m³)",
+          "zh-CN": "水泥堆积密度 (kg/m³)"
+        },
+        "type": "number",
+        "value": 1440,
+        "min": 1e-06,
+        "max": 10000000
+      }
+    ],
+    "results": [
+      {
+        "id": "dry",
+        "label": {
+          "ko": "건조 재료 합계",
+          "en": "Total dry volume",
+          "ja": "乾燥材料の合計体積",
+          "es": "Volumen seco total",
+          "pt-BR": "Volume seco total",
+          "zh-CN": "干料总体积"
+        },
+        "unit": "m³"
+      },
+      {
+        "id": "cement",
+        "label": {
+          "ko": "시멘트 부피",
+          "en": "Cement volume",
+          "ja": "セメントの体積",
+          "es": "Volumen de cemento",
+          "pt-BR": "Volume de cimento",
+          "zh-CN": "水泥体积"
+        },
+        "unit": "m³"
+      },
+      {
+        "id": "sand",
+        "label": {
+          "ko": "모래 부피",
+          "en": "Sand volume",
+          "ja": "砂の体積",
+          "es": "Volumen de arena",
+          "pt-BR": "Volume de areia",
+          "zh-CN": "沙子体积"
+        },
+        "unit": "m³"
+      },
+      {
+        "id": "cementKg",
+        "label": {
+          "ko": "시멘트 질량",
+          "en": "Cement mass",
+          "ja": "セメント質量",
+          "es": "Masa de cemento",
+          "pt-BR": "Massa de cimento",
+          "zh-CN": "水泥质量"
+        },
+        "unit": "kg"
+      }
+    ],
+    "aliases": [
+      "시멘트 모래 비율",
+      "cement mix calculator"
+    ],
+    "sources": []
+  },
+  {
+    "id": 207,
+    "slug": "brick-quantity-calculator",
+    "title": {
+      "ko": "벽돌 수량 계산기",
+      "en": "Brick calculator",
+      "ja": "レンガ個数計算機",
+      "es": "Calculadora de ladrillos",
+      "pt-BR": "Calculadora de tijolos",
+      "zh-CN": "砖块用量计算器"
+    },
+    "note": {
+      "ko": "문·창을 제외한 벽 면적을 벽돌 정면과 줄눈이 차지하는 면적으로 나눕니다. 단일 층의 수량 추정치이며, 모서리나 결구 방식은 포함하지 않습니다.",
+      "en": "Divide the wall area after openings by the brick face plus mortar joints. This estimates one layer and excludes corner details and bond layout.",
+      "ja": "開口を除いた壁面積を目地込みのレンガ正面面積で割ります。1層の概算で、角と積み方は含めません。",
+      "es": "Divide el muro sin huecos entre la cara del ladrillo con junta. Se estima una sola hoja y se excluyen esquinas y aparejo.",
+      "pt-BR": "Divida a área de parede sem aberturas pela face do tijolo com juntas. É uma camada, sem detalhes de cantos ou amarração.",
+      "zh-CN": "用扣除门窗的墙面面积除以单块砖连同灰缝的正面面积。结果按单层墙估算，不计转角和砌筑细节。"
+    },
+    "fields": [
+      {
+        "id": "length",
+        "label": {
+          "ko": "길이 (m)",
+          "en": "Length (m)",
+          "ja": "長さ (m)",
+          "es": "Largo (m)",
+          "pt-BR": "Comprimento (m)",
+          "zh-CN": "长度 (m)"
+        },
+        "type": "number",
+        "value": 4,
+        "min": 1e-06,
+        "max": 10000000
+      },
+      {
+        "id": "height",
+        "label": {
+          "ko": "높이 (m)",
+          "en": "Height (m)",
+          "ja": "高さ (m)",
+          "es": "Altura (m)",
+          "pt-BR": "Altura (m)",
+          "zh-CN": "高度 (m)"
+        },
+        "type": "number",
+        "value": 2.4,
+        "min": 1e-06,
+        "max": 10000000
+      },
+      {
+        "id": "openings",
+        "label": {
+          "ko": "문·창 면적 합계 (m²)",
+          "en": "Area of all openings (m²)",
+          "ja": "開口面積の合計 (m²)",
+          "es": "Superficie total de huecos (m²)",
+          "pt-BR": "Área total das aberturas (m²)",
+          "zh-CN": "门窗总面积 (m²)"
+        },
+        "type": "number",
+        "value": 1.6,
+        "min": 0,
+        "max": 10000000
+      },
+      {
+        "id": "brickLength",
+        "label": {
+          "ko": "벽돌 길이 (mm)",
+          "en": "Brick face length (mm)",
+          "ja": "レンガの正面長 (mm)",
+          "es": "Largo de la cara (mm)",
+          "pt-BR": "Comprimento da face (mm)",
+          "zh-CN": "砖正面长度 (mm)"
+        },
+        "type": "number",
+        "value": 190,
+        "min": 1e-06,
+        "max": 10000000
+      },
+      {
+        "id": "brickHeight",
+        "label": {
+          "ko": "벽돌 정면 높이 (mm)",
+          "en": "Brick face height (mm)",
+          "ja": "レンガの正面高 (mm)",
+          "es": "Altura de la cara (mm)",
+          "pt-BR": "Altura da face (mm)",
+          "zh-CN": "砖正面高度 (mm)"
+        },
+        "type": "number",
+        "value": 57,
+        "min": 1e-06,
+        "max": 10000000
+      },
+      {
+        "id": "joint",
+        "label": {
+          "ko": "줄눈 두께 (mm)",
+          "en": "Joint thickness (mm)",
+          "ja": "目地厚 (mm)",
+          "es": "Espesor de junta (mm)",
+          "pt-BR": "Espessura da junta (mm)",
+          "zh-CN": "灰缝厚度 (mm)"
+        },
+        "type": "number",
+        "value": 10,
+        "min": 0,
+        "max": 10000000
+      },
+      {
+        "id": "extra",
+        "label": {
+          "ko": "여유율 (%)",
+          "en": "Allowance (%)",
+          "ja": "余裕率 (%)",
+          "es": "Margen (%)",
+          "pt-BR": "Margem (%)",
+          "zh-CN": "余量 (%)"
+        },
+        "type": "number",
+        "value": 10,
+        "min": 0,
+        "max": 100
+      }
+    ],
+    "results": [
+      {
+        "id": "area",
+        "label": {
+          "ko": "순면적",
+          "en": "Net area",
+          "ja": "正味面積",
+          "es": "Área neta",
+          "pt-BR": "Área líquida",
+          "zh-CN": "净面积"
+        },
+        "unit": "m²"
+      },
+      {
+        "id": "units",
+        "label": {
+          "ko": "예상 벽돌 수",
+          "en": "Estimated bricks",
+          "ja": "レンガの目安",
+          "es": "Ladrillos estimados",
+          "pt-BR": "Tijolos estimados",
+          "zh-CN": "估计砖数"
+        }
+      },
+      {
+        "id": "order",
+        "label": {
+          "ko": "여유분 포함 벽돌 수",
+          "en": "Bricks with allowance",
+          "ja": "余裕分込みの個数",
+          "es": "Ladrillos con margen",
+          "pt-BR": "Tijolos com margem",
+          "zh-CN": "含余量砖数"
+        }
+      }
+    ],
+    "aliases": [
+      "벽돌 몇 장",
+      "brick calculator"
+    ],
+    "sources": []
+  },
+  {
+    "id": 208,
+    "slug": "stair-dimensions-calculator",
+    "title": {
+      "ko": "계단 치수 계산기",
+      "en": "Stair dimensions calculator",
+      "ja": "階段寸法計算機",
+      "es": "Calculadora de dimensiones de escalera",
+      "pt-BR": "Calculadora de dimensões de escada",
+      "zh-CN": "楼梯尺寸计算器"
+    },
+    "note": {
+      "ko": "직선 계단의 높이와 가로 거리로 균일한 단 높이와 디딤면 깊이를 계산합니다. 위층 바닥을 마지막 발판으로 잡습니다. 시공 전 지역 기준과 구조를 별도로 확인하세요.",
+      "en": "Estimate equal risers and tread depth for a straight flight. The upper floor acts as the last step. Verify local requirements and the structure before building.",
+      "ja": "直線階段の段差と踏面寸法を求めます。上階床を最後の足場として数え、施工前に地域の基準と構造を別に確認します。",
+      "es": "Estima contrahuellas y huellas uniformes para un tramo recto. El piso superior hace de último escalón. Comprueba la normativa local y la estructura.",
+      "pt-BR": "Estime espelhos iguais e profundidade para um lance reto. O piso superior funciona como último apoio. Verifique as normas locais e a estrutura.",
+      "zh-CN": "用总高和水平距离估算直楼梯的等高踢面及踏步深度，上层楼面算最后一级。施工前核实当地规范和结构。"
+    },
+    "fields": [
+      {
+        "id": "rise",
+        "label": {
+          "ko": "층간 높이 (cm)",
+          "en": "Floor-to-floor rise (cm)",
+          "ja": "階高 (cm)",
+          "es": "Desnivel entre plantas (cm)",
+          "pt-BR": "Desnível entre pisos (cm)",
+          "zh-CN": "层高 (cm)"
+        },
+        "type": "number",
+        "value": 270,
+        "min": 1e-06,
+        "max": 10000000
+      },
+      {
+        "id": "run",
+        "label": {
+          "ko": "가로 거리 (cm)",
+          "en": "Horizontal run (cm)",
+          "ja": "水平距離 (cm)",
+          "es": "Recorrido horizontal (cm)",
+          "pt-BR": "Distância horizontal (cm)",
+          "zh-CN": "水平距离 (cm)"
+        },
+        "type": "number",
+        "value": 350,
+        "min": 1e-06,
+        "max": 10000000
+      },
+      {
+        "id": "target",
+        "label": {
+          "ko": "목표 최대 단 높이 (cm)",
+          "en": "Target maximum riser (cm)",
+          "ja": "目標の蹴上げ上限 (cm)",
+          "es": "Contrahuella máxima deseada (cm)",
+          "pt-BR": "Espelho máximo desejado (cm)",
+          "zh-CN": "目标踢面最大高度 (cm)"
+        },
+        "type": "number",
+        "value": 18,
+        "min": 1e-06,
+        "max": 1000
+      }
+    ],
+    "results": [
+      {
+        "id": "risers",
+        "label": {
+          "ko": "높이 단 수",
+          "en": "Risers",
+          "ja": "蹴上げ数",
+          "es": "Contrahuellas",
+          "pt-BR": "Espelhos",
+          "zh-CN": "踢面数"
+        }
+      },
+      {
+        "id": "treads",
+        "label": {
+          "ko": "디딤면 수",
+          "en": "Treads",
+          "ja": "踏面数",
+          "es": "Huellas",
+          "pt-BR": "Pisos",
+          "zh-CN": "踏步数"
+        }
+      },
+      {
+        "id": "actual",
+        "label": {
+          "ko": "실제 단 높이",
+          "en": "Actual riser height",
+          "ja": "実際の蹴上げ",
+          "es": "Altura de contrahuella",
+          "pt-BR": "Altura do espelho",
+          "zh-CN": "实际踢面高度"
+        },
+        "unit": "cm"
+      },
+      {
+        "id": "depth",
+        "label": {
+          "ko": "디딤면 깊이",
+          "en": "Tread depth",
+          "ja": "踏面の奥行き",
+          "es": "Profundidad de huella",
+          "pt-BR": "Profundidade do piso",
+          "zh-CN": "踏步深度"
+        },
+        "unit": "cm"
+      },
+      {
+        "id": "pitch",
+        "label": {
+          "ko": "계단 경사각",
+          "en": "Stair pitch",
+          "ja": "階段角度",
+          "es": "Ángulo de escalera",
+          "pt-BR": "Ângulo da escada",
+          "zh-CN": "楼梯坡角"
+        },
+        "unit": "°"
+      }
+    ],
+    "aliases": [
+      "계단 높이 폭",
+      "stair calculator"
+    ],
+    "sources": []
+  },
+  {
+    "id": 209,
+    "slug": "roof-pitch-calculator",
+    "title": {
+      "ko": "지붕 경사도 계산기",
+      "en": "Roof pitch calculator",
+      "ja": "屋根勾配計算機",
+      "es": "Calculadora de pendiente del tejado",
+      "pt-BR": "Calculadora de inclinação do telhado",
+      "zh-CN": "屋顶坡度计算器"
+    },
+    "note": {
+      "ko": "지붕 한 면의 수평 거리와 높이 차를 같은 단위로 입력합니다. 각도, 백분율, 12 기준 경사와 사면 길이를 표시합니다.",
+      "en": "Enter the rise and horizontal run of one roof slope in the same units. See its angle, percent slope, rise per 12, and slope length.",
+      "ja": "屋根一面の高さと水平距離を同じ単位で入力します。角度、勾配率、12に対する高さと斜辺を表示します。",
+      "es": "Introduce altura y recorrido de una vertiente en la misma unidad. Obtienes ángulo, porcentaje, subida por 12 y longitud inclinada.",
+      "pt-BR": "Informe a elevação e a distância horizontal de uma água na mesma unidade. Veja o ângulo, porcentagem, subida por 12 e comprimento inclinado.",
+      "zh-CN": "用同一单位输入屋顶一侧的升高和水平距离，可查看坡角、百分比、每 12 单位升高及斜面长度。"
+    },
+    "fields": [
+      {
+        "id": "rise",
+        "label": {
+          "ko": "높이 차 (m)",
+          "en": "Rise (m)",
+          "ja": "高さの差 (m)",
+          "es": "Altura (m)",
+          "pt-BR": "Elevação (m)",
+          "zh-CN": "升高 (m)"
+        },
+        "type": "number",
+        "value": 1.5,
+        "min": 0,
+        "max": 10000000
+      },
+      {
+        "id": "run",
+        "label": {
+          "ko": "가로 거리 (m)",
+          "en": "Horizontal run (m)",
+          "ja": "水平距離 (m)",
+          "es": "Recorrido horizontal (m)",
+          "pt-BR": "Distância horizontal (m)",
+          "zh-CN": "水平距离 (m)"
+        },
+        "type": "number",
+        "value": 4,
+        "min": 1e-06,
+        "max": 10000000
+      }
+    ],
+    "results": [
+      {
+        "id": "angle",
+        "label": {
+          "ko": "각도",
+          "en": "Angle",
+          "ja": "角度",
+          "es": "Ángulo",
+          "pt-BR": "Ângulo",
+          "zh-CN": "角度"
+        },
+        "unit": "°"
+      },
+      {
+        "id": "percent",
+        "label": {
+          "ko": "경사율",
+          "en": "Slope",
+          "ja": "勾配率",
+          "es": "Pendiente",
+          "pt-BR": "Inclinação",
+          "zh-CN": "坡度"
+        },
+        "unit": "%"
+      },
+      {
+        "id": "pitch12",
+        "label": {
+          "ko": "수평 12당 높이",
+          "en": "Rise per 12",
+          "ja": "水平12に対する高さ",
+          "es": "Subida por 12",
+          "pt-BR": "Elevação por 12",
+          "zh-CN": "每 12 单位升高"
+        }
+      },
+      {
+        "id": "slope",
+        "label": {
+          "ko": "사면 길이",
+          "en": "Sloped length",
+          "ja": "斜辺の長さ",
+          "es": "Longitud inclinada",
+          "pt-BR": "Comprimento inclinado",
+          "zh-CN": "斜面长度"
+        },
+        "unit": "m"
+      }
+    ],
+    "aliases": [
+      "지붕 경사각",
+      "roof pitch calculator"
+    ],
+    "sources": []
+  },
+  {
+    "id": 210,
+    "slug": "room-furniture-fit-calculator",
+    "title": {
+      "ko": "방 크기·가구 배치 계산기",
+      "en": "Room and furniture fit calculator",
+      "ja": "部屋と家具の配置計算機",
+      "es": "Calculadora de encaje de muebles",
+      "pt-BR": "Calculadora de espaço para móveis",
+      "zh-CN": "房间与家具摆放计算器"
+    },
+    "note": {
+      "ko": "직사각형 방에 가구 하나를 정방향 또는 90도로 놓을 때 사방 여유를 확인합니다. 출입구, 운반 경로, 다른 가구는 개별 확인이 필요합니다.",
+      "en": "Check whether one rectangular item fits normally or rotated by 90° with clearance on all sides. Check doorways, access routes and other furniture separately.",
+      "ja": "長方形の部屋に家具1点を通常向きまたは90度回転で置くときの余白を確認します。出入口と搬入経路、他の家具は別に確認します。",
+      "es": "Comprueba si un mueble rectangular cabe normal o girado 90° con holgura perimetral. Revisa aparte puertas, acceso y otros muebles.",
+      "pt-BR": "Verifique se um móvel retangular cabe na posição normal ou girado 90°, com folga em todos os lados. Confira portas, percurso e outros móveis à parte.",
+      "zh-CN": "检查单件矩形家具按原方向或旋转 90 度摆放时是否满足四边留空。门口、搬运路径及其他家具另行核对。"
+    },
+    "fields": [
+      {
+        "id": "length",
+        "label": {
+          "ko": "방 길이 (m)",
+          "en": "Room length (m)",
+          "ja": "部屋の長さ (m)",
+          "es": "Largo del cuarto (m)",
+          "pt-BR": "Comprimento do cômodo (m)",
+          "zh-CN": "房间长度 (m)"
+        },
+        "type": "number",
+        "value": 3.6,
+        "min": 1e-06,
+        "max": 10000000
+      },
+      {
+        "id": "width",
+        "label": {
+          "ko": "방 너비 (m)",
+          "en": "Room width (m)",
+          "ja": "部屋の幅 (m)",
+          "es": "Ancho del cuarto (m)",
+          "pt-BR": "Largura do cômodo (m)",
+          "zh-CN": "房间宽度 (m)"
+        },
+        "type": "number",
+        "value": 2.8,
+        "min": 1e-06,
+        "max": 10000000
+      },
+      {
+        "id": "itemLength",
+        "label": {
+          "ko": "가구 길이 (m)",
+          "en": "Item length (m)",
+          "ja": "家具の長さ (m)",
+          "es": "Largo del mueble (m)",
+          "pt-BR": "Comprimento do móvel (m)",
+          "zh-CN": "家具长度 (m)"
+        },
+        "type": "number",
+        "value": 3,
+        "min": 1e-06,
+        "max": 10000000
+      },
+      {
+        "id": "itemWidth",
+        "label": {
+          "ko": "가구 너비 (m)",
+          "en": "Item width (m)",
+          "ja": "家具の幅 (m)",
+          "es": "Ancho del mueble (m)",
+          "pt-BR": "Largura do móvel (m)",
+          "zh-CN": "家具宽度 (m)"
+        },
+        "type": "number",
+        "value": 1,
+        "min": 1e-06,
+        "max": 10000000
+      },
+      {
+        "id": "clearance",
+        "label": {
+          "ko": "한쪽에 원하는 여유 (cm)",
+          "en": "Desired clearance on each side (cm)",
+          "ja": "片側に必要な余白 (cm)",
+          "es": "Holgura deseada por lado (cm)",
+          "pt-BR": "Folga desejada por lado (cm)",
+          "zh-CN": "每侧所需留空 (cm)"
+        },
+        "type": "number",
+        "value": 20,
+        "min": 0,
+        "max": 10000000
+      }
+    ],
+    "results": [
+      {
+        "id": "area",
+        "label": {
+          "ko": "방 면적",
+          "en": "Room area",
+          "ja": "部屋の面積",
+          "es": "Área del cuarto",
+          "pt-BR": "Área do cômodo",
+          "zh-CN": "房间面积"
+        },
+        "unit": "m²"
+      },
+      {
+        "id": "direct",
+        "label": {
+          "ko": "정방향 배치",
+          "en": "Normal fit",
+          "ja": "通常向き",
+          "es": "Posición normal",
+          "pt-BR": "Posição normal",
+          "zh-CN": "原方向"
+        }
+      },
+      {
+        "id": "turned",
+        "label": {
+          "ko": "90° 회전 배치",
+          "en": "90° fit",
+          "ja": "90度回転",
+          "es": "Giro de 90°",
+          "pt-BR": "Giro de 90°",
+          "zh-CN": "旋转 90 度"
+        }
+      },
+      {
+        "id": "gap",
+        "label": {
+          "ko": "유리한 방향의 한쪽 여유 (음수는 초과)",
+          "en": "Best clearance per side (negative means too large)",
+          "ja": "有利な向きの片側余白 (負なら超過)",
+          "es": "Mejor holgura por lado (negativa si no cabe)",
+          "pt-BR": "Melhor folga por lado (negativa se exceder)",
+          "zh-CN": "较优方向的单侧留空（负值表示超出）"
+        },
+        "unit": "m"
+      }
+    ],
+    "aliases": [
+      "가구 배치 가능 여부",
+      "room layout calculator"
+    ],
+    "sources": []
+  },
+  {
+    "id": 231,
+    "slug": "newton-force-calculator",
+    "title": {
+      "ko": "힘 계산기",
+      "en": "Force calculator",
+      "ja": "力の計算機",
+      "es": "Calculadora de fuerza",
+      "pt-BR": "Calculadora de força",
+      "zh-CN": "力计算器"
+    },
+    "note": {
+      "ko": "한 축의 알짜힘을 F = ma로 구합니다. 가속도 부호는 정한 양의 방향을 기준으로 입력하세요.",
+      "en": "Find net force along one axis using F = ma. Give acceleration a sign relative to your positive direction.",
+      "ja": "F = maで一軸方向の合力を求めます。加速度の符号は設定した正方向を基準とします。",
+      "es": "Calcula la fuerza neta en un eje con F = ma. El signo de la aceleración depende de la dirección positiva elegida.",
+      "pt-BR": "Calcule a força resultante em um eixo usando F = ma. O sinal da aceleração depende da direção positiva escolhida.",
+      "zh-CN": "用 F = ma 计算单轴方向的合力。加速度正负取决于所选正方向。"
+    },
+    "fields": [
+      {
+        "id": "mass",
+        "label": {
+          "ko": "질량 (kg)",
+          "en": "Mass (kg)",
+          "ja": "質量 (kg)",
+          "es": "Masa (kg)",
+          "pt-BR": "Massa (kg)",
+          "zh-CN": "质量 (kg)"
+        },
+        "type": "number",
+        "value": 5,
+        "min": 1e-06,
+        "max": 10000000
+      },
+      {
+        "id": "acceleration",
+        "label": {
+          "ko": "가속도 (m/s²)",
+          "en": "Acceleration (m/s²)",
+          "ja": "加速度 (m/s²)",
+          "es": "Aceleración (m/s²)",
+          "pt-BR": "Aceleração (m/s²)",
+          "zh-CN": "加速度 (m/s²)"
+        },
+        "type": "number",
+        "value": 2,
+        "min": -1000000.0,
+        "max": 10000000
+      }
+    ],
+    "results": [
+      {
+        "id": "force",
+        "label": {
+          "ko": "알짜힘",
+          "en": "Net force",
+          "ja": "合力",
+          "es": "Fuerza neta",
+          "pt-BR": "Força resultante",
+          "zh-CN": "合力"
+        },
+        "unit": "N"
+      }
+    ],
+    "aliases": [
+      "F=ma 계산",
+      "force calculator"
+    ],
+    "sources": [
+      {
+        "label": "OpenStax University Physics 1",
+        "url": "https://openstax.org/details/books/university-physics-volume-1"
+      }
+    ]
+  },
+  {
+    "id": 232,
+    "slug": "kinetic-energy-calculator",
+    "title": {
+      "ko": "운동에너지 계산기",
+      "en": "Kinetic energy calculator",
+      "ja": "運動エネルギー計算機",
+      "es": "Calculadora de energía cinética",
+      "pt-BR": "Calculadora de energia cinética",
+      "zh-CN": "动能计算器"
+    },
+    "note": {
+      "ko": "질량과 속력으로 병진 운동에너지 ½mv²를 구합니다. 회전 운동과 상대론적 효과는 계산에서 제외합니다.",
+      "en": "Calculate translational kinetic energy as ½mv² from mass and speed. Rotational and relativistic effects are omitted.",
+      "ja": "質量と速さから並進の運動エネルギー½mv²を求めます。回転と相対論的効果は含めません。",
+      "es": "Calcula la energía cinética de traslación ½mv² a partir de masa y rapidez, sin incluir rotación ni efectos relativistas.",
+      "pt-BR": "Calcule a energia cinética de translação ½mv² com massa e velocidade, sem rotação ou efeitos relativísticos.",
+      "zh-CN": "按质量和速率计算平动动能 ½mv²，不含转动和相对论效应。"
+    },
+    "fields": [
+      {
+        "id": "mass",
+        "label": {
+          "ko": "질량 (kg)",
+          "en": "Mass (kg)",
+          "ja": "質量 (kg)",
+          "es": "Masa (kg)",
+          "pt-BR": "Massa (kg)",
+          "zh-CN": "质量 (kg)"
+        },
+        "type": "number",
+        "value": 2,
+        "min": 1e-06,
+        "max": 10000000
+      },
+      {
+        "id": "speed",
+        "label": {
+          "ko": "속력 (m/s)",
+          "en": "Speed (m/s)",
+          "ja": "速さ (m/s)",
+          "es": "Rapidez (m/s)",
+          "pt-BR": "Velocidade escalar (m/s)",
+          "zh-CN": "速率 (m/s)"
+        },
+        "type": "number",
+        "value": 5,
+        "min": 0,
+        "max": 30000
+      }
+    ],
+    "results": [
+      {
+        "id": "energy",
+        "label": {
+          "ko": "에너지",
+          "en": "Energy",
+          "ja": "エネルギー",
+          "es": "Energía",
+          "pt-BR": "Energia",
+          "zh-CN": "能量"
+        },
+        "unit": "J"
+      }
+    ],
+    "aliases": [
+      "운동에너지 공식",
+      "kinetic energy calculator"
+    ],
+    "sources": [
+      {
+        "label": "OpenStax University Physics 1",
+        "url": "https://openstax.org/details/books/university-physics-volume-1"
+      }
+    ]
+  },
+  {
+    "id": 233,
+    "slug": "gravitational-potential-energy-calculator",
+    "title": {
+      "ko": "위치에너지 계산기",
+      "en": "Gravitational potential energy calculator",
+      "ja": "重力による位置エネルギー計算機",
+      "es": "Calculadora de energía potencial gravitatoria",
+      "pt-BR": "Calculadora de energia potencial gravitacional",
+      "zh-CN": "重力势能计算器"
+    },
+    "note": {
+      "ko": "선택한 기준면의 높이를 0으로 놓고 일정한 중력장에서 mgh를 계산합니다. 기준면 아래는 높이를 음수로 입력합니다.",
+      "en": "Calculate mgh in a uniform gravitational field using a chosen zero level. Enter a negative height below that level.",
+      "ja": "基準面を高さ0として一様な重力場のmghを計算します。基準面より下は高さを負にします。",
+      "es": "Calcula mgh con gravedad constante respecto a un nivel de referencia. Usa altura negativa por debajo de ese nivel.",
+      "pt-BR": "Calcule mgh em um campo gravitacional uniforme com um nível zero escolhido. Use altura negativa abaixo dele.",
+      "zh-CN": "以选定基准面为零，在匀强重力场中计算 mgh。基准面以下输入负高度。"
+    },
+    "fields": [
+      {
+        "id": "mass",
+        "label": {
+          "ko": "질량 (kg)",
+          "en": "Mass (kg)",
+          "ja": "質量 (kg)",
+          "es": "Masa (kg)",
+          "pt-BR": "Massa (kg)",
+          "zh-CN": "质量 (kg)"
+        },
+        "type": "number",
+        "value": 3,
+        "min": 1e-06,
+        "max": 10000000
+      },
+      {
+        "id": "height",
+        "label": {
+          "ko": "높이 (m)",
+          "en": "Height (m)",
+          "ja": "高さ (m)",
+          "es": "Altura (m)",
+          "pt-BR": "Altura (m)",
+          "zh-CN": "高度 (m)"
+        },
+        "type": "number",
+        "value": 2,
+        "min": -1000000,
+        "max": 1000000
+      },
+      {
+        "id": "gravity",
+        "label": {
+          "ko": "중력가속도 (m/s²)",
+          "en": "Gravity (m/s²)",
+          "ja": "重力加速度 (m/s²)",
+          "es": "Gravedad (m/s²)",
+          "pt-BR": "Gravidade (m/s²)",
+          "zh-CN": "重力加速度 (m/s²)"
+        },
+        "type": "number",
+        "value": 9.80665,
+        "min": 1e-06,
+        "max": 1000
+      }
+    ],
+    "results": [
+      {
+        "id": "energy",
+        "label": {
+          "ko": "에너지",
+          "en": "Energy",
+          "ja": "エネルギー",
+          "es": "Energía",
+          "pt-BR": "Energia",
+          "zh-CN": "能量"
+        },
+        "unit": "J"
+      }
+    ],
+    "aliases": [
+      "중력 위치에너지",
+      "potential energy calculator"
+    ],
+    "sources": [
+      {
+        "label": "OpenStax University Physics 1",
+        "url": "https://openstax.org/details/books/university-physics-volume-1"
+      }
+    ]
+  },
+  {
+    "id": 234,
+    "slug": "linear-momentum-calculator",
+    "title": {
+      "ko": "운동량 계산기",
+      "en": "Momentum calculator",
+      "ja": "運動量計算機",
+      "es": "Calculadora de cantidad de movimiento",
+      "pt-BR": "Calculadora de quantidade de movimento",
+      "zh-CN": "动量计算器"
+    },
+    "note": {
+      "ko": "물체 질량과 한 방향 속도의 곱으로 선운동량을 구합니다. 입력 속도의 부호가 운동량 방향을 정합니다.",
+      "en": "Multiply mass by velocity along one axis. The sign of the velocity sets the direction of the momentum.",
+      "ja": "質量と一軸方向の速度の積で運動量を求めます。速度の符号が方向を示します。",
+      "es": "Multiplica masa por velocidad en un eje. El signo de la velocidad determina la dirección del momento lineal.",
+      "pt-BR": "Multiplique a massa pela velocidade em um eixo. O sinal da velocidade determina a direção do momento linear.",
+      "zh-CN": "用质量乘以单轴速度计算线动量。速度的正负号表示动量方向。"
+    },
+    "fields": [
+      {
+        "id": "mass",
+        "label": {
+          "ko": "질량 (kg)",
+          "en": "Mass (kg)",
+          "ja": "質量 (kg)",
+          "es": "Masa (kg)",
+          "pt-BR": "Massa (kg)",
+          "zh-CN": "质量 (kg)"
+        },
+        "type": "number",
+        "value": 4,
+        "min": 1e-06,
+        "max": 10000000
+      },
+      {
+        "id": "velocity",
+        "label": {
+          "ko": "속도 (m/s)",
+          "en": "Velocity (m/s)",
+          "ja": "速度 (m/s)",
+          "es": "Velocidad (m/s)",
+          "pt-BR": "Velocidade (m/s)",
+          "zh-CN": "速度 (m/s)"
+        },
+        "type": "number",
+        "value": -3,
+        "min": -30000,
+        "max": 30000
+      }
+    ],
+    "results": [
+      {
+        "id": "momentum",
+        "label": {
+          "ko": "선운동량",
+          "en": "Linear momentum",
+          "ja": "運動量",
+          "es": "Momento lineal",
+          "pt-BR": "Momento linear",
+          "zh-CN": "线动量"
+        },
+        "unit": "kg·m/s"
+      }
+    ],
+    "aliases": [
+      "운동량 공식",
+      "momentum calculator"
+    ],
+    "sources": [
+      {
+        "label": "OpenStax University Physics 1",
+        "url": "https://openstax.org/details/books/university-physics-volume-1"
+      }
+    ]
+  },
+  {
+    "id": 235,
+    "slug": "average-acceleration-calculator",
+    "title": {
+      "ko": "가속도 계산기",
+      "en": "Acceleration calculator",
+      "ja": "加速度計算機",
+      "es": "Calculadora de aceleración",
+      "pt-BR": "Calculadora de aceleração",
+      "zh-CN": "加速度计算器"
+    },
+    "note": {
+      "ko": "처음과 끝 속도의 차이를 경과 시간으로 나눠 한 방향의 평균 가속도를 계산합니다.",
+      "en": "Divide the change between final and initial velocity by elapsed time to get average acceleration along one axis.",
+      "ja": "最後の速度から初めの速度を引き、経過時間で割って一軸の平均加速度を求めます。",
+      "es": "Divide el cambio entre la velocidad final e inicial por el tiempo transcurrido para obtener la aceleración media.",
+      "pt-BR": "Divida a variação entre as velocidades inicial e final pelo tempo decorrido para achar a aceleração média em um eixo.",
+      "zh-CN": "把末速度与初速度的差除以经过时间，计算单轴平均加速度。"
+    },
+    "fields": [
+      {
+        "id": "start",
+        "label": {
+          "ko": "처음 속도 (m/s)",
+          "en": "Initial velocity (m/s)",
+          "ja": "初速度 (m/s)",
+          "es": "Velocidad inicial (m/s)",
+          "pt-BR": "Velocidade inicial (m/s)",
+          "zh-CN": "初速度 (m/s)"
+        },
+        "type": "number",
+        "value": 0,
+        "min": -30000,
+        "max": 30000
+      },
+      {
+        "id": "end",
+        "label": {
+          "ko": "끝 속도 (m/s)",
+          "en": "Final velocity (m/s)",
+          "ja": "終速度 (m/s)",
+          "es": "Velocidad final (m/s)",
+          "pt-BR": "Velocidade final (m/s)",
+          "zh-CN": "末速度 (m/s)"
+        },
+        "type": "number",
+        "value": 20,
+        "min": -30000,
+        "max": 30000
+      },
+      {
+        "id": "time",
+        "label": {
+          "ko": "경과 시간 (s)",
+          "en": "Elapsed time (s)",
+          "ja": "経過時間 (s)",
+          "es": "Tiempo transcurrido (s)",
+          "pt-BR": "Tempo decorrido (s)",
+          "zh-CN": "经过时间 (s)"
+        },
+        "type": "number",
+        "value": 5,
+        "min": 1e-06,
+        "max": 10000000
+      }
+    ],
+    "results": [
+      {
+        "id": "acceleration",
+        "label": {
+          "ko": "평균 가속도",
+          "en": "Average acceleration",
+          "ja": "平均加速度",
+          "es": "Aceleración media",
+          "pt-BR": "Aceleração média",
+          "zh-CN": "平均加速度"
+        },
+        "unit": "m/s²"
+      },
+      {
+        "id": "change",
+        "label": {
+          "ko": "속도 변화량",
+          "en": "Change in velocity",
+          "ja": "速度変化",
+          "es": "Cambio de velocidad",
+          "pt-BR": "Variação de velocidade",
+          "zh-CN": "速度变化量"
+        },
+        "unit": "m/s"
+      }
+    ],
+    "aliases": [
+      "가속도 공식",
+      "acceleration calculator"
+    ],
+    "sources": [
+      {
+        "label": "OpenStax University Physics 1",
+        "url": "https://openstax.org/details/books/university-physics-volume-1"
+      }
+    ]
+  },
+  {
+    "id": 236,
+    "slug": "free-fall-time-calculator",
+    "title": {
+      "ko": "자유낙하 계산기",
+      "en": "Free fall calculator",
+      "ja": "自由落下計算機",
+      "es": "Calculadora de caída libre",
+      "pt-BR": "Calculadora de queda livre",
+      "zh-CN": "自由落体计算器"
+    },
+    "note": {
+      "ko": "정지한 물체가 일정한 중력장에서 떨어지는 경우입니다. 공기 저항을 제외한 낙하 시간과 마지막 속력을 구합니다.",
+      "en": "Estimate fall time and final speed for an object released from rest under constant gravity, with air resistance omitted.",
+      "ja": "静止した物体が一定の重力で落ちる場合の時間と最後の速さを計算します。空気抵抗は含めません。",
+      "es": "Estima el tiempo de caída y la rapidez final para un objeto soltado en reposo con gravedad constante y sin resistencia del aire.",
+      "pt-BR": "Estime o tempo de queda e a velocidade final de um objeto solto do repouso, com gravidade constante e sem resistência do ar.",
+      "zh-CN": "估算物体从静止释放后在恒定重力下的下落时间和末速率，不考虑空气阻力。"
+    },
+    "fields": [
+      {
+        "id": "height",
+        "label": {
+          "ko": "낙하 높이 (m)",
+          "en": "Drop height (m)",
+          "ja": "落下高 (m)",
+          "es": "Altura de caída (m)",
+          "pt-BR": "Altura de queda (m)",
+          "zh-CN": "下落高度 (m)"
+        },
+        "type": "number",
+        "value": 20,
+        "min": 0,
+        "max": 10000000
+      },
+      {
+        "id": "gravity",
+        "label": {
+          "ko": "중력가속도 (m/s²)",
+          "en": "Gravity (m/s²)",
+          "ja": "重力加速度 (m/s²)",
+          "es": "Gravedad (m/s²)",
+          "pt-BR": "Gravidade (m/s²)",
+          "zh-CN": "重力加速度 (m/s²)"
+        },
+        "type": "number",
+        "value": 9.80665,
+        "min": 1e-06,
+        "max": 1000
+      }
+    ],
+    "results": [
+      {
+        "id": "time",
+        "label": {
+          "ko": "낙하 시간",
+          "en": "Fall time",
+          "ja": "落下時間",
+          "es": "Tiempo de caída",
+          "pt-BR": "Tempo de queda",
+          "zh-CN": "下落时间"
+        },
+        "unit": "s"
+      },
+      {
+        "id": "speed",
+        "label": {
+          "ko": "마지막 속력",
+          "en": "Final speed",
+          "ja": "最後の速さ",
+          "es": "Rapidez final",
+          "pt-BR": "Velocidade final",
+          "zh-CN": "末速率"
+        },
+        "unit": "m/s"
+      }
+    ],
+    "aliases": [
+      "낙하시간 계산",
+      "free fall calculator"
+    ],
+    "sources": [
+      {
+        "label": "OpenStax University Physics 1",
+        "url": "https://openstax.org/details/books/university-physics-volume-1"
+      }
+    ]
+  },
+  {
+    "id": 237,
+    "slug": "ball-projectile-motion-calculator",
+    "title": {
+      "ko": "포물선 운동 계산기",
+      "en": "Projectile motion calculator for a ball",
+      "ja": "ボールの放物運動計算機",
+      "es": "Calculadora de trayectoria parabólica de una pelota",
+      "pt-BR": "Calculadora de movimento parabólico de uma bola",
+      "zh-CN": "抛球轨迹计算器"
+    },
+    "note": {
+      "ko": "수업에서 공을 비스듬히 던지는 상황을 계산합니다. 공기 저항을 제외하고 공이 출발한 높이로 돌아오는 순간을 기준으로 합니다.",
+      "en": "Model a ball tossed in a classroom example. Assume it returns to the starting height and ignore air resistance.",
+      "ja": "授業で扱うボールの斜め投げを計算します。空気抵抗は考えず、投げたときと同じ高さに戻るまでを扱います。",
+      "es": "Modela el lanzamiento de una pelota en un ejemplo de clase. Se ignora el aire y se supone que vuelve a la altura inicial.",
+      "pt-BR": "Modele uma bola arremessada em um exemplo de aula. Ela volta à altura inicial, sem considerar a resistência do ar.",
+      "zh-CN": "模拟课堂中的斜抛小球。假设小球回到起始高度，并忽略空气阻力。"
+    },
+    "fields": [
+      {
+        "id": "speed",
+        "label": {
+          "ko": "공의 처음 속력 (m/s)",
+          "en": "Initial ball speed (m/s)",
+          "ja": "ボールの初速 (m/s)",
+          "es": "Rapidez inicial de la pelota (m/s)",
+          "pt-BR": "Velocidade inicial da bola (m/s)",
+          "zh-CN": "球的初速率 (m/s)"
+        },
+        "type": "number",
+        "value": 6,
+        "min": 1e-06,
+        "max": 20
+      },
+      {
+        "id": "angle",
+        "label": {
+          "ko": "공을 던지는 각도 (°)",
+          "en": "Toss angle (°)",
+          "ja": "投げ上げ角度 (°)",
+          "es": "Ángulo del lanzamiento (°)",
+          "pt-BR": "Ângulo de arremesso (°)",
+          "zh-CN": "抛球角度 (°)"
+        },
+        "type": "number",
+        "value": 35,
+        "min": 1,
+        "max": 89
+      }
+    ],
+    "results": [
+      {
+        "id": "time",
+        "label": {
+          "ko": "공중에 있는 시간",
+          "en": "Time in the air",
+          "ja": "空中にいる時間",
+          "es": "Tiempo en el aire",
+          "pt-BR": "Tempo no ar",
+          "zh-CN": "滞空时间"
+        },
+        "unit": "s"
+      },
+      {
+        "id": "height",
+        "label": {
+          "ko": "출발점 대비 최고 높이",
+          "en": "Maximum height above start",
+          "ja": "出発点からの最高点",
+          "es": "Altura máxima sobre el inicio",
+          "pt-BR": "Altura máxima acima do início",
+          "zh-CN": "高于起点的最大高度"
+        },
+        "unit": "m"
+      },
+      {
+        "id": "distance",
+        "label": {
+          "ko": "수평 이동 거리",
+          "en": "Horizontal travel",
+          "ja": "水平移動距離",
+          "es": "Distancia horizontal",
+          "pt-BR": "Distância horizontal",
+          "zh-CN": "水平位移"
+        },
+        "unit": "m"
+      }
+    ],
+    "aliases": [
+      "포물선 운동",
+      "공 던지기"
+    ],
+    "sources": [
+      {
+        "label": "OpenStax University Physics 1",
+        "url": "https://openstax.org/details/books/university-physics-volume-1"
+      }
+    ]
+  },
+  {
+    "id": 238,
+    "slug": "torque-calculator",
+    "title": {
+      "ko": "토크 계산기",
+      "en": "Torque calculator",
+      "ja": "トルク計算機",
+      "es": "Calculadora de torque",
+      "pt-BR": "Calculadora de torque",
+      "zh-CN": "力矩计算器"
+    },
+    "note": {
+      "ko": "회전축에서 힘이 작용하는 점까지의 거리와 힘 사이 각도로 토크 크기 rF sin θ를 계산합니다.",
+      "en": "Find the torque magnitude rF sin θ from the distance to the point of application and the angle between the lever and force.",
+      "ja": "回転軸から作用点までの距離と力の角度から、トルクの大きさrF sin θを計算します。",
+      "es": "Calcula el momento rF sen θ a partir de la distancia al punto de aplicación y del ángulo entre brazo y fuerza.",
+      "pt-BR": "Calcule o torque rF sen θ com a distância até o ponto de aplicação e o ângulo entre braço e força.",
+      "zh-CN": "由转轴到作用点的距离及力与力臂之间的夹角，计算力矩大小 rF sin θ。"
+    },
+    "fields": [
+      {
+        "id": "force",
+        "label": {
+          "ko": "힘 (N)",
+          "en": "Force (N)",
+          "ja": "力 (N)",
+          "es": "Fuerza (N)",
+          "pt-BR": "Força (N)",
+          "zh-CN": "力 (N)"
+        },
+        "type": "number",
+        "value": 30,
+        "min": 0,
+        "max": 10000000
+      },
+      {
+        "id": "arm",
+        "label": {
+          "ko": "회전축에서 힘 작용점까지 거리 (m)",
+          "en": "Distance from pivot (m)",
+          "ja": "回転軸から作用点までの距離 (m)",
+          "es": "Distancia desde el eje (m)",
+          "pt-BR": "Distância até o eixo (m)",
+          "zh-CN": "转轴到作用点距离 (m)"
+        },
+        "type": "number",
+        "value": 0.25,
+        "min": 0,
+        "max": 10000000
+      },
+      {
+        "id": "angle",
+        "label": {
+          "ko": "거리 벡터와 힘 사이 각도 (°)",
+          "en": "Angle between lever and force (°)",
+          "ja": "位置ベクトルと力の角度 (°)",
+          "es": "Ángulo entre brazo y fuerza (°)",
+          "pt-BR": "Ângulo entre braço e força (°)",
+          "zh-CN": "力臂向量与力的夹角 (°)"
+        },
+        "type": "number",
+        "value": 90,
+        "min": 0,
+        "max": 180
+      }
+    ],
+    "results": [
+      {
+        "id": "torque",
+        "label": {
+          "ko": "토크 크기",
+          "en": "Torque magnitude",
+          "ja": "トルクの大きさ",
+          "es": "Magnitud del torque",
+          "pt-BR": "Módulo do torque",
+          "zh-CN": "力矩大小"
+        },
+        "unit": "N·m"
+      }
+    ],
+    "aliases": [
+      "회전력 계산",
+      "torque calculator"
+    ],
+    "sources": [
+      {
+        "label": "OpenStax University Physics 1",
+        "url": "https://openstax.org/details/books/university-physics-volume-1"
+      }
+    ]
+  },
+  {
+    "id": 239,
+    "slug": "force-area-pressure-calculator",
+    "title": {
+      "ko": "압력 계산기",
+      "en": "Pressure calculator",
+      "ja": "圧力計算機",
+      "es": "Calculadora de presión",
+      "pt-BR": "Calculadora de pressão",
+      "zh-CN": "压强计算器"
+    },
+    "note": {
+      "ko": "면에 수직으로 고르게 작용하는 힘을 면적으로 나눕니다. 결과를 파스칼, 킬로파스칼과 bar로 표시합니다.",
+      "en": "Divide uniformly applied perpendicular force by area. View the answer in pascals, kilopascals, and bar.",
+      "ja": "面に垂直に一様にかかる力を面積で割ります。Pa、kPa、barで表示します。",
+      "es": "Divide una fuerza perpendicular uniforme por el área. Consulta el resultado en Pa, kPa y bar.",
+      "pt-BR": "Divida a força perpendicular uniforme pela área. Veja a pressão em Pa, kPa e bar.",
+      "zh-CN": "把均匀施加的垂直力除以面积，结果以帕、千帕和巴显示。"
+    },
+    "fields": [
+      {
+        "id": "force",
+        "label": {
+          "ko": "힘 (N)",
+          "en": "Force (N)",
+          "ja": "力 (N)",
+          "es": "Fuerza (N)",
+          "pt-BR": "Força (N)",
+          "zh-CN": "力 (N)"
+        },
+        "type": "number",
+        "value": 1000,
+        "min": 0,
+        "max": 10000000
+      },
+      {
+        "id": "area",
+        "label": {
+          "ko": "면적 (m²)",
+          "en": "Area (m²)",
+          "ja": "面積 (m²)",
+          "es": "Área (m²)",
+          "pt-BR": "Área (m²)",
+          "zh-CN": "面积 (m²)"
+        },
+        "type": "number",
+        "value": 0.02,
+        "min": 1e-06,
+        "max": 10000000
+      }
+    ],
+    "results": [
+      {
+        "id": "pressure",
+        "label": {
+          "ko": "압력",
+          "en": "Pressure",
+          "ja": "圧力",
+          "es": "Presión",
+          "pt-BR": "Pressão",
+          "zh-CN": "压强"
+        },
+        "unit": "Pa"
+      },
+      {
+        "id": "kilopascals",
+        "label": {
+          "ko": "킬로파스칼",
+          "en": "Kilopascals",
+          "ja": "キロパスカル",
+          "es": "Kilopascales",
+          "pt-BR": "Quilopascais",
+          "zh-CN": "千帕"
+        },
+        "unit": "kPa"
+      },
+      {
+        "id": "bar",
+        "label": {
+          "ko": "바",
+          "en": "Bar",
+          "ja": "バール",
+          "es": "Bar",
+          "pt-BR": "Bar",
+          "zh-CN": "巴"
+        },
+        "unit": "bar"
+      }
+    ],
+    "aliases": [
+      "압력 힘 면적",
+      "pressure calculator"
+    ],
+    "sources": [
+      {
+        "label": "OpenStax University Physics 1",
+        "url": "https://openstax.org/details/books/university-physics-volume-1"
+      }
+    ]
+  },
+  {
+    "id": 240,
+    "slug": "buoyant-force-calculator",
+    "title": {
+      "ko": "부력 계산기",
+      "en": "Buoyancy calculator",
+      "ja": "浮力計算機",
+      "es": "Calculadora de empuje",
+      "pt-BR": "Calculadora de empuxo",
+      "zh-CN": "浮力计算器"
+    },
+    "note": {
+      "ko": "물체가 밀어낸 유체의 부피와 밀도로 그 유체의 무게를 구합니다. 부분적으로 잠긴 물체는 잠긴 부분의 부피를 넣으세요.",
+      "en": "Find the weight of the displaced fluid from its density and volume. For a partially submerged object, enter only the submerged volume.",
+      "ja": "排除した流体の密度と体積から、その重さを求めます。一部だけ沈んでいる物体は水面下などの体積を入力します。",
+      "es": "Calcula el peso del fluido desplazado a partir de su densidad y volumen. Para un objeto parcialmente sumergido, usa el volumen sumergido.",
+      "pt-BR": "Calcule o peso do fluido deslocado por densidade e volume. Para um objeto parcialmente submerso, informe o volume submerso.",
+      "zh-CN": "用排开流体的密度和体积计算流体重量。对仅部分浸没的物体，请填浸入流体的那部分体积。"
+    },
+    "fields": [
+      {
+        "id": "density",
+        "label": {
+          "ko": "유체 밀도 (kg/m³)",
+          "en": "Fluid density (kg/m³)",
+          "ja": "流体密度 (kg/m³)",
+          "es": "Densidad del fluido (kg/m³)",
+          "pt-BR": "Densidade do fluido (kg/m³)",
+          "zh-CN": "流体密度 (kg/m³)"
+        },
+        "type": "number",
+        "value": 1000,
+        "min": 1e-06,
+        "max": 10000000
+      },
+      {
+        "id": "volume",
+        "label": {
+          "ko": "밀어낸 유체 부피 (L)",
+          "en": "Displaced volume (L)",
+          "ja": "排除した流体の体積 (L)",
+          "es": "Volumen desplazado (L)",
+          "pt-BR": "Volume deslocado (L)",
+          "zh-CN": "排开流体体积 (L)"
+        },
+        "type": "number",
+        "value": 3,
+        "min": 0,
+        "max": 10000000
+      },
+      {
+        "id": "gravity",
+        "label": {
+          "ko": "중력가속도 (m/s²)",
+          "en": "Gravity (m/s²)",
+          "ja": "重力加速度 (m/s²)",
+          "es": "Gravedad (m/s²)",
+          "pt-BR": "Gravidade (m/s²)",
+          "zh-CN": "重力加速度 (m/s²)"
+        },
+        "type": "number",
+        "value": 9.80665,
+        "min": 1e-06,
+        "max": 1000
+      }
+    ],
+    "results": [
+      {
+        "id": "force",
+        "label": {
+          "ko": "부력",
+          "en": "Buoyant force",
+          "ja": "浮力",
+          "es": "Empuje",
+          "pt-BR": "Empuxo",
+          "zh-CN": "浮力"
+        },
+        "unit": "N"
+      },
+      {
+        "id": "mass",
+        "label": {
+          "ko": "밀어낸 유체의 질량",
+          "en": "Displaced fluid mass",
+          "ja": "排除した流体の質量",
+          "es": "Masa del fluido desplazado",
+          "pt-BR": "Massa do fluido deslocado",
+          "zh-CN": "排开流体质量"
+        },
+        "unit": "kg"
+      }
+    ],
+    "aliases": [
+      "아르키메데스 원리",
+      "buoyancy calculator"
+    ],
+    "sources": [
+      {
+        "label": "OpenStax University Physics 1",
+        "url": "https://openstax.org/details/books/university-physics-volume-1"
+      }
+    ]
+  },
+  {
+    "id": 241,
+    "slug": "resistor-color-band-calculator",
+    "title": {
+      "ko": "전기저항 색띠 계산기",
+      "en": "Resistor color code calculator",
+      "ja": "抵抗器のカラーコード計算機",
+      "es": "Calculadora de código de colores de resistencias",
+      "pt-BR": "Calculadora de cores de resistores",
+      "zh-CN": "电阻色环计算器"
+    },
+    "note": {
+      "ko": "왼쪽부터 유효 숫자, 배수, 허용오차 색을 선택하세요. 4색띠면 세 번째 숫자는 없음으로 두고 5색띠면 세 번째 숫자도 선택합니다.",
+      "en": "Read the significant digits, multiplier, and tolerance from left to right. Leave the third digit blank for four-band resistors or choose it for five-band resistors.",
+      "ja": "有効数字、倍率、許容差の順に色を選びます。4本帯では第3数字を「なし」、5本帯では第3数字も選択します。",
+      "es": "Lee de izquierda a derecha las cifras, el multiplicador y la tolerancia. Omite la tercera cifra en cuatro bandas y selecciónala en cinco.",
+      "pt-BR": "Leia da esquerda para a direita os dígitos, o multiplicador e a tolerância. Use nenhum terceiro dígito para quatro faixas ou escolha-o para cinco.",
+      "zh-CN": "从左向右选有效数字、倍率及公差色环。四色环不选第三位，五色环选择第三位。"
+    },
+    "fields": [
+      {
+        "id": "first",
+        "label": {
+          "ko": "첫 번째 숫자",
+          "en": "First digit",
+          "ja": "第1数字",
+          "es": "Primera cifra",
+          "pt-BR": "Primeiro dígito",
+          "zh-CN": "第一位"
+        },
+        "type": "select",
+        "value": "brown",
+        "options": [
+          {
+            "value": "brown",
+            "label": {
+              "ko": "갈색",
+              "en": "Brown",
+              "ja": "茶",
+              "es": "Marrón",
+              "pt-BR": "Marrom",
+              "zh-CN": "棕"
+            }
+          },
+          {
+            "value": "red",
+            "label": {
+              "ko": "빨강",
+              "en": "Red",
+              "ja": "赤",
+              "es": "Rojo",
+              "pt-BR": "Vermelho",
+              "zh-CN": "红"
+            }
+          },
+          {
+            "value": "orange",
+            "label": {
+              "ko": "주황",
+              "en": "Orange",
+              "ja": "橙",
+              "es": "Naranja",
+              "pt-BR": "Laranja",
+              "zh-CN": "橙"
+            }
+          },
+          {
+            "value": "yellow",
+            "label": {
+              "ko": "노랑",
+              "en": "Yellow",
+              "ja": "黄",
+              "es": "Amarillo",
+              "pt-BR": "Amarelo",
+              "zh-CN": "黄"
+            }
+          },
+          {
+            "value": "green",
+            "label": {
+              "ko": "초록",
+              "en": "Green",
+              "ja": "緑",
+              "es": "Verde",
+              "pt-BR": "Verde",
+              "zh-CN": "绿"
+            }
+          },
+          {
+            "value": "blue",
+            "label": {
+              "ko": "파랑",
+              "en": "Blue",
+              "ja": "青",
+              "es": "Azul",
+              "pt-BR": "Azul",
+              "zh-CN": "蓝"
+            }
+          },
+          {
+            "value": "violet",
+            "label": {
+              "ko": "보라",
+              "en": "Violet",
+              "ja": "紫",
+              "es": "Violeta",
+              "pt-BR": "Violeta",
+              "zh-CN": "紫"
+            }
+          },
+          {
+            "value": "grey",
+            "label": {
+              "ko": "회색",
+              "en": "Gray",
+              "ja": "灰",
+              "es": "Gris",
+              "pt-BR": "Cinza",
+              "zh-CN": "灰"
+            }
+          },
+          {
+            "value": "white",
+            "label": {
+              "ko": "흰색",
+              "en": "White",
+              "ja": "白",
+              "es": "Blanco",
+              "pt-BR": "Branco",
+              "zh-CN": "白"
+            }
+          }
+        ]
+      },
+      {
+        "id": "second",
+        "label": {
+          "ko": "두 번째 숫자",
+          "en": "Second digit",
+          "ja": "第2数字",
+          "es": "Segunda cifra",
+          "pt-BR": "Segundo dígito",
+          "zh-CN": "第二位"
+        },
+        "type": "select",
+        "value": "black",
+        "options": [
+          {
+            "value": "black",
+            "label": {
+              "ko": "검정",
+              "en": "Black",
+              "ja": "黒",
+              "es": "Negro",
+              "pt-BR": "Preto",
+              "zh-CN": "黑"
+            }
+          },
+          {
+            "value": "brown",
+            "label": {
+              "ko": "갈색",
+              "en": "Brown",
+              "ja": "茶",
+              "es": "Marrón",
+              "pt-BR": "Marrom",
+              "zh-CN": "棕"
+            }
+          },
+          {
+            "value": "red",
+            "label": {
+              "ko": "빨강",
+              "en": "Red",
+              "ja": "赤",
+              "es": "Rojo",
+              "pt-BR": "Vermelho",
+              "zh-CN": "红"
+            }
+          },
+          {
+            "value": "orange",
+            "label": {
+              "ko": "주황",
+              "en": "Orange",
+              "ja": "橙",
+              "es": "Naranja",
+              "pt-BR": "Laranja",
+              "zh-CN": "橙"
+            }
+          },
+          {
+            "value": "yellow",
+            "label": {
+              "ko": "노랑",
+              "en": "Yellow",
+              "ja": "黄",
+              "es": "Amarillo",
+              "pt-BR": "Amarelo",
+              "zh-CN": "黄"
+            }
+          },
+          {
+            "value": "green",
+            "label": {
+              "ko": "초록",
+              "en": "Green",
+              "ja": "緑",
+              "es": "Verde",
+              "pt-BR": "Verde",
+              "zh-CN": "绿"
+            }
+          },
+          {
+            "value": "blue",
+            "label": {
+              "ko": "파랑",
+              "en": "Blue",
+              "ja": "青",
+              "es": "Azul",
+              "pt-BR": "Azul",
+              "zh-CN": "蓝"
+            }
+          },
+          {
+            "value": "violet",
+            "label": {
+              "ko": "보라",
+              "en": "Violet",
+              "ja": "紫",
+              "es": "Violeta",
+              "pt-BR": "Violeta",
+              "zh-CN": "紫"
+            }
+          },
+          {
+            "value": "grey",
+            "label": {
+              "ko": "회색",
+              "en": "Gray",
+              "ja": "灰",
+              "es": "Gris",
+              "pt-BR": "Cinza",
+              "zh-CN": "灰"
+            }
+          },
+          {
+            "value": "white",
+            "label": {
+              "ko": "흰색",
+              "en": "White",
+              "ja": "白",
+              "es": "Blanco",
+              "pt-BR": "Branco",
+              "zh-CN": "白"
+            }
+          }
+        ]
+      },
+      {
+        "id": "third",
+        "label": {
+          "ko": "세 번째 숫자",
+          "en": "Third digit",
+          "ja": "第3数字",
+          "es": "Tercera cifra",
+          "pt-BR": "Terceiro dígito",
+          "zh-CN": "第三位"
+        },
+        "type": "select",
+        "value": "none",
+        "options": [
+          {
+            "value": "none",
+            "label": {
+              "ko": "없음",
+              "en": "None",
+              "ja": "なし",
+              "es": "Ninguna",
+              "pt-BR": "Nenhuma",
+              "zh-CN": "无"
+            }
+          },
+          {
+            "value": "black",
+            "label": {
+              "ko": "검정",
+              "en": "Black",
+              "ja": "黒",
+              "es": "Negro",
+              "pt-BR": "Preto",
+              "zh-CN": "黑"
+            }
+          },
+          {
+            "value": "brown",
+            "label": {
+              "ko": "갈색",
+              "en": "Brown",
+              "ja": "茶",
+              "es": "Marrón",
+              "pt-BR": "Marrom",
+              "zh-CN": "棕"
+            }
+          },
+          {
+            "value": "red",
+            "label": {
+              "ko": "빨강",
+              "en": "Red",
+              "ja": "赤",
+              "es": "Rojo",
+              "pt-BR": "Vermelho",
+              "zh-CN": "红"
+            }
+          },
+          {
+            "value": "orange",
+            "label": {
+              "ko": "주황",
+              "en": "Orange",
+              "ja": "橙",
+              "es": "Naranja",
+              "pt-BR": "Laranja",
+              "zh-CN": "橙"
+            }
+          },
+          {
+            "value": "yellow",
+            "label": {
+              "ko": "노랑",
+              "en": "Yellow",
+              "ja": "黄",
+              "es": "Amarillo",
+              "pt-BR": "Amarelo",
+              "zh-CN": "黄"
+            }
+          },
+          {
+            "value": "green",
+            "label": {
+              "ko": "초록",
+              "en": "Green",
+              "ja": "緑",
+              "es": "Verde",
+              "pt-BR": "Verde",
+              "zh-CN": "绿"
+            }
+          },
+          {
+            "value": "blue",
+            "label": {
+              "ko": "파랑",
+              "en": "Blue",
+              "ja": "青",
+              "es": "Azul",
+              "pt-BR": "Azul",
+              "zh-CN": "蓝"
+            }
+          },
+          {
+            "value": "violet",
+            "label": {
+              "ko": "보라",
+              "en": "Violet",
+              "ja": "紫",
+              "es": "Violeta",
+              "pt-BR": "Violeta",
+              "zh-CN": "紫"
+            }
+          },
+          {
+            "value": "grey",
+            "label": {
+              "ko": "회색",
+              "en": "Gray",
+              "ja": "灰",
+              "es": "Gris",
+              "pt-BR": "Cinza",
+              "zh-CN": "灰"
+            }
+          },
+          {
+            "value": "white",
+            "label": {
+              "ko": "흰색",
+              "en": "White",
+              "ja": "白",
+              "es": "Blanco",
+              "pt-BR": "Branco",
+              "zh-CN": "白"
+            }
+          }
+        ]
+      },
+      {
+        "id": "multiplier",
+        "label": {
+          "ko": "배수",
+          "en": "Multiplier",
+          "ja": "倍率",
+          "es": "Multiplicador",
+          "pt-BR": "Multiplicador",
+          "zh-CN": "倍率"
+        },
+        "type": "select",
+        "value": "red",
+        "options": [
+          {
+            "value": "black",
+            "label": {
+              "ko": "검정",
+              "en": "Black",
+              "ja": "黒",
+              "es": "Negro",
+              "pt-BR": "Preto",
+              "zh-CN": "黑"
+            }
+          },
+          {
+            "value": "brown",
+            "label": {
+              "ko": "갈색",
+              "en": "Brown",
+              "ja": "茶",
+              "es": "Marrón",
+              "pt-BR": "Marrom",
+              "zh-CN": "棕"
+            }
+          },
+          {
+            "value": "red",
+            "label": {
+              "ko": "빨강",
+              "en": "Red",
+              "ja": "赤",
+              "es": "Rojo",
+              "pt-BR": "Vermelho",
+              "zh-CN": "红"
+            }
+          },
+          {
+            "value": "orange",
+            "label": {
+              "ko": "주황",
+              "en": "Orange",
+              "ja": "橙",
+              "es": "Naranja",
+              "pt-BR": "Laranja",
+              "zh-CN": "橙"
+            }
+          },
+          {
+            "value": "yellow",
+            "label": {
+              "ko": "노랑",
+              "en": "Yellow",
+              "ja": "黄",
+              "es": "Amarillo",
+              "pt-BR": "Amarelo",
+              "zh-CN": "黄"
+            }
+          },
+          {
+            "value": "green",
+            "label": {
+              "ko": "초록",
+              "en": "Green",
+              "ja": "緑",
+              "es": "Verde",
+              "pt-BR": "Verde",
+              "zh-CN": "绿"
+            }
+          },
+          {
+            "value": "blue",
+            "label": {
+              "ko": "파랑",
+              "en": "Blue",
+              "ja": "青",
+              "es": "Azul",
+              "pt-BR": "Azul",
+              "zh-CN": "蓝"
+            }
+          },
+          {
+            "value": "violet",
+            "label": {
+              "ko": "보라",
+              "en": "Violet",
+              "ja": "紫",
+              "es": "Violeta",
+              "pt-BR": "Violeta",
+              "zh-CN": "紫"
+            }
+          },
+          {
+            "value": "grey",
+            "label": {
+              "ko": "회색",
+              "en": "Gray",
+              "ja": "灰",
+              "es": "Gris",
+              "pt-BR": "Cinza",
+              "zh-CN": "灰"
+            }
+          },
+          {
+            "value": "white",
+            "label": {
+              "ko": "흰색",
+              "en": "White",
+              "ja": "白",
+              "es": "Blanco",
+              "pt-BR": "Branco",
+              "zh-CN": "白"
+            }
+          },
+          {
+            "value": "gold",
+            "label": {
+              "ko": "금색",
+              "en": "Gold",
+              "ja": "金",
+              "es": "Dorado",
+              "pt-BR": "Dourado",
+              "zh-CN": "金"
+            }
+          },
+          {
+            "value": "silver",
+            "label": {
+              "ko": "은색",
+              "en": "Silver",
+              "ja": "銀",
+              "es": "Plateado",
+              "pt-BR": "Prateado",
+              "zh-CN": "银"
+            }
+          }
+        ]
+      },
+      {
+        "id": "tolerance",
+        "label": {
+          "ko": "허용오차",
+          "en": "Tolerance",
+          "ja": "許容差",
+          "es": "Tolerancia",
+          "pt-BR": "Tolerância",
+          "zh-CN": "公差"
+        },
+        "type": "select",
+        "value": "gold",
+        "options": [
+          {
+            "value": "brown",
+            "label": {
+              "ko": "갈색",
+              "en": "Brown",
+              "ja": "茶",
+              "es": "Marrón",
+              "pt-BR": "Marrom",
+              "zh-CN": "棕"
+            }
+          },
+          {
+            "value": "red",
+            "label": {
+              "ko": "빨강",
+              "en": "Red",
+              "ja": "赤",
+              "es": "Rojo",
+              "pt-BR": "Vermelho",
+              "zh-CN": "红"
+            }
+          },
+          {
+            "value": "green",
+            "label": {
+              "ko": "초록",
+              "en": "Green",
+              "ja": "緑",
+              "es": "Verde",
+              "pt-BR": "Verde",
+              "zh-CN": "绿"
+            }
+          },
+          {
+            "value": "blue",
+            "label": {
+              "ko": "파랑",
+              "en": "Blue",
+              "ja": "青",
+              "es": "Azul",
+              "pt-BR": "Azul",
+              "zh-CN": "蓝"
+            }
+          },
+          {
+            "value": "violet",
+            "label": {
+              "ko": "보라",
+              "en": "Violet",
+              "ja": "紫",
+              "es": "Violeta",
+              "pt-BR": "Violeta",
+              "zh-CN": "紫"
+            }
+          },
+          {
+            "value": "grey",
+            "label": {
+              "ko": "회색",
+              "en": "Gray",
+              "ja": "灰",
+              "es": "Gris",
+              "pt-BR": "Cinza",
+              "zh-CN": "灰"
+            }
+          },
+          {
+            "value": "gold",
+            "label": {
+              "ko": "금색",
+              "en": "Gold",
+              "ja": "金",
+              "es": "Dorado",
+              "pt-BR": "Dourado",
+              "zh-CN": "金"
+            }
+          },
+          {
+            "value": "silver",
+            "label": {
+              "ko": "은색",
+              "en": "Silver",
+              "ja": "銀",
+              "es": "Plateado",
+              "pt-BR": "Prateado",
+              "zh-CN": "银"
+            }
+          },
+          {
+            "value": "none",
+            "label": {
+              "ko": "없음",
+              "en": "None",
+              "ja": "なし",
+              "es": "Ninguna",
+              "pt-BR": "Nenhuma",
+              "zh-CN": "无"
+            }
+          }
+        ]
+      }
+    ],
+    "results": [
+      {
+        "id": "ohms",
+        "label": {
+          "ko": "표기 저항",
+          "en": "Nominal resistance",
+          "ja": "公称抵抗値",
+          "es": "Resistencia nominal",
+          "pt-BR": "Resistência nominal",
+          "zh-CN": "标称电阻"
+        },
+        "unit": "Ω"
+      },
+      {
+        "id": "tolerance",
+        "label": {
+          "ko": "허용오차",
+          "en": "Tolerance",
+          "ja": "許容差",
+          "es": "Tolerancia",
+          "pt-BR": "Tolerância",
+          "zh-CN": "公差"
+        },
+        "unit": "%"
+      },
+      {
+        "id": "low",
+        "label": {
+          "ko": "허용 최솟값",
+          "en": "Minimum value",
+          "ja": "下限",
+          "es": "Mínimo",
+          "pt-BR": "Mínimo",
+          "zh-CN": "最小值"
+        },
+        "unit": "Ω"
+      },
+      {
+        "id": "high",
+        "label": {
+          "ko": "허용 최댓값",
+          "en": "Maximum value",
+          "ja": "上限",
+          "es": "Máximo",
+          "pt-BR": "Máximo",
+          "zh-CN": "最大值"
+        },
+        "unit": "Ω"
+      }
+    ],
+    "aliases": [
+      "저항 색상코드",
+      "resistor color code"
+    ],
+    "sources": [
+      {
+        "label": "Vishay · Color code chart",
+        "url": "https://www.vishay.com/docs/49411/resistor_color_code_calculator.pdf"
+      }
+    ]
+  },
+  {
+    "id": 242,
+    "slug": "series-parallel-resistance-calculator",
+    "title": {
+      "ko": "직렬·병렬 저항 계산기",
+      "en": "Series and parallel resistor calculator",
+      "ja": "直列・並列抵抗計算機",
+      "es": "Calculadora de resistencias en serie y paralelo",
+      "pt-BR": "Calculadora de resistores em série e paralelo",
+      "zh-CN": "电阻串联并联计算器"
+    },
+    "note": {
+      "ko": "모든 저항값을 Ω 단위로 입력하고 공백이나 세미콜론으로 구분하세요. 모두 직렬인 경우와 모두 병렬인 경우를 비교합니다.",
+      "en": "Enter each resistance in ohms, separated by spaces or semicolons. Compare the results for all in series and all in parallel.",
+      "ja": "抵抗値をΩで入力し、空白またはセミコロンで区切ります。すべて直列の場合とすべて並列の場合を比較します。",
+      "es": "Introduce resistencias en ohmios separadas por espacios o punto y coma. Compara todas en serie con todas en paralelo.",
+      "pt-BR": "Informe as resistências em ohms separadas por espaços ou ponto e vírgula. Compare todas em série com todas em paralelo.",
+      "zh-CN": "输入以欧姆为单位的各个电阻值，用空格或分号分隔。比较全部串联和全部并联两种结果。"
+    },
+    "fields": [
+      {
+        "id": "values",
+        "type": "text",
+        "label": {
+          "ko": "저항값 목록 (Ω)",
+          "en": "Resistance values (Ω)",
+          "ja": "抵抗値の一覧 (Ω)",
+          "es": "Resistencias (Ω)",
+          "pt-BR": "Resistências (Ω)",
+          "zh-CN": "电阻值列表 (Ω)"
+        },
+        "value": "100; 220; 330",
+        "maxlength": 500
+      }
+    ],
+    "results": [
+      {
+        "id": "series",
+        "label": {
+          "ko": "직렬 합성 저항",
+          "en": "Series equivalent",
+          "ja": "直列合成抵抗",
+          "es": "Equivalente en serie",
+          "pt-BR": "Equivalente em série",
+          "zh-CN": "串联等效电阻"
+        },
+        "unit": "Ω"
+      },
+      {
+        "id": "parallel",
+        "label": {
+          "ko": "병렬 합성 저항",
+          "en": "Parallel equivalent",
+          "ja": "並列合成抵抗",
+          "es": "Equivalente en paralelo",
+          "pt-BR": "Equivalente em paralelo",
+          "zh-CN": "并联等效电阻"
+        },
+        "unit": "Ω"
+      },
+      {
+        "id": "count",
+        "label": {
+          "ko": "저항 개수",
+          "en": "Number of resistors",
+          "ja": "抵抗の個数",
+          "es": "Número de resistencias",
+          "pt-BR": "Número de resistores",
+          "zh-CN": "电阻个数"
+        }
+      }
+    ],
+    "aliases": [
+      "병렬저항 계산",
+      "parallel resistor calculator"
+    ],
+    "sources": [
+      {
+        "label": "OpenStax University Physics 2",
+        "url": "https://openstax.org/details/books/university-physics-volume-2"
+      }
+    ]
+  },
+  {
+    "id": 243,
+    "slug": "wire-voltage-drop-calculator",
+    "title": {
+      "ko": "전압 강하 계산기",
+      "en": "Voltage drop calculator",
+      "ja": "電圧降下計算機",
+      "es": "Calculadora de caída de tensión",
+      "pt-BR": "Calculadora de queda de tensão",
+      "zh-CN": "电压降计算器"
+    },
+    "note": {
+      "ko": "편도 거리와 제품의 도체 저항을 입력하세요. 교류는 지상 역률과 리액턴스 값도 적용합니다. 모델은 직류 2선, 단상 2선, 평형 3상에서의 근사 계산이며 케이블 선정이나 법규 판정에는 별도 검토가 필요합니다.",
+      "en": "Enter one-way length and rated conductor resistance. For AC use lagging power factor and reactance. This approximation covers two-wire DC, two-wire single-phase, and balanced three-phase circuits. Assess cable selection and codes separately.",
+      "ja": "片道距離と導体の定格抵抗を入力します。交流では遅れ力率とリアクタンスも用います。直流2線、単相2線、平衡三相の概算で、電線選定と法規確認は別に行います。",
+      "es": "Introduce la longitud de ida y la resistencia nominal. En CA se usan el factor de potencia en atraso y la reactancia. Es una aproximación para CC bifilar, CA monofásica bifilar o trifásica equilibrada. Verifica cables y normativa aparte.",
+      "pt-BR": "Informe o comprimento de ida e a resistência nominal. Em CA use o fator de potência indutivo e a reatância. É uma aproximação para CC a dois fios, CA monofásica a dois fios ou trifásica equilibrada. Verifique cabos e normas separadamente.",
+      "zh-CN": "填写单程长度和导体额定电阻。交流还使用滞后功率因数和电抗。仅用于两线直流、两线单相交流及平衡三相的近似计算，线缆选型及规范另行核实。"
+    },
+    "fields": [
+      {
+        "id": "circuit",
+        "label": {
+          "ko": "회로 유형",
+          "en": "Circuit type",
+          "ja": "回路の種類",
+          "es": "Tipo de circuito",
+          "pt-BR": "Tipo de circuito",
+          "zh-CN": "回路类型"
+        },
+        "type": "select",
+        "value": "single",
+        "options": [
+          {
+            "value": "dc",
+            "label": {
+              "ko": "직류 2선",
+              "en": "Two-wire DC",
+              "ja": "直流2線",
+              "es": "CC bifilar",
+              "pt-BR": "CC a dois fios",
+              "zh-CN": "两线直流"
+            }
+          },
+          {
+            "value": "single",
+            "label": {
+              "ko": "단상 2선",
+              "en": "Two-wire single phase",
+              "ja": "単相2線",
+              "es": "Monofásico bifilar",
+              "pt-BR": "Monofásico a dois fios",
+              "zh-CN": "两线单相"
+            }
+          },
+          {
+            "value": "three",
+            "label": {
+              "ko": "평형 3상",
+              "en": "Balanced three phase",
+              "ja": "平衡三相",
+              "es": "Trifásico equilibrado",
+              "pt-BR": "Trifásico equilibrado",
+              "zh-CN": "平衡三相"
+            }
+          }
+        ]
+      },
+      {
+        "id": "voltage",
+        "label": {
+          "ko": "출발 전압 (3상은 선간) (V)",
+          "en": "Supply voltage (line-to-line for three phase) (V)",
+          "ja": "電源電圧 (三相は線間) (V)",
+          "es": "Tensión de origen (entre fases en trifásica) (V)",
+          "pt-BR": "Tensão da fonte (entre fases em trifásico) (V)",
+          "zh-CN": "电源电压（三相填线电压） (V)"
+        },
+        "type": "number",
+        "value": 230,
+        "min": 1e-06,
+        "max": 10000000
+      },
+      {
+        "id": "current",
+        "label": {
+          "ko": "전류 (A)",
+          "en": "Current (A)",
+          "ja": "電流 (A)",
+          "es": "Corriente (A)",
+          "pt-BR": "Corrente (A)",
+          "zh-CN": "电流 (A)"
+        },
+        "type": "number",
+        "value": 10,
+        "min": 0,
+        "max": 10000000
+      },
+      {
+        "id": "length",
+        "label": {
+          "ko": "편도 길이 (m)",
+          "en": "One-way length (m)",
+          "ja": "片道長 (m)",
+          "es": "Longitud de ida (m)",
+          "pt-BR": "Comprimento de ida (m)",
+          "zh-CN": "单程长度 (m)"
+        },
+        "type": "number",
+        "value": 30,
+        "min": 1e-06,
+        "max": 10000000
+      },
+      {
+        "id": "resistance",
+        "label": {
+          "ko": "도체 1가닥 저항 (Ω/km)",
+          "en": "Resistance of one conductor (Ω/km)",
+          "ja": "導体1本の抵抗 (Ω/km)",
+          "es": "Resistencia de un conductor (Ω/km)",
+          "pt-BR": "Resistência de um condutor (Ω/km)",
+          "zh-CN": "单根导体电阻 (Ω/km)"
+        },
+        "type": "number",
+        "value": 7.4,
+        "min": 0,
+        "max": 10000000
+      },
+      {
+        "id": "reactance",
+        "label": {
+          "ko": "도체 1가닥 리액턴스 (교류) (Ω/km)",
+          "en": "Reactance of one conductor (AC) (Ω/km)",
+          "ja": "導体1本のリアクタンス (交流) (Ω/km)",
+          "es": "Reactancia por conductor (CA) (Ω/km)",
+          "pt-BR": "Reatância por condutor (CA) (Ω/km)",
+          "zh-CN": "单根导体电抗（交流） (Ω/km)"
+        },
+        "type": "number",
+        "value": 0.08,
+        "min": 0,
+        "max": 10000000
+      },
+      {
+        "id": "pf",
+        "label": {
+          "ko": "지상 역률 (교류)",
+          "en": "Lagging power factor (AC)",
+          "ja": "遅れ力率 (交流)",
+          "es": "Factor de potencia en atraso (CA)",
+          "pt-BR": "Fator de potência indutivo (CA)",
+          "zh-CN": "滞后功率因数（交流）"
+        },
+        "type": "number",
+        "value": 0.9,
+        "min": 0.0001,
+        "max": 1
+      }
+    ],
+    "results": [
+      {
+        "id": "drop",
+        "label": {
+          "ko": "전압 강하",
+          "en": "Voltage drop",
+          "ja": "電圧降下",
+          "es": "Caída de tensión",
+          "pt-BR": "Queda de tensão",
+          "zh-CN": "电压降"
+        },
+        "unit": "V"
+      },
+      {
+        "id": "percent",
+        "label": {
+          "ko": "전압 강하율",
+          "en": "Voltage drop percentage",
+          "ja": "降下率",
+          "es": "Porcentaje de caída",
+          "pt-BR": "Percentual de queda",
+          "zh-CN": "电压降百分比"
+        },
+        "unit": "%"
+      },
+      {
+        "id": "loadVoltage",
+        "label": {
+          "ko": "부하 쪽 예상 전압",
+          "en": "Estimated load voltage",
+          "ja": "負荷側の推定電圧",
+          "es": "Tensión estimada en la carga",
+          "pt-BR": "Tensão estimada na carga",
+          "zh-CN": "负载侧估计电压"
+        },
+        "unit": "V"
+      }
+    ],
+    "aliases": [
+      "voltage drop calculator",
+      "전선 전압강하"
+    ],
+    "sources": [
+      {
+        "label": "Schneider Electric · Voltage drop",
+        "url": "https://productinfo.se.com/arcfmsolution/5b3b8692d674a900015d832c/Designer%20XI/English/Designer%20XI%20Using%20Guide%20%28bookmap%29_0000181937.xml/%24/VoltageDropCPT_DD01334672"
+      }
+    ]
+  },
+  {
+    "id": 244,
+    "slug": "ac-power-factor-calculator",
+    "title": {
+      "ko": "역률 계산기",
+      "en": "Power factor calculator",
+      "ja": "力率計算機",
+      "es": "Calculadora de factor de potencia",
+      "pt-BR": "Calculadora de fator de potência",
+      "zh-CN": "功率因数计算器"
+    },
+    "note": {
+      "ko": "유효전력을 피상전력으로 나눠 역률을 구합니다. 전력 삼각형의 무효전력 크기와 위상각은 정현파 조건의 계산입니다.",
+      "en": "Divide real power by apparent power. Reactive power magnitude and phase angle use the power triangle for sinusoidal waveforms.",
+      "ja": "有効電力を皮相電力で割って力率を求めます。無効電力の大きさと位相角は正弦波の電力三角形に基づきます。",
+      "es": "Divide la potencia activa por la aparente. La magnitud de potencia reactiva y el ángulo suponen ondas sinusoidales.",
+      "pt-BR": "Divida a potência ativa pela aparente. A magnitude da potência reativa e o ângulo supõem ondas senoidais.",
+      "zh-CN": "以有功功率除以视在功率。无功功率大小及相位角按正弦波功率三角形计算。"
+    },
+    "fields": [
+      {
+        "id": "real",
+        "label": {
+          "ko": "유효전력 (kW)",
+          "en": "Real power (kW)",
+          "ja": "有効電力 (kW)",
+          "es": "Potencia activa (kW)",
+          "pt-BR": "Potência ativa (kW)",
+          "zh-CN": "有功功率 (kW)"
+        },
+        "type": "number",
+        "value": 8,
+        "min": 0,
+        "max": 10000000
+      },
+      {
+        "id": "apparent",
+        "label": {
+          "ko": "피상전력 (kVA)",
+          "en": "Apparent power (kVA)",
+          "ja": "皮相電力 (kVA)",
+          "es": "Potencia aparente (kVA)",
+          "pt-BR": "Potência aparente (kVA)",
+          "zh-CN": "视在功率 (kVA)"
+        },
+        "type": "number",
+        "value": 10,
+        "min": 1e-06,
+        "max": 10000000
+      }
+    ],
+    "results": [
+      {
+        "id": "pf",
+        "label": {
+          "ko": "역률",
+          "en": "Power factor",
+          "ja": "力率",
+          "es": "Factor de potencia",
+          "pt-BR": "Fator de potência",
+          "zh-CN": "功率因数"
+        }
+      },
+      {
+        "id": "percent",
+        "label": {
+          "ko": "역률 백분율",
+          "en": "Power factor percentage",
+          "ja": "力率の百分率",
+          "es": "Factor de potencia porcentual",
+          "pt-BR": "Fator de potência percentual",
+          "zh-CN": "功率因数百分比"
+        },
+        "unit": "%"
+      },
+      {
+        "id": "reactive",
+        "label": {
+          "ko": "무효전력 크기",
+          "en": "Reactive power magnitude",
+          "ja": "無効電力の大きさ",
+          "es": "Magnitud de potencia reactiva",
+          "pt-BR": "Magnitude da potência reativa",
+          "zh-CN": "无功功率大小"
+        },
+        "unit": "kvar"
+      },
+      {
+        "id": "angle",
+        "label": {
+          "ko": "위상각 크기",
+          "en": "Phase angle magnitude",
+          "ja": "位相角の大きさ",
+          "es": "Magnitud del ángulo de fase",
+          "pt-BR": "Magnitude do ângulo de fase",
+          "zh-CN": "相位角大小"
+        },
+        "unit": "°"
+      }
+    ],
+    "aliases": [
+      "power factor calculator",
+      "역률 계산"
+    ],
+    "sources": [
+      {
+        "label": "Schneider Electric · Power fundamentals",
+        "url": "https://productinfo.se.com/0100db2301_elecdistfunddesignguide/0100db2301-electrical-distribution-fundamentals-design-guide/English/0100DB2301%20Electrical%20Distribution%20Fundamentals%20Design%20Guide%20%28bookmap%29_DD00648155.xml/%24/ElectricPowerFundamentals-A486095B"
+      }
+    ]
+  },
+  {
+    "id": 245,
+    "slug": "kilowatt-horsepower-converter",
+    "title": {
+      "ko": "kW·마력 변환기",
+      "en": "kW and horsepower converter",
+      "ja": "kW・馬力変換機",
+      "es": "Conversor de kW y caballos de potencia",
+      "pt-BR": "Conversor de kW e cavalos de potência",
+      "zh-CN": "千瓦与马力换算器"
+    },
+    "note": {
+      "ko": "킬로와트, 기계 마력 hp와 미터법 마력 PS를 서로 변환합니다. 두 마력 단위는 서로 다른 와트 정격을 사용합니다.",
+      "en": "Convert among kilowatts, mechanical horsepower hp, and metric horsepower PS. The two horsepower units have different watt equivalents.",
+      "ja": "キロワット、英馬力hp、仏馬力PSを相互変換します。2種類の馬力はワット換算が異なります。",
+      "es": "Convierte kilovatios, caballos mecánicos hp y caballos métricos PS. Cada unidad de caballo equivale a una potencia distinta en vatios.",
+      "pt-BR": "Converta quilowatts, cavalos mecânicos hp e cavalos métricos PS. Cada unidade de cavalo tem um valor diferente em watts.",
+      "zh-CN": "相互换算千瓦、机械马力 hp 和公制马力 PS。两种马力对应的瓦数不同。"
+    },
+    "fields": [
+      {
+        "id": "value",
+        "label": {
+          "ko": "입력 수치",
+          "en": "Input value",
+          "ja": "入力値",
+          "es": "Valor de entrada",
+          "pt-BR": "Valor de entrada",
+          "zh-CN": "输入数值"
+        },
+        "type": "number",
+        "value": 100,
+        "min": 0,
+        "max": 10000000
+      },
+      {
+        "id": "unit",
+        "label": {
+          "ko": "입력 단위",
+          "en": "Input unit",
+          "ja": "入力単位",
+          "es": "Unidad de entrada",
+          "pt-BR": "Unidade de entrada",
+          "zh-CN": "输入单位"
+        },
+        "type": "select",
+        "value": "kw",
+        "options": [
+          {
+            "value": "kw",
+            "label": {
+              "ko": "kW",
+              "en": "kW",
+              "ja": "kW",
+              "es": "kW",
+              "pt-BR": "kW",
+              "zh-CN": "kW"
+            }
+          },
+          {
+            "value": "hp",
+            "label": {
+              "ko": "hp",
+              "en": "hp",
+              "ja": "hp",
+              "es": "hp",
+              "pt-BR": "hp",
+              "zh-CN": "hp"
+            }
+          },
+          {
+            "value": "ps",
+            "label": {
+              "ko": "PS",
+              "en": "PS",
+              "ja": "PS",
+              "es": "PS",
+              "pt-BR": "PS",
+              "zh-CN": "PS"
+            }
+          }
+        ]
+      }
+    ],
+    "results": [
+      {
+        "id": "kw",
+        "label": {
+          "ko": "킬로와트",
+          "en": "Kilowatts",
+          "ja": "キロワット",
+          "es": "Kilovatios",
+          "pt-BR": "Quilowatts",
+          "zh-CN": "千瓦"
+        },
+        "unit": "kW"
+      },
+      {
+        "id": "hp",
+        "label": {
+          "ko": "기계 마력",
+          "en": "Mechanical horsepower",
+          "ja": "英馬力",
+          "es": "Caballos mecánicos",
+          "pt-BR": "Cavalos mecânicos",
+          "zh-CN": "机械马力"
+        },
+        "unit": "hp"
+      },
+      {
+        "id": "ps",
+        "label": {
+          "ko": "미터법 마력",
+          "en": "Metric horsepower",
+          "ja": "仏馬力",
+          "es": "Caballos métricos",
+          "pt-BR": "Cavalos métricos",
+          "zh-CN": "公制马力"
+        },
+        "unit": "PS"
+      }
+    ],
+    "aliases": [
+      "kW hp 변환",
+      "horsepower calculator"
+    ],
+    "sources": [
+      {
+        "label": "NIST Guide to the SI · Conversion factors",
+        "url": "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8"
+      }
+    ]
+  },
+  {
+    "id": 246,
+    "slug": "solar-daily-energy-calculator",
+    "title": {
+      "ko": "태양광 발전량 계산기",
+      "en": "Solar panel energy calculator",
+      "ja": "太陽光発電量計算機",
+      "es": "Calculadora de producción de energía solar",
+      "pt-BR": "Calculadora de geração de energia solar",
+      "zh-CN": "光伏发电量计算器"
+    },
+    "note": {
+      "ko": "설비 정격에 대표 피크 일조 시간과 손실 보정값을 곱합니다. 같은 하루를 365일로 환산한 예측이며 실제 월별 날씨는 반영하지 않습니다.",
+      "en": "Multiply rated capacity by representative peak sun hours and the retained energy fraction. The annual projection repeats the same day for 365 days and does not model seasonal weather.",
+      "ja": "定格容量に代表ピーク日照時間と損失補正を掛けます。同じ1日を365日分に換算し、季節の天気はモデル化しません。",
+      "es": "Multiplica la capacidad por las horas solares pico representativas y la fracción que queda tras las pérdidas. La proyección anual repite ese día 365 veces, sin clima estacional.",
+      "pt-BR": "Multiplique a potência pelas horas de sol pleno representativas e pela fração após as perdas. A projeção anual repete esse dia 365 vezes, sem clima sazonal.",
+      "zh-CN": "用额定容量乘以代表性峰值日照时数及扣除损耗后的比例。年度结果按同样一天重复 365 天估算，不模拟季节天气。"
+    },
+    "fields": [
+      {
+        "id": "capacity",
+        "label": {
+          "ko": "설비 정격 용량 (kW)",
+          "en": "Rated array capacity (kW)",
+          "ja": "設備定格容量 (kW)",
+          "es": "Potencia nominal del conjunto (kW)",
+          "pt-BR": "Potência nominal do conjunto (kW)",
+          "zh-CN": "阵列额定容量 (kW)"
+        },
+        "type": "number",
+        "value": 3,
+        "min": 1e-06,
+        "max": 10000000
+      },
+      {
+        "id": "sun",
+        "label": {
+          "ko": "1일 피크 일조 시간 (h)",
+          "en": "Daily peak sun hours (h)",
+          "ja": "1日のピーク日照時間 (h)",
+          "es": "Horas solares pico al día (h)",
+          "pt-BR": "Horas de sol pleno por dia (h)",
+          "zh-CN": "日峰值日照时数 (h)"
+        },
+        "type": "number",
+        "value": 4,
+        "min": 0,
+        "max": 24
+      },
+      {
+        "id": "losses",
+        "label": {
+          "ko": "총 시스템 손실 (%)",
+          "en": "Total system losses (%)",
+          "ja": "システム総損失 (%)",
+          "es": "Pérdidas totales del sistema (%)",
+          "pt-BR": "Perdas totais do sistema (%)",
+          "zh-CN": "系统总损耗 (%)"
+        },
+        "type": "number",
+        "value": 18,
+        "min": 0,
+        "max": 100
+      }
+    ],
+    "results": [
+      {
+        "id": "daily",
+        "label": {
+          "ko": "하루 발전량",
+          "en": "Daily generation",
+          "ja": "1日発電量",
+          "es": "Generación diaria",
+          "pt-BR": "Geração diária",
+          "zh-CN": "日发电量"
+        },
+        "unit": "kWh"
+      },
+      {
+        "id": "monthly",
+        "label": {
+          "ko": "월평균 환산",
+          "en": "Equivalent monthly average",
+          "ja": "月平均換算",
+          "es": "Media mensual equivalente",
+          "pt-BR": "Média mensal equivalente",
+          "zh-CN": "月均折算"
+        },
+        "unit": "kWh"
+      },
+      {
+        "id": "annual",
+        "label": {
+          "ko": "연간 환산",
+          "en": "Equivalent annual generation",
+          "ja": "年換算発電量",
+          "es": "Generación anual equivalente",
+          "pt-BR": "Geração anual equivalente",
+          "zh-CN": "年发电折算"
+        },
+        "unit": "kWh"
+      }
+    ],
+    "aliases": [
+      "태양광 하루 발전량",
+      "solar panel calculator"
+    ],
+    "sources": [
+      {
+        "label": "PVWatts",
+        "url": "https://pvwatts.nlr.gov/docs/help_start.php"
+      }
+    ]
+  },
+  {
+    "id": 247,
+    "slug": "solar-panel-count-calculator",
+    "title": {
+      "ko": "태양광 패널 수량 계산기",
+      "en": "Solar panel sizing calculator",
+      "ja": "太陽光パネル枚数計算機",
+      "es": "Calculadora de cantidad de paneles solares",
+      "pt-BR": "Calculadora de número de painéis solares",
+      "zh-CN": "太阳能板数量计算器"
+    },
+    "note": {
+      "ko": "목표 하루 발전량을 패널 한 장의 예상 발전량으로 나눠 올림합니다. 일조와 손실이 같은 패널을 가정하며 지붕 배치와 계통 조건은 별도로 검토하세요.",
+      "en": "Divide your daily energy target by the estimated yield per panel and round up. All panels share the same sun exposure and losses. Check roof layout and system constraints separately.",
+      "ja": "1日の目標発電量を1枚の予想発電量で割り、切り上げます。各パネルの条件は同じとし、屋根配置と系統条件は別に確認します。",
+      "es": "Divide la energía diaria objetivo por el rendimiento de un panel y redondea hacia arriba. Se suponen mismas condiciones para todos los paneles. Revisa cubierta y sistema por separado.",
+      "pt-BR": "Divida a geração diária pretendida pela produção de um painel e arredonde para cima. Supõe-se a mesma condição para todos os painéis. Avalie telhado e sistema separadamente.",
+      "zh-CN": "把每日目标发电量除以单块板估计发电量并向上取整。假设各板日照及损耗相同，屋顶布局和系统条件另行核实。"
+    },
+    "fields": [
+      {
+        "id": "target",
+        "label": {
+          "ko": "목표 하루 발전량 (kWh)",
+          "en": "Daily energy target (kWh)",
+          "ja": "1日の目標発電量 (kWh)",
+          "es": "Energía diaria objetivo (kWh)",
+          "pt-BR": "Geração diária pretendida (kWh)",
+          "zh-CN": "每日目标发电量 (kWh)"
+        },
+        "type": "number",
+        "value": 10,
+        "min": 1e-06,
+        "max": 10000000
+      },
+      {
+        "id": "panel",
+        "label": {
+          "ko": "패널 한 장의 정격 출력 (W)",
+          "en": "Rated power per panel (W)",
+          "ja": "1枚の定格出力 (W)",
+          "es": "Potencia nominal por panel (W)",
+          "pt-BR": "Potência nominal por painel (W)",
+          "zh-CN": "单块板额定功率 (W)"
+        },
+        "type": "number",
+        "value": 420,
+        "min": 1e-06,
+        "max": 10000000
+      },
+      {
+        "id": "sun",
+        "label": {
+          "ko": "1일 피크 일조 시간 (h)",
+          "en": "Daily peak sun hours (h)",
+          "ja": "1日のピーク日照時間 (h)",
+          "es": "Horas solares pico al día (h)",
+          "pt-BR": "Horas de sol pleno por dia (h)",
+          "zh-CN": "日峰值日照时数 (h)"
+        },
+        "type": "number",
+        "value": 4,
+        "min": 1e-06,
+        "max": 24
+      },
+      {
+        "id": "losses",
+        "label": {
+          "ko": "총 시스템 손실 (%)",
+          "en": "Total system losses (%)",
+          "ja": "システム総損失 (%)",
+          "es": "Pérdidas totales del sistema (%)",
+          "pt-BR": "Perdas totais do sistema (%)",
+          "zh-CN": "系统总损耗 (%)"
+        },
+        "type": "number",
+        "value": 18,
+        "min": 0,
+        "max": 99.99
+      }
+    ],
+    "results": [
+      {
+        "id": "one",
+        "label": {
+          "ko": "패널 1장 예상 하루 발전량",
+          "en": "Daily yield per panel",
+          "ja": "1枚の1日予想発電量",
+          "es": "Producción diaria por panel",
+          "pt-BR": "Geração diária por painel",
+          "zh-CN": "单块板日发电量"
+        },
+        "unit": "kWh"
+      },
+      {
+        "id": "panels",
+        "label": {
+          "ko": "패널 수",
+          "en": "Number of panels",
+          "ja": "パネル枚数",
+          "es": "Número de paneles",
+          "pt-BR": "Número de painéis",
+          "zh-CN": "板数"
+        }
+      },
+      {
+        "id": "capacity",
+        "label": {
+          "ko": "설비 정격 용량",
+          "en": "Rated array capacity",
+          "ja": "設備定格容量",
+          "es": "Potencia nominal del conjunto",
+          "pt-BR": "Potência nominal do conjunto",
+          "zh-CN": "阵列额定容量"
+        },
+        "unit": "kW"
+      },
+      {
+        "id": "expected",
+        "label": {
+          "ko": "배치 후 예상 하루 발전량",
+          "en": "Expected daily generation",
+          "ja": "設置枚数の予想1日発電量",
+          "es": "Generación diaria estimada",
+          "pt-BR": "Geração diária estimada",
+          "zh-CN": "按板数估计日发电量"
+        },
+        "unit": "kWh"
+      }
+    ],
+    "aliases": [
+      "태양광 패널 몇 장",
+      "solar panel sizing"
+    ],
+    "sources": [
+      {
+        "label": "PVWatts",
+        "url": "https://pvwatts.nlr.gov/docs/help_start.php"
+      }
+    ]
+  },
+  {
+    "id": 248,
+    "slug": "inverter-capacity-calculator",
+    "title": {
+      "ko": "인버터 용량 계산기",
+      "en": "Inverter size calculator",
+      "ja": "インバーター容量計算機",
+      "es": "Calculadora de capacidad del inversor",
+      "pt-BR": "Calculadora de potência do inversor",
+      "zh-CN": "逆变器容量计算器"
+    },
+    "note": {
+      "ko": "동시에 쓰는 기기의 연속 부하와 기동 시 전체 부하, 같은 가정 역률과 여유율로 W와 VA를 비교합니다. 제조사 정격, 피크 허용 시간과 공급 조건을 따로 확인하세요.",
+      "en": "Enter combined running and startup loads. Apply the same assumed power factor and margin to estimate W and VA. Check actual ratings, surge duration, and supply requirements separately.",
+      "ja": "同時使用機器の定常時と始動時の合計負荷から、同じ想定力率と余裕率でW・VAを求めます。定格とピーク時間、電源条件は別に確認します。",
+      "es": "Usa la carga total continua y de arranque. Aplica el mismo factor de potencia y margen para estimar W y VA. Verifica la placa, duración de pico y alimentación por separado.",
+      "pt-BR": "Use as cargas totais em regime e na partida. Aplique o mesmo fator de potência e margem para estimar W e VA. Confira a placa, a duração do pico e a alimentação.",
+      "zh-CN": "填写同时用电设备的持续及启动总负载。按相同功率因数和余量估算 W 与 VA。设备额定值、峰值持续时间及供电条件需另行核实。"
+    },
+    "fields": [
+      {
+        "id": "watts",
+        "label": {
+          "ko": "동시 연속 부하 (W)",
+          "en": "Combined continuous load (W)",
+          "ja": "同時定常負荷 (W)",
+          "es": "Carga continua total (W)",
+          "pt-BR": "Carga contínua total (W)",
+          "zh-CN": "持续总负载 (W)"
+        },
+        "type": "number",
+        "value": 600,
+        "min": 0,
+        "max": 10000000
+      },
+      {
+        "id": "surge",
+        "label": {
+          "ko": "기동 시 전체 부하 (W)",
+          "en": "Total startup load (W)",
+          "ja": "始動時の合計負荷 (W)",
+          "es": "Carga de arranque total (W)",
+          "pt-BR": "Carga na partida total (W)",
+          "zh-CN": "启动总负载 (W)"
+        },
+        "type": "number",
+        "value": 1200,
+        "min": 0,
+        "max": 10000000
+      },
+      {
+        "id": "pf",
+        "label": {
+          "ko": "가정 역률",
+          "en": "Assumed power factor",
+          "ja": "想定力率",
+          "es": "Factor de potencia supuesto",
+          "pt-BR": "Fator de potência adotado",
+          "zh-CN": "假设功率因数"
+        },
+        "type": "number",
+        "value": 0.8,
+        "min": 0.01,
+        "max": 1
+      },
+      {
+        "id": "extra",
+        "label": {
+          "ko": "여유율 (%)",
+          "en": "Allowance (%)",
+          "ja": "余裕率 (%)",
+          "es": "Margen (%)",
+          "pt-BR": "Margem (%)",
+          "zh-CN": "余量 (%)"
+        },
+        "type": "number",
+        "value": 20,
+        "min": 0,
+        "max": 100
+      }
+    ],
+    "results": [
+      {
+        "id": "continuous",
+        "label": {
+          "ko": "연속 유효전력",
+          "en": "Continuous real power",
+          "ja": "連続の有効電力",
+          "es": "Potencia activa continua",
+          "pt-BR": "Potência ativa contínua",
+          "zh-CN": "持续有功功率"
+        },
+        "unit": "W"
+      },
+      {
+        "id": "continuousVA",
+        "label": {
+          "ko": "연속 피상전력",
+          "en": "Continuous apparent power",
+          "ja": "連続の皮相電力",
+          "es": "Potencia aparente continua",
+          "pt-BR": "Potência aparente contínua",
+          "zh-CN": "持续视在功率"
+        },
+        "unit": "VA"
+      },
+      {
+        "id": "peak",
+        "label": {
+          "ko": "피크 유효전력",
+          "en": "Peak real power",
+          "ja": "ピーク有効電力",
+          "es": "Potencia activa de pico",
+          "pt-BR": "Potência ativa de pico",
+          "zh-CN": "峰值有功功率"
+        },
+        "unit": "W"
+      },
+      {
+        "id": "peakVA",
+        "label": {
+          "ko": "피크 피상전력",
+          "en": "Peak apparent power",
+          "ja": "ピーク皮相電力",
+          "es": "Potencia aparente de pico",
+          "pt-BR": "Potência aparente de pico",
+          "zh-CN": "峰值视在功率"
+        },
+        "unit": "VA"
+      }
+    ],
+    "aliases": [
+      "인버터 몇 W",
+      "inverter size calculator"
+    ],
+    "sources": [
+      {
+        "label": "Victron Energy · Inverter ratings",
+        "url": "https://www.victronenergy.com/inverters-chargers/help-me-choose"
+      }
+    ]
+  },
+  {
+    "id": 249,
+    "slug": "battery-charge-time-calculator",
+    "title": {
+      "ko": "배터리 충전시간 계산기",
+      "en": "Battery charge time calculator",
+      "ja": "バッテリー充電時間計算機",
+      "es": "Calculadora de tiempo de carga de batería",
+      "pt-BR": "Calculadora de tempo de carga de bateria",
+      "zh-CN": "电池充电时间计算器"
+    },
+    "note": {
+      "ko": "필요한 Ah를 충전 전류와 효율로 나눈 일정 전류 모형입니다. 완충 직전 전류 감소나 보호 회로 동작은 달라질 수 있으니 충전기와 배터리 사양을 확인하세요.",
+      "en": "Estimate time by dividing required amp-hours by the effective constant charging current. Near-full taper and protection effects vary by charger and battery.",
+      "ja": "必要なAhを一定とみなした有効充電電流で割ります。満充電手前の電流低下や保護動作は充電器と電池の仕様で異なります。",
+      "es": "Divide los amperios-hora necesarios por la corriente de carga efectiva constante. La reducción cerca de carga completa y la protección dependen del equipo.",
+      "pt-BR": "Divida os ampères-hora necessários pela corrente efetiva constante de carga. Redução perto da carga completa e proteções variam com bateria e carregador.",
+      "zh-CN": "将所需安时除以恒定有效充电电流。充满前电流下降和保护机制因电池与充电器而异。"
+    },
+    "fields": [
+      {
+        "id": "capacity",
+        "label": {
+          "ko": "배터리 용량 (Ah)",
+          "en": "Battery capacity (Ah)",
+          "ja": "電池容量 (Ah)",
+          "es": "Capacidad de batería (Ah)",
+          "pt-BR": "Capacidade da bateria (Ah)",
+          "zh-CN": "电池容量 (Ah)"
+        },
+        "type": "number",
+        "value": 100,
+        "min": 1e-06,
+        "max": 10000000
+      },
+      {
+        "id": "current",
+        "label": {
+          "ko": "충전기 출력 전류 (A)",
+          "en": "Charger output current (A)",
+          "ja": "充電器の出力電流 (A)",
+          "es": "Corriente de carga (A)",
+          "pt-BR": "Corrente do carregador (A)",
+          "zh-CN": "充电器输出电流 (A)"
+        },
+        "type": "number",
+        "value": 20,
+        "min": 1e-06,
+        "max": 10000000
+      },
+      {
+        "id": "start",
+        "label": {
+          "ko": "시작 충전율 (%)",
+          "en": "Initial charge level (%)",
+          "ja": "充電開始時 (%)",
+          "es": "Nivel inicial (%)",
+          "pt-BR": "Nível inicial (%)",
+          "zh-CN": "初始电量 (%)"
+        },
+        "type": "number",
+        "value": 20,
+        "min": 0,
+        "max": 100
+      },
+      {
+        "id": "end",
+        "label": {
+          "ko": "목표 충전율 (%)",
+          "en": "Target charge level (%)",
+          "ja": "目標充電率 (%)",
+          "es": "Nivel objetivo (%)",
+          "pt-BR": "Nível desejado (%)",
+          "zh-CN": "目标电量 (%)"
+        },
+        "type": "number",
+        "value": 90,
+        "min": 0,
+        "max": 100
+      },
+      {
+        "id": "efficiency",
+        "label": {
+          "ko": "전하 전달 효율 (%)",
+          "en": "Charge transfer efficiency (%)",
+          "ja": "充電の電荷効率 (%)",
+          "es": "Eficiencia de transferencia de carga (%)",
+          "pt-BR": "Eficiência de transferência de carga (%)",
+          "zh-CN": "电荷传递效率 (%)"
+        },
+        "type": "number",
+        "value": 90,
+        "min": 0.01,
+        "max": 100
+      }
+    ],
+    "results": [
+      {
+        "id": "amount",
+        "label": {
+          "ko": "필요한 충전량",
+          "en": "Charge needed",
+          "ja": "必要な充電量",
+          "es": "Carga necesaria",
+          "pt-BR": "Carga necessária",
+          "zh-CN": "所需充电量"
+        },
+        "unit": "Ah"
+      },
+      {
+        "id": "hours",
+        "label": {
+          "ko": "예상 시간",
+          "en": "Estimated hours",
+          "ja": "推定時間",
+          "es": "Horas estimadas",
+          "pt-BR": "Horas estimadas",
+          "zh-CN": "预计小时数"
+        },
+        "unit": "h"
+      },
+      {
+        "id": "minutes",
+        "label": {
+          "ko": "예상 분",
+          "en": "Estimated minutes",
+          "ja": "推定分数",
+          "es": "Minutos estimados",
+          "pt-BR": "Minutos estimados",
+          "zh-CN": "预计分钟数"
+        },
+        "unit": "min"
+      }
+    ],
+    "aliases": [
+      "배터리 완충 시간",
+      "battery charge time"
+    ],
+    "sources": [
+      {
+        "label": "Victron Energy · Battery charging",
+        "url": "https://www.victronenergy.com/media/pg/Lithium_NG_battery_12%2C8_V/en/installation.html"
+      }
+    ]
+  },
+  {
+    "id": 250,
+    "slug": "series-parallel-battery-capacity-calculator",
+    "title": {
+      "ko": "배터리 직렬·병렬 용량 계산기",
+      "en": "Battery bank series and parallel calculator",
+      "ja": "バッテリー直列・並列容量計算機",
+      "es": "Calculadora de baterías en serie y paralelo",
+      "pt-BR": "Calculadora de baterias em série e paralelo",
+      "zh-CN": "电池串并联容量计算器"
+    },
+    "note": {
+      "ko": "정격 전압과 용량이 같은 셀을 가정합니다. 직렬은 전압, 병렬은 Ah가 합산됩니다. 이론 정격이며 연결 가능 여부와 보호 조건은 제조사 자료를 확인하세요.",
+      "en": "Assume identical cells with the same rated voltage and capacity. Series adds voltage and parallel adds amp-hours. Check manufacturer compatibility and protection separately.",
+      "ja": "定格電圧と容量が同じセルを想定します。直列では電圧、並列ではAhが合算されます。接続可否と保護条件はメーカー仕様を確認します。",
+      "es": "Supone celdas idénticas con la misma tensión y capacidad. La serie suma tensión y el paralelo suma Ah. Confirma compatibilidad y protección con el fabricante.",
+      "pt-BR": "Considere células idênticas com a mesma tensão e capacidade. Em série somam-se tensões e em paralelo somam-se Ah. Confira compatibilidade e proteção com o fabricante.",
+      "zh-CN": "假设各单体电池的额定电压和容量相同。串联叠加电压，并联叠加安时。兼容性和保护条件请核对厂家资料。"
+    },
+    "fields": [
+      {
+        "id": "voltage",
+        "label": {
+          "ko": "셀 하나의 정격 전압 (V)",
+          "en": "Rated cell voltage (V)",
+          "ja": "セル1個の定格電圧 (V)",
+          "es": "Tensión nominal por celda (V)",
+          "pt-BR": "Tensão nominal por célula (V)",
+          "zh-CN": "单体额定电压 (V)"
+        },
+        "type": "number",
+        "value": 3.2,
+        "min": 1e-06,
+        "max": 10000000
+      },
+      {
+        "id": "capacity",
+        "label": {
+          "ko": "셀 하나의 정격 용량 (Ah)",
+          "en": "Rated cell capacity (Ah)",
+          "ja": "セル1個の定格容量 (Ah)",
+          "es": "Capacidad nominal por celda (Ah)",
+          "pt-BR": "Capacidade nominal por célula (Ah)",
+          "zh-CN": "单体额定容量 (Ah)"
+        },
+        "type": "number",
+        "value": 10,
+        "min": 1e-06,
+        "max": 10000000
+      },
+      {
+        "id": "series",
+        "label": {
+          "ko": "직렬 셀 수",
+          "en": "Cells in series",
+          "ja": "直列セル数",
+          "es": "Celdas en serie",
+          "pt-BR": "Células em série",
+          "zh-CN": "串联单体数"
+        },
+        "type": "number",
+        "value": 4,
+        "min": 1,
+        "max": 500,
+        "step": 1
+      },
+      {
+        "id": "parallel",
+        "label": {
+          "ko": "병렬 스트링 수",
+          "en": "Parallel strings",
+          "ja": "並列ストリング数",
+          "es": "Ramas en paralelo",
+          "pt-BR": "Ramos em paralelo",
+          "zh-CN": "并联支路数"
+        },
+        "type": "number",
+        "value": 2,
+        "min": 1,
+        "max": 500,
+        "step": 1
+      }
+    ],
+    "results": [
+      {
+        "id": "voltage",
+        "label": {
+          "ko": "팩 정격 전압",
+          "en": "Rated bank voltage",
+          "ja": "パック定格電圧",
+          "es": "Tensión nominal del conjunto",
+          "pt-BR": "Tensão nominal do conjunto",
+          "zh-CN": "电池组额定电压"
+        },
+        "unit": "V"
+      },
+      {
+        "id": "capacity",
+        "label": {
+          "ko": "팩 정격 용량",
+          "en": "Rated bank capacity",
+          "ja": "パック定格容量",
+          "es": "Capacidad nominal del conjunto",
+          "pt-BR": "Capacidade nominal do conjunto",
+          "zh-CN": "电池组额定容量"
+        },
+        "unit": "Ah"
+      },
+      {
+        "id": "energy",
+        "label": {
+          "ko": "팩 정격 에너지",
+          "en": "Rated bank energy",
+          "ja": "パック定格エネルギー",
+          "es": "Energía nominal del conjunto",
+          "pt-BR": "Energia nominal do conjunto",
+          "zh-CN": "电池组额定能量"
+        },
+        "unit": "Wh"
+      },
+      {
+        "id": "units",
+        "label": {
+          "ko": "셀 총수",
+          "en": "Total cells",
+          "ja": "セルの合計数",
+          "es": "Celdas totales",
+          "pt-BR": "Total de células",
+          "zh-CN": "单体总数"
+        }
+      }
+    ],
+    "aliases": [
+      "배터리 팩 전압",
+      "battery bank calculator"
+    ],
+    "sources": [
+      {
+        "label": "Victron Energy · Battery bank",
+        "url": "https://www.victronenergy.com/media/pg/The_Wiring_Unlimited_book/en/battery-bank-wiring.html"
+      }
+    ]
+  }
+]

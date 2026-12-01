@@ -38,8 +38,8 @@ class ToolFinderTests(unittest.TestCase):
 
     def test_reviewed_current_candidates(self):
         items = tool_finder.build_tool_finder_items()
-        self.assertEqual(len(items), 247)
-        self.assertEqual(len({item['path'] for item in items}), 247)
+        self.assertEqual(len(items), 347)
+        self.assertEqual(len({item['path'] for item in items}), 347)
         self.assertTrue({'/100-day-calculator', '/time-duration-calculator', '/date-add-subtract-calculator', '/lunar-birthday-calculator'}.issubset({x['path'] for x in items}))
 
     def test_unpublished_nonindexable_and_foreign_only_excluded(self):
@@ -89,7 +89,7 @@ class ToolFinderHomeTests(unittest.TestCase):
             self.assertEqual(response.status_code, 200)
             html = response.get_data(as_text=True)
             elements = Elements(html).elements
-            self.assertEqual(len([a for t,a in elements if 'data-tool-endpoint' in a]), 247)
+            self.assertEqual(len([a for t,a in elements if 'data-tool-endpoint' in a]), 347)
             input_attrs = next(a for t,a in elements if a.get('id') == 'tool-finder-input')
             self.assertNotIn('name', input_attrs)
             self.assertTrue(any('hidden' in a for t,a in elements if 'data-tool-controls' in a))

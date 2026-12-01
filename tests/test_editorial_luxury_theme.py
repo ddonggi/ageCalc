@@ -479,7 +479,7 @@ class EditorialLuxuryThemeTests(unittest.TestCase):
     def test_home_prioritizes_life_paths_and_aligns_hub_actions(self):
         source = Path("templates/index.html").read_text()
         self.assertLess(source.index('class="section-shell home-life-hubs"'), source.index('class="section-shell home-quick-tools"'))
-        self.assertEqual(15, self.client.get("/").get_data(as_text=True).count("계산하러 가기"))
+        self.assertEqual(23, self.client.get("/").get_data(as_text=True).count("계산하러 가기"))
         self.assertNotIn("허브 보기", source)
 
         theme_css = Path("static/css/editorial-luxury.css").read_text()

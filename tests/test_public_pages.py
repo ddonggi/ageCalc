@@ -1991,7 +1991,8 @@ assert.doesNotMatch(html, /birth_date=|year=|month=|day=/);
 
     def test_life_hub_pages_remain_accessible_but_noindex_during_review(self):
         client = app.test_client()
-        expected_hubs = {str(hub["path"]): str(hub["title"]) for hub in HUB_PAGES}
+        HUB_PAGE_BY_PATH = {str(hub["path"]): hub for hub in HUB_PAGES}
+        expected_hubs = {path: str(hub["title"]) for path, hub in HUB_PAGE_BY_PATH.items()}
 
         for path, title in expected_hubs.items():
             with self.subTest(path=path):
@@ -2007,7 +2008,7 @@ assert.doesNotMatch(html, /birth_date=|year=|month=|day=/);
                 )
                 self.assertIn('name="description"', html)
                 self.assertIn("계산기 목록", html)
-                if path not in ("/pay-work/", "/housing/", "/transport/", "/digital/"):
+                if HUB_PAGE_BY_PATH[path]["usage_guide"]:
                     self.assertIn("더 살펴보기", html)
                     self.assertIn("운영 기준", html)
                 self.assertNotIn("google-adsense-account", html)
@@ -3682,10 +3683,10 @@ assert.doesNotMatch(html, /birth_date=|year=|month=|day=/);
         with app.test_request_context("/"):
             html = render_template("partials/header.html", blog_public_indexable=False)
 
-        self.assertEqual(15, html.count('class="mobile-hub-group"'))
+        self.assertEqual(23, html.count('class="mobile-hub-group"'))
         self.assertNotIn("mobile-nav-group-toggle", html)
         self.assertNotIn("mobile-nav-home", html)
-        self.assertIn("카테고리 15개", html)
+        self.assertIn("카테고리 23개", html)
         for hub in NAVIGATION_HUBS:
             key = str(hub["key"])
             block = html.split(f'id="mobile-hub-{key}"', 1)[1].split("</section>", 1)[0]
@@ -4350,8 +4351,8 @@ assert.doesNotMatch(html, /birth_date=|year=|month=|day=/);
 
         self.assertEqual(response.status_code, 200)
         html = response.get_data(as_text=True)
-        self.assertIn("15개의 계산기 카테고리", html)
-        self.assertEqual(15, html.count('class="home-life-hub-card'))
+        self.assertIn("23개의 계산기 카테고리", html)
+        self.assertEqual(23, html.count('class="home-life-hub-card'))
         for hub in NAVIGATION_HUBS:
             self.assertIn(f'href="{hub["path"]}"', html)
         self.assertNotIn("표·비교 모음", html)
@@ -4870,6 +4871,14 @@ assert.doesNotMatch(html, /birth_date=|year=|month=|day=/);
             "https://agecalc.cloud/sitemaps/transport.xml",
             "https://agecalc.cloud/sitemaps/digital.xml",
             "https://agecalc.cloud/sitemaps/sports.xml",
+            "https://agecalc.cloud/sitemaps/construction.xml",
+            "https://agecalc.cloud/sitemaps/statistics.xml",
+            "https://agecalc.cloud/sitemaps/physics.xml",
+            "https://agecalc.cloud/sitemaps/energy.xml",
+            "https://agecalc.cloud/sitemaps/photo-video.xml",
+            "https://agecalc.cloud/sitemaps/cooking.xml",
+            "https://agecalc.cloud/sitemaps/logistics.xml",
+            "https://agecalc.cloud/sitemaps/productivity.xml",
             "https://agecalc.cloud/sitemaps/guides.xml",
         }
         self.assertEqual(expected_children, set(child_locations))
