@@ -28,7 +28,11 @@ class PhotoToolRoutesTests(unittest.TestCase):
             for prefix in ('', '/en', '/ja', '/es', '/pt-br', '/zh-cn'):
                 for category, slugs in categories.items():
                     if prefix and category == 'tax':
-                        self.assertEqual(client.get(prefix + '/tax/').status_code, 404)
+                        hub = client.get(prefix + '/tax/')
+                        self.assertEqual(hub.status_code, 200)
+                        links = LinkTargets(hub.get_data(as_text=True)).hrefs
+                        self.assertIn(prefix + '/business-net-profit-calculator', links)
+                        self.assertTrue(all(prefix + '/' + slug not in links for slug in slugs))
                     if prefix and category in ('tax', 'finance'):
                         for slug in slugs:
                             self.assertEqual(client.get(prefix + '/' + slug).status_code, 404)

@@ -544,7 +544,7 @@ assert.strictEqual(publisherRefreshes, 0);
         client = app.test_client()
         cases = {
             "age-tools": "나이 계산기",
-            "education": "학교 계산기",
+            "education": "교육·시험 계산기",
             "anniversary": "기념일·날짜 계산기",
             "pets": "반려동물 계산기",
         }
@@ -1242,7 +1242,9 @@ assert.strictEqual(publisherRefreshes, 0);
 
         education_hub = next(hub for hub in HUB_PAGES if hub["key"] == "education")
         self.assertEqual(
-            [(link["endpoint"], link["label"]) for link in education_hub["tool_links"]],
+            [(link["endpoint"], link["label"]) for link in (
+                *education_hub["primary_links"], *education_hub["supporting_links"],
+            )],
             [
                 ("school_grade_calculator", "학년 계산기"),
                 ("college_entry_year_calculator", "학번 계산기"),
