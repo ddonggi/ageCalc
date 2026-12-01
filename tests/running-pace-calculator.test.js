@@ -21,6 +21,22 @@ test('fractional last kilometre and sub-km events finish exactly on target', () 
     assert.equal(elapsedClock(3601), '1:00:01');
 });
 
+test('mile pace rounds once from the original distance and time', () => {
+    for (const [distance, time, kmPace, milePace] of [
+        ['10', '55:00', 330, 531],
+        ['10', '55:04', 330, 532],
+        ['0.4', '2:07', 318, 511],
+        ['0.0256', '1:40', 3906, 6287],
+        ['42.195', '4:29:59', 384, 618],
+        ['200', '0:01', 0, 0],
+        ['0.001', '999:59:59', 3599999000, 5793636791],
+    ]) {
+        const result = pacePlan(distance, time);
+        assert.equal(result.pace, kmPace);
+        assert.equal(result.pacePerMile, milePace);
+    }
+});
+
 test('rejects missing, malformed or unsupported inputs', () => {
     for (const distance of ['0', '-2', '3.00123', '0.0001','201', '5e1']) {
         assert.throws(() => pacePlan(distance, '55:00'));

@@ -23,7 +23,13 @@ function pacePlan(distanceText, durationText) {
         rows.push({distance: point / unitsPerKm, split: elapsed - previous, elapsed});
         previous = elapsed;
     }
-    return {pace: Math.round(seconds * unitsPerKm / units), rows};
+    const millimetersPerMile = 1_609_344;
+    const distanceMillimeters = units * 100;
+    return {
+        pace: Math.round(seconds * unitsPerKm / units),
+        pacePerMile: Math.round(seconds * millimetersPerMile / distanceMillimeters),
+        rows,
+    };
 }
 
 function elapsedClock(seconds) {
@@ -39,6 +45,7 @@ if (typeof document !== 'undefined') {
     const result = document.getElementById('pace-result');
     const error = document.getElementById('pace-error');
     const answer = document.getElementById('pace-answer');
+    const mileTime = document.getElementById('pace-mile-time');
     const body = document.getElementById('pace-rows');
     form.addEventListener('input', () => {
         result.hidden = true;
@@ -49,8 +56,11 @@ if (typeof document !== 'undefined') {
         result.hidden = true;
         error.textContent = '';
         try {
-            const {pace, rows} = pacePlan(document.getElementById('pace-distance').value, document.getElementById('pace-time').value);
+            const {pace, pacePerMile, rows} = pacePlan(document.getElementById('pace-distance').value, document.getElementById('pace-time').value);
             answer.textContent = '평균 페이스 · 1km당 ' + Math.floor(pace / 60) + '분 ' + pace % 60 + '초';
+            const mileHours = Math.floor(pacePerMile / 3600);
+            const mileMinutes = Math.floor(pacePerMile / 60) % 60;
+            mileTime.textContent = (mileHours ? mileHours + '시간 ' : '') + mileMinutes + '분 ' + pacePerMile % 60 + '초';
             body.replaceChildren();
             for (const row of rows) {
                 const tr = body.insertRow();
