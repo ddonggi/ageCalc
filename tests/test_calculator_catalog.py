@@ -1,0 +1,67 @@
+"""Route, discovery and browser-only input contract for the 100-tool expansion."""
+
+import unittest
+from urllib.parse import urlsplit
+
+from app import app
+from content.calculator_catalog import CALCULATORS, calculator_form
+from content.hub_pages import HUB_PAGE_BY_KEY
+from content.locale_config import ALL_LOCALES, locale_path
+from tests.test_i18n import Markup
+
+
+class CalculatorCatalogTest(unittest.TestCase):
+    def test_complete_ordered_catalog_and_locale_contract(self):
+        self.assertEqual([item['id'] for item in CALCULATORS], list(range(1, 101)))
+        domestic = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 14, 15, 21, 22, 28, 32,
+                    33, 34, 35, 36, 37, 38, 40, 59, 79, 80, 91, 92, 93, 94}
+        self.assertEqual({item['id'] for item in CALCULATORS if item['locales'] == ('ko',)}, domestic)
+        self.assertEqual(440, sum(len(item['locales']) for item in CALCULATORS))
+        for item in CALCULATORS:
+            for locale in item['locales']:
+                with self.subTest(number=item['id'], locale=locale):
+                    form = calculator_form(item['key'], locale)
+                    self.assertTrue(item['title'][locale].strip())
+                    self.assertTrue(form['note'].strip())
+                    for field in form['fields']:
+                        self.assertTrue(field['label'].strip())
+                        if field['type'] == 'select':
+                            self.assertIn(str(field['value']), [str(option['value']) for option in field['options']])
+                    for source in form['sources']:
+                        self.assertEqual(urlsplit(source['url']).scheme, 'https')
+                    self.assertIn(item['key'], {link['endpoint'] for link in HUB_PAGE_BY_KEY[item['hub']]['tool_links']})
+
+    def test_all_localized_routes_have_self_canonical_and_accurate_alternates(self):
+        client = app.test_client()
+        for item in CALCULATORS:
+            paths = {locale: locale_path(locale, item['slug']) for locale in item['locales']}
+            for locale, path in paths.items():
+                with self.subTest(number=item['id'], locale=locale):
+                    response = client.get(path)
+                    self.assertEqual(200, response.status_code)
+                    self.assertEqual('no-referrer', response.headers.get('Referrer-Policy'))
+                    html = response.get_data(as_text=True)
+                    markup = Markup(html)
+                    self.assertEqual(locale, markup.attrs('html')[0]['lang'])
+                    self.assertEqual('https://agecalc.cloud' + path, markup.attrs('link', rel='canonical')[0]['href'])
+                    self.assertEqual(len(paths) if len(paths) > 1 else 0, len(markup.attrs('link', rel='alternate')))
+                    self.assertIn(f'data-calculation="{item["id"]}"', html)
+                    self.assertFalse(any('name' in attrs for attrs in markup.attrs('input') + markup.attrs('select')))
+                    self.assertNotIn('tracking-config', html)
+                    self.assertNotIn('adsbygoogle.js', html)
+
+
+    def test_weight_timeline_loads_calendar_math_before_its_engine(self):
+        html = app.test_client().get('/weight-loss-timeline-calculator').get_data(as_text=True)
+        self.assertLess(html.index('global-calculations.js'), html.index('calculator-100-dates.js'))
+
+    def test_private_input_query_and_domestic_url_policy(self):
+        client = app.test_client()
+        domestic = next(item for item in CALCULATORS if item['id'] == 1)
+        path = locale_path('ko', domestic['slug'])
+        for locale in ALL_LOCALES[1:]:
+            self.assertEqual(404, client.get(locale_path(locale, domestic['slug'])).status_code)
+        response = client.get(f'{path}?salary=catalog-private-sentinel')
+        self.assertNotIn('catalog-private-sentinel', response.get_data(as_text=True))
+        self.assertEqual('no-store', response.headers.get('Cache-Control'))
+        self.assertEqual('noindex, follow', response.headers.get('X-Robots-Tag'))

@@ -1,6 +1,7 @@
 from __future__ import annotations
 from content.korean_holiday_copy import HOLIDAY_COPY
 
+from content.calculator_catalog import CALCULATORS, CATALOG_LASTMOD, NEW_HUB_TITLES
 from content.guide_pages import GUIDE_PAGES
 from content.hub_pages import HUB_PAGE_BY_KEY, HUB_PAGES, LOCALIZED_HUB_LOCALES
 from content.locale_config import ALL_LOCALES, locale_path
@@ -13,6 +14,9 @@ FINANCE_CALCULATOR_KEYS = (
 
 # These are functional equivalents; Korean paths remain the established paths.
 LOCALIZED_PAGE_SETTINGS = {
+    **{item['key']: {'slug': item['slug'], 'template': 'partials/catalog-calculator.html',
+                    'lastmod': CATALOG_LASTMOD, 'register_ko': True}
+       for item in CALCULATORS},
     **{key: {'slug': key.replace('_', '-'), 'template': f'partials/{template}.html',
              'lastmod': '2026-12-01', 'register_ko': True}
        for key, _, _, _, template, _ in GLOBAL_TOOLS},
@@ -37,6 +41,7 @@ LOCALIZED_PAGE_SETTINGS = {
 
 # No third-party collection scripts on these input-sensitive calculator pages.
 PRIVACY_NO_THIRD_PARTY_PATHS = frozenset({
+    *(locale_path(locale, item['slug']) for item in CALCULATORS for locale in item['locales']),
     *(locale_path(locale, LOCALIZED_PAGE_SETTINGS[key]['slug'])
       for key in FINANCE_CALCULATOR_KEYS for locale in ALL_LOCALES),
     *(locale_path(locale, key.replace('_', '-'))
@@ -145,7 +150,14 @@ def _page(
 
 
 STATIC_PAGE_REGISTRY = (
-    *(_page(key, '/' + key.replace('_', '-'), hub, title, summary,
+    *(_page(item['key'], '/' + item['slug'], item['hub'], item['title']['ko'],
+            item.get('description', item['note'])['ko'],
+            related_endpoints=tuple(other['key'] for other in CALCULATORS
+                                    if other['hub'] == item['hub'] and other['id'] != item['id'])[:5],
+            lastmod=CATALOG_LASTMOD, locales=item['locales'],
+            culture='korean' if len(item['locales']) == 1 else 'global')
+      for item in CALCULATORS),
+    *(_page(key, '/' + key.replace('_', '-'), 'pay-work' if hub == 'finance' else hub, title, summary,
             related_endpoints=tuple(other for other, _, _, category, _, _ in PHOTO_TOOLS
                                     if other != key and category == hub),
             lastmod='2026-12-01')
@@ -494,7 +506,7 @@ STATIC_PAGE_REGISTRY = (
         lastmod="2026-11-30",
     ),
     _page(
-        "hourly_pay_calculator", "/hourly-pay-calculator", "finance", "시급·기본급 계산기",
+        "hourly_pay_calculator", "/hourly-pay-calculator", "pay-work", "시급·기본급 계산기",
         "휴게를 뺀 근무시간과 시급으로 기본급을 구하고 수당과 공제를 각각 반영하세요.", related_endpoints=("weekly_work_hours_calculator",),
         lastmod="2026-11-30",
     ),
@@ -642,7 +654,7 @@ HUB_PAGE_REGISTRY = tuple(
         **({"supported_locales": ("ko", *LOCALIZED_HUB_LOCALES[hub["key"]]), "localization": {
             "slug": hub["slug"] + "/", "template": "partials/new-calculators.html", "lastmod": "2026-12-01" if hub["key"] in {"finance", "health-family", "daily-tools"} else "2026-11-30",
         }} if hub["key"] in LOCALIZED_HUB_LOCALES else {}),
-        "lastmod": "2026-12-01" if hub["key"] in {"finance", "tax", "health-family", "daily-tools"} else "2026-11-30" if hub["key"] in {"finance", "math", "new-calculators", "work-time", "sports"} else "2026-06-22",
+        "lastmod": CATALOG_LASTMOD if hub["key"] in NEW_HUB_TITLES or any(item["hub"] == hub["key"] for item in CALCULATORS) else "2026-12-01" if hub["key"] in {"finance", "tax", "health-family", "daily-tools"} else "2026-11-30" if hub["key"] in {"finance", "math", "new-calculators", "work-time", "sports"} else "2026-06-22",
         "priority": "core",
         "related_endpoints": tuple(link["endpoint"] for link in hub["primary_links"]),
         "related_link_groups": _related_link_groups(
@@ -798,6 +810,7 @@ SITEMAP_GROUPS = (
     "tax",
     "health-family",
     "daily-tools",
+    *NEW_HUB_TITLES,
     "guides",
 )
 

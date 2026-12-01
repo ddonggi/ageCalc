@@ -61,6 +61,7 @@
             </div>
         </section>
 
+        {% if hub.usage_guide %}
         <section class="section-shell direct-answer" aria-label="{{ hub.title }} 바로 답변">
             <div class="section-heading">
                 <p class="eyebrow">바로 답변</p>
@@ -100,7 +101,7 @@
                 {% elif hub.key == 'finance' %}
                 <a href="{{ url_for('weekly_work_hours_calculator') }}"><strong>주간 근무시간 계산기</strong><span>휴게를 제외한 일주일 근무시간을 구한 뒤 기본급 계산기로 가져옵니다.</span></a>
                 {% elif hub.key == 'math' %}
-                <a href="{{ url_for('life_hub', hub_slug='finance') }}"><strong>금융·급여 계산기</strong><span>금리로 예금과 적금 이자를 비교하거나 월 저축액과 기본급을 구합니다.</span></a>
+                <a href="{{ url_for('life_hub', hub_slug='finance') }}"><strong>금융·투자 계산기</strong><span>예·적금 이자를 비교하거나 월 저축액과 대출 상환액을 계산합니다.</span></a>
                 {% endif %}
                 {% for link in hub.supporting_links %}
                 <a href="{{ url_for(link.endpoint) }}">
@@ -133,6 +134,7 @@
             {% endif %}
         </section>
 
+        {% endif %}
         </main>
         {% include 'partials/footer.html' %}
     </div>

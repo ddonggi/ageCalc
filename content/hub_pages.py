@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from content.calculator_catalog import CALCULATORS, HUB_CATALOG_TITLES, HUB_CATALOG_DESCRIPTIONS, NEW_HUB_DESCRIPTIONS, NEW_HUB_TITLES
 from content.photo_tools import PHOTO_TOOLS
 
 
@@ -293,19 +294,19 @@ HUB_USAGE_GUIDES = {
         "intro": "필요한 계산을 고르면 해당 카테고리에서 이름과 설명을 확인할 수 있습니다.",
         "steps": (
             ("일정 준비", "기념일과 날짜, 교대근무와 회의는 각 카테고리에서 찾을 수 있습니다."),
-            ("돈과 수치 계산", "이자·급여는 금융·급여, 할인과 증감률은 생활 수학에서 찾을 수 있습니다."),
+            ("돈과 수치 계산", "이자는 금융·투자, 급여는 직장·급여, 단위 변환과 증감률은 수학·단위 변환에서 찾을 수 있습니다."),
         ),
         "note": "이름으로도 홈에서 도구를 검색할 수 있습니다.",
     },
     "finance": {
         "title": "이렇게 시작하세요",
-        "intro": "저축을 계획할 때는 돈을 넣는 시점을, 급여를 예상할 때는 휴게를 뺀 근무시간을 먼저 확인하세요.",
+        "intro": "저축을 계획할 때는 돈을 넣는 시점을, 대출을 비교할 때는 금리와 상환 방식을 먼저 확인하세요.",
         "steps": (
             ("이자를 비교할 때", "예금은 처음 넣을 목돈, 적금은 매달 넣을 금액을 입력합니다. 같은 금리에서도 이자가 붙는 기간이 달라집니다."),
             ("목표액이 정해졌을 때", "현재 모은 돈과 목표 날짜를 입력하면 남은 납입 횟수와 필요한 월 저축액을 확인할 수 있습니다."),
-            ("급여를 예상할 때", "시급과 일한 시간을 넣어 기본급을 구하고, 수당과 공제는 해당 기간의 금액을 입력하세요."),
+            ("대출을 비교할 때", "같은 대출액도 기간과 상환 방식에 따라 월 납입액과 총이자가 달라집니다. 두 금액을 함께 비교하세요."),
         ),
-        "note": "이자와 지급액은 입력한 조건을 기준으로 계산하며, 세율·수당·공제는 직접 정합니다.",
+        "note": "예금과 대출을 비교할 때는 금융기관이 안내한 세율, 수수료, 상환 조건도 함께 확인하세요.",
     },
     "math": {
         "title": "이렇게 시작하세요",
@@ -566,11 +567,39 @@ HUB_PAGES = (
     ),
 )
 
+HUB_PAGES += tuple(
+    _hub(key, titles['ko'], titles['ko'], titles['en'], NEW_HUB_DESCRIPTIONS[key]['ko'],
+         NEW_HUB_DESCRIPTIONS[key]['ko'],
+         (), (), (), accent='olive')
+    for key, titles in NEW_HUB_TITLES.items()
+)
+
+_EXISTING_PAY_TOOLS = tuple(link for link in _FINANCE_LINKS if link['endpoint'] in (
+    'four_insurance_calculator', 'salary_calculator', 'hourly_pay_calculator',
+))
+
+def _catalog_tool_links(hub):
+    key = hub['key']
+    existing = (*hub['primary_links'], *hub['supporting_links'])
+    if key == 'finance':
+        existing = tuple(link for link in existing if link not in _EXISTING_PAY_TOOLS)
+    if key == 'pay-work':
+        existing = _EXISTING_PAY_TOOLS
+    return (*existing, *(
+        _link(item['key'], item['title']['ko'], item.get('description', item['note'])['ko'])
+        for item in CALCULATORS if item['hub'] == key
+    ))
+
+
 HUB_PAGES = tuple(
     {
         **hub,
-        "usage_guide": HUB_USAGE_GUIDES[str(hub["key"])],
-        "tool_links": tuple((*hub["primary_links"], *hub["supporting_links"])),
+        "title": HUB_CATALOG_TITLES.get(hub['key'], {}).get('ko', hub['title']),
+        "nav_label": HUB_CATALOG_TITLES.get(hub['key'], {}).get('ko', hub['nav_label']),
+        "description": HUB_CATALOG_DESCRIPTIONS.get(hub['key'], {}).get('ko', hub['description']),
+        "intro": HUB_CATALOG_DESCRIPTIONS.get(hub['key'], {}).get('ko', hub['intro']),
+        "usage_guide": HUB_USAGE_GUIDES.get(hub['key']),
+        "tool_links": _catalog_tool_links(hub),
     }
     for hub in HUB_PAGES
 )
@@ -580,6 +609,7 @@ HEADER_HUBS = tuple(hub for hub in NAVIGATION_HUBS if hub["key"] != "sports")
 
 # Each localized hub has at least one existing calculator in its published locales.
 LOCALIZED_HUB_LOCALES = {
+    **{key: ("en", "ja", "es", "pt-BR", "zh-CN") for key in NEW_HUB_TITLES},
     "age": ("en", "ja", "es", "pt-BR", "zh-CN"),
     "anniversary": ("en", "ja", "es", "pt-BR", "zh-CN"),
     "education": ("ja",),

@@ -8,6 +8,7 @@ from datetime import date
 
 from flask import g, make_response, redirect, render_template, request
 
+from content.calculator_catalog import CALCULATOR_BY_KEY, HUB_CATALOG_TITLES, calculator_copy, calculator_form
 from content.hub_pages import HUB_PAGE_BY_KEY, NAVIGATION_HUBS
 from content.locale_config import LOCALE_CONFIG, LOCALE_FEATURES, locale_path
 from content.page_registry import FINANCE_CALCULATOR_KEYS, PRIVACY_NO_THIRD_PARTY_PATHS, PUBLIC_PAGE_REGISTRY
@@ -19,6 +20,7 @@ from models.regional_calculators import calculate as calculate_regional
 TRANSLATION_ROOT = Path(__file__).resolve().parent.parent / 'translations'
 PAGE_BY_KEY = {page['key']: page for page in PUBLIC_PAGE_REGISTRY}
 PHOTO_PAGE_COPY = {**WELLNESS_COPY, **LIFESTYLE_COPY}
+CATALOG_HUB_KEYS = {f'hub:{key}' for key in HUB_CATALOG_TITLES}
 
 
 @lru_cache(maxsize=None)
@@ -33,11 +35,15 @@ def supported_locales(page):
 
 
 def has_page_copy(page_key, locale):
-    return ((page_key, locale) in REGIONAL_COPY or (page_key, locale) in PHOTO_PAGE_COPY
+    if page_key in CALCULATOR_BY_KEY:
+        return locale in CALCULATOR_BY_KEY[page_key]['locales']
+    return (page_key in CATALOG_HUB_KEYS or (page_key, locale) in REGIONAL_COPY or (page_key, locale) in PHOTO_PAGE_COPY
             or page_key in catalog(locale)['pages'])
 
 
 def page_copy(page_key, locale):
+    if page_key in CALCULATOR_BY_KEY or page_key in CATALOG_HUB_KEYS:
+        return calculator_copy(page_key, locale)
     if (page_key, locale) in PHOTO_PAGE_COPY:
         return PHOTO_PAGE_COPY[page_key, locale]
     if (page_key, locale) in REGIONAL_COPY:
@@ -245,7 +251,8 @@ def register_localized_routes(app, base_url):
         private_input_page = canonical_path in PRIVACY_NO_THIRD_PARTY_PATHS
         if request.query_string and (page_key in FINANCE_CALCULATOR_KEYS
                                      or page_key == 'time_duration_calculator'
-                                     or (page_key, locale) in PHOTO_PAGE_COPY):
+                                     or (page_key, locale) in PHOTO_PAGE_COPY
+                                     or page_key in CALCULATOR_BY_KEY):
             g.result_query_noindex = True
             g.private_result_query = True
         resources = catalog(locale)
@@ -275,7 +282,7 @@ def register_localized_routes(app, base_url):
                 {**available[key], 'summary': page_copy(key, locale)['description']}
                 for key in keys if key in available
             ]
-        nav = [tool for tool in nav if not tool['key'].startswith('hub:')]
+        nav = [tool for tool in nav if not tool['key'].startswith('hub:') and tool['key'] not in CALCULATOR_BY_KEY]
         # Reverse links also surface relevant localized tools when a domestic tool
         # in the original recommendation list is unavailable in this language.
         related_keys = dict.fromkeys((*page['related_endpoints'], *(
@@ -287,6 +294,9 @@ def register_localized_routes(app, base_url):
             {'label': f"AgeCalc ({resources['common']['korean_only']})", 'url': base_url + '/'},
             {'label': copy['h1'], 'url': g.page_canonical_url},
         ]
+        category = available.get(f"hub:{page['hub']}")
+        if page_key in CALCULATOR_BY_KEY and category:
+            breadcrumb_items.insert(1, {'label': category['label'], 'url': base_url + category['url']})
         schema = [
             {'@context': 'https://schema.org', '@type': 'WebPage', 'name': copy['h1'],
              'description': copy['description'], 'url': g.page_canonical_url, 'inLanguage': locale},
@@ -327,6 +337,7 @@ def register_localized_routes(app, base_url):
             calculator_config={'kind': page_key, 'locale': LOCALE_CONFIG[locale]['intl'], 'ui': ui},
             result=result, calculator_error=error, form_values=form_values,
             today_iso=date.today().isoformat(),
+            catalog_form=calculator_form(page_key, locale) if page_key in CALCULATOR_BY_KEY else None,
         ), status)
         if private_input_page:
             response.headers['Referrer-Policy'] = 'no-referrer'

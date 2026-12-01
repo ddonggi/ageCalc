@@ -2005,8 +2005,9 @@ assert.doesNotMatch(html, /birth_date=|year=|month=|day=/);
                 )
                 self.assertIn('name="description"', html)
                 self.assertIn("계산기 목록", html)
-                self.assertIn("더 살펴보기", html)
-                self.assertIn("운영 기준", html)
+                if path not in ("/pay-work/", "/housing/", "/transport/", "/digital/"):
+                    self.assertIn("더 살펴보기", html)
+                    self.assertIn("운영 기준", html)
                 self.assertNotIn("google-adsense-account", html)
                 self.assertIn('name="robots" content="noindex,follow"', html)
                 self.assertEqual(response.headers.get("X-Robots-Tag"), "noindex, follow")
@@ -2033,7 +2034,8 @@ assert.doesNotMatch(html, /birth_date=|year=|month=|day=/);
             },
             "anniversary": {"d_day", "birthday_dday_calculator", "hundred_day_calculator", "wedding_anniversary_calendar", "days_between_dates", "date_add_subtract"},
             "pets": {"dog", "cat", "pet_age_table", "pet_months_table", "pet_anniversary_calendar"},
-            "finance": {"deposit_interest_calculator", "hourly_pay_calculator", "savings_goal_calculator", "four_insurance_calculator", "salary_calculator"},
+            "finance": {"deposit_interest_calculator", "savings_goal_calculator"},
+            "pay-work": {"hourly_pay_calculator", "four_insurance_calculator", "salary_calculator"},
             "tax": {"vat_calculator", "lottery_tax_calculator", "gift_tax_calculator"},
             "health-family": {"bmi_calculator", "baby_blood_type_calculator"},
             "daily-tools": {"lunch_menu_picker", "nickname_generator"},
@@ -2042,13 +2044,18 @@ assert.doesNotMatch(html, /birth_date=|year=|month=|day=/);
             "sports": {"running_pace_calculator"},
         }
 
+        from content.calculator_catalog import CALCULATORS, NEW_HUB_TITLES
+        for item in CALCULATORS:
+            expected_tool_endpoints.setdefault(item["hub"], set()).add(item["key"])
         for hub in NAVIGATION_HUBS:
             with self.subTest(key=hub["key"]):
                 html = client.get(hub["path"]).get_data(as_text=True)
-
-                self.assertRegex(html, r'class="[^"]*\bdirect-answer\b[^"]*"')
-                self.assertIn('class="related-paths"', html)
-                self.assertLess(html.index('class="section-shell life-hub-tools"'), html.index('class="section-shell direct-answer"'))
+                if hub["key"] in NEW_HUB_TITLES:
+                    self.assertIn('aria-labelledby="hub-tools-title"', html)
+                else:
+                    self.assertRegex(html, r'class="[^"]*\bdirect-answer\b[^"]*"')
+                    self.assertIn('class="related-paths"', html)
+                    self.assertLess(html.index('class="section-shell life-hub-tools"'), html.index('class="section-shell direct-answer"'))
                 tool_list = html.split('aria-labelledby="hub-tools-title"', 1)[1].split("</section>", 1)[0]
                 self.assertEqual(len(expected_tool_endpoints[hub["key"]]), tool_list.count("<a "))
                 for endpoint in expected_tool_endpoints[str(hub["key"])]:
@@ -2059,7 +2066,7 @@ assert.doesNotMatch(html, /birth_date=|year=|month=|day=/);
         html = app.test_client().get("/anniversary/").get_data(as_text=True)
         tool_section = html.split('class="section-shell life-hub-tools"', 1)[1].split("</section>", 1)[0]
 
-        self.assertEqual(6, tool_section.count("<a "))
+        self.assertEqual(16, tool_section.count("<a "))
         for path in ("/d-day", "/birthday-dday-calculator", "/100-day-calculator"):
             self.assertIn(f'href="{path}"', tool_section)
         for path in ("/parent-child", "/baby-months", "/guide"):
@@ -3638,7 +3645,7 @@ assert.doesNotMatch(html, /birth_date=|year=|month=|day=/);
         with app.test_request_context("/"):
             html = render_template("partials/header.html", blog_public_indexable=True)
 
-        for label in ["나이", "학교", "기념일·날짜", "반려동물", "금융·급여", "생활 수학", "근무·시간"]:
+        for label in ["나이", "학교", "기념일·날짜", "반려동물", "금융·투자", "수학·단위 변환", "근무·시간", "직장·급여", "부동산·주거", "교통·여행", "디지털"]:
             self.assertIn('class="hub-nav-direct"', html)
             self.assertIn(f">{label}</a>", html)
         for hub in NAVIGATION_HUBS:
@@ -3673,14 +3680,14 @@ assert.doesNotMatch(html, /birth_date=|year=|month=|day=/);
         with app.test_request_context("/"):
             html = render_template("partials/header.html", blog_public_indexable=False)
 
-        self.assertEqual(11, html.count('class="mobile-hub-group"'))
+        self.assertEqual(15, html.count('class="mobile-hub-group"'))
         self.assertNotIn("mobile-nav-group-toggle", html)
         self.assertNotIn("mobile-nav-home", html)
-        self.assertIn("카테고리 11개", html)
+        self.assertIn("카테고리 15개", html)
         for hub in NAVIGATION_HUBS:
             key = str(hub["key"])
             block = html.split(f'id="mobile-hub-{key}"', 1)[1].split("</section>", 1)[0]
-            tool_links = tuple(hub["tool_links"])
+            tool_links = tuple(hub["tool_links"][:6])
             self.assertEqual(
                 len(tool_links),
                 len(re.findall(r'class="mobile-nav-link(?:\s|")', block)),
@@ -4341,8 +4348,8 @@ assert.doesNotMatch(html, /birth_date=|year=|month=|day=/);
 
         self.assertEqual(response.status_code, 200)
         html = response.get_data(as_text=True)
-        self.assertIn("11개의 계산기 카테고리", html)
-        self.assertEqual(11, html.count('class="home-life-hub-card'))
+        self.assertIn("15개의 계산기 카테고리", html)
+        self.assertEqual(15, html.count('class="home-life-hub-card'))
         for hub in NAVIGATION_HUBS:
             self.assertIn(f'href="{hub["path"]}"', html)
         self.assertNotIn("표·비교 모음", html)
@@ -4856,6 +4863,10 @@ assert.doesNotMatch(html, /birth_date=|year=|month=|day=/);
             "https://agecalc.cloud/sitemaps/tax.xml",
             "https://agecalc.cloud/sitemaps/health-family.xml",
             "https://agecalc.cloud/sitemaps/daily-tools.xml",
+            "https://agecalc.cloud/sitemaps/pay-work.xml",
+            "https://agecalc.cloud/sitemaps/housing.xml",
+            "https://agecalc.cloud/sitemaps/transport.xml",
+            "https://agecalc.cloud/sitemaps/digital.xml",
             "https://agecalc.cloud/sitemaps/guides.xml",
         }
         self.assertEqual(expected_children, set(child_locations))

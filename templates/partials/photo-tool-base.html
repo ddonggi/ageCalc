@@ -37,7 +37,7 @@
             {% endfor %}
         </nav>
         {% endif %}
-        {{ sketch.hero() }}
+        {% block tool_hero %}{{ sketch.hero() }}{% endblock %}
         {% block tool_form %}{% endblock %}
         {% block tool_notes %}{% endblock %}
         {{ sketch.related() }}

@@ -163,7 +163,7 @@ class LocalizedPageTests(unittest.TestCase):
                     body = page.get_data(as_text=True)
                     listing = re.search(r'<nav class="global-next new-calculator-list"[^>]*>(.*?)</nav>', body, re.S)[1]
                     hrefs = [a['href'] for a in Markup(listing).attrs('a')]
-                    slugs = ['age-tools', 'anniversary', 'finance', 'math', 'work-time', 'health-family', 'daily-tools']
+                    slugs = ['age-tools', 'anniversary', 'finance', 'math', 'work-time', 'health-family', 'daily-tools', 'pay-work', 'housing', 'transport', 'digital']
                     if lang == 'ja':
                         slugs.append('education')
                     self.assertCountEqual(hrefs, [f'/{LANGUAGES[lang]}/{slug}/' for slug in slugs])
@@ -236,6 +236,11 @@ class LocalizedPageTests(unittest.TestCase):
             'https://agecalc.cloud/pt-br/date-of-birth-calculator',
             'https://agecalc.cloud/ja/japanese-era-converter',
         })
+        from content.calculator_catalog import CALCULATORS
+        expected.update(
+            f"https://agecalc.cloud/{LANGUAGES[locale]}/{item['slug']}"
+            for item in CALCULATORS for locale in item['locales'] if locale != 'ko'
+        )
         localized = {url for url in urls if any(f'/{prefix}/' in url for prefix in list(LANGUAGES.values())[1:])}
         self.assertEqual(expected, localized)
         self.assertEqual(REVIEW_URLS, set(urls))

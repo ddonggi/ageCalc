@@ -113,11 +113,13 @@
                 <p class="tool-finder-count" data-tool-count role="status" aria-live="polite" aria-atomic="true">도구 {{ tool_finder_items|length }}개</p>
             </div>
             <p data-tool-empty hidden>일치하는 도구가 없습니다. 다른 말로 찾아보세요.</p>
+            <nav aria-labelledby="tool-finder-title">
             <ul class="tool-finder-list">
                 {% for item in tool_finder_items %}
                 <li data-tool-endpoint="{{ item.endpoint }}"><a href="{{ item.path }}"><strong>{{ tool_icon(item.endpoint) }}{{ item.title }}</strong>{% if item.summary %}<span>{{ item.summary }}</span>{% endif %}</a></li>
                 {% endfor %}
             </ul>
+            </nav>
             <script id="tool-finder-data" type="application/json">{{ tool_finder_items|tojson }}</script>
         </section>
 
@@ -133,7 +135,7 @@
                 {% for hub in life_hubs %}
                 <a class="home-life-hub-card" href="{{ hub.path }}" data-hub-key="{{ hub.key }}">
                     <article>
-                        <h3>{{ icon({'age':'cal', 'education':'school', 'anniversary':'cake', 'pets':'paw', 'finance':'grid', 'math':'calc', 'work-time':'clock', 'sports':'sun', 'tax':'calc', 'health-family':'paw', 'daily-tools':'pencil'}[hub.key], 'tool-list-icon') }}{{ hub.title }}</h3>
+                        <h3>{{ icon({'age':'cal', 'education':'school', 'anniversary':'cake', 'pets':'paw', 'finance':'grid', 'math':'calc', 'work-time':'clock', 'sports':'sun', 'tax':'calc', 'health-family':'paw', 'daily-tools':'pencil'}.get(hub.key, 'grid'), 'tool-list-icon') }}{{ hub.title }}</h3>
                         <p>{{ hub.description }}</p>
                         <span class="home-life-hub-action">계산하러 가기</span>
                     </article>
