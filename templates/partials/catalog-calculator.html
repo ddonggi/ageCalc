@@ -1,0 +1,89 @@
+{% extends 'partials/photo-tool-base.html' %}
+{% block tool_scripts %}
+    {% if catalog_form.id in (12, 70) or 56 <= catalog_form.id <= 65 %}
+    <script src="{{ versioned_static('js/date-rules.js') }}" defer></script>
+    <script src="{{ versioned_static('js/global-calculations.js') }}" defer></script>
+    {% endif %}
+    {% if catalog_form.id == 12 %}<script src="{{ versioned_static('js/tenure-calculations.js') }}" defer></script>{% endif %}
+    {% if catalog_form.id == 89 %}<script src="{{ versioned_static('js/finance-math.js') }}" defer></script>{% endif %}
+    <script src="{{ versioned_static('js/calculator-100-' ~ catalog_form.asset ~ '.js') }}" defer></script>
+    <script src="{{ versioned_static('js/calculator-100-form.js') }}" defer></script>
+{% endblock %}
+{% block tool_hero %}
+<section class="global-hero">
+    <img width="98" height="88" src="{{ versioned_static('sketch/desk-calendar.svg') }}" alt="">
+    <div>
+        <h1>{{ copy.h1 }}</h1>
+        {% if copy.intro != catalog_form.note %}<p>{{ copy.intro }}</p>{% endif %}
+    </div>
+</section>
+{% endblock %}
+{% block tool_form %}
+<section class="global-panel" aria-labelledby="catalog-input-title">
+    <h2 id="catalog-input-title">{{ ui.calculate }}</h2>
+    <noscript><p>{{ ui.js_required }}</p></noscript>
+    <form id="catalog-calculation" data-calculation="{{ catalog_form.id }}" data-locale="{{ locale_config.intl }}" data-invalid="{{ catalog_form.ui.invalid }}">
+        <div class="planner-fields">
+            {% for field in catalog_form.fields %}
+            {% set value = today_iso if field.value is defined and field.value == 'today' else field.value | default('') %}
+            <div class="field">
+                <label for="catalog-{{ field.id }}">{{ field.label }}</label>
+                {% if field.type == 'select' %}
+                <select id="catalog-{{ field.id }}" data-calculation-field="{{ field.id }}" {% if field.required | default(true) %}required{% endif %}>
+                    {% for option in field.options %}<option value="{{ option.value }}"{% if option.value|string == value|string %} selected{% endif %}>{{ option.label }}</option>{% endfor %}
+                </select>
+                {% else %}
+                <input id="catalog-{{ field.id }}" data-calculation-field="{{ field.id }}" type="{{ field.type }}" value="{{ value }}"
+                       {% if field.required | default(true) %}required{% endif %}
+                       {% if field.min is defined %}min="{{ field.min }}"{% endif %}
+                       {% if field.max is defined %}max="{{ field.max }}"{% endif %}
+                       {% if field.type == 'number' %}step="{{ field.step | default('any') }}" inputmode="{{ 'numeric' if field.step | default('any') == 1 else 'decimal' }}"{% endif %}
+                       {% if field.type == 'text' %}maxlength="{{ field.maxlength | default(4000) }}"{% endif %}
+                       {% if field.placeholder is defined %}placeholder="{{ field.placeholder }}"{% endif %}>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+        <div class="global-actions planner-actions">
+            <button type="submit" disabled>{{ ui.calculate }}</button>
+            <button type="reset" class="secondary">{{ ui.reset }}</button>
+        </div>
+        <aside class="small">{{ catalog_form.ui.privacy }}</aside>
+        <p data-calculation-error class="global-error" role="alert"></p>
+    </form>
+</section>
+<section class="global-panel" aria-labelledby="catalog-result-title">
+    <h2 id="catalog-result-title">{{ ui.result }}</h2>
+    <p data-result-hint>{{ ui.result_hint }}</p>
+    <div role="status" aria-live="polite" aria-atomic="true">
+        <dl class="catalog-metrics" data-calculation-results hidden>
+            {% for result in catalog_form.results %}
+            <div>
+                <dt>{{ result.label }}</dt>
+                <dd data-result="{{ result.id }}" data-unit="{{ result.unit | default('') }}"></dd>
+            </div>
+            {% endfor %}
+        </dl>
+    </div>
+    {% if catalog_form.schedule %}
+    <details data-schedule="{{ catalog_form.schedule.id }}" hidden>
+        <summary>{{ catalog_form.schedule.heading }}</summary>
+        <div class="planner-scroll" tabindex="0" role="region" aria-label="{{ catalog_form.schedule.heading }}">
+            <table>
+                <thead><tr>{% for label in catalog_form.schedule.columns %}<th scope="col">{{ label }}</th>{% endfor %}</tr></thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </details>
+    {% endif %}
+</section>
+{% endblock %}
+{% block tool_notes %}
+<section class="global-panel direct-answer" aria-labelledby="catalog-scope-title">
+    <h2 id="catalog-scope-title">{{ catalog_form.ui.scope }}</h2>
+    <p class="editorial-disclaimer">{{ catalog_form.note }}</p>
+    {% if catalog_form.sources %}
+    <ul>{% for source in catalog_form.sources %}<li><a href="{{ source.url }}" data-official-source="true">{{ source.label }}</a></li>{% endfor %}</ul>
+    {% endif %}
+</section>
+{% endblock %}

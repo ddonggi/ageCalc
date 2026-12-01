@@ -1,0 +1,1748 @@
+[
+  {
+    "id": 1,
+    "slug": "retirement-pay-calculator",
+    "title": {
+      "ko": "퇴직금 계산기"
+    },
+    "description": {
+      "ko": "입사일과 퇴직일, 최근 3개월 세전 임금으로 재직일수와 일반 퇴직금 예상액을 계산합니다."
+    },
+    "fields": [
+      {
+        "id": "start",
+        "label": {
+          "ko": "계속근로 시작일"
+        },
+        "type": "date",
+        "value": "2023-01-01"
+      },
+      {
+        "id": "end",
+        "label": {
+          "ko": "퇴직일 (마지막 근로일 다음 날)"
+        },
+        "type": "date",
+        "value": "2026-01-01"
+      },
+      {
+        "id": "weeklyHours",
+        "label": {
+          "ko": "4주 평균 주 소정근로시간"
+        },
+        "type": "number",
+        "value": 40,
+        "min": 0,
+        "max": 40,
+        "step": 0.01
+      },
+      {
+        "id": "wages",
+        "label": {
+          "ko": "산정기간 내 세전 임금 합계 (원)"
+        },
+        "type": "number",
+        "value": 9000000,
+        "min": 0,
+        "max": 1000000000,
+        "step": 1
+      },
+      {
+        "id": "days",
+        "label": {
+          "ko": "산정기간에 포함하는 달력 일수"
+        },
+        "type": "number",
+        "value": 92,
+        "min": 1,
+        "max": 92,
+        "step": 1
+      },
+      {
+        "id": "annualBonus",
+        "label": {
+          "ko": "산입할 직전 12개월 상여금 총액 (원)"
+        },
+        "type": "number",
+        "value": 0,
+        "min": 0,
+        "max": 1000000000,
+        "step": 1
+      },
+      {
+        "id": "annualLeave",
+        "label": {
+          "ko": "산입할 연차 미사용수당 총액 (원)"
+        },
+        "type": "number",
+        "value": 0,
+        "min": 0,
+        "max": 1000000000,
+        "step": 1
+      },
+      {
+        "id": "dailyOrdinary",
+        "label": {
+          "ko": "1일 통상임금 (원, 모르면 0)"
+        },
+        "type": "number",
+        "value": 0,
+        "min": 0,
+        "max": 1000000000,
+        "step": 1
+      }
+    ],
+    "results": [
+      {
+        "id": "retirement",
+        "label": {
+          "ko": "예상 세전 퇴직금"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "days",
+        "label": {
+          "ko": "계속근로 일수"
+        },
+        "unit": "일"
+      },
+      {
+        "id": "basis",
+        "label": {
+          "ko": "퇴직금에 적용한 일 임금"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "average",
+        "label": {
+          "ko": "1일 평균임금"
+        },
+        "unit": "원"
+      }
+    ],
+    "note": {
+      "ko": "계속근로 1년 이상이고 4주 평균 주 소정근로시간이 15시간 이상인 일반 근로자를 기준으로 합니다. 퇴직일 직전 3개월의 임금과 달력 일수에서 법정 제외 기간과 해당 임금을 함께 빼고 입력하세요. 산입 대상 상여금·연차수당 총액의 4분의 1을 더합니다. 장기간 근로시간이 달라졌거나 평균임금 산정기간의 대부분이 제외되는 경우에는 고용노동부 계산기와 사업장 명세를 확인하세요."
+    },
+    "sources": [
+      {
+        "label": "고용노동부 퇴직금 계산",
+        "url": "https://www.moel.go.kr/retirementpayCal.do"
+      }
+    ],
+    "aliases": [
+      "퇴직금 계산",
+      "3년 근무 퇴직금",
+      "예상 퇴직금"
+    ]
+  },
+  {
+    "id": 2,
+    "slug": "weekly-holiday-pay-calculator",
+    "title": {
+      "ko": "주휴수당 계산기"
+    },
+    "description": {
+      "ko": "주 소정근로시간과 통상시급으로 주휴시간과 한 주 주휴수당을 계산합니다."
+    },
+    "fields": [
+      {
+        "id": "weekly",
+        "label": {
+          "ko": "본인의 4주 평균 주 소정근로시간"
+        },
+        "type": "number",
+        "value": 20,
+        "min": 0,
+        "max": 40,
+        "step": 0.01
+      },
+      {
+        "id": "hourly",
+        "label": {
+          "ko": "통상시급 (원)"
+        },
+        "type": "number",
+        "value": 12000,
+        "min": 1,
+        "max": 1000000000,
+        "step": 1
+      },
+      {
+        "id": "qualified",
+        "label": {
+          "ko": "소정근로일을 모두 출근하고 주휴일까지 재직했나요?"
+        },
+        "type": "select",
+        "value": "yes",
+        "options": [
+          {
+            "value": "yes",
+            "label": {
+              "ko": "해당함"
+            }
+          },
+          {
+            "value": "no",
+            "label": {
+              "ko": "해당하지 않음"
+            }
+          }
+        ]
+      },
+      {
+        "id": "fullTime",
+        "label": {
+          "ko": "비교할 통상근로자의 주 소정근로시간"
+        },
+        "type": "number",
+        "value": 40,
+        "min": 1,
+        "max": 40,
+        "step": 0.01
+      },
+      {
+        "id": "fullTimeDaily",
+        "label": {
+          "ko": "통상근로자의 1일 기준 근로시간"
+        },
+        "type": "number",
+        "value": 8,
+        "min": 1,
+        "max": 8,
+        "step": 0.01
+      }
+    ],
+    "results": [
+      {
+        "id": "allowance",
+        "label": {
+          "ko": "예상 주휴수당"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "hours",
+        "label": {
+          "ko": "유급 주휴시간"
+        },
+        "unit": "시간"
+      }
+    ],
+    "note": {
+      "ko": "4주 평균 주 15시간 이상이면서 해당 주의 약정 근로일을 개근하고 주휴일까지 근로관계가 지속된 경우를 계산합니다. 주 40시간·하루 8시간인 통상근로자를 비교 기준으로 두면, 주 20시간 근무자의 주휴시간은 4시간입니다. 회차별 근무시간이 크게 다르면 소정근로시간을 근로계약서로 확인하세요."
+    },
+    "sources": [
+      {
+        "label": "고용노동부 주휴수당 안내",
+        "url": "https://moel.go.kr/mainpop2.do"
+      },
+      {
+        "label": "고용노동부 주휴일 발생 요건",
+        "url": "https://1350.moel.go.kr/rtmview.do?id=1000059852"
+      }
+    ],
+    "aliases": [
+      "주휴수당 계산",
+      "주 20시간 주휴수당",
+      "알바 주휴수당"
+    ]
+  },
+  {
+    "id": 3,
+    "slug": "unemployment-benefit-calculator",
+    "title": {
+      "ko": "실업급여 계산기"
+    },
+    "description": {
+      "ko": "이직 연도, 일 평균임금, 고용보험 가입 기간으로 근로자 구직급여 일액과 지급일수를 확인합니다."
+    },
+    "fields": [
+      {
+        "id": "year",
+        "label": {
+          "ko": "마지막 근로일의 연도"
+        },
+        "type": "select",
+        "value": "2026",
+        "options": [
+          {
+            "value": "2026",
+            "label": {
+              "ko": "2026년"
+            }
+          },
+          {
+            "value": "2025",
+            "label": {
+              "ko": "2025년"
+            }
+          }
+        ]
+      },
+      {
+        "id": "daily",
+        "label": {
+          "ko": "이직 전 1일 평균임금 (원)"
+        },
+        "type": "number",
+        "value": 112000,
+        "min": 1,
+        "max": 1000000000,
+        "step": 1
+      },
+      {
+        "id": "workHours",
+        "label": {
+          "ko": "마지막 사업장의 1일 소정근로시간"
+        },
+        "type": "number",
+        "value": 8,
+        "min": 1,
+        "max": 8,
+        "step": 1
+      },
+      {
+        "id": "ageGroup",
+        "label": {
+          "ko": "이직 당시 연령·장애 구분"
+        },
+        "type": "select",
+        "value": "standard",
+        "options": [
+          {
+            "value": "standard",
+            "label": {
+              "ko": "만 50세 미만"
+            }
+          },
+          {
+            "value": "protected",
+            "label": {
+              "ko": "만 50세 이상 또는 장애인"
+            }
+          }
+        ]
+      },
+      {
+        "id": "insured",
+        "label": {
+          "ko": "소정급여일수에 적용될 고용보험 가입 기간"
+        },
+        "type": "select",
+        "value": "3",
+        "options": [
+          {
+            "value": "0",
+            "label": {
+              "ko": "1년 미만"
+            }
+          },
+          {
+            "value": "1",
+            "label": {
+              "ko": "1년 이상~3년 미만"
+            }
+          },
+          {
+            "value": "3",
+            "label": {
+              "ko": "3년 이상~5년 미만"
+            }
+          },
+          {
+            "value": "5",
+            "label": {
+              "ko": "5년 이상~10년 미만"
+            }
+          },
+          {
+            "value": "10",
+            "label": {
+              "ko": "10년 이상"
+            }
+          }
+        ]
+      }
+    ],
+    "results": [
+      {
+        "id": "total",
+        "label": {
+          "ko": "예상 구직급여 합계"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "days",
+        "label": {
+          "ko": "소정급여일수"
+        },
+        "unit": "일"
+      },
+      {
+        "id": "dailyBenefit",
+        "label": {
+          "ko": "예상 1일 구직급여"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "lower",
+        "label": {
+          "ko": "1일 하한액"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "upper",
+        "label": {
+          "ko": "1일 상한액"
+        },
+        "unit": "원"
+      }
+    ],
+    "note": {
+      "ko": "2025년·2026년에 이직한 일반 근로자의 예상액입니다. 1일 평균임금의 60%에 이직 연도 상한과 소정근로시간별 하한을 적용합니다. 피보험단위기간 180일, 이직 사유, 구직 활동에 따른 수급자격은 별도로 확인하세요. 가입 기간과 피보험단위기간은 서로 다른 항목입니다."
+    },
+    "sources": [
+      {
+        "label": "고용노동부 구직급여 상·하한과 지급기간",
+        "url": "https://1350.moel.go.kr/rtmview.do?id=1000324861"
+      },
+      {
+        "label": "고용24 근로자 구직급여",
+        "url": "https://m.work24.go.kr/cm/c/f/1100/selecSystInfo.do?systCnntId=CI00001716&systId=SI00000387"
+      }
+    ],
+    "aliases": [
+      "실업급여 금액",
+      "실업급여 몇 개월",
+      "구직급여 지급일수"
+    ]
+  },
+  {
+    "id": 4,
+    "slug": "annual-leave-calculator",
+    "title": {
+      "ko": "연차 계산기"
+    },
+    "description": {
+      "ko": "입사일 기준으로 첫해 월별 연차와 직전 근속연도에 따른 발생 일수를 계산합니다."
+    },
+    "fields": [
+      {
+        "id": "start",
+        "label": {
+          "ko": "입사일"
+        },
+        "type": "date",
+        "value": "2023-01-01"
+      },
+      {
+        "id": "reference",
+        "label": {
+          "ko": "기준일 (재직 중인 날 또는 마지막 근로일)"
+        },
+        "type": "date",
+        "value": "2026-01-01"
+      },
+      {
+        "id": "attendance",
+        "label": {
+          "ko": "직전 근속연도의 출근율 (1년 이상 근속 시, %)"
+        },
+        "type": "number",
+        "value": 100,
+        "min": 0,
+        "max": 100,
+        "step": 0.01
+      },
+      {
+        "id": "nonAttendance",
+        "label": {
+          "ko": "개근하지 않은 달 수 (첫해 또는 출근율 80% 미만)"
+        },
+        "type": "number",
+        "value": 0,
+        "min": 0,
+        "max": 12,
+        "step": 1
+      }
+    ],
+    "results": [
+      {
+        "id": "granted",
+        "label": {
+          "ko": "해당 구간 발생 연차"
+        },
+        "unit": "일"
+      },
+      {
+        "id": "grantPeriod",
+        "label": {
+          "ko": "적용 기준"
+        }
+      },
+      {
+        "id": "months",
+        "label": {
+          "ko": "완료한 근속 개월 수"
+        },
+        "unit": "개월"
+      }
+    ],
+    "note": {
+      "ko": "상시 5명 이상, 주 15시간 이상 근로자의 입사일 기준입니다. 첫해에는 한 달을 개근하고 다음 날에도 재직하면 1일씩 최대 11일이 발생합니다. 직전 근속연도의 출근율이 80% 이상이면 15일에 근속 가산을 더하고, 80% 미만이면 해당 연도에 개근한 달을 셉니다. 이전에 부여된 일수, 사용 일수, 회계연도 기준과 소멸 여부는 별도로 확인하세요."
+    },
+    "sources": [
+      {
+        "label": "근로기준법 제60조",
+        "url": "https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1012828043"
+      },
+      {
+        "label": "고용노동부 연차휴가 행정해석",
+        "url": "https://www.moel.go.kr/news/enews/report/enewsView.do?news_seq=13052"
+      }
+    ],
+    "aliases": [
+      "입사일 기준 연차",
+      "1년 미만 연차",
+      "연차 개수"
+    ]
+  },
+  {
+    "id": 5,
+    "slug": "unused-leave-pay-calculator",
+    "title": {
+      "ko": "연차수당 계산기"
+    },
+    "description": {
+      "ko": "미사용 일수와 적용할 1일 임금을 입력해 세전 미사용 연차수당을 계산합니다."
+    },
+    "fields": [
+      {
+        "id": "unused",
+        "label": {
+          "ko": "미사용 연차 일수"
+        },
+        "type": "number",
+        "value": 5,
+        "min": 0,
+        "max": 120,
+        "step": 0.01
+      },
+      {
+        "id": "dailyWage",
+        "label": {
+          "ko": "취업규칙에 따라 적용할 1일 임금 (원)"
+        },
+        "type": "number",
+        "value": 96000,
+        "min": 1,
+        "max": 1000000000,
+        "step": 1
+      },
+      {
+        "id": "exempt",
+        "label": {
+          "ko": "미사용분 중 적법한 사용촉진 등으로 보상 제외되는 일수"
+        },
+        "type": "number",
+        "value": 0,
+        "min": 0,
+        "max": 120,
+        "step": 0.01
+      }
+    ],
+    "results": [
+      {
+        "id": "allowance",
+        "label": {
+          "ko": "예상 세전 수당"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "payableDays",
+        "label": {
+          "ko": "보상 대상 연차"
+        },
+        "unit": "일"
+      }
+    ],
+    "note": {
+      "ko": "남은 연차에서 보상 제외분을 뺀 다음 1일 임금을 곱합니다. 취업규칙 등에서 정한 통상임금 또는 평균임금을 쓰고, 별도 규정이 없으면 원칙적으로 통상임금을 씁니다. 적법한 연차 사용촉진으로 보상 의무가 면제된 일수만 보상 제외란에 입력하세요."
+    },
+    "sources": [
+      {
+        "label": "고용노동부 미사용 연차수당 안내",
+        "url": "https://1350.moel.go.kr/rtmview.do?id=1000322573"
+      }
+    ],
+    "aliases": [
+      "미사용 연차수당",
+      "연차 5개 수당",
+      "연차 정산"
+    ]
+  },
+  {
+    "id": 6,
+    "slug": "night-work-pay-calculator",
+    "title": {
+      "ko": "야간수당 계산기"
+    },
+    "description": {
+      "ko": "출퇴근 시각 중 오후 10시~오전 6시와 겹치는 분을 찾아 야간근로 가산액을 계산합니다."
+    },
+    "fields": [
+      {
+        "id": "hourly",
+        "label": {
+          "ko": "통상시급 (원)"
+        },
+        "type": "number",
+        "value": 12000,
+        "min": 1,
+        "max": 1000000000,
+        "step": 1
+      },
+      {
+        "id": "start",
+        "label": {
+          "ko": "근무 시작 (예: 21:00)"
+        },
+        "type": "text",
+        "value": "21:00"
+      },
+      {
+        "id": "end",
+        "label": {
+          "ko": "근무 종료 (예: 06:00)"
+        },
+        "type": "text",
+        "value": "06:00"
+      },
+      {
+        "id": "breakMinutes",
+        "label": {
+          "ko": "야간 구간에 들어가는 무급 휴게 (분)"
+        },
+        "type": "number",
+        "value": 60,
+        "min": 0,
+        "max": 480,
+        "step": 1
+      }
+    ],
+    "results": [
+      {
+        "id": "nightPay",
+        "label": {
+          "ko": "야간 가산수당"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "nightHours",
+        "label": {
+          "ko": "실제 야간 근로시간"
+        },
+        "unit": "시간"
+      },
+      {
+        "id": "base",
+        "label": {
+          "ko": "야간 구간 기본임금"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "total",
+        "label": {
+          "ko": "야간 구간 기본임금과 가산 합계"
+        },
+        "unit": "원"
+      }
+    ],
+    "note": {
+      "ko": "상시 5명 이상 사업장의 법정 가산율 50%를 적용합니다. 종료 시각이 시작보다 이르면 다음 날로 해석합니다. 휴게시간은 오후 10시~다음 날 오전 6시에 들어가는 분만 입력하세요. 야간 구간이 연장·휴일근로와 겹치는 경우 해당 가산은 따로 더합니다."
+    },
+    "sources": [
+      {
+        "label": "근로기준법 제56조",
+        "url": "https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1032123593"
+      }
+    ],
+    "aliases": [
+      "야간근무 수당",
+      "밤 10시 이후 시급",
+      "야간 가산"
+    ]
+  },
+  {
+    "id": 7,
+    "slug": "holiday-work-pay-calculator",
+    "title": {
+      "ko": "휴일근무수당 계산기"
+    },
+    "description": {
+      "ko": "하루 휴일근로를 8시간 이내와 초과로 나눠 기본임금과 가산수당을 계산합니다."
+    },
+    "fields": [
+      {
+        "id": "hourly",
+        "label": {
+          "ko": "통상시급 (원)"
+        },
+        "type": "number",
+        "value": 12000,
+        "min": 1,
+        "max": 1000000000,
+        "step": 1
+      },
+      {
+        "id": "hours",
+        "label": {
+          "ko": "휴게 제외 휴일근로시간"
+        },
+        "type": "number",
+        "value": 10,
+        "min": 0,
+        "max": 24,
+        "step": 0.01
+      },
+      {
+        "id": "night",
+        "label": {
+          "ko": "그중 오후 10시~오전 6시 야간근로시간"
+        },
+        "type": "number",
+        "value": 0,
+        "min": 0,
+        "max": 8,
+        "step": 0.01
+      }
+    ],
+    "results": [
+      {
+        "id": "total",
+        "label": {
+          "ko": "실제 휴일근로 임금 합계"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "base",
+        "label": {
+          "ko": "실제 근무 기본임금"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "premium",
+        "label": {
+          "ko": "휴일 가산수당"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "nightPremium",
+        "label": {
+          "ko": "겹친 야간 가산수당"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "standardHours",
+        "label": {
+          "ko": "휴일근로 8시간 이내"
+        },
+        "unit": "시간"
+      },
+      {
+        "id": "additionalHours",
+        "label": {
+          "ko": "휴일근로 8시간 초과"
+        },
+        "unit": "시간"
+      }
+    ],
+    "note": {
+      "ko": "상시 5명 이상 사업장의 하루 휴일근로를 기준으로 8시간 이내는 50%, 그 이후는 100%를 가산합니다. 야간과 겹친 시간은 50%를 별도로 더합니다. 일한 대가 외에 유급휴일 자체에 대한 임금이 있다면 그 금액은 별도로 확인하세요."
+    },
+    "sources": [
+      {
+        "label": "근로기준법 제56조",
+        "url": "https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1032123593"
+      }
+    ],
+    "aliases": [
+      "휴일근무 수당",
+      "공휴일 근무수당",
+      "휴일근로 8시간"
+    ]
+  },
+  {
+    "id": 8,
+    "slug": "overtime-pay-calculator",
+    "title": {
+      "ko": "연장근로수당 계산기"
+    },
+    "description": {
+      "ko": "연장근로 시간을 입력하면 해당 시간의 기본임금, 연장 가산 및 야간 가산을 보여줍니다."
+    },
+    "fields": [
+      {
+        "id": "hourly",
+        "label": {
+          "ko": "통상시급 (원)"
+        },
+        "type": "number",
+        "value": 12000,
+        "min": 1,
+        "max": 1000000000,
+        "step": 1
+      },
+      {
+        "id": "hours",
+        "label": {
+          "ko": "휴일근로를 제외한 법정 연장근로시간"
+        },
+        "type": "number",
+        "value": 3,
+        "min": 0,
+        "max": 168,
+        "step": 0.01
+      },
+      {
+        "id": "night",
+        "label": {
+          "ko": "그중 야간근로와 겹친 시간"
+        },
+        "type": "number",
+        "value": 1,
+        "min": 0,
+        "max": 168,
+        "step": 0.01
+      }
+    ],
+    "results": [
+      {
+        "id": "total",
+        "label": {
+          "ko": "연장근로 임금 합계"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "base",
+        "label": {
+          "ko": "연장근로 기본임금"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "premium",
+        "label": {
+          "ko": "연장 가산수당"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "nightPremium",
+        "label": {
+          "ko": "겹친 야간 가산수당"
+        },
+        "unit": "원"
+      }
+    ],
+    "note": {
+      "ko": "상시 5명 이상 사업장의 법정 연장근로 50%와 겹친 야간근로 50%를 가산합니다. 휴게를 제외하고 법정 연장으로 확인된 시간만 입력하세요. 탄력근로제, 단시간근로자의 소정근로시간 초과, 휴일근로는 각 적용 기준을 확인해야 합니다."
+    },
+    "sources": [
+      {
+        "label": "근로기준법 제56조",
+        "url": "https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1032123593"
+      }
+    ],
+    "aliases": [
+      "초과근무수당",
+      "잔업수당 계산",
+      "시간외 근무수당"
+    ]
+  },
+  {
+    "id": 9,
+    "slug": "freelance-withholding-calculator",
+    "title": {
+      "ko": "프리랜서 3.3% 계산기"
+    },
+    "description": {
+      "ko": "인적용역 사업소득의 소득세 3%와 지방소득세 0.3%를 나누고 실수령액에서 세전 금액을 역산합니다."
+    },
+    "fields": [
+      {
+        "id": "direction",
+        "label": {
+          "ko": "계산 방향"
+        },
+        "type": "select",
+        "value": "gross",
+        "options": [
+          {
+            "value": "gross",
+            "label": {
+              "ko": "세전 금액 → 실수령액"
+            }
+          },
+          {
+            "value": "net",
+            "label": {
+              "ko": "실수령액 → 세전 금액"
+            }
+          }
+        ]
+      },
+      {
+        "id": "amount",
+        "label": {
+          "ko": "선택한 방향의 금액 (원)"
+        },
+        "type": "number",
+        "value": 1000000,
+        "min": 0,
+        "max": 1000000000,
+        "step": 1
+      }
+    ],
+    "results": [
+      {
+        "id": "net",
+        "label": {
+          "ko": "예상 실수령액"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "gross",
+        "label": {
+          "ko": "세전 지급액"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "income",
+        "label": {
+          "ko": "소득세 3%"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "local",
+        "label": {
+          "ko": "지방소득세 0.3%"
+        },
+        "unit": "원"
+      }
+    ],
+    "note": {
+      "ko": "거주자의 원천징수 대상 인적용역 사업소득을 가정하며, 소득세 3%와 소득세의 10%인 지방소득세를 각각 10원 미만 절사합니다. 역산 결과가 여러 개면 절사 전 역산 금액에 가장 가까운 금액을 표시합니다. 종합소득세 신고에서 정산될 최종 세액은 별도입니다."
+    },
+    "sources": [
+      {
+        "label": "국세청 원천징수 대상 사업소득 안내",
+        "url": "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7900&mi=6620"
+      },
+      {
+        "label": "소득세법 제129조",
+        "url": "https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1033405567"
+      },
+      {
+        "label": "지방세법 제103조의13",
+        "url": "https://law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1031061107"
+      },
+      {
+        "label": "국고금 관리법 제47조",
+        "url": "https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1031067671"
+      },
+      {
+        "label": "지방회계법 제55조",
+        "url": "https://law.go.kr/LSW/lsLinkCommonInfo.do?lsJoLnkSeq=1013787769"
+      }
+    ],
+    "aliases": [
+      "3.3% 세금 계산",
+      "세후 금액 역산",
+      "사업소득 원천징수"
+    ]
+  },
+  {
+    "id": 10,
+    "slug": "ordinary-wage-calculator",
+    "title": {
+      "ko": "통상임금 계산기"
+    },
+    "description": {
+      "ko": "통상임금에 해당하는 월 지급액과 상여금을 월 기준시간으로 나눠 통상시급과 일급을 확인합니다."
+    },
+    "fields": [
+      {
+        "id": "monthly",
+        "label": {
+          "ko": "월 기본급 (원)"
+        },
+        "type": "number",
+        "value": 2500000,
+        "min": 0,
+        "max": 1000000000,
+        "step": 1
+      },
+      {
+        "id": "supplements",
+        "label": {
+          "ko": "통상임금에 산입되는 월 수당 (원)"
+        },
+        "type": "number",
+        "value": 200000,
+        "min": 0,
+        "max": 1000000000,
+        "step": 1
+      },
+      {
+        "id": "annual",
+        "label": {
+          "ko": "통상임금에 산입되는 연 단위 금액 (원)"
+        },
+        "type": "number",
+        "value": 1200000,
+        "min": 0,
+        "max": 1000000000,
+        "step": 1
+      },
+      {
+        "id": "monthlyHours",
+        "label": {
+          "ko": "월 통상임금 산정 기준시간 (유급처리 시간 포함)"
+        },
+        "type": "number",
+        "value": 209,
+        "min": 1,
+        "max": 400,
+        "step": 0.01
+      },
+      {
+        "id": "workHours",
+        "label": {
+          "ko": "하루 소정근로시간"
+        },
+        "type": "number",
+        "value": 8,
+        "min": 0.01,
+        "max": 24,
+        "step": 0.01
+      }
+    ],
+    "results": [
+      {
+        "id": "hourly",
+        "label": {
+          "ko": "시간급 통상임금"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "daily",
+        "label": {
+          "ko": "1일 통상임금"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "monthly",
+        "label": {
+          "ko": "월 환산 통상임금"
+        },
+        "unit": "원"
+      }
+    ],
+    "note": {
+      "ko": "소정근로의 대가로 정기적·일률적으로 지급되는 항목만 넣으세요. 지급 항목의 명칭만으로 해당 여부가 결정되지는 않습니다. 209시간은 주 40시간에 유급 주휴 8시간을 포함하는 대표 예시이며 계약에 따라 달라질 수 있습니다."
+    },
+    "sources": [
+      {
+        "label": "고용노동부 통상임금 노사지도 지침",
+        "url": "https://www.moel.go.kr/info/lawinfo/instruction/view.do?bbs_seq=20250200285"
+      }
+    ],
+    "aliases": [
+      "통상시급 계산",
+      "통상임금 산정",
+      "209시간 통상임금"
+    ]
+  },
+  {
+    "id": 11,
+    "slug": "average-wage-calculator",
+    "title": {
+      "ko": "평균임금 계산기"
+    },
+    "description": {
+      "ko": "최근 3개월의 임금과 달력 일수, 포함할 상여금·연차수당으로 1일 평균임금을 계산합니다."
+    },
+    "fields": [
+      {
+        "id": "wages",
+        "label": {
+          "ko": "산정기간 내 세전 임금 합계 (원)"
+        },
+        "type": "number",
+        "value": 9000000,
+        "min": 0,
+        "max": 1000000000,
+        "step": 1
+      },
+      {
+        "id": "days",
+        "label": {
+          "ko": "산정기간에 포함하는 달력 일수"
+        },
+        "type": "number",
+        "value": 92,
+        "min": 1,
+        "max": 92,
+        "step": 1
+      },
+      {
+        "id": "annualBonus",
+        "label": {
+          "ko": "산입할 직전 12개월 상여금 총액 (원)"
+        },
+        "type": "number",
+        "value": 0,
+        "min": 0,
+        "max": 1000000000,
+        "step": 1
+      },
+      {
+        "id": "annualLeave",
+        "label": {
+          "ko": "산입할 연차 미사용수당 총액 (원)"
+        },
+        "type": "number",
+        "value": 0,
+        "min": 0,
+        "max": 1000000000,
+        "step": 1
+      },
+      {
+        "id": "dailyOrdinary",
+        "label": {
+          "ko": "1일 통상임금 (원, 모르면 0)"
+        },
+        "type": "number",
+        "value": 0,
+        "min": 0,
+        "max": 1000000000,
+        "step": 1
+      }
+    ],
+    "results": [
+      {
+        "id": "average",
+        "label": {
+          "ko": "1일 평균임금"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "basis",
+        "label": {
+          "ko": "통상임금 하한을 적용한 1일 기준액"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "adjustedWages",
+        "label": {
+          "ko": "평균임금에 포함한 임금 합계"
+        },
+        "unit": "원"
+      }
+    ],
+    "note": {
+      "ko": "산정 사유 발생일 직전 3개월의 달력 일수와 지급된 세전 임금을 기준으로 합니다. 산입 대상 연간 상여금과 미사용수당의 4분의 1을 위 임금에 더합니다. 법정 제외 일수와 그 기간에 지급된 임금은 함께 빼세요. 1일 통상임금이 평균임금보다 높으면 통상임금을 기준으로 씁니다."
+    },
+    "sources": [
+      {
+        "label": "고용노동부 퇴직금 계산",
+        "url": "https://www.moel.go.kr/retirementpayCal.do"
+      }
+    ],
+    "aliases": [
+      "퇴직금 평균임금",
+      "3개월 평균임금",
+      "1일 평균임금"
+    ]
+  },
+  {
+    "id": 12,
+    "slug": "employment-tenure-calculator",
+    "title": {
+      "ko": "근속연수 계산기",
+      "en": "Employment Tenure Calculator",
+      "ja": "勤続年数計算機",
+      "es": "Calculadora de antigüedad laboral",
+      "pt-BR": "Calculadora de tempo de serviço",
+      "zh-CN": "工龄计算器"
+    },
+    "description": {
+      "ko": "입사일에 시작해 기준일까지 지난 연·개월·일과 다음 근속 기념일까지 남은 날을 확인합니다.",
+      "en": "Find elapsed years, months and days since your hire date and see your next work anniversary.",
+      "ja": "入社日から基準日までの年・月・日と、次の入社記念日までの日数を確認できます。",
+      "es": "Consulta los años, meses y días desde tu incorporación y la fecha de tu próximo aniversario laboral.",
+      "pt-BR": "Veja os anos, meses e dias desde a sua contratação e quando será seu próximo aniversário de trabalho.",
+      "zh-CN": "查看入职以来经过的年、月、日，以及距离下一个入职周年纪念日的天数。"
+    },
+    "fields": [
+      {
+        "id": "start",
+        "label": {
+          "ko": "입사일",
+          "en": "Hire date",
+          "ja": "入社日",
+          "es": "Fecha de incorporación",
+          "pt-BR": "Data de contratação",
+          "zh-CN": "入职日期"
+        },
+        "type": "date",
+        "value": "2023-03-01"
+      },
+      {
+        "id": "reference",
+        "label": {
+          "ko": "기준일",
+          "en": "Reference date",
+          "ja": "基準日",
+          "es": "Fecha de referencia",
+          "pt-BR": "Data de referência",
+          "zh-CN": "参考日期"
+        },
+        "type": "date",
+        "value": "today"
+      }
+    ],
+    "results": [
+      {
+        "id": "years",
+        "label": {
+          "ko": "완료한 연수",
+          "en": "Completed years",
+          "ja": "経過年数",
+          "es": "Años completos",
+          "pt-BR": "Anos completos",
+          "zh-CN": "完整年数"
+        }
+      },
+      {
+        "id": "months",
+        "label": {
+          "ko": "남은 개월",
+          "en": "Remaining months",
+          "ja": "残りの月数",
+          "es": "Meses restantes",
+          "pt-BR": "Meses restantes",
+          "zh-CN": "余下月数"
+        }
+      },
+      {
+        "id": "days",
+        "label": {
+          "ko": "남은 일",
+          "en": "Remaining days",
+          "ja": "残りの日数",
+          "es": "Días restantes",
+          "pt-BR": "Dias restantes",
+          "zh-CN": "余下天数"
+        }
+      },
+      {
+        "id": "elapsed",
+        "label": {
+          "ko": "전체 경과 일수",
+          "en": "Total elapsed days",
+          "ja": "総経過日数",
+          "es": "Total de días transcurridos",
+          "pt-BR": "Total de dias decorridos",
+          "zh-CN": "总经过天数"
+        }
+      },
+      {
+        "id": "nextDate",
+        "label": {
+          "ko": "다음 근속 기념일",
+          "en": "Next work anniversary",
+          "ja": "次の入社記念日",
+          "es": "Próximo aniversario laboral",
+          "pt-BR": "Próximo aniversário de trabalho",
+          "zh-CN": "下一个入职周年纪念日"
+        }
+      },
+      {
+        "id": "nextDays",
+        "label": {
+          "ko": "기념일까지 남은 날",
+          "en": "Days until anniversary",
+          "ja": "記念日までの日数",
+          "es": "Días hasta el aniversario",
+          "pt-BR": "Dias até o aniversário",
+          "zh-CN": "距离纪念日的天数"
+        }
+      }
+    ],
+    "note": {
+      "ko": "같은 날은 0일입니다. 2월 29일 입사자의 평년 근속 기념일은 3월 1일로 표시합니다. 법적 근속과 급여 산정에는 별도 기준이 적용될 수 있습니다.",
+      "en": "The same date gives zero days. In a non-leap year, a February 29 hire date is shown with a March 1 anniversary. Legal service and pay can follow separate rules.",
+      "ja": "同じ日付は0日です。2月29日入社の場合、平年の記念日は3月1日になります。法令上の勤続期間や給与計算には別の基準が適用される場合があります。",
+      "es": "Dos fechas iguales dan cero días. Si te incorporaste el 29 de febrero, el aniversario se muestra el 1 de marzo en años no bisiestos. Los cálculos legales y salariales pueden seguir otras reglas.",
+      "pt-BR": "Datas iguais resultam em zero dias. Se você foi contratado em 29 de fevereiro, o aniversário aparece em 1º de março em anos não bissextos. Contagens legais e salariais podem seguir regras próprias.",
+      "zh-CN": "两个日期相同则为零天。2月29日入职者在平年的周年纪念日显示为3月1日。法定工龄和工资计算可能适用其他规则。"
+    },
+    "sources": [],
+    "aliases": [
+      "입사일 근속연수",
+      "재직기간 계산",
+      "근무기간",
+      "입사 기념일"
+    ]
+  },
+  {
+    "id": 13,
+    "slug": "minimum-wage-monthly-calculator",
+    "title": {
+      "ko": "최저임금 월급 계산기"
+    },
+    "description": {
+      "ko": "2026년·2027년 최저시급을 주당 근로시간에 적용하고, 직접 입력한 공제액으로 예상 실수령액도 계산합니다."
+    },
+    "fields": [
+      {
+        "id": "year",
+        "label": {
+          "ko": "최저임금 적용 연도"
+        },
+        "type": "select",
+        "value": "2027",
+        "options": [
+          {
+            "value": "2027",
+            "label": {
+              "ko": "2027년"
+            }
+          },
+          {
+            "value": "2026",
+            "label": {
+              "ko": "2026년"
+            }
+          },
+          {
+            "value": "2025",
+            "label": {
+              "ko": "2025년"
+            }
+          }
+        ]
+      },
+      {
+        "id": "weekly",
+        "label": {
+          "ko": "주 소정근로시간"
+        },
+        "type": "number",
+        "value": 40,
+        "min": 0,
+        "max": 40,
+        "step": 0.01
+      },
+      {
+        "id": "entitled",
+        "label": {
+          "ko": "유급 주휴 적용"
+        },
+        "type": "select",
+        "value": "yes",
+        "options": [
+          {
+            "value": "yes",
+            "label": {
+              "ko": "해당함"
+            }
+          },
+          {
+            "value": "no",
+            "label": {
+              "ko": "해당하지 않음"
+            }
+          }
+        ]
+      },
+      {
+        "id": "deductions",
+        "label": {
+          "ko": "직접 입력할 월 공제액 합계 (원)"
+        },
+        "type": "number",
+        "value": 0,
+        "min": 0,
+        "max": 1000000000,
+        "step": 1
+      }
+    ],
+    "results": [
+      {
+        "id": "gross",
+        "label": {
+          "ko": "최저임금 기준 세전 월급"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "net",
+        "label": {
+          "ko": "입력한 공제를 뺀 월 금액"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "hourly",
+        "label": {
+          "ko": "고시 최저시급"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "monthlyHours",
+        "label": {
+          "ko": "월 환산 기준시간"
+        },
+        "unit": "시간"
+      },
+      {
+        "id": "weeklyPaidLeave",
+        "label": {
+          "ko": "주당 유급 주휴시간"
+        },
+        "unit": "시간"
+      }
+    ],
+    "note": {
+      "ko": "주 5일형을 기준으로 주 소정근로시간과 주휴시간의 합을 월 평균으로 환산한 뒤 시간 단위로 반올림합니다. 주 40시간에 주휴 8시간이면 209시간을 적용합니다. 실수령액은 직접 입력한 공제액만 사용하므로 세금과 4대보험료를 따로 확인하세요."
+    },
+    "sources": [
+      {
+        "label": "최저임금위원회 연도별 최저임금",
+        "url": "https://www.minimumwage.go.kr/minWage/policy/decisionMain.do"
+      }
+    ],
+    "aliases": [
+      "2027 최저시급 월급",
+      "최저임금 실수령액",
+      "최저시급 10700원"
+    ]
+  },
+  {
+    "id": 14,
+    "slug": "parental-leave-benefit-calculator",
+    "title": {
+      "ko": "육아휴직 급여 계산기"
+    },
+    "description": {
+      "ko": "월 통상임금과 휴직 기간으로 일반, 한부모, 6+6 부모육아휴직 급여를 비교합니다."
+    },
+    "fields": [
+      {
+        "id": "mode",
+        "label": {
+          "ko": "적용할 급여 유형"
+        },
+        "type": "select",
+        "value": "standard",
+        "options": [
+          {
+            "value": "standard",
+            "label": {
+              "ko": "일반"
+            }
+          },
+          {
+            "value": "single",
+            "label": {
+              "ko": "한부모 특례"
+            }
+          },
+          {
+            "value": "parent",
+            "label": {
+              "ko": "6+6 부모육아휴직제"
+            }
+          }
+        ]
+      },
+      {
+        "id": "ordinary",
+        "label": {
+          "ko": "내 육아휴직 개시일 기준 월 통상임금 (원)"
+        },
+        "type": "number",
+        "value": 2800000,
+        "min": 1,
+        "max": 1000000000,
+        "step": 1
+      },
+      {
+        "id": "months",
+        "label": {
+          "ko": "내 급여 대상 전체 개월 수"
+        },
+        "type": "number",
+        "value": 12,
+        "min": 1,
+        "max": 18,
+        "step": 1
+      },
+      {
+        "id": "partnerMonths",
+        "label": {
+          "ko": "6+6 이용 시 상대 부모의 급여 대상 개월 수 (일반·한부모는 0)"
+        },
+        "type": "number",
+        "value": 0,
+        "min": 0,
+        "max": 18,
+        "step": 1
+      }
+    ],
+    "results": [
+      {
+        "id": "total",
+        "label": {
+          "ko": "내 예상 총 급여"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "first",
+        "label": {
+          "ko": "1~3개월 합계"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "second",
+        "label": {
+          "ko": "4~6개월 합계"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "later",
+        "label": {
+          "ko": "7개월 이후 합계"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "commonMonths",
+        "label": {
+          "ko": "내 6+6 상한 적용 개월 수"
+        },
+        "unit": "개월"
+      }
+    ],
+    "note": {
+      "ko": "2025년 2월 23일 이후 개시한 급여 대상 근로자의 한 달 단위 예상액입니다. 6+6은 같은 자녀가 생후 18개월 이내일 때 부모가 모두 시작해야 하며, 두 사람이 각각 사용한 개월 수 중 공통 개월 수에 최대 6개월 적용합니다. 12개월을 초과하는 휴직에는 양쪽 각각 3개월 이상 사용, 한부모 또는 중증 장애아동 부모 등 별도 요건이 있습니다. 나머지 일수와 자격의 세부 계산은 고용24를 확인하세요."
+    },
+    "sources": [
+      {
+        "label": "고용24 육아휴직 급여 제도",
+        "url": "https://m.work24.go.kr/cm/c/f/1100/selecSystInfo.do?systClId=SC00000251&systId=SI00000402"
+      },
+      {
+        "label": "고용보험법 시행령 제95조",
+        "url": "https://www.law.go.kr/LSW/lsLinkCommonInfo.do?lsJoLnkSeq=1033132175"
+      },
+      {
+        "label": "고용보험법 시행령 제95조의3",
+        "url": "https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1034897185"
+      }
+    ],
+    "aliases": [
+      "육아휴직 급여 얼마",
+      "6+6 육아휴직",
+      "한부모 육아휴직"
+    ]
+  },
+  {
+    "id": 15,
+    "slug": "maternity-leave-pay-calculator",
+    "title": {
+      "ko": "출산휴가 급여 계산기"
+    },
+    "description": {
+      "ko": "출산 유형과 기업 구분, 월 통상임금으로 출산전후휴가 일수와 회사·고용보험 부담 예상액을 계산합니다."
+    },
+    "fields": [
+      {
+        "id": "type",
+        "label": {
+          "ko": "출산 유형"
+        },
+        "type": "select",
+        "value": "single",
+        "options": [
+          {
+            "value": "single",
+            "label": {
+              "ko": "일반 단태아"
+            }
+          },
+          {
+            "value": "preterm",
+            "label": {
+              "ko": "법정 기준에 해당하는 미숙아"
+            }
+          },
+          {
+            "value": "multiple",
+            "label": {
+              "ko": "다태아"
+            }
+          }
+        ]
+      },
+      {
+        "id": "company",
+        "label": {
+          "ko": "기업 구분"
+        },
+        "type": "select",
+        "value": "priority",
+        "options": [
+          {
+            "value": "priority",
+            "label": {
+              "ko": "우선지원대상기업"
+            }
+          },
+          {
+            "value": "large",
+            "label": {
+              "ko": "그 외 기업"
+            }
+          }
+        ]
+      },
+      {
+        "id": "insured",
+        "label": {
+          "ko": "피보험단위기간 등 고용보험 급여 수급 요건 충족"
+        },
+        "type": "select",
+        "value": "yes",
+        "options": [
+          {
+            "value": "yes",
+            "label": {
+              "ko": "해당함"
+            }
+          },
+          {
+            "value": "no",
+            "label": {
+              "ko": "해당하지 않음"
+            }
+          }
+        ]
+      },
+      {
+        "id": "ordinary",
+        "label": {
+          "ko": "휴가 개시 기준 월 통상임금 (원)"
+        },
+        "type": "number",
+        "value": 3000000,
+        "min": 1,
+        "max": 1000000000,
+        "step": 1
+      },
+      {
+        "id": "minimum",
+        "label": {
+          "ko": "내 근로조건에 따른 30일분 지원 하한액 (원)"
+        },
+        "type": "number",
+        "value": 2156880,
+        "min": 0,
+        "max": 2200000,
+        "step": 1
+      }
+    ],
+    "results": [
+      {
+        "id": "total",
+        "label": {
+          "ko": "출산전후휴가 기간 총 예상액"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "insurance",
+        "label": {
+          "ko": "고용보험 급여 부담 예상액"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "employer",
+        "label": {
+          "ko": "회사 지급분 예상액"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "days",
+        "label": {
+          "ko": "출산전후휴가 기간"
+        },
+        "unit": "일"
+      },
+      {
+        "id": "supportDays",
+        "label": {
+          "ko": "고용보험 급여 대상 기간"
+        },
+        "unit": "일"
+      }
+    ],
+    "note": {
+      "ko": "2026년 고용보험 급여의 30일 상한 220만원을 적용해 일할 계산한 예상액입니다. 하한 예시는 2026년 주 40시간·월 209시간 기준입니다. 첫 60일(다태아 75일)은 유급이고, 우선지원대상기업은 해당 기간에도 고용보험이 지급한 만큼을 사업주 지급분에서 뺍니다. 분할사용, 회사 추가 지급 및 계약 만료의 경우 고용24에서 세부 기준을 확인하세요."
+    },
+    "sources": [
+      {
+        "label": "고용24 출산전후휴가와 급여",
+        "url": "https://m.work24.go.kr/cm/c/f/1100/selecSystInfo.do?systClId=SC00000246&systId=SI00000407"
+      },
+      {
+        "label": "고용노동부 출산전후휴가 급여 상한액 고시",
+        "url": "https://www.law.go.kr/admRulLsInfoP.do?admRulSeq=2100000285290"
+      }
+    ],
+    "aliases": [
+      "출산휴가 급여",
+      "출산전후휴가 월급",
+      "미숙아 출산휴가"
+    ]
+  }
+]

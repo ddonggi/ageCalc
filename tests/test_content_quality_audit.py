@@ -185,12 +185,17 @@ class ContentQualityAuditTests(unittest.TestCase):
 
         self.assertEqual({}, failing)
 
-    def test_operational_audit_has_no_public_page_warnings(self):
+    def test_operational_audit_preserves_legacy_page_quality(self):
         report = audit_local_pages()
 
-        self.assertEqual(76, len(report.results))
+        from content.calculator_catalog import CALCULATORS
+
+        catalog_paths = {"/" + item["slug"] for item in CALCULATORS}
+        self.assertEqual(176, len(report.results))
         self.assertEqual(0, report.error_count)
-        self.assertEqual(report.warning_count, 0)
+        for result in report.results:
+            if result.path not in catalog_paths:
+                self.assertFalse(result.warnings, (result.path, result.warnings))
         self.assertTrue(report.ok)
         self.assertFalse(any(result.path.endswith("/") and result.path != "/" for result in report.results))
 

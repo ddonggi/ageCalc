@@ -1,0 +1,4594 @@
+[
+  {
+    "id": 16,
+    "slug": "loan-interest-calculator",
+    "title": {
+      "ko": "대출 이자 계산기",
+      "en": "Loan Interest Calculator",
+      "ja": "ローン利息計算機",
+      "es": "Calculadora de intereses de préstamo",
+      "pt-BR": "Calculadora de juros de empréstimo",
+      "zh-CN": "贷款利息计算器"
+    },
+    "fields": [
+      {
+        "id": "principal",
+        "label": {
+          "ko": "대출 원금",
+          "en": "Loan principal",
+          "ja": "借入元金",
+          "es": "Capital del préstamo",
+          "pt-BR": "Principal do empréstimo",
+          "zh-CN": "贷款本金"
+        },
+        "value": 10000000,
+        "type": "number",
+        "min": 0.01,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "annual",
+        "label": {
+          "ko": "연이율 (%)",
+          "en": "Annual interest rate (%)",
+          "ja": "年利（%）",
+          "es": "Tasa anual (%)",
+          "pt-BR": "Taxa anual (%)",
+          "zh-CN": "年利率（%）"
+        },
+        "value": 4.5,
+        "type": "number",
+        "min": 0,
+        "max": 100,
+        "step": "any"
+      },
+      {
+        "id": "months",
+        "label": {
+          "ko": "대출 기간 (개월)",
+          "en": "Loan term (months)",
+          "ja": "返済期間（月）",
+          "es": "Plazo (meses)",
+          "pt-BR": "Prazo (meses)",
+          "zh-CN": "贷款期限（月）"
+        },
+        "value": 36,
+        "type": "number",
+        "min": 1,
+        "max": 600,
+        "step": 1
+      }
+    ],
+    "results": [
+      {
+        "id": "monthlyInterest",
+        "label": {
+          "ko": "월 이자",
+          "en": "Monthly interest",
+          "ja": "毎月の利息",
+          "es": "Interés mensual",
+          "pt-BR": "Juros mensais",
+          "zh-CN": "月利息"
+        }
+      },
+      {
+        "id": "interest",
+        "label": {
+          "ko": "총 이자",
+          "en": "Total interest",
+          "ja": "利息の合計",
+          "es": "Intereses totales",
+          "pt-BR": "Juros totais",
+          "zh-CN": "总利息"
+        }
+      },
+      {
+        "id": "total",
+        "label": {
+          "ko": "총 상환액",
+          "en": "Total repayment",
+          "ja": "返済総額",
+          "es": "Pago total",
+          "pt-BR": "Pagamento total",
+          "zh-CN": "还款总额"
+        }
+      }
+    ],
+    "note": {
+      "ko": "원금은 만기에 일시 상환하고 매달 이자만 낸다고 가정합니다. 월 이자는 원금 × 연이율 ÷ 12입니다.",
+      "en": "Assumes interest-only monthly payments and repayment of the entire principal at maturity. Monthly interest is principal × annual rate ÷ 12.",
+      "ja": "満期に元金を一括返済し、毎月は利息のみを払う想定です。月の利息は元金×年利÷12です。",
+      "es": "Se pagan solo intereses cada mes y todo el capital al vencimiento. El interés mensual es capital × tasa anual ÷ 12.",
+      "pt-BR": "Considera pagamento mensal apenas dos juros e quitação do principal no vencimento. Juros mensais = principal × taxa anual ÷ 12.",
+      "zh-CN": "假设按月只付利息，到期一次还本。月利息＝本金 × 年利率 ÷ 12。"
+    },
+    "aliases": [
+      "1억 대출 이자",
+      "대출 월 이자",
+      "만기일시상환"
+    ],
+    "description": {
+      "ko": "월 이자와 만기까지 내는 총 이자를 계산합니다.",
+      "en": "Estimate the monthly and total interest on an interest-only loan.",
+      "ja": "利息のみを支払うローンの月額利息と総利息を計算します。",
+      "es": "Calcula el interés mensual y total de un préstamo con pago mensual de intereses.",
+      "pt-BR": "Calcule os juros mensais e totais de um empréstimo com pagamento mensal só de juros.",
+      "zh-CN": "计算按月付息贷款的月利息和总利息。"
+    }
+  },
+  {
+    "id": 17,
+    "slug": "mortgage-calculator",
+    "title": {
+      "ko": "주택담보대출 계산기",
+      "en": "Mortgage Calculator",
+      "ja": "住宅ローン計算機",
+      "es": "Calculadora de hipoteca",
+      "pt-BR": "Calculadora de financiamento imobiliário",
+      "zh-CN": "住房抵押贷款计算器"
+    },
+    "fields": [
+      {
+        "id": "principal",
+        "label": {
+          "ko": "대출 원금",
+          "en": "Loan principal",
+          "ja": "借入元金",
+          "es": "Capital del préstamo",
+          "pt-BR": "Principal do empréstimo",
+          "zh-CN": "贷款本金"
+        },
+        "value": 300000000,
+        "type": "number",
+        "min": 0.01,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "annual",
+        "label": {
+          "ko": "연이율 (%)",
+          "en": "Annual interest rate (%)",
+          "ja": "年利（%）",
+          "es": "Tasa anual (%)",
+          "pt-BR": "Taxa anual (%)",
+          "zh-CN": "年利率（%）"
+        },
+        "value": 4,
+        "type": "number",
+        "min": 0,
+        "max": 100,
+        "step": "any"
+      },
+      {
+        "id": "months",
+        "label": {
+          "ko": "대출 기간 (개월)",
+          "en": "Loan term (months)",
+          "ja": "返済期間（月）",
+          "es": "Plazo (meses)",
+          "pt-BR": "Prazo (meses)",
+          "zh-CN": "贷款期限（月）"
+        },
+        "value": 360,
+        "type": "number",
+        "min": 1,
+        "max": 600,
+        "step": 1
+      },
+      {
+        "id": "grace",
+        "label": {
+          "ko": "거치 기간 (전체 기간에 포함, 개월)",
+          "en": "Interest-only period (months within term)",
+          "ja": "元金据置期間（返済期間に含む月数）",
+          "es": "Periodo de solo intereses (meses incluidos en el plazo)",
+          "pt-BR": "Carência com juros (meses dentro do prazo)",
+          "zh-CN": "只付息期（计入总期限，月）"
+        },
+        "value": 0,
+        "type": "number",
+        "min": 0,
+        "max": 599,
+        "step": 1
+      },
+      {
+        "id": "method",
+        "label": {
+          "ko": "상환 방식",
+          "en": "Repayment method",
+          "ja": "返済方式",
+          "es": "Método de amortización",
+          "pt-BR": "Sistema de amortização",
+          "zh-CN": "还款方式"
+        },
+        "value": "fixed",
+        "type": "select",
+        "options": [
+          {
+            "value": "fixed",
+            "label": {
+              "ko": "원리금균등상환",
+              "en": "Fixed monthly payment",
+              "ja": "元利均等返済",
+              "es": "Cuota fija",
+              "pt-BR": "Prestação fixa",
+              "zh-CN": "等额本息"
+            }
+          },
+          {
+            "value": "principal",
+            "label": {
+              "ko": "원금균등상환",
+              "en": "Equal principal payments",
+              "ja": "元金均等返済",
+              "es": "Amortización constante",
+              "pt-BR": "Amortização constante",
+              "zh-CN": "等额本金"
+            }
+          }
+        ]
+      }
+    ],
+    "results": [
+      {
+        "id": "first",
+        "label": {
+          "ko": "첫 달 납입액",
+          "en": "First payment",
+          "ja": "初回返済額",
+          "es": "Primera cuota",
+          "pt-BR": "Primeira prestação",
+          "zh-CN": "首月还款额"
+        }
+      },
+      {
+        "id": "postGrace",
+        "label": {
+          "ko": "원금 상환 첫 달 납입액",
+          "en": "First payment with principal",
+          "ja": "元金返済開始月の支払額",
+          "es": "Primera cuota con capital",
+          "pt-BR": "Primeira prestação com principal",
+          "zh-CN": "首笔含本金还款"
+        }
+      },
+      {
+        "id": "last",
+        "label": {
+          "ko": "마지막 달 납입액",
+          "en": "Last payment",
+          "ja": "最終返済額",
+          "es": "Última cuota",
+          "pt-BR": "Última prestação",
+          "zh-CN": "末月还款额"
+        }
+      },
+      {
+        "id": "interest",
+        "label": {
+          "ko": "총 이자",
+          "en": "Total interest",
+          "ja": "利息の合計",
+          "es": "Intereses totales",
+          "pt-BR": "Juros totais",
+          "zh-CN": "总利息"
+        }
+      },
+      {
+        "id": "total",
+        "label": {
+          "ko": "총 상환액",
+          "en": "Total repayment",
+          "ja": "返済総額",
+          "es": "Pago total",
+          "pt-BR": "Pagamento total",
+          "zh-CN": "还款总额"
+        }
+      }
+    ],
+    "note": {
+      "ko": "거치 기간에는 매달 이자만 납부합니다. 입력한 고정 금리로 매달 계산하며 취득세·보증료·보험료는 제외합니다.",
+      "en": "Only interest is paid during the grace period. Payments use a fixed monthly rate and exclude property taxes, guarantee fees and insurance premiums.",
+      "ja": "据置中は毎月利息だけを支払います。毎月の計算に固定金利を使い、取得税・保証料・保険料は含めません。",
+      "es": "Durante la carencia solo se pagan intereses. Se usa una tasa fija y se excluyen los impuestos, las comisiones de garantía y los seguros.",
+      "pt-BR": "Na carência, pagam-se apenas os juros. Usa taxa fixa e exclui tributos, taxas de garantia e seguros.",
+      "zh-CN": "宽限期仅按月付息，按固定利率计算，不含房产税、担保费和保险费。"
+    },
+    "aliases": [
+      "주담대 월 상환액",
+      "3억 대출 이자"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "미국 소비자금융보호국 대출 거치 안내",
+          "en": "CFPB guide to interest-only loans",
+          "ja": "米国消費者金融保護局の元金据置案内",
+          "es": "Guía de la CFPB sobre préstamos de solo intereses",
+          "pt-BR": "Guia do CFPB para empréstimos com pagamento só de juros",
+          "zh-CN": "美国消费者金融保护局只付息贷款说明"
+        },
+        "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-an-interest-only-loan-en-101/"
+      }
+    ],
+    "schedule": {
+      "id": "schedule",
+      "heading": {
+        "ko": "월별 상환표",
+        "en": "Monthly schedule",
+        "ja": "月別返済表",
+        "es": "Tabla mensual de amortización",
+        "pt-BR": "Tabela mensal de amortização",
+        "zh-CN": "月度还款表"
+      },
+      "columns": [
+        {
+          "ko": "회차",
+          "en": "Payment no.",
+          "ja": "返済回",
+          "es": "Número de cuota",
+          "pt-BR": "Parcela",
+          "zh-CN": "期数"
+        },
+        {
+          "ko": "월 납입액",
+          "en": "Monthly payment",
+          "ja": "毎月の返済額",
+          "es": "Cuota mensual",
+          "pt-BR": "Prestação mensal",
+          "zh-CN": "每月还款额"
+        },
+        {
+          "ko": "상환 원금",
+          "en": "Principal paid",
+          "ja": "返済元金",
+          "es": "Capital amortizado",
+          "pt-BR": "Principal amortizado",
+          "zh-CN": "偿还本金"
+        },
+        {
+          "ko": "이자",
+          "en": "Interest",
+          "ja": "利息",
+          "es": "Interés",
+          "pt-BR": "Juros",
+          "zh-CN": "利息"
+        },
+        {
+          "ko": "남은 원금",
+          "en": "Remaining balance",
+          "ja": "残元金",
+          "es": "Saldo pendiente",
+          "pt-BR": "Saldo devedor",
+          "zh-CN": "剩余本金"
+        }
+      ]
+    },
+    "description": {
+      "ko": "대출 조건과 거치 기간을 입력해 월 상환액과 상환표를 확인합니다.",
+      "en": "Estimate mortgage payments and view a schedule with an optional interest-only period.",
+      "ja": "住宅ローンの毎月の返済額を計算し、元金据置を含む返済表を確認できます。",
+      "es": "Calcula las cuotas de tu hipoteca y consulta una tabla con carencia opcional.",
+      "pt-BR": "Calcule as prestações e consulte a tabela com carência opcional.",
+      "zh-CN": "计算房贷月供，查看可含只付息期的还款计划。"
+    }
+  },
+  {
+    "id": 18,
+    "slug": "equal-payment-loan-calculator",
+    "title": {
+      "ko": "원리금균등상환 계산기",
+      "en": "Fixed-Payment Loan Calculator",
+      "ja": "元利均等返済計算機",
+      "es": "Calculadora de préstamo de cuota fija",
+      "pt-BR": "Calculadora de prestação fixa",
+      "zh-CN": "等额本息计算器"
+    },
+    "fields": [
+      {
+        "id": "principal",
+        "label": {
+          "ko": "대출 원금",
+          "en": "Loan principal",
+          "ja": "借入元金",
+          "es": "Capital del préstamo",
+          "pt-BR": "Principal do empréstimo",
+          "zh-CN": "贷款本金"
+        },
+        "value": 10000000,
+        "type": "number",
+        "min": 0.01,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "annual",
+        "label": {
+          "ko": "연이율 (%)",
+          "en": "Annual interest rate (%)",
+          "ja": "年利（%）",
+          "es": "Tasa anual (%)",
+          "pt-BR": "Taxa anual (%)",
+          "zh-CN": "年利率（%）"
+        },
+        "value": 4.5,
+        "type": "number",
+        "min": 0,
+        "max": 100,
+        "step": "any"
+      },
+      {
+        "id": "months",
+        "label": {
+          "ko": "대출 기간 (개월)",
+          "en": "Loan term (months)",
+          "ja": "返済期間（月）",
+          "es": "Plazo (meses)",
+          "pt-BR": "Prazo (meses)",
+          "zh-CN": "贷款期限（月）"
+        },
+        "value": 36,
+        "type": "number",
+        "min": 1,
+        "max": 600,
+        "step": 1
+      }
+    ],
+    "results": [
+      {
+        "id": "first",
+        "label": {
+          "ko": "월 납입액",
+          "en": "Monthly payment",
+          "ja": "毎月の返済額",
+          "es": "Cuota mensual",
+          "pt-BR": "Prestação mensal",
+          "zh-CN": "每月还款额"
+        }
+      },
+      {
+        "id": "interest",
+        "label": {
+          "ko": "총 이자",
+          "en": "Total interest",
+          "ja": "利息の合計",
+          "es": "Intereses totales",
+          "pt-BR": "Juros totais",
+          "zh-CN": "总利息"
+        }
+      },
+      {
+        "id": "total",
+        "label": {
+          "ko": "총 상환액",
+          "en": "Total repayment",
+          "ja": "返済総額",
+          "es": "Pago total",
+          "pt-BR": "Pagamento total",
+          "zh-CN": "还款总额"
+        }
+      }
+    ],
+    "note": {
+      "ko": "연이율을 12로 나눠 월 이율을 구하며 이율은 기간 동안 고정됩니다. 수수료와 실제 일수는 제외합니다.",
+      "en": "The monthly rate is the annual rate divided by 12. The rate stays fixed, and fees and daily accrual are excluded.",
+      "ja": "年利を12で割った月利を使い、金利は一定とします。手数料や日割り計算は含みません。",
+      "es": "Se divide la tasa anual entre 12. La tasa se mantiene fija y se excluyen las comisiones y el cálculo diario.",
+      "pt-BR": "A taxa mensal é a anual dividida por 12. A taxa é fixa e o cálculo exclui tarifas e juros diários.",
+      "zh-CN": "月利率为年利率除以 12。利率固定，不含手续费和按日计息。"
+    },
+    "aliases": [
+      "원리금균등 월 납입금",
+      "대출 상환표",
+      "월 납입금"
+    ],
+    "schedule": {
+      "id": "schedule",
+      "heading": {
+        "ko": "월별 상환표",
+        "en": "Monthly schedule",
+        "ja": "月別返済表",
+        "es": "Tabla mensual de amortización",
+        "pt-BR": "Tabela mensal de amortização",
+        "zh-CN": "月度还款表"
+      },
+      "columns": [
+        {
+          "ko": "회차",
+          "en": "Payment no.",
+          "ja": "返済回",
+          "es": "Número de cuota",
+          "pt-BR": "Parcela",
+          "zh-CN": "期数"
+        },
+        {
+          "ko": "월 납입액",
+          "en": "Monthly payment",
+          "ja": "毎月の返済額",
+          "es": "Cuota mensual",
+          "pt-BR": "Prestação mensal",
+          "zh-CN": "每月还款额"
+        },
+        {
+          "ko": "상환 원금",
+          "en": "Principal paid",
+          "ja": "返済元金",
+          "es": "Capital amortizado",
+          "pt-BR": "Principal amortizado",
+          "zh-CN": "偿还本金"
+        },
+        {
+          "ko": "이자",
+          "en": "Interest",
+          "ja": "利息",
+          "es": "Interés",
+          "pt-BR": "Juros",
+          "zh-CN": "利息"
+        },
+        {
+          "ko": "남은 원금",
+          "en": "Remaining balance",
+          "ja": "残元金",
+          "es": "Saldo pendiente",
+          "pt-BR": "Saldo devedor",
+          "zh-CN": "剩余本金"
+        }
+      ]
+    },
+    "description": {
+      "ko": "매달 같은 금액을 낼 때 월 납입액과 원금·이자 상환표를 계산합니다.",
+      "en": "Calculate a fixed monthly payment and see the principal and interest split over time.",
+      "ja": "毎月定額で返済する場合の返済額と、元金・利息の内訳を計算します。",
+      "es": "Calcula la cuota fija y consulta su desglose de capital e intereses mes a mes.",
+      "pt-BR": "Calcule a prestação fixa e o detalhamento mensal de principal e juros.",
+      "zh-CN": "计算等额本息月供，查看每月本金和利息明细。"
+    }
+  },
+  {
+    "id": 19,
+    "slug": "equal-principal-loan-calculator",
+    "title": {
+      "ko": "원금균등상환 계산기",
+      "en": "Equal-Principal Loan Calculator",
+      "ja": "元金均等返済計算機",
+      "es": "Calculadora de amortización constante",
+      "pt-BR": "Calculadora do sistema de amortização constante",
+      "zh-CN": "等额本金计算器"
+    },
+    "fields": [
+      {
+        "id": "principal",
+        "label": {
+          "ko": "대출 원금",
+          "en": "Loan principal",
+          "ja": "借入元金",
+          "es": "Capital del préstamo",
+          "pt-BR": "Principal do empréstimo",
+          "zh-CN": "贷款本金"
+        },
+        "value": 10000000,
+        "type": "number",
+        "min": 0.01,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "annual",
+        "label": {
+          "ko": "연이율 (%)",
+          "en": "Annual interest rate (%)",
+          "ja": "年利（%）",
+          "es": "Tasa anual (%)",
+          "pt-BR": "Taxa anual (%)",
+          "zh-CN": "年利率（%）"
+        },
+        "value": 4.5,
+        "type": "number",
+        "min": 0,
+        "max": 100,
+        "step": "any"
+      },
+      {
+        "id": "months",
+        "label": {
+          "ko": "대출 기간 (개월)",
+          "en": "Loan term (months)",
+          "ja": "返済期間（月）",
+          "es": "Plazo (meses)",
+          "pt-BR": "Prazo (meses)",
+          "zh-CN": "贷款期限（月）"
+        },
+        "value": 36,
+        "type": "number",
+        "min": 1,
+        "max": 600,
+        "step": 1
+      }
+    ],
+    "results": [
+      {
+        "id": "first",
+        "label": {
+          "ko": "첫 달 납입액",
+          "en": "First payment",
+          "ja": "初回返済額",
+          "es": "Primera cuota",
+          "pt-BR": "Primeira prestação",
+          "zh-CN": "首月还款额"
+        }
+      },
+      {
+        "id": "last",
+        "label": {
+          "ko": "마지막 달 납입액",
+          "en": "Last payment",
+          "ja": "最終返済額",
+          "es": "Última cuota",
+          "pt-BR": "Última prestação",
+          "zh-CN": "末月还款额"
+        }
+      },
+      {
+        "id": "interest",
+        "label": {
+          "ko": "총 이자",
+          "en": "Total interest",
+          "ja": "利息の合計",
+          "es": "Intereses totales",
+          "pt-BR": "Juros totais",
+          "zh-CN": "总利息"
+        }
+      },
+      {
+        "id": "total",
+        "label": {
+          "ko": "총 상환액",
+          "en": "Total repayment",
+          "ja": "返済総額",
+          "es": "Pago total",
+          "pt-BR": "Pagamento total",
+          "zh-CN": "还款总额"
+        }
+      }
+    ],
+    "note": {
+      "ko": "연이율을 12로 나눠 월 이율을 구하며 이율은 기간 동안 고정됩니다. 수수료와 실제 일수는 제외합니다.",
+      "en": "The monthly rate is the annual rate divided by 12. The rate stays fixed, and fees and daily accrual are excluded.",
+      "ja": "年利を12で割った月利を使い、金利は一定とします。手数料や日割り計算は含みません。",
+      "es": "Se divide la tasa anual entre 12. La tasa se mantiene fija y se excluyen las comisiones y el cálculo diario.",
+      "pt-BR": "A taxa mensal é a anual dividida por 12. A taxa é fixa e o cálculo exclui tarifas e juros diários.",
+      "zh-CN": "月利率为年利率除以 12。利率固定，不含手续费和按日计息。"
+    },
+    "aliases": [
+      "원금균등 월 상환액",
+      "원리금균등 비교",
+      "원금 균등"
+    ],
+    "schedule": {
+      "id": "schedule",
+      "heading": {
+        "ko": "월별 상환표",
+        "en": "Monthly schedule",
+        "ja": "月別返済表",
+        "es": "Tabla mensual de amortización",
+        "pt-BR": "Tabela mensal de amortização",
+        "zh-CN": "月度还款表"
+      },
+      "columns": [
+        {
+          "ko": "회차",
+          "en": "Payment no.",
+          "ja": "返済回",
+          "es": "Número de cuota",
+          "pt-BR": "Parcela",
+          "zh-CN": "期数"
+        },
+        {
+          "ko": "월 납입액",
+          "en": "Monthly payment",
+          "ja": "毎月の返済額",
+          "es": "Cuota mensual",
+          "pt-BR": "Prestação mensal",
+          "zh-CN": "每月还款额"
+        },
+        {
+          "ko": "상환 원금",
+          "en": "Principal paid",
+          "ja": "返済元金",
+          "es": "Capital amortizado",
+          "pt-BR": "Principal amortizado",
+          "zh-CN": "偿还本金"
+        },
+        {
+          "ko": "이자",
+          "en": "Interest",
+          "ja": "利息",
+          "es": "Interés",
+          "pt-BR": "Juros",
+          "zh-CN": "利息"
+        },
+        {
+          "ko": "남은 원금",
+          "en": "Remaining balance",
+          "ja": "残元金",
+          "es": "Saldo pendiente",
+          "pt-BR": "Saldo devedor",
+          "zh-CN": "剩余本金"
+        }
+      ]
+    },
+    "description": {
+      "ko": "매달 원금을 같은 금액으로 갚을 때 첫 달 납입액과 줄어드는 월별 납입액을 계산합니다.",
+      "en": "Find the first, last and monthly payments when the principal portion stays constant.",
+      "ja": "元金を毎月同じ額ずつ返す場合の初回・最終回と毎月の返済額を確認できます。",
+      "es": "Consulta la primera cuota, la última y el calendario con amortización uniforme de capital.",
+      "pt-BR": "Veja a primeira e a última prestação e a tabela de amortização constante.",
+      "zh-CN": "计算等额本金的首月、末月和逐月还款金额。"
+    }
+  },
+  {
+    "id": 20,
+    "slug": "loan-prepayment-fee-calculator",
+    "title": {
+      "ko": "대출 중도상환수수료 계산기",
+      "en": "Loan Prepayment Fee Calculator",
+      "ja": "繰上返済手数料計算機",
+      "es": "Calculadora de comisión por prepago",
+      "pt-BR": "Calculadora de tarifa por quitação antecipada",
+      "zh-CN": "贷款提前还款手续费计算器"
+    },
+    "fields": [
+      {
+        "id": "repayment",
+        "label": {
+          "ko": "중도상환 원금",
+          "en": "Principal prepaid",
+          "ja": "繰上返済する元金",
+          "es": "Capital que se amortiza",
+          "pt-BR": "Principal antecipado",
+          "zh-CN": "提前偿还本金"
+        },
+        "value": 10000000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "rate",
+        "label": {
+          "ko": "계약 수수료율 (%)",
+          "en": "Contract fee rate (%)",
+          "ja": "契約手数料率（%）",
+          "es": "Comisión contractual (%)",
+          "pt-BR": "Tarifa do contrato (%)",
+          "zh-CN": "合同手续费率（%）"
+        },
+        "value": 0.65,
+        "type": "number",
+        "min": 0,
+        "max": 100,
+        "step": "any"
+      },
+      {
+        "id": "chargedDays",
+        "label": {
+          "ko": "계약상 수수료 부과기간 (일)",
+          "en": "Contract fee period (days)",
+          "ja": "手数料対象期間（日）",
+          "es": "Duración del periodo con comisión (días)",
+          "pt-BR": "Período sujeito à tarifa (dias)",
+          "zh-CN": "合同收费期限（天）"
+        },
+        "value": 1095,
+        "type": "number",
+        "min": 0,
+        "max": 36500,
+        "step": 1
+      },
+      {
+        "id": "elapsedDays",
+        "label": {
+          "ko": "수수료 부과 시작 후 경과 일수",
+          "en": "Days elapsed in the fee period",
+          "ja": "対象期間の経過日数",
+          "es": "Días transcurridos del periodo",
+          "pt-BR": "Dias decorridos do período",
+          "zh-CN": "收费期已过天数"
+        },
+        "value": 365,
+        "type": "number",
+        "min": 0,
+        "max": 36500,
+        "step": 1
+      }
+    ],
+    "results": [
+      {
+        "id": "fee",
+        "label": {
+          "ko": "수수료",
+          "en": "Fee",
+          "ja": "手数料",
+          "es": "Comisión",
+          "pt-BR": "Tarifa",
+          "zh-CN": "手续费"
+        }
+      },
+      {
+        "id": "portion",
+        "label": {
+          "ko": "남은 부과기간 비율",
+          "en": "Remaining fee period",
+          "ja": "対象期間の残存割合",
+          "es": "Porcentaje restante del periodo",
+          "pt-BR": "Proporção restante do período",
+          "zh-CN": "剩余收费期比例"
+        },
+        "unit": "%"
+      },
+      {
+        "id": "total",
+        "label": {
+          "ko": "상환 원금과 수수료",
+          "en": "Principal and fee",
+          "ja": "元金と手数料の合計",
+          "es": "Capital y comisión",
+          "pt-BR": "Principal e tarifa",
+          "zh-CN": "本金和手续费合计"
+        }
+      }
+    ],
+    "note": {
+      "ko": "수수료는 중도상환 원금 × 약정 수수료율 × 남은 부과기간 비율로 계산합니다. 수수료 면제 한도나 다른 산식을 쓰는 상품은 약관을 확인하세요.",
+      "en": "The fee is prepaid principal × contract fee rate × remaining share of the fee period. Check the contract for waivers or a different formula.",
+      "ja": "手数料は繰上返済額×契約料率×対象期間の残存割合です。免除枠や別の計算式は契約を確認してください。",
+      "es": "La comisión es capital anticipado × tasa contractual × proporción restante del periodo. Consulta el contrato si hay exenciones u otra fórmula.",
+      "pt-BR": "A tarifa é o principal antecipado × taxa contratual × fração restante do período. Consulte o contrato para verificar isenções ou outra fórmula.",
+      "zh-CN": "手续费＝提前偿还本金 × 合同费率 × 剩余收费期比例。免收额度或其他公式以合同为准。"
+    },
+    "aliases": [
+      "대출 중도상환수수료",
+      "대출 조기상환"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "금융위원회 중도상환수수료 안내",
+          "en": "Korea Financial Services Commission: prepayment fees",
+          "ja": "韓国金融委員会の繰上返済手数料案内",
+          "es": "Comisión de Servicios Financieros de Corea: comisiones de prepago",
+          "pt-BR": "Comissão de Serviços Financeiros da Coreia: taxas de quitação antecipada",
+          "zh-CN": "韩国金融委员会提前还款手续费说明"
+        },
+        "url": "https://www.fsc.go.kr/po020201/83840"
+      }
+    ],
+    "description": {
+      "ko": "계약 조건을 바탕으로 대출을 일찍 갚을 때 내는 수수료를 계산합니다.",
+      "en": "Estimate the fee for repaying your loan early using your contract terms.",
+      "ja": "契約条件を使ってローンの繰上返済手数料を見積もります。",
+      "es": "Estima la comisión por prepagar tu préstamo con los datos del contrato.",
+      "pt-BR": "Estime a tarifa por antecipar a quitação do empréstimo com os dados do contrato.",
+      "zh-CN": "按合同条件估算贷款提前还款手续费。"
+    }
+  },
+  {
+    "id": 21,
+    "slug": "dsr-calculator",
+    "title": {
+      "ko": "DSR 계산기"
+    },
+    "fields": [
+      {
+        "id": "income",
+        "label": {
+          "ko": "인정 연소득 (원)"
+        },
+        "value": 60000000,
+        "type": "number",
+        "min": 1,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "current",
+        "label": {
+          "ko": "기존 대출 연간 원리금 (원)"
+        },
+        "value": 5000000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "requested",
+        "label": {
+          "ko": "신규 대출 희망액 (원)"
+        },
+        "value": 300000000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "annual",
+        "label": {
+          "ko": "신규 대출 연이율 (%)"
+        },
+        "value": 4,
+        "type": "number",
+        "min": 0,
+        "max": 100,
+        "step": "any"
+      },
+      {
+        "id": "stress",
+        "label": {
+          "ko": "최종 적용 스트레스 가산금리 (%p)"
+        },
+        "value": 1.5,
+        "type": "number",
+        "min": 0,
+        "max": 100,
+        "step": "any"
+      },
+      {
+        "id": "years",
+        "label": {
+          "ko": "신규 대출 만기 (년)"
+        },
+        "value": 30,
+        "type": "number",
+        "min": 1,
+        "max": 50,
+        "step": 1
+      },
+      {
+        "id": "ceiling",
+        "label": {
+          "ko": "적용 DSR 상한 (%)"
+        },
+        "value": 40,
+        "type": "number",
+        "min": 0,
+        "max": 100,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "dsr",
+        "label": {
+          "ko": "예상 DSR"
+        },
+        "unit": "%"
+      },
+      {
+        "id": "newAnnual",
+        "label": {
+          "ko": "신규 대출 연간 원리금"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "available",
+        "label": {
+          "ko": "추가로 쓸 수 있는 연간 상환액"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "cap",
+        "label": {
+          "ko": "DSR 기준 대출 원금 한도"
+        },
+        "unit": "원"
+      }
+    ],
+    "note": {
+      "ko": "DSR은 모든 대출의 연간 원리금 합계를 인정 연소득으로 나눈 비율입니다. 신규 대출은 원리금균등상환을 가정합니다. 상한·최종 가산금리 기본값은 예시입니다. 실제 대출 유형과 지역에 해당하는 수치를 금융회사에서 확인하세요. LTV와 별도 한도는 반영하지 않습니다."
+    },
+    "aliases": [
+      "DSR 40%",
+      "연봉별 대출한도",
+      "총부채원리금상환비율"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "금융위원회 스트레스 DSR 안내"
+        },
+        "url": "https://better.fsc.go.kr/fsc_new/status/adminMap/PrvntcDetail.do?muNo=144&postNo=5349&stNo=11"
+      }
+    ],
+    "description": {
+      "ko": "소득과 기존 대출 상환액을 바탕으로 예상 DSR과 추가 대출 원금 한도를 계산합니다."
+    }
+  },
+  {
+    "id": 22,
+    "slug": "ltv-calculator",
+    "title": {
+      "ko": "LTV 계산기"
+    },
+    "fields": [
+      {
+        "id": "price",
+        "label": {
+          "ko": "금융사가 인정한 담보가치 (원)"
+        },
+        "value": 600000000,
+        "type": "number",
+        "min": 1,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "requested",
+        "label": {
+          "ko": "신규 대출 희망액 (원)"
+        },
+        "value": 240000000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "existing",
+        "label": {
+          "ko": "선순위채권·임차보증금 등 차감액 (원)"
+        },
+        "value": 0,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "ceiling",
+        "label": {
+          "ko": "적용 LTV 상한 (%)"
+        },
+        "value": 40,
+        "type": "number",
+        "min": 0,
+        "max": 100,
+        "step": "any"
+      },
+      {
+        "id": "fixedCap",
+        "label": {
+          "ko": "별도 대출 한도 (해당 없으면 0원)"
+        },
+        "value": 0,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "ltv",
+        "label": {
+          "ko": "예상 LTV"
+        },
+        "unit": "%"
+      },
+      {
+        "id": "cap",
+        "label": {
+          "ko": "차감 후 대출 원금 한도"
+        },
+        "unit": "원"
+      }
+    ],
+    "note": {
+      "ko": "희망액과 차감액을 합산해 담보가치와 비교합니다. 금융사가 인정한 담보가치 및 차감액과 신청일에 적용되는 비율을 입력하세요. 규제지역, 주택 수, 대출 목적 등에 따라 적용 기준이 다릅니다. DSR은 별도로 확인해야 합니다."
+    },
+    "aliases": [
+      "아파트 LTV 계산",
+      "주담대 한도",
+      "주택담보인정비율"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "금융위원회 주택담보대출 규제 문답"
+        },
+        "url": "https://www.fsc.go.kr/po020201/85518"
+      }
+    ],
+    "description": {
+      "ko": "담보가치와 선순위채권 등을 반영해 예상 LTV와 추가 대출 한도를 계산합니다."
+    }
+  },
+  {
+    "id": 23,
+    "slug": "compound-interest-calculator",
+    "title": {
+      "ko": "복리 계산기",
+      "en": "Compound Interest Calculator",
+      "ja": "複利計算機",
+      "es": "Calculadora de interés compuesto",
+      "pt-BR": "Calculadora de juros compostos",
+      "zh-CN": "复利计算器"
+    },
+    "fields": [
+      {
+        "id": "principal",
+        "label": {
+          "ko": "시작 금액",
+          "en": "Initial amount",
+          "ja": "初期金額",
+          "es": "Importe inicial",
+          "pt-BR": "Valor inicial",
+          "zh-CN": "初始金额"
+        },
+        "value": 1000000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "annual",
+        "label": {
+          "ko": "연이율 (%)",
+          "en": "Annual interest rate (%)",
+          "ja": "年利（%）",
+          "es": "Tasa anual (%)",
+          "pt-BR": "Taxa anual (%)",
+          "zh-CN": "年利率（%）"
+        },
+        "value": 5,
+        "type": "number",
+        "min": -99,
+        "max": 100,
+        "step": "any"
+      },
+      {
+        "id": "years",
+        "label": {
+          "ko": "투자 기간 (년)",
+          "en": "Investment term (years)",
+          "ja": "運用期間（年）",
+          "es": "Duración (años)",
+          "pt-BR": "Prazo (anos)",
+          "zh-CN": "投资期限（年）"
+        },
+        "value": 10,
+        "type": "number",
+        "min": 1,
+        "max": 100,
+        "step": 1
+      },
+      {
+        "id": "frequency",
+        "label": {
+          "ko": "복리 적용 주기",
+          "en": "Compounding frequency",
+          "ja": "複利の頻度",
+          "es": "Frecuencia de capitalización",
+          "pt-BR": "Frequência de capitalização",
+          "zh-CN": "计息频率"
+        },
+        "value": "12",
+        "type": "select",
+        "options": [
+          {
+            "value": "1",
+            "label": {
+              "ko": "매년",
+              "en": "Annually",
+              "ja": "年1回",
+              "es": "Anual",
+              "pt-BR": "Anual",
+              "zh-CN": "每年"
+            }
+          },
+          {
+            "value": "4",
+            "label": {
+              "ko": "분기마다",
+              "en": "Quarterly",
+              "ja": "四半期ごと",
+              "es": "Trimestral",
+              "pt-BR": "Trimestral",
+              "zh-CN": "每季度"
+            }
+          },
+          {
+            "value": "12",
+            "label": {
+              "ko": "매월",
+              "en": "Monthly",
+              "ja": "毎月",
+              "es": "Mensual",
+              "pt-BR": "Mensal",
+              "zh-CN": "每月"
+            }
+          }
+        ]
+      },
+      {
+        "id": "contribution",
+        "label": {
+          "ko": "복리 주기마다 추가 납입액",
+          "en": "Contribution per period",
+          "ja": "各期間の積立額",
+          "es": "Aporte por periodo",
+          "pt-BR": "Aporte por período",
+          "zh-CN": "每期追加金额"
+        },
+        "value": 0,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "deposits",
+        "label": {
+          "ko": "내가 낸 원금",
+          "en": "Total contributions",
+          "ja": "元金と積立の合計",
+          "es": "Aportaciones totales",
+          "pt-BR": "Total depositado",
+          "zh-CN": "累计投入本金"
+        }
+      },
+      {
+        "id": "interest",
+        "label": {
+          "ko": "총 이자",
+          "en": "Total interest",
+          "ja": "利息の合計",
+          "es": "Intereses totales",
+          "pt-BR": "Juros totais",
+          "zh-CN": "总利息"
+        }
+      },
+      {
+        "id": "total",
+        "label": {
+          "ko": "기간 종료 시 금액",
+          "en": "Ending balance",
+          "ja": "満期金額",
+          "es": "Saldo final",
+          "pt-BR": "Saldo final",
+          "zh-CN": "期末余额"
+        }
+      }
+    ],
+    "note": {
+      "ko": "기간마다 연이율을 횟수로 나눈 이율로 복리 계산하고, 각 기간 말에 납입합니다. 세금과 수수료는 제외합니다.",
+      "en": "The periodic rate is the annual rate divided by the number of periods per year. Contributions are made at period end. Taxes and fees are excluded.",
+      "ja": "年利を年の回数で割って複利計算し、各期間の末に積み立てます。税と手数料は含みません。",
+      "es": "La tasa por periodo es la tasa anual dividida por el número de periodos del año. Se aporta al final de cada periodo. No incluye tributos ni comisiones.",
+      "pt-BR": "A taxa periódica é a taxa anual dividida pelo número de períodos no ano. Os aportes ocorrem no fim de cada período. Impostos e tarifas não entram no cálculo.",
+      "zh-CN": "每期利率为年利率除以每年的计息次数，追加资金在期末投入，不含税费。"
+    },
+    "aliases": [
+      "연복리 계산",
+      "월복리 계산"
+    ],
+    "description": {
+      "ko": "복리 주기와 추가 납입액을 바꿔가며 원금, 이자, 기간 종료 시 금액을 비교합니다.",
+      "en": "See how the compounding frequency and contributions affect the ending balance.",
+      "ja": "複利の頻度や積立額を変えて、元金・利息・満期金額を比較できます。",
+      "es": "Comprueba cómo la frecuencia de capitalización y los aportes cambian el saldo final.",
+      "pt-BR": "Veja como a frequência de capitalização e os aportes afetam o saldo final.",
+      "zh-CN": "比较计息频率与追加投入对期末余额的影响。"
+    }
+  },
+  {
+    "id": 24,
+    "slug": "stock-return-calculator",
+    "title": {
+      "ko": "주식 수익률 계산기",
+      "en": "Stock Return Calculator",
+      "ja": "株式収益率計算機",
+      "es": "Calculadora de rentabilidad de acciones",
+      "pt-BR": "Calculadora de retorno de ações",
+      "zh-CN": "股票收益率计算器"
+    },
+    "fields": [
+      {
+        "id": "buy",
+        "label": {
+          "ko": "주당 매수가",
+          "en": "Buy price per share",
+          "ja": "1株あたりの購入価格",
+          "es": "Compra por acción",
+          "pt-BR": "Compra por ação",
+          "zh-CN": "每股买入价"
+        },
+        "value": 10000,
+        "type": "number",
+        "min": 1e-06,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "sell",
+        "label": {
+          "ko": "주당 매도가",
+          "en": "Sell price per share",
+          "ja": "1株あたりの売却価格",
+          "es": "Venta por acción",
+          "pt-BR": "Venda por ação",
+          "zh-CN": "每股卖出价"
+        },
+        "value": 12000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "quantity",
+        "label": {
+          "ko": "주식 수",
+          "en": "Number of shares",
+          "ja": "株数",
+          "es": "Número de acciones",
+          "pt-BR": "Quantidade de ações",
+          "zh-CN": "股数"
+        },
+        "value": 20,
+        "type": "number",
+        "min": 1e-06,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "costs",
+        "label": {
+          "ko": "총 매매 비용과 세금",
+          "en": "Total fees and transaction taxes",
+          "ja": "売買手数料と税金の合計",
+          "es": "Comisiones e impuestos de compraventa",
+          "pt-BR": "Custos e tributos de negociação",
+          "zh-CN": "交易费用与税费合计"
+        },
+        "value": 800,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "dividends",
+        "label": {
+          "ko": "받은 배당금 합계",
+          "en": "Dividends received",
+          "ja": "受取配当の合計",
+          "es": "Dividendos cobrados",
+          "pt-BR": "Dividendos recebidos",
+          "zh-CN": "已收股息合计"
+        },
+        "value": 0,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "costBasis",
+        "label": {
+          "ko": "매수 원금",
+          "en": "Initial share cost",
+          "ja": "株式の購入総額",
+          "es": "Costo de las acciones",
+          "pt-BR": "Custo das ações",
+          "zh-CN": "买入本金"
+        }
+      },
+      {
+        "id": "proceeds",
+        "label": {
+          "ko": "매도대금과 배당 합계",
+          "en": "Sale proceeds plus dividends",
+          "ja": "売却額と配当の合計",
+          "es": "Venta más dividendos",
+          "pt-BR": "Venda mais dividendos",
+          "zh-CN": "卖出收入加股息"
+        }
+      },
+      {
+        "id": "profit",
+        "label": {
+          "ko": "순손익",
+          "en": "Net profit or loss",
+          "ja": "純損益",
+          "es": "Resultado neto",
+          "pt-BR": "Lucro ou prejuízo líquido",
+          "zh-CN": "净盈亏"
+        }
+      },
+      {
+        "id": "returnRate",
+        "label": {
+          "ko": "매수 원금 대비 수익률",
+          "en": "Return on initial share cost",
+          "ja": "購入総額に対する収益率",
+          "es": "Rentabilidad sobre el costo de compra",
+          "pt-BR": "Retorno sobre o custo de compra",
+          "zh-CN": "相对买入本金的收益率"
+        },
+        "unit": "%"
+      }
+    ],
+    "note": {
+      "ko": "수익률은 매도대금과 배당금에서 매수 원금 및 비용을 뺀 뒤 매수 원금으로 나눕니다. 같은 통화로 입력하세요.",
+      "en": "Return is sale proceeds plus dividends minus the share cost and fees, divided by the initial share cost. Use one currency throughout.",
+      "ja": "売却額と配当の合計から購入総額と取引費用を引き、購入総額で割ります。通貨をそろえてください。",
+      "es": "La rentabilidad es la venta más los dividendos menos el costo de compra y los gastos, dividido por el costo de compra. Usa la misma moneda.",
+      "pt-BR": "O retorno é a venda mais dividendos menos custo de compra e despesas, dividido pelo custo de compra. Use a mesma moeda.",
+      "zh-CN": "收益率＝（卖出收入＋股息－买入本金－费用）÷买入本金。请统一币种。"
+    },
+    "aliases": [
+      "주식 수익률",
+      "매수가 대비 수익"
+    ],
+    "description": {
+      "ko": "매수·매도가, 거래비용, 배당금을 입력해 주식 손익과 수익률을 계산합니다.",
+      "en": "Calculate stock profit and return from buy and sell prices, fees and dividends.",
+      "ja": "売買価格、取引費用、配当をもとに株の損益と収益率を計算します。",
+      "es": "Calcula la ganancia y la rentabilidad de acciones con precios, gastos y dividendos.",
+      "pt-BR": "Calcule o lucro e o retorno de ações com preços, tarifas e dividendos.",
+      "zh-CN": "输入买卖价格、费用和股息，计算股票盈亏和收益率。"
+    }
+  },
+  {
+    "id": 25,
+    "slug": "stock-average-price-calculator",
+    "title": {
+      "ko": "주식 물타기 계산기",
+      "en": "Average Stock Price Calculator",
+      "ja": "株式の平均取得単価計算機",
+      "es": "Calculadora de precio medio de acciones",
+      "pt-BR": "Calculadora de preço médio de ações",
+      "zh-CN": "股票加仓均价计算器"
+    },
+    "fields": [
+      {
+        "id": "oldPrice",
+        "label": {
+          "ko": "기존 주당 평단가",
+          "en": "Current average price per share",
+          "ja": "現在の平均取得単価",
+          "es": "Precio medio actual por acción",
+          "pt-BR": "Preço médio atual por ação",
+          "zh-CN": "原每股平均成本"
+        },
+        "value": 10000,
+        "type": "number",
+        "min": 1e-06,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "oldShares",
+        "label": {
+          "ko": "기존 보유 수량",
+          "en": "Shares already held",
+          "ja": "保有株数",
+          "es": "Acciones en cartera",
+          "pt-BR": "Ações já em carteira",
+          "zh-CN": "原持股数量"
+        },
+        "value": 20,
+        "type": "number",
+        "min": 1e-06,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "newPrice",
+        "label": {
+          "ko": "추가 주당 매수가",
+          "en": "New buy price per share",
+          "ja": "追加購入の1株あたり価格",
+          "es": "Precio por acción de la nueva compra",
+          "pt-BR": "Preço da nova compra por ação",
+          "zh-CN": "新增每股买入价"
+        },
+        "value": 8000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "newShares",
+        "label": {
+          "ko": "추가 매수 수량",
+          "en": "Additional shares",
+          "ja": "追加購入株数",
+          "es": "Acciones adicionales",
+          "pt-BR": "Ações adicionais",
+          "zh-CN": "新增买入数量"
+        },
+        "value": 10,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "costs",
+        "label": {
+          "ko": "추가 매수 비용",
+          "en": "Fees on the new purchase",
+          "ja": "追加購入の手数料",
+          "es": "Costos de la nueva compra",
+          "pt-BR": "Custos da nova compra",
+          "zh-CN": "新增买入费用"
+        },
+        "value": 0,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "shares",
+        "label": {
+          "ko": "주식 수",
+          "en": "Number of shares",
+          "ja": "株数",
+          "es": "Número de acciones",
+          "pt-BR": "Quantidade de ações",
+          "zh-CN": "股数"
+        }
+      },
+      {
+        "id": "total",
+        "label": {
+          "ko": "총 매수 원가",
+          "en": "Total acquisition cost",
+          "ja": "取得費の合計",
+          "es": "Costo total de adquisición",
+          "pt-BR": "Custo total de aquisição",
+          "zh-CN": "总买入成本"
+        }
+      },
+      {
+        "id": "average",
+        "label": {
+          "ko": "새 평단가",
+          "en": "New average cost per share",
+          "ja": "新しい平均取得単価",
+          "es": "Nuevo costo medio por acción",
+          "pt-BR": "Novo custo médio por ação",
+          "zh-CN": "新每股平均成本"
+        }
+      }
+    ],
+    "note": {
+      "ko": "기존 원가와 추가 매수 원가·비용을 합쳐 전체 수량으로 나눕니다. 기존 평단가에 이미 반영한 수수료는 다시 더하지 않습니다.",
+      "en": "Add the cost of existing and new shares plus new fees, then divide by total shares. Do not add fees already included in the existing average.",
+      "ja": "保有分と追加購入分の費用を合計し、全株数で割ります。既存の平均単価に含まれる手数料は二重計上しません。",
+      "es": "Se suma el costo de ambas compras y los costos nuevos y se divide entre todas las acciones. Evita duplicar costos ya incluidos.",
+      "pt-BR": "Some os custos das duas compras e as novas tarifas e divida pelo total de ações. Evite somar tarifas já incluídas no preço médio atual.",
+      "zh-CN": "将原成本、新买入成本及新增费用相加，再除以总股数。已计入原均价的费用无需重复填写。"
+    },
+    "aliases": [
+      "주식 평단가",
+      "물타기 평균단가",
+      "주식 평균단가"
+    ],
+    "description": {
+      "ko": "기존 보유분과 추가 매수분을 합쳐 주식의 새 평단가를 계산합니다.",
+      "en": "Calculate the new average cost per share after an additional purchase.",
+      "ja": "株を買い増した場合の1株あたりの平均取得単価を計算します。",
+      "es": "Calcula el nuevo costo medio por acción tras una compra adicional.",
+      "pt-BR": "Calcule o novo custo médio por ação depois de uma nova compra.",
+      "zh-CN": "计算股票加仓后的每股平均成本。"
+    }
+  },
+  {
+    "id": 26,
+    "slug": "dividend-calculator",
+    "title": {
+      "ko": "배당금 계산기",
+      "en": "Dividend Calculator",
+      "ja": "配当金計算機",
+      "es": "Calculadora de dividendos",
+      "pt-BR": "Calculadora de dividendos",
+      "zh-CN": "股息计算器"
+    },
+    "fields": [
+      {
+        "id": "price",
+        "label": {
+          "ko": "주당 주가",
+          "en": "Price per share",
+          "ja": "1株あたりの株価",
+          "es": "Cotización por acción",
+          "pt-BR": "Cotação por ação",
+          "zh-CN": "每股股价"
+        },
+        "value": 50000,
+        "type": "number",
+        "min": 1e-06,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "shares",
+        "label": {
+          "ko": "주식 수",
+          "en": "Number of shares",
+          "ja": "株数",
+          "es": "Número de acciones",
+          "pt-BR": "Quantidade de ações",
+          "zh-CN": "股数"
+        },
+        "value": 30,
+        "type": "number",
+        "min": 1e-06,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "dividend",
+        "label": {
+          "ko": "지급 1회 주당 배당금",
+          "en": "Dividend per share per payment",
+          "ja": "1回あたりの1株配当",
+          "es": "Dividendo por acción y pago",
+          "pt-BR": "Dividendo por ação por pagamento",
+          "zh-CN": "每次每股股息"
+        },
+        "value": 500,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "payments",
+        "label": {
+          "ko": "연간 지급 횟수",
+          "en": "Payments per year",
+          "ja": "年あたりの支払回数",
+          "es": "Pagos por año",
+          "pt-BR": "Pagamentos por ano",
+          "zh-CN": "每年派息次数"
+        },
+        "value": 4,
+        "type": "number",
+        "min": 1,
+        "max": 365,
+        "step": 1
+      },
+      {
+        "id": "taxRate",
+        "label": {
+          "ko": "내게 적용되는 배당 세율 (%)",
+          "en": "Your dividend tax rate (%)",
+          "ja": "適用される配当税率（%）",
+          "es": "Tu tasa sobre los dividendos (%)",
+          "pt-BR": "Sua alíquota sobre dividendos (%)",
+          "zh-CN": "适用的股息税率（%）"
+        },
+        "value": 0,
+        "type": "number",
+        "min": 0,
+        "max": 100,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "gross",
+        "label": {
+          "ko": "연간 세전 배당금",
+          "en": "Annual gross dividends",
+          "ja": "年間の税引前配当",
+          "es": "Dividendos brutos anuales",
+          "pt-BR": "Dividendos brutos anuais",
+          "zh-CN": "全年税前股息"
+        }
+      },
+      {
+        "id": "tax",
+        "label": {
+          "ko": "세금",
+          "en": "Tax",
+          "ja": "税額",
+          "es": "Impuesto",
+          "pt-BR": "Imposto",
+          "zh-CN": "税额"
+        }
+      },
+      {
+        "id": "net",
+        "label": {
+          "ko": "연간 세후 배당금",
+          "en": "Annual net dividends",
+          "ja": "年間の税引後配当",
+          "es": "Dividendos netos anuales",
+          "pt-BR": "Dividendos líquidos anuais",
+          "zh-CN": "全年税后股息"
+        }
+      },
+      {
+        "id": "yieldRate",
+        "label": {
+          "ko": "연간 세전 배당수익률",
+          "en": "Annual pre-tax dividend yield",
+          "ja": "年間の税引前配当利回り",
+          "es": "Rendimiento anual bruto del dividendo",
+          "pt-BR": "Dividend yield bruto anual",
+          "zh-CN": "全年税前股息率"
+        },
+        "unit": "%"
+      }
+    ],
+    "note": {
+      "ko": "매번 배당금이 같다고 가정합니다. 세율은 국가와 계좌 유형에 따라 달라집니다. 지급액과 세율을 확인해 입력하세요.",
+      "en": "Assumes equal dividend payments. Tax rates depend on the country and account type. Enter the applicable payment and tax rate.",
+      "ja": "毎回同じ配当が支払われると想定します。税率は国や口座により異なります。実際の支払額と税率を入力してください。",
+      "es": "Supone pagos iguales. La tasa depende del país y del tipo de cuenta. Introduce el pago y la tasa aplicables.",
+      "pt-BR": "Considera pagamentos iguais. A alíquota varia conforme o país e o tipo de conta. Informe o valor e a alíquota aplicáveis.",
+      "zh-CN": "假设每次派息金额相同。税率因国家和账户类型而异，请填写适用的股息金额和税率。"
+    },
+    "aliases": [
+      "배당수익률",
+      "세후 배당금"
+    ],
+    "description": {
+      "ko": "주당 배당금으로 연간 세전·세후 배당액과 배당수익률을 계산합니다.",
+      "en": "Calculate annual gross and net dividends and dividend yield.",
+      "ja": "1株配当から年間の税引前・税引後配当と配当利回りを計算します。",
+      "es": "Calcula el dividendo anual bruto y neto y su rendimiento.",
+      "pt-BR": "Calcule os dividendos anuais bruto e líquido e o dividend yield.",
+      "zh-CN": "计算全年税前、税后股息及股息率。"
+    }
+  },
+  {
+    "id": 27,
+    "slug": "exchange-rate-calculator",
+    "title": {
+      "ko": "환율 계산기",
+      "en": "Exchange Rate Calculator",
+      "ja": "為替換算機",
+      "es": "Calculadora de tipo de cambio",
+      "pt-BR": "Calculadora de câmbio",
+      "zh-CN": "汇率计算器"
+    },
+    "fields": [
+      {
+        "id": "amount",
+        "label": {
+          "ko": "금액",
+          "en": "Amount",
+          "ja": "金額",
+          "es": "Importe",
+          "pt-BR": "Valor",
+          "zh-CN": "金额"
+        },
+        "value": 100,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "base",
+        "label": {
+          "ko": "보내는 통화 코드",
+          "en": "Source currency code",
+          "ja": "換算元の通貨コード",
+          "es": "Código de origen",
+          "pt-BR": "Código da moeda de origem",
+          "zh-CN": "原币种代码"
+        },
+        "value": "USD",
+        "type": "text",
+        "maxlength": 3
+      },
+      {
+        "id": "quote",
+        "label": {
+          "ko": "받는 통화 코드",
+          "en": "Target currency code",
+          "ja": "換算先の通貨コード",
+          "es": "Código de destino",
+          "pt-BR": "Código da moeda de destino",
+          "zh-CN": "目标币种代码"
+        },
+        "value": "KRW",
+        "type": "text",
+        "maxlength": 3
+      },
+      {
+        "id": "rate",
+        "label": {
+          "ko": "보내는 통화 1단위당 받는 통화 금액",
+          "en": "Target units per 1 source unit",
+          "ja": "換算元1単位あたりの換算先金額",
+          "es": "Unidades de destino por unidad de origen",
+          "pt-BR": "Unidades de destino por unidade de origem",
+          "zh-CN": "每单位原币可换目标币数量"
+        },
+        "value": 1400,
+        "type": "number",
+        "min": 1e-09,
+        "max": 100000000,
+        "step": "any"
+      },
+      {
+        "id": "charge",
+        "label": {
+          "ko": "받는 금액에서 차감할 수수료 (%)",
+          "en": "Fee deducted from the converted amount (%)",
+          "ja": "換算額から差し引く手数料（%）",
+          "es": "Comisión descontada del importe convertido (%)",
+          "pt-BR": "Tarifa descontada do valor convertido (%)",
+          "zh-CN": "从兑换金额扣除的手续费（%）"
+        },
+        "value": 0,
+        "type": "number",
+        "min": 0,
+        "max": 100,
+        "step": "any"
+      },
+      {
+        "id": "asOf",
+        "label": {
+          "ko": "환율 확인일",
+          "en": "Rate quote date",
+          "ja": "レートの確認日",
+          "es": "Fecha de cotización",
+          "pt-BR": "Data da cotação",
+          "zh-CN": "汇率查询日期"
+        },
+        "value": "",
+        "type": "date",
+        "required": false
+      }
+    ],
+    "results": [
+      {
+        "id": "pair",
+        "label": {
+          "ko": "통화 방향",
+          "en": "Currency direction",
+          "ja": "通貨の換算方向",
+          "es": "Dirección del cambio",
+          "pt-BR": "Sentido da conversão",
+          "zh-CN": "兑换方向"
+        }
+      },
+      {
+        "id": "gross",
+        "label": {
+          "ko": "수수료 전 환산액",
+          "en": "Converted amount before fees",
+          "ja": "手数料差し引き前の換算額",
+          "es": "Importe antes de comisiones",
+          "pt-BR": "Valor convertido antes da tarifa",
+          "zh-CN": "扣费前兑换金额"
+        }
+      },
+      {
+        "id": "fee",
+        "label": {
+          "ko": "수수료",
+          "en": "Fee",
+          "ja": "手数料",
+          "es": "Comisión",
+          "pt-BR": "Tarifa",
+          "zh-CN": "手续费"
+        }
+      },
+      {
+        "id": "total",
+        "label": {
+          "ko": "예상 수령액",
+          "en": "Estimated amount received",
+          "ja": "受取額の目安",
+          "es": "Importe estimado que se recibe",
+          "pt-BR": "Valor estimado a receber",
+          "zh-CN": "预计到账金额"
+        }
+      },
+      {
+        "id": "reverse",
+        "label": {
+          "ko": "역환율",
+          "en": "Inverse rate",
+          "ja": "逆レート",
+          "es": "Tipo de cambio inverso",
+          "pt-BR": "Taxa inversa",
+          "zh-CN": "反向汇率"
+        }
+      },
+      {
+        "id": "asOf",
+        "label": {
+          "ko": "입력한 환율 확인일",
+          "en": "Entered rate date",
+          "ja": "入力したレートの確認日",
+          "es": "Fecha indicada de la cotización",
+          "pt-BR": "Data de cotação informada",
+          "zh-CN": "输入的汇率日期"
+        }
+      }
+    ],
+    "note": {
+      "ko": "기본 환율 1,400은 예시이며 실시간 조회 없이 직접 입력한 환율로 계산합니다. ECB 참고 환율은 유로 기준이며, 은행의 실제 적용 환율과 다를 수 있습니다.",
+      "en": "The default 1,400 is an example. Calculations use the rate you enter. ECB rates are euro-based reference rates and may differ from the bank’s transaction rate.",
+      "ja": "初期値1,400は例です。入力したレートで計算します。ECBのレートはユーロ基準の参考値で、銀行の取引レートと異なる場合があります。",
+      "es": "El tipo 1400 es un ejemplo. Se usa la cotización introducida. Los tipos del BCE se refieren al euro y pueden diferir del tipo que aplique el banco.",
+      "pt-BR": "A taxa padrão de 1.400 é ilustrativa. O cálculo usa a cotação informada. O BCE publica taxas de referência em euro, que podem diferir das taxas bancárias.",
+      "zh-CN": "默认汇率 1400 为示例，计算使用手动输入的汇率。欧洲央行参考汇率以欧元为基准，可能与银行实际成交价不同。"
+    },
+    "aliases": [
+      "달러 원화 환산",
+      "엔화 환율 계산",
+      "외화 환전"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "유럽중앙은행 참고 환율",
+          "en": "ECB reference exchange rates",
+          "ja": "ECBの参考為替レート",
+          "es": "Tipos de referencia del BCE",
+          "pt-BR": "Taxas de câmbio de referência do BCE",
+          "zh-CN": "欧洲央行参考汇率"
+        },
+        "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html"
+      }
+    ],
+    "description": {
+      "ko": "환율과 수수료를 입력해 외화 환산액과 예상 수령액을 계산합니다.",
+      "en": "Convert an amount using a rate and transaction fee you enter.",
+      "ja": "レートと手数料を入力し、通貨換算額と受取見込額を計算します。",
+      "es": "Convierte un importe con el tipo de cambio y la comisión que introduzcas.",
+      "pt-BR": "Converta um valor com a cotação e a tarifa que você informar.",
+      "zh-CN": "输入汇率和手续费，计算兑换金额和预计到账金额。"
+    }
+  },
+  {
+    "id": 28,
+    "slug": "jeonse-monthly-rent-calculator",
+    "title": {
+      "ko": "전월세 전환율 계산기"
+    },
+    "fields": [
+      {
+        "id": "deposit",
+        "label": {
+          "ko": "기존 전세보증금 (원)"
+        },
+        "value": 300000000,
+        "type": "number",
+        "min": 1,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "newDeposit",
+        "label": {
+          "ko": "월세 계약 보증금 (원)"
+        },
+        "value": 100000000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "newRent",
+        "label": {
+          "ko": "제안받은 월세 (원)"
+        },
+        "value": 700000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "rate",
+        "label": {
+          "ko": "비교에 쓸 연 전환율 (%)"
+        },
+        "value": 4.2,
+        "type": "number",
+        "min": 0,
+        "max": 100,
+        "step": "any"
+      },
+      {
+        "id": "baseRate",
+        "label": {
+          "ko": "전환일 한국은행 기준금리 (%)"
+        },
+        "value": 3.25,
+        "type": "number",
+        "min": 0,
+        "max": 100,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "converted",
+        "label": {
+          "ko": "월세로 전환하는 보증금"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "monthly",
+        "label": {
+          "ko": "입력한 전환율의 월세"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "observed",
+        "label": {
+          "ko": "제안받은 월세의 연 전환율"
+        },
+        "unit": "%"
+      },
+      {
+        "id": "legalRate",
+        "label": {
+          "ko": "법정 월차임 전환율 상한"
+        },
+        "unit": "%"
+      },
+      {
+        "id": "legalMonthly",
+        "label": {
+          "ko": "법정 전환율 상한으로 계산한 월세"
+        },
+        "unit": "원"
+      }
+    ],
+    "note": {
+      "ko": "월세는 전환하는 보증금 × 연 전환율 ÷ 12입니다. 주택 임대차에서 보증금을 월세로 바꿀 때의 법정 상한은 연 10%와 전환일 한국은행 기준금리에 2%p를 더한 값 중 낮은 비율입니다. 기준금리 예시는 2026년 11월 26일 공시값입니다. 법정 상한과 신규계약의 시장 전환율은 적용 범위가 다릅니다."
+    },
+    "aliases": [
+      "전세 월세 전환",
+      "보증금 월세 환산"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "한국부동산원 임대료 전환 계산"
+        },
+        "url": "https://adrhome.reb.or.kr/adrhome/reb/transfer/transferCalculatorForm.do?Key=10404000000002022101900"
+      },
+      {
+        "label": {
+          "ko": "주택임대차보호법 시행령 제9조"
+        },
+        "url": "https://www.law.go.kr/lsLinkProc.do?chrClsCd=010202&joNo=000900000&lsNm=%EC%A3%BC%ED%83%9D%EC%9E%84%EB%8C%80%EC%B0%A8%EB%B3%B4%ED%98%B8%EB%B2%95+%EC%8B%9C%ED%96%89%EB%A0%B9&mode=10"
+      },
+      {
+        "label": {
+          "ko": "한국은행 기준금리"
+        },
+        "url": "https://www.bok.or.kr/portal/singl/baseRate/list.do?menuNo=200656"
+      }
+    ],
+    "description": {
+      "ko": "전세보증금을 월세로 바꿀 때 월세와 전환율, 법정 상한을 계산합니다."
+    }
+  },
+  {
+    "id": 29,
+    "slug": "savings-early-withdrawal-calculator",
+    "title": {
+      "ko": "적금 중도해지 이자 계산기",
+      "en": "Regular Savings Early Withdrawal Calculator",
+      "ja": "積立預金の中途解約利息計算機",
+      "es": "Calculadora de cancelación anticipada de ahorro periódico",
+      "pt-BR": "Calculadora de resgate antecipado de poupança periódica",
+      "zh-CN": "定期定额储蓄提前支取计算器"
+    },
+    "fields": [
+      {
+        "id": "payment",
+        "label": {
+          "ko": "월 적금 납입액",
+          "en": "Monthly deposit",
+          "ja": "毎月の積立額",
+          "es": "Aporte mensual",
+          "pt-BR": "Depósito mensal",
+          "zh-CN": "每月存款金额"
+        },
+        "value": 200000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "months",
+        "label": {
+          "ko": "납입한 횟수 (개월)",
+          "en": "Monthly deposits made",
+          "ja": "積立済みの月数",
+          "es": "Aportes mensuales realizados",
+          "pt-BR": "Depósitos mensais realizados",
+          "zh-CN": "已存月数"
+        },
+        "value": 6,
+        "type": "number",
+        "min": 1,
+        "max": 600,
+        "step": 1
+      },
+      {
+        "id": "rate",
+        "label": {
+          "ko": "약관상 중도해지 연이율 (%)",
+          "en": "Contractual early withdrawal annual rate (%)",
+          "ja": "契約上の中途解約年利（%）",
+          "es": "Tasa anual contractual para cancelación (%)",
+          "pt-BR": "Taxa anual de resgate antecipado (%)",
+          "zh-CN": "合同规定的提前支取年利率（%）"
+        },
+        "value": 1.2,
+        "type": "number",
+        "min": 0,
+        "max": 100,
+        "step": "any"
+      },
+      {
+        "id": "taxes",
+        "label": {
+          "ko": "이자 세율 (%)",
+          "en": "Interest tax rate (%)",
+          "ja": "利息の税率（%）",
+          "es": "Impuesto sobre intereses (%)",
+          "pt-BR": "Tributo sobre juros (%)",
+          "zh-CN": "利息税率（%）"
+        },
+        "value": 0,
+        "type": "number",
+        "min": 0,
+        "max": 100,
+        "step": "any"
+      },
+      {
+        "id": "timing",
+        "label": {
+          "ko": "매달 납입 시점",
+          "en": "Monthly deposit timing",
+          "ja": "毎月の積立時期",
+          "es": "Momento del aporte mensual",
+          "pt-BR": "Momento do depósito mensal",
+          "zh-CN": "每月存入时点"
+        },
+        "value": "1",
+        "type": "select",
+        "options": [
+          {
+            "value": "1",
+            "label": {
+              "ko": "월초",
+              "en": "Start of month",
+              "ja": "月初",
+              "es": "Inicio del mes",
+              "pt-BR": "Início do mês",
+              "zh-CN": "月初"
+            }
+          },
+          {
+            "value": "0",
+            "label": {
+              "ko": "월말",
+              "en": "End of month",
+              "ja": "月末",
+              "es": "Fin del mes",
+              "pt-BR": "Fim do mês",
+              "zh-CN": "月末"
+            }
+          }
+        ]
+      }
+    ],
+    "results": [
+      {
+        "id": "principal",
+        "label": {
+          "ko": "내가 낸 원금",
+          "en": "Total contributions",
+          "ja": "元金と積立の合計",
+          "es": "Aportaciones totales",
+          "pt-BR": "Total depositado",
+          "zh-CN": "累计投入本金"
+        }
+      },
+      {
+        "id": "interest",
+        "label": {
+          "ko": "세전 중도해지 이자",
+          "en": "Withdrawal interest before tax",
+          "ja": "税引前の中途解約利息",
+          "es": "Interés antes de impuestos",
+          "pt-BR": "Juros no resgate antes de impostos",
+          "zh-CN": "税前提前支取利息"
+        }
+      },
+      {
+        "id": "tax",
+        "label": {
+          "ko": "세금",
+          "en": "Tax",
+          "ja": "税額",
+          "es": "Impuesto",
+          "pt-BR": "Imposto",
+          "zh-CN": "税额"
+        }
+      },
+      {
+        "id": "total",
+        "label": {
+          "ko": "예상 해지 수령액",
+          "en": "Estimated withdrawal proceeds",
+          "ja": "中途解約の受取見込額",
+          "es": "Importe estimado del retiro",
+          "pt-BR": "Valor estimado do resgate",
+          "zh-CN": "提前支取预计到账金额"
+        }
+      }
+    ],
+    "note": {
+      "ko": "각 납입액이 해지 전까지 예치된 개월 수로 단리 계산합니다. 만기 약정금리 대신 실제 중도해지 금리를 입력하세요. 일수 계산, 우대 조건, 납입 누락은 상품별로 다를 수 있습니다.",
+      "en": "Each deposit earns simple interest for the months it stays in the account. Enter the early withdrawal rate. Daily accrual and product conditions can vary.",
+      "ja": "各積立額について預入期間の月数に応じた単利を計算します。中途解約金利を入力してください。日割りや優遇条件は商品により異なります。",
+      "es": "Cada aporte gana interés simple durante los meses que permanece depositado. Usa la tasa por cancelación anticipada. Los criterios diarios y las condiciones varían por producto.",
+      "pt-BR": "Cada aporte rende juros simples pelos meses que fica depositado. Informe a taxa de resgate antecipado. A contagem diária e as condições variam por produto.",
+      "zh-CN": "每笔存款按存入的整月数计算单利。请填写提前支取利率。按日计息和优惠条件因产品而异。"
+    },
+    "aliases": [
+      "적금 중도해지 이자",
+      "중도해지 금액",
+      "적금 해약"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "KB국민은행 상품별 해지 이율 예시",
+          "en": "KB Kookmin Bank: example product terms",
+          "ja": "KB国民銀行の解約金利の例",
+          "es": "KB Kookmin Bank: ejemplo de condiciones de cancelación",
+          "pt-BR": "KB Kookmin Bank: exemplo de regras de resgate",
+          "zh-CN": "韩国国民银行提前支取条款示例"
+        },
+        "url": "https://obank.kbstar.com/quics?page=C110041"
+      }
+    ],
+    "description": {
+      "ko": "적금을 중도해지할 때 예상 이자와 수령액을 확인합니다.",
+      "en": "Estimate interest and proceeds from closing a regular savings account early.",
+      "ja": "積立預金を中途解約した場合の利息と受取額を見積もります。",
+      "es": "Estima el interés y el importe al cancelar anticipadamente un ahorro periódico.",
+      "pt-BR": "Estime os juros e o valor do resgate antecipado da poupança periódica.",
+      "zh-CN": "估算定期定额储蓄提前支取的利息和到账金额。"
+    }
+  },
+  {
+    "id": 30,
+    "slug": "inflation-calculator",
+    "title": {
+      "ko": "인플레이션 계산기",
+      "en": "Inflation Calculator",
+      "ja": "インフレ計算機",
+      "es": "Calculadora de inflación",
+      "pt-BR": "Calculadora de inflação",
+      "zh-CN": "通胀计算器"
+    },
+    "fields": [
+      {
+        "id": "amount",
+        "label": {
+          "ko": "금액",
+          "en": "Amount",
+          "ja": "金額",
+          "es": "Importe",
+          "pt-BR": "Valor",
+          "zh-CN": "金额"
+        },
+        "value": 100000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "oldIndex",
+        "label": {
+          "ko": "이전 시점 물가지수",
+          "en": "Earlier price index",
+          "ja": "以前の物価指数",
+          "es": "Índice de precios inicial",
+          "pt-BR": "Índice de preços anterior",
+          "zh-CN": "较早时期价格指数"
+        },
+        "value": 100,
+        "type": "number",
+        "min": 0.01,
+        "max": 100000,
+        "step": "any"
+      },
+      {
+        "id": "newIndex",
+        "label": {
+          "ko": "나중 시점 물가지수",
+          "en": "Later price index",
+          "ja": "後の物価指数",
+          "es": "Índice de precios posterior",
+          "pt-BR": "Índice de preços posterior",
+          "zh-CN": "较晚时期价格指数"
+        },
+        "value": 120,
+        "type": "number",
+        "min": 0.01,
+        "max": 100000,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "priceChange",
+        "label": {
+          "ko": "누적 물가 변동률",
+          "en": "Overall price change",
+          "ja": "累積物価変動率",
+          "es": "Variación acumulada de precios",
+          "pt-BR": "Variação acumulada de preços",
+          "zh-CN": "累计物价变动率"
+        },
+        "unit": "%"
+      },
+      {
+        "id": "equivalent",
+        "label": {
+          "ko": "이전 금액의 나중 시점 가치",
+          "en": "Earlier amount in later prices",
+          "ja": "以前の金額を後の物価で換算",
+          "es": "Importe inicial a precios posteriores",
+          "pt-BR": "Valor anterior a preços posteriores",
+          "zh-CN": "早期金额按后期价格折算"
+        }
+      },
+      {
+        "id": "priorValue",
+        "label": {
+          "ko": "나중 금액의 이전 시점 가치",
+          "en": "Later amount in earlier prices",
+          "ja": "後の金額を以前の物価で換算",
+          "es": "Importe posterior a precios iniciales",
+          "pt-BR": "Valor posterior a preços anteriores",
+          "zh-CN": "后期金额按早期价格折算"
+        }
+      }
+    ],
+    "note": {
+      "ko": "예시 지수는 100과 120입니다. 해당 국가 공식 소비자물가지수에서 기준연도와 분류가 같은 지수 두 개를 사용하세요. 결과는 지수의 전체 물가 추세를 반영합니다.",
+      "en": "The sample indices are 100 and 120. Use official consumer price indices from the same series and base year. The result reflects the overall change in that index.",
+      "ja": "指数100と120は例です。同じ系列・基準年の公的な消費者物価指数を使ってください。結果はその指数全体の変化を表します。",
+      "es": "Los índices 100 y 120 son ejemplos. Usa índices oficiales de precios de la misma serie y año base. El resultado refleja la variación general del índice.",
+      "pt-BR": "Os índices 100 e 120 são exemplos. Use índices oficiais de preços da mesma série e do mesmo ano-base. O resultado reflete a variação geral do índice.",
+      "zh-CN": "指数 100 和 120 为示例。请使用同一序列、同一基期的官方居民消费价格指数。结果反映该指数的总体变动。"
+    },
+    "aliases": [
+      "물가상승률 계산",
+      "10년 전 돈 가치",
+      "화폐가치"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "한국 국가통계포털 소비자물가지수",
+          "en": "Korea: official consumer price index",
+          "ja": "韓国の公式消費者物価指数",
+          "es": "Corea: índice oficial de precios al consumidor",
+          "pt-BR": "Coreia: índice oficial de preços ao consumidor",
+          "zh-CN": "韩国官方居民消费价格指数"
+        },
+        "url": "https://kosis.kr/regionState/statePriceCustom.do"
+      }
+    ],
+    "description": {
+      "ko": "두 시점의 물가지수로 물가 변동과 금액의 구매력을 비교합니다.",
+      "en": "Compare price changes and purchasing power using two price index values.",
+      "ja": "2時点の物価指数から物価変動と購買力を比較します。",
+      "es": "Compara precios y poder adquisitivo con el índice de precios de dos fechas.",
+      "pt-BR": "Compare preços e poder de compra usando dois valores do índice de preços.",
+      "zh-CN": "用两个时期的价格指数比较物价变动和购买力。"
+    }
+  },
+  {
+    "id": 31,
+    "slug": "pyeong-area-calculator",
+    "title": {
+      "ko": "평수 계산기",
+      "en": "Pyeong Area Converter",
+      "ja": "韓国の坪（평）面積換算",
+      "es": "Conversor de superficie pyeong",
+      "pt-BR": "Conversor de área em pyeong",
+      "zh-CN": "韩国坪数换算器"
+    },
+    "fields": [
+      {
+        "id": "area",
+        "label": {
+          "ko": "면적",
+          "en": "Area",
+          "ja": "面積",
+          "es": "Superficie",
+          "pt-BR": "Área",
+          "zh-CN": "面积"
+        },
+        "value": 84,
+        "type": "number",
+        "min": 0,
+        "max": 100000000,
+        "step": "any"
+      },
+      {
+        "id": "unit",
+        "label": {
+          "ko": "입력 단위",
+          "en": "Input unit",
+          "ja": "入力単位",
+          "es": "Unidad de entrada",
+          "pt-BR": "Unidade de entrada",
+          "zh-CN": "输入单位"
+        },
+        "value": "sqm",
+        "type": "select",
+        "options": [
+          {
+            "value": "sqm",
+            "label": {
+              "ko": "제곱미터 (m²)",
+              "en": "Square metres (m²)",
+              "ja": "平方メートル（m²）",
+              "es": "Metros cuadrados (m²)",
+              "pt-BR": "Metros quadrados (m²)",
+              "zh-CN": "平方米（m²）"
+            }
+          },
+          {
+            "value": "pyeong",
+            "label": {
+              "ko": "평",
+              "en": "Pyeong",
+              "ja": "韓国の坪（평）",
+              "es": "Pyeong",
+              "pt-BR": "Pyeong",
+              "zh-CN": "韩国坪"
+            }
+          }
+        ]
+      }
+    ],
+    "results": [
+      {
+        "id": "squareMeters",
+        "label": {
+          "ko": "제곱미터 (m²)",
+          "en": "Square metres (m²)",
+          "ja": "平方メートル（m²）",
+          "es": "Metros cuadrados (m²)",
+          "pt-BR": "Metros quadrados (m²)",
+          "zh-CN": "平方米（m²）"
+        }
+      },
+      {
+        "id": "pyeong",
+        "label": {
+          "ko": "평",
+          "en": "Pyeong",
+          "ja": "韓国の坪（평）",
+          "es": "Pyeong",
+          "pt-BR": "Pyeong",
+          "zh-CN": "韩国坪"
+        }
+      }
+    ],
+    "note": {
+      "ko": "1평은 400 ÷ 121 m²로 환산합니다. 부동산을 비교할 때 전용면적과 공급면적 중 같은 기준 면적을 사용하세요.",
+      "en": "One Korean pyeong equals 400 ÷ 121 m². Compare equivalent area measures, such as net floor area against net floor area.",
+      "ja": "韓国の1坪（평）は400÷121 m²です。物件同士は専有面積など同じ種類の面積で比較してください。",
+      "es": "Un pyeong coreano equivale a 400 ÷ 121 m². Al comparar inmuebles, usa la misma clase de superficie.",
+      "pt-BR": "Um pyeong coreano equivale a 400 ÷ 121 m². Compare imóveis com a mesma medida de área, como área privativa.",
+      "zh-CN": "韩国 1 坪等于 400 ÷ 121 平方米。比较房产时，请使用相同口径的面积，例如套内面积。"
+    },
+    "aliases": [
+      "평수 계산",
+      "제곱미터 평 변환",
+      "84제곱미터 몇 평"
+    ],
+    "description": {
+      "ko": "제곱미터(m²)와 평을 서로 변환합니다.",
+      "en": "Convert between square metres and the Korean unit pyeong.",
+      "ja": "平方メートルと韓国の面積単位の坪（평）を相互換算します。",
+      "es": "Convierte entre metros cuadrados y la unidad coreana pyeong.",
+      "pt-BR": "Converta entre metros quadrados e a unidade coreana pyeong.",
+      "zh-CN": "在平方米和韩国坪之间换算。"
+    }
+  },
+  {
+    "id": 32,
+    "slug": "apartment-maintenance-fee-calculator",
+    "title": {
+      "ko": "아파트 관리비 계산기"
+    },
+    "fields": [
+      {
+        "id": "area",
+        "label": {
+          "ko": "공용관리비 배분 기준 면적 (m²)"
+        },
+        "value": 84,
+        "type": "number",
+        "min": 0,
+        "max": 1000000,
+        "step": "any"
+      },
+      {
+        "id": "unitRate",
+        "label": {
+          "ko": "해당 단지의 공용관리비 단가 (원/m²)"
+        },
+        "value": 1500,
+        "type": "number",
+        "min": 0,
+        "max": 10000000,
+        "step": "any"
+      },
+      {
+        "id": "usage",
+        "label": {
+          "ko": "세대 전기·수도·난방 등 사용료 (원)"
+        },
+        "value": 60000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "reserve",
+        "label": {
+          "ko": "월 장기수선충당금 (원)"
+        },
+        "value": 15000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "extra",
+        "label": {
+          "ko": "월 기타 청구 항목 (원)"
+        },
+        "value": 0,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "common",
+        "label": {
+          "ko": "예상 공용관리비"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "monthly",
+        "label": {
+          "ko": "월 예상 관리비"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "yearly",
+        "label": {
+          "ko": "연 환산 관리비"
+        },
+        "unit": "원"
+      }
+    ],
+    "note": {
+      "ko": "공용관리비는 입력한 단가와 같은 기준의 면적으로 계산합니다. 단지·면적 유형·월에 따라 단가가 달라지므로 K-apt에서 해당 단지의 공용관리비를 확인하세요. 결과는 세대별 사용료와 기타 항목을 합산한 예산입니다."
+    },
+    "aliases": [
+      "아파트 관리비 예상",
+      "평수별 관리비",
+      "공동주택 관리비"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "한국부동산원 K-apt 관리비 공개"
+        },
+        "url": "https://www.k-apt.go.kr/web/main/index.do"
+      }
+    ],
+    "description": {
+      "ko": "단지의 공용관리비 단가와 세대 사용료를 바탕으로 월 관리비 예산을 계산합니다."
+    }
+  },
+  {
+    "id": 33,
+    "slug": "property-acquisition-tax-calculator",
+    "title": {
+      "ko": "취득세 계산기"
+    },
+    "fields": [
+      {
+        "id": "price",
+        "label": {
+          "ko": "주택 취득가액 (원)"
+        },
+        "value": 750000000,
+        "type": "number",
+        "min": 1,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "mode",
+        "label": {
+          "ko": "세율 적용 방식"
+        },
+        "value": "standard",
+        "type": "select",
+        "options": [
+          {
+            "value": "standard",
+            "label": {
+              "ko": "주택 유상취득 표준세율"
+            }
+          },
+          {
+            "value": "custom",
+            "label": {
+              "ko": "확인한 세율 직접 입력"
+            }
+          }
+        ]
+      },
+      {
+        "id": "customRate",
+        "label": {
+          "ko": "직접 적용할 취득세율 (%)"
+        },
+        "value": 1,
+        "type": "number",
+        "min": 0,
+        "max": 100,
+        "step": "any"
+      },
+      {
+        "id": "addRate",
+        "label": {
+          "ko": "별도로 더할 부가세율 (%)"
+        },
+        "value": 0,
+        "type": "number",
+        "min": 0,
+        "max": 100,
+        "step": "any"
+      },
+      {
+        "id": "reduction",
+        "label": {
+          "ko": "확인한 취득세 감면액 (원)"
+        },
+        "value": 0,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "rate",
+        "label": {
+          "ko": "적용 취득세율"
+        },
+        "unit": "%"
+      },
+      {
+        "id": "acquisition",
+        "label": {
+          "ko": "감면 반영 취득세"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "additional",
+        "label": {
+          "ko": "지방교육세와 입력한 부가세"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "total",
+        "label": {
+          "ko": "예상 합계"
+        },
+        "unit": "원"
+      }
+    ],
+    "note": {
+      "ko": "표준 모드는 주택 전체를 일반 매매로 취득하는 경우에 해당하며 지방교육세를 자동으로 포함합니다. 농어촌특별세가 적용되면 그 요율을 별도로 입력하세요. 중과 등 표준세율 범위를 벗어나면 직접 입력 모드에서 취득세와 모든 부가세율을 확인해 입력하세요. 감면액은 취득세 본세에만 차감합니다."
+    },
+    "aliases": [
+      "아파트 취득세",
+      "주택 취득세",
+      "부동산 취득세"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "지방세법 제11조 주택 취득 표준세율"
+        },
+        "url": "https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1031175317"
+      },
+      {
+        "label": {
+          "ko": "지방세법 제151조 지방교육세"
+        },
+        "url": "https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1031196225"
+      }
+    ],
+    "description": {
+      "ko": "주택 취득가액과 적용 세율로 부동산 취득세를 추정합니다."
+    }
+  },
+  {
+    "id": 34,
+    "slug": "capital-gains-tax-calculator",
+    "title": {
+      "ko": "양도소득세 계산기"
+    },
+    "fields": [
+      {
+        "id": "sale",
+        "label": {
+          "ko": "양도 가액 (원)"
+        },
+        "value": 800000000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "cost",
+        "label": {
+          "ko": "취득 가액 (원)"
+        },
+        "value": 600000000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "expense",
+        "label": {
+          "ko": "인정되는 필요경비 (원)"
+        },
+        "value": 10000000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "special",
+        "label": {
+          "ko": "확인한 장기보유특별공제액 (원)"
+        },
+        "value": 0,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "deduction",
+        "label": {
+          "ko": "남은 기본공제액 (원)"
+        },
+        "value": 2500000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "surcharge",
+        "label": {
+          "ko": "기본세율에 더하는 중과세율 (%p, 해당할 때)"
+        },
+        "value": 0,
+        "type": "number",
+        "min": 0,
+        "max": 100,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "gain",
+        "label": {
+          "ko": "양도차익"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "base",
+        "label": {
+          "ko": "예상 과세표준"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "national",
+        "label": {
+          "ko": "예상 양도소득세"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "local",
+        "label": {
+          "ko": "예상 지방소득세"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "total",
+        "label": {
+          "ko": "예상 합계"
+        },
+        "unit": "원"
+      }
+    ],
+    "note": {
+      "ko": "기본 누진세율 적용 대상 양도를 가정합니다. 공제액과 적용되는 기본세율 가산세율은 확인해서 입력하세요. 1세대 1주택 비과세·고가주택 부분 과세, 단기보유 단일세율, 감면, 공동명의 및 세율 경합 비교는 지원 범위 밖입니다."
+    },
+    "aliases": [
+      "아파트 양도세",
+      "주택 매도 세금",
+      "부동산 양도세"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "국세청 양도소득세 세액계산 흐름"
+        },
+        "url": "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7709&mi=2310"
+      },
+      {
+        "label": {
+          "ko": "소득세법 제55조 기본세율"
+        },
+        "url": "https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1026637493"
+      }
+    ],
+    "description": {
+      "ko": "주택 양도차익과 공제액으로 기본 누진세율 적용 시 양도소득세를 추정합니다."
+    }
+  },
+  {
+    "id": 35,
+    "slug": "property-holding-tax-calculator",
+    "title": {
+      "ko": "재산세 계산기"
+    },
+    "fields": [
+      {
+        "id": "price",
+        "label": {
+          "ko": "해당 주택 공시가격 (원)"
+        },
+        "value": 500000000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "housing",
+        "label": {
+          "ko": "해당 주택 구분"
+        },
+        "value": "single",
+        "type": "select",
+        "options": [
+          {
+            "value": "single",
+            "label": {
+              "ko": "1세대 1주택 요건을 충족"
+            }
+          },
+          {
+            "value": "general",
+            "label": {
+              "ko": "일반 주택"
+            }
+          }
+        ]
+      },
+      {
+        "id": "precedingBase",
+        "label": {
+          "ko": "직전년도 과세표준 상당액 (상한 제외 시 0원)"
+        },
+        "value": 0,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "urbanRate",
+        "label": {
+          "ko": "도시지역분 적용세율 (해당 없으면 0%)"
+        },
+        "value": 0.14,
+        "type": "number",
+        "min": 0,
+        "max": 1,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "ratio",
+        "label": {
+          "ko": "공정시장가액비율"
+        },
+        "unit": "%"
+      },
+      {
+        "id": "base",
+        "label": {
+          "ko": "과세표준"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "tax",
+        "label": {
+          "ko": "주택분 재산세 본세"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "urban",
+        "label": {
+          "ko": "도시지역분"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "education",
+        "label": {
+          "ko": "지방교육세"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "total",
+        "label": {
+          "ko": "예상 합계"
+        },
+        "unit": "원"
+      }
+    ],
+    "note": {
+      "ko": "2026년 주택분 재산세 기준입니다. 공시가격 및 1세대 1주택 여부에 따라 공정시장가액비율과 특례세율을 적용합니다. 직전년도 법정 과세표준 상당액을 입력하면 5% 과세표준 상한도 반영합니다. 지역자원시설세, 조례 가감, 별도 세부담상한과 감면은 반영하지 않습니다."
+    },
+    "aliases": [
+      "아파트 재산세",
+      "주택 재산세",
+      "아파트 공시가격 세금"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "지방세법 주택 재산세율"
+        },
+        "url": "https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1023670885"
+      },
+      {
+        "label": {
+          "ko": "지방세법 1세대 1주택 세율 특례"
+        },
+        "url": "https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1029491305"
+      },
+      {
+        "label": {
+          "ko": "지방세법 시행령 제109조"
+        },
+        "url": "https://www.law.go.kr/LSW/lsPdfPrint.do?ancYnChk=0&bylChaChk=N&efGubun=Y&efYd=20261001&joAllCheck=Y&joEfOutPutYn=on&lsiSeq=290815&mokChaChk=N#page=101"
+      }
+    ],
+    "description": {
+      "ko": "주택 공시가격으로 2026년 주택분 재산세와 부가 세액을 추정합니다."
+    }
+  },
+  {
+    "id": 36,
+    "slug": "comprehensive-property-tax-calculator",
+    "title": {
+      "ko": "종합부동산세 계산기"
+    },
+    "fields": [
+      {
+        "id": "price",
+        "label": {
+          "ko": "납세자 주택 공시가격 합계 (원)"
+        },
+        "value": 1400000000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "housing",
+        "label": {
+          "ko": "납세자와 주택 수 구분"
+        },
+        "value": "single",
+        "type": "select",
+        "options": [
+          {
+            "value": "single",
+            "label": {
+              "ko": "1세대 1주택 요건을 충족"
+            }
+          },
+          {
+            "value": "two",
+            "label": {
+              "ko": "일반 개인 2주택 이하"
+            }
+          },
+          {
+            "value": "three",
+            "label": {
+              "ko": "일반 개인 3주택 이상"
+            }
+          }
+        ]
+      },
+      {
+        "id": "propertyDeduction",
+        "label": {
+          "ko": "공제할 중복 재산세액 (원)"
+        },
+        "value": 0,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "credit",
+        "label": {
+          "ko": "1세대 1주택 고령·장기보유 합산 공제율 (%)"
+        },
+        "value": 0,
+        "type": "number",
+        "min": 0,
+        "max": 80,
+        "step": "any"
+      },
+      {
+        "id": "capDeduction",
+        "label": {
+          "ko": "확인한 세부담상한 초과세액 (원)"
+        },
+        "value": 0,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "base",
+        "label": {
+          "ko": "주택분 과세표준"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "calculated",
+        "label": {
+          "ko": "공제 전 주택분 종부세"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "national",
+        "label": {
+          "ko": "공제 반영 종부세"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "special",
+        "label": {
+          "ko": "농어촌특별세"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "total",
+        "label": {
+          "ko": "예상 합계"
+        },
+        "unit": "원"
+      }
+    ],
+    "note": {
+      "ko": "개인 주택분의 2026년 기준 추정입니다. 개인 기본 공제 9억원, 1세대 1주택 공제 12억원과 주택 공정시장가액비율 60%를 적용합니다. 중복 재산세액 등 확인되지 않은 공제는 기본값 0원입니다. 토지, 법인, 공동명의 특례 및 합산 배제는 별도로 확인하세요."
+    },
+    "aliases": [
+      "종부세 계산",
+      "주택 공시가격 세금",
+      "종부세 모의계산"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "국세청 종합부동산세 세액계산 흐름"
+        },
+        "url": "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7735&mi=2353"
+      },
+      {
+        "label": {
+          "ko": "국세청 납부 종합 안내"
+        },
+        "url": "https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7734&mi=2356"
+      }
+    ],
+    "description": {
+      "ko": "공시가격 합계와 공제 조건을 바탕으로 개인 주택분 종합부동산세를 추정합니다."
+    }
+  },
+  {
+    "id": 37,
+    "slug": "real-estate-brokerage-fee-calculator",
+    "title": {
+      "ko": "부동산 중개수수료 계산기"
+    },
+    "fields": [
+      {
+        "id": "transaction",
+        "label": {
+          "ko": "거래 유형"
+        },
+        "value": "rent",
+        "type": "select",
+        "options": [
+          {
+            "value": "rent",
+            "label": {
+              "ko": "전세·월세"
+            }
+          },
+          {
+            "value": "sale",
+            "label": {
+              "ko": "매매·교환"
+            }
+          }
+        ]
+      },
+      {
+        "id": "amount",
+        "label": {
+          "ko": "매매가격 또는 임대차 보증금 (원)"
+        },
+        "value": 300000000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "rent",
+        "label": {
+          "ko": "월세 (매매·전세는 0원)"
+        },
+        "value": 0,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "feeRate",
+        "label": {
+          "ko": "협의 요율 (상한으로 계산하려면 0%)"
+        },
+        "value": 0,
+        "type": "number",
+        "min": 0,
+        "max": 1,
+        "step": "any"
+      },
+      {
+        "id": "vatRate",
+        "label": {
+          "ko": "중개업소의 부가가치세율 (%)"
+        },
+        "value": 10,
+        "type": "number",
+        "min": 0,
+        "max": 10,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "basis",
+        "label": {
+          "ko": "보수 산정용 거래금액"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "maximumRate",
+        "label": {
+          "ko": "중개보수 상한요율"
+        },
+        "unit": "%"
+      },
+      {
+        "id": "max",
+        "label": {
+          "ko": "중개보수 상한액"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "fee",
+        "label": {
+          "ko": "적용 중개보수"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "vat",
+        "label": {
+          "ko": "입력한 부가가치세"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "total",
+        "label": {
+          "ko": "예상 합계"
+        },
+        "unit": "원"
+      }
+    ],
+    "note": {
+      "ko": "서울 주택 중개보수 상한표를 적용합니다. 월세 거래금액은 보증금에 월세의 100배를 더하고, 그 값이 5천만원 미만이면 월세의 70배를 적용합니다. 실제 중개보수는 상한 안에서 협의하며 부가가치세율과 실비는 중개업소에서 확인하세요. 오피스텔·상가 및 다른 지역은 해당 요율표를 사용하세요."
+    },
+    "aliases": [
+      "복비 계산",
+      "전세 중개수수료",
+      "월세 복비"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "서울시 부동산 중개보수표"
+        },
+        "url": "https://land.seoul.go.kr/land/broker/brokerageCommission.do"
+      }
+    ],
+    "description": {
+      "ko": "서울 주택 매매·전세·월세 거래의 중개보수 상한과 예상 비용을 계산합니다."
+    }
+  },
+  {
+    "id": 38,
+    "slug": "jeonse-deposit-delay-interest-calculator",
+    "title": {
+      "ko": "전세보증금 반환 이자 계산기"
+    },
+    "fields": [
+      {
+        "id": "deposit",
+        "label": {
+          "ko": "미반환 보증금 (원)"
+        },
+        "value": 100000000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "start",
+        "label": {
+          "ko": "지연손해금 시작일 (포함)"
+        },
+        "value": "2026-11-01",
+        "type": "date",
+        "required": true
+      },
+      {
+        "id": "end",
+        "label": {
+          "ko": "마지막 지연일 (포함)"
+        },
+        "value": "2026-11-30",
+        "type": "date",
+        "required": true
+      },
+      {
+        "id": "firstRate",
+        "label": {
+          "ko": "시작일부터 적용할 연이율 (%)"
+        },
+        "value": 5,
+        "type": "number",
+        "min": 0,
+        "max": 100,
+        "step": "any"
+      },
+      {
+        "id": "change",
+        "label": {
+          "ko": "연이율 변경일 (변경 없으면 비워 두기)"
+        },
+        "value": "",
+        "type": "date",
+        "required": false
+      },
+      {
+        "id": "nextRate",
+        "label": {
+          "ko": "변경일부터 적용할 연이율 (%)"
+        },
+        "value": 12,
+        "type": "number",
+        "min": 0,
+        "max": 100,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "days",
+        "label": {
+          "ko": "지연일수"
+        }
+      },
+      {
+        "id": "interest",
+        "label": {
+          "ko": "예상 지연손해금"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "total",
+        "label": {
+          "ko": "보증금과 지연손해금 합계"
+        },
+        "unit": "원"
+      }
+    ],
+    "note": {
+      "ko": "입력 기간의 시작일과 마지막 날을 모두 세고 365일 기준 단리를 적용합니다. 5%와 12%는 예시 이율입니다. 최초 지연일, 이율 적용 시점, 동시이행 관계 및 판결·약정에 따른 조건을 확인해 입력하세요."
+    },
+    "aliases": [
+      "보증금 지연이자",
+      "전세금 반환 지연손해금"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "소송촉진 등에 관한 특례법 제3조"
+        },
+        "url": "https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1028911313"
+      },
+      {
+        "label": {
+          "ko": "대법원 법정이율 적용 판례"
+        },
+        "url": "https://law.go.kr/LSW/precInfoP.do?precSeq=614373"
+      }
+    ],
+    "description": {
+      "ko": "미반환 임대보증금과 지연 기간, 적용 이율을 바탕으로 지연손해금을 계산합니다."
+    }
+  },
+  {
+    "id": 39,
+    "slug": "rental-property-return-calculator",
+    "title": {
+      "ko": "부동산 투자 수익률 계산기",
+      "en": "Rental Property Return Calculator",
+      "ja": "賃貸不動産の利回り計算機",
+      "es": "Calculadora de rentabilidad inmobiliaria",
+      "pt-BR": "Calculadora de retorno de imóvel para aluguel",
+      "zh-CN": "出租房产投资收益率计算器"
+    },
+    "fields": [
+      {
+        "id": "price",
+        "label": {
+          "ko": "매입가",
+          "en": "Purchase price",
+          "ja": "購入価格",
+          "es": "Precio de compra",
+          "pt-BR": "Preço de compra",
+          "zh-CN": "买入价"
+        },
+        "value": 300000000,
+        "type": "number",
+        "min": 0.01,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "buying",
+        "label": {
+          "ko": "취득 부대비용",
+          "en": "Purchase closing costs",
+          "ja": "購入時の諸費用",
+          "es": "Gastos de adquisición",
+          "pt-BR": "Custos da aquisição",
+          "zh-CN": "购入附加费用"
+        },
+        "value": 10000000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "rent",
+        "label": {
+          "ko": "월 임대료",
+          "en": "Monthly rent",
+          "ja": "毎月の家賃",
+          "es": "Alquiler mensual",
+          "pt-BR": "Aluguel mensal",
+          "zh-CN": "月租金"
+        },
+        "value": 1300000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "vacant",
+        "label": {
+          "ko": "연간 공실 기간 (개월)",
+          "en": "Vacant months per year",
+          "ja": "年間の空室月数",
+          "es": "Meses sin inquilino al año",
+          "pt-BR": "Meses vagos no ano",
+          "zh-CN": "每年空置月数"
+        },
+        "value": 1,
+        "type": "number",
+        "min": 0,
+        "max": 12,
+        "step": "any"
+      },
+      {
+        "id": "operating",
+        "label": {
+          "ko": "연간 운영비",
+          "en": "Annual operating costs",
+          "ja": "年間の運営費",
+          "es": "Gastos operativos anuales",
+          "pt-BR": "Custos operacionais anuais",
+          "zh-CN": "年度运营费用"
+        },
+        "value": 2000000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "loan",
+        "label": {
+          "ko": "매입자금 중 대출 원금",
+          "en": "Loan principal used to buy",
+          "ja": "購入時の借入元金",
+          "es": "Capital del préstamo para la compra",
+          "pt-BR": "Principal financiado na compra",
+          "zh-CN": "用于购房的贷款本金"
+        },
+        "value": 100000000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "debtService",
+        "label": {
+          "ko": "연간 대출 상환액 (원금과 이자)",
+          "en": "Annual debt payments (principal and interest)",
+          "ja": "年間返済額（元金と利息）",
+          "es": "Pagos anuales de deuda (capital e intereses)",
+          "pt-BR": "Pagamentos anuais da dívida (principal e juros)",
+          "zh-CN": "每年还贷金额（本金和利息）"
+        },
+        "value": 6500000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "income",
+        "label": {
+          "ko": "연간 임대 수입",
+          "en": "Annual rental income",
+          "ja": "年間家賃収入",
+          "es": "Ingresos anuales por alquiler",
+          "pt-BR": "Receita anual de aluguel",
+          "zh-CN": "年度租金收入"
+        }
+      },
+      {
+        "id": "net",
+        "label": {
+          "ko": "연간 순운영소득",
+          "en": "Annual net operating income",
+          "ja": "年間純営業利益",
+          "es": "Ingreso neto operativo anual",
+          "pt-BR": "Receita operacional líquida anual",
+          "zh-CN": "年度净运营收入"
+        }
+      },
+      {
+        "id": "netYield",
+        "label": {
+          "ko": "총투자금 대비 임대 수익률",
+          "en": "Net rental yield on total cost",
+          "ja": "総取得費に対する実質利回り",
+          "es": "Rendimiento neto sobre costo total",
+          "pt-BR": "Rendimento líquido sobre custo total",
+          "zh-CN": "按总购入成本计算的净租金收益率"
+        },
+        "unit": "%"
+      },
+      {
+        "id": "cashFlow",
+        "label": {
+          "ko": "대출 상환 후 연간 현금흐름",
+          "en": "Annual cash flow after debt payments",
+          "ja": "返済後の年間キャッシュフロー",
+          "es": "Flujo anual después del pago de deuda",
+          "pt-BR": "Fluxo anual após pagamento da dívida",
+          "zh-CN": "还贷后的年度现金流"
+        }
+      },
+      {
+        "id": "equityYield",
+        "label": {
+          "ko": "자기자본 현금수익률",
+          "en": "Cash return on equity",
+          "ja": "自己資金に対する現金収益率",
+          "es": "Retorno de caja sobre capital propio",
+          "pt-BR": "Retorno em caixa sobre capital próprio",
+          "zh-CN": "自有资金现金收益率"
+        },
+        "unit": "%"
+      }
+    ],
+    "note": {
+      "ko": "공실과 운영비를 반영한 순운영소득을 총 취득비용으로 나눕니다. 자기자본 수익률은 대출 상환 후 현금흐름과 실제 자기자본을 비교합니다. 매각 차익과 소득세는 제외합니다.",
+      "en": "Net operating income accounts for vacancy and operating costs. Rental yield divides this by total acquisition cost. Cash return uses cash flow after debt payments over initial equity. Excludes sale gains and income tax.",
+      "ja": "空室と運営費を反映した純営業利益を総取得費で割ります。自己資金収益率は返済後の現金収支を自己資金で割ります。売却益と所得税は含みません。",
+      "es": "El rendimiento divide el ingreso neto, descontando vacancia y gastos operativos, por el costo de compra total. El retorno de caja compara el flujo tras pagar deudas con el capital propio. Se excluyen plusvalías e impuesto sobre la renta.",
+      "pt-BR": "O rendimento divide a receita após vacância e custos operacionais pelo custo total de aquisição. O retorno em caixa compara o fluxo após a dívida com o capital próprio. Exclui ganho na venda e imposto de renda.",
+      "zh-CN": "净租金收益率以扣除空置和运营费用后的净运营收入除以总购入成本。现金收益率以还贷后的现金流除以自有资金。未计出售收益和所得税。"
+    },
+    "aliases": [
+      "월세 수익률",
+      "임대수익률",
+      "부동산 수익률"
+    ],
+    "description": {
+      "ko": "임대료, 공실, 운영비와 대출 상환액을 반영해 임대 수익률을 계산합니다.",
+      "en": "Calculate rental yield and cash return after vacancy, operating costs and debt payments.",
+      "ja": "空室、運営費、返済額を反映して賃貸利回りと自己資金収益率を計算します。",
+      "es": "Calcula el rendimiento del alquiler tras considerar vacancia, gastos y pagos de deuda.",
+      "pt-BR": "Calcule o rendimento do aluguel com vacância, custos e pagamentos de dívida.",
+      "zh-CN": "计入空置、运营成本和还贷金额后，计算租赁收益率与现金收益率。"
+    }
+  },
+  {
+    "id": 40,
+    "slug": "housing-subscription-score-calculator",
+    "title": {
+      "ko": "청약 가점 계산기"
+    },
+    "fields": [
+      {
+        "id": "eligible",
+        "label": {
+          "ko": "무주택기간 점수 적용"
+        },
+        "value": "yes",
+        "type": "select",
+        "options": [
+          {
+            "value": "yes",
+            "label": {
+              "ko": "점수 산정 요건에 해당"
+            }
+          },
+          {
+            "value": "no",
+            "label": {
+              "ko": "점수 산정 요건에 해당하지 않음"
+            }
+          }
+        ]
+      },
+      {
+        "id": "noHouse",
+        "label": {
+          "ko": "공고일 기준 인정 무주택 기간 (개월)"
+        },
+        "value": 84,
+        "type": "number",
+        "min": 0,
+        "max": 1200,
+        "step": 1
+      },
+      {
+        "id": "dependents",
+        "label": {
+          "ko": "인정 부양가족 수 (신청자 제외)"
+        },
+        "value": 2,
+        "type": "number",
+        "min": 0,
+        "max": 100,
+        "step": 1
+      },
+      {
+        "id": "months",
+        "label": {
+          "ko": "본인 청약통장 가입기간 (개월)"
+        },
+        "value": 100,
+        "type": "number",
+        "min": 0,
+        "max": 1200,
+        "step": 1
+      },
+      {
+        "id": "spouse",
+        "label": {
+          "ko": "배우자 청약통장 가입기간 (개월, 해당 없으면 비워 두기)"
+        },
+        "value": "",
+        "type": "number",
+        "min": 0,
+        "max": 1200,
+        "step": 1,
+        "required": false
+      }
+    ],
+    "results": [
+      {
+        "id": "housing",
+        "label": {
+          "ko": "무주택기간 점수 (최대 32점)"
+        }
+      },
+      {
+        "id": "family",
+        "label": {
+          "ko": "부양가족 점수 (최대 35점)"
+        }
+      },
+      {
+        "id": "account",
+        "label": {
+          "ko": "청약통장 점수 (최대 17점)"
+        }
+      },
+      {
+        "id": "total",
+        "label": {
+          "ko": "예상 가점 (최대 84점)"
+        }
+      }
+    ],
+    "note": {
+      "ko": "민영주택 일반공급 가점표입니다. 무주택기간은 원칙적으로 신청자 만 30세부터이며 이전에 혼인한 경우 혼인신고일이 기준이 될 수 있습니다. 신청자나 배우자가 주택을 소유했던 경우 최근 처분일을 함께 확인하세요. 부양가족과 배우자 통장 합산 인정 요건은 모집공고에 따릅니다."
+    },
+    "aliases": [
+      "청약 가점",
+      "무주택기간 점수",
+      "청약통장 점수"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "주택공급에 관한 규칙 별표 1 가점표"
+        },
+        "url": "https://www.law.go.kr/flDownload.do?flSeq=164950377"
+      }
+    ],
+    "description": {
+      "ko": "무주택기간, 부양가족, 청약통장 가입기간을 입력해 민영주택 청약 가점을 확인합니다."
+    }
+  },
+  {
+    "id": 79,
+    "slug": "car-ownership-tax-calculator",
+    "title": {
+      "ko": "자동차세 계산기"
+    },
+    "fields": [
+      {
+        "id": "car",
+        "label": {
+          "ko": "비영업용 승용차 종류"
+        },
+        "value": "engine",
+        "type": "select",
+        "options": [
+          {
+            "value": "engine",
+            "label": {
+              "ko": "배기량 기준 승용차"
+            }
+          },
+          {
+            "value": "ev",
+            "label": {
+              "ko": "전기차 등 기타 승용차"
+            }
+          }
+        ]
+      },
+      {
+        "id": "cc",
+        "label": {
+          "ko": "배기량 (cc, 전기차는 0)"
+        },
+        "value": 1600,
+        "type": "number",
+        "min": 0,
+        "max": 30000,
+        "step": 1
+      },
+      {
+        "id": "age",
+        "label": {
+          "ko": "등록 기준 차령 (년)"
+        },
+        "value": 4,
+        "type": "number",
+        "min": 0,
+        "max": 100,
+        "step": 1
+      }
+    ],
+    "results": [
+      {
+        "id": "discount",
+        "label": {
+          "ko": "차령 경감률"
+        },
+        "unit": "%"
+      },
+      {
+        "id": "carTax",
+        "label": {
+          "ko": "연간 자동차세 본세"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "education",
+        "label": {
+          "ko": "지방교육세"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "total",
+        "label": {
+          "ko": "예상 연세액"
+        },
+        "unit": "원"
+      }
+    ],
+    "note": {
+      "ko": "비영업용 승용차를 1년 내내 보유하는 표준세액입니다. 배기량 기준 차량은 차령 3년부터 매년 5%씩 최대 50%를 경감합니다. 전기차 등 배기량 기준을 적용하지 않는 승용차의 자동차세 본세는 연 10만원입니다. 연납 할인과 보유기간 일할 적용은 제외합니다."
+    },
+    "aliases": [
+      "자동차세 얼마",
+      "배기량별 자동차세",
+      "전기차 자동차세"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "지방세법 제127조 자동차세 표준세율"
+        },
+        "url": "https://www.law.go.kr/lsLinkCommonInfo.do?lsJoLnkSeq=1031296783"
+      },
+      {
+        "label": {
+          "ko": "지방세법 제151조 지방교육세"
+        },
+        "url": "https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1031196225"
+      }
+    ],
+    "description": {
+      "ko": "배기량과 차령 또는 전기차 기준으로 승용차의 예상 연간 자동차세를 계산합니다."
+    }
+  },
+  {
+    "id": 80,
+    "slug": "car-acquisition-tax-calculator",
+    "title": {
+      "ko": "자동차 취등록세 계산기"
+    },
+    "fields": [
+      {
+        "id": "price",
+        "label": {
+          "ko": "확인한 차량 취득세 과세표준 (원)"
+        },
+        "value": 27000000,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "car",
+        "label": {
+          "ko": "자동차 구분"
+        },
+        "value": "passenger",
+        "type": "select",
+        "options": [
+          {
+            "value": "passenger",
+            "label": {
+              "ko": "비영업용 승용차"
+            }
+          },
+          {
+            "value": "compact",
+            "label": {
+              "ko": "법정 경자동차"
+            }
+          },
+          {
+            "value": "commercial",
+            "label": {
+              "ko": "영업용 자동차"
+            }
+          },
+          {
+            "value": "other",
+            "label": {
+              "ko": "기타 비영업용 자동차"
+            }
+          },
+          {
+            "value": "motorcycle",
+            "label": {
+              "ko": "과세대상 이륜자동차"
+            }
+          }
+        ]
+      },
+      {
+        "id": "discount",
+        "label": {
+          "ko": "확인한 취득세 감면액 (원)"
+        },
+        "value": 0,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "extras",
+        "label": {
+          "ko": "공채·수수료 등 기타 등록비용 (원)"
+        },
+        "value": 0,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "rate",
+        "label": {
+          "ko": "표준 취득세율"
+        },
+        "unit": "%"
+      },
+      {
+        "id": "tax",
+        "label": {
+          "ko": "예상 취득세"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "total",
+        "label": {
+          "ko": "기타 등록비용 포함 합계"
+        },
+        "unit": "원"
+      }
+    ],
+    "note": {
+      "ko": "지방세법의 차량별 표준세율을 적용합니다. 중고차 등은 확인한 과세표준을 입력하세요. 감면 요건, 전기차·다자녀 특례, 채권 매입이나 공채 할인액은 사용자가 확인한 금액으로 반영할 수 있습니다."
+    },
+    "aliases": [
+      "중고차 취등록세",
+      "자동차 취득세",
+      "차량 등록비"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "지방세법 제12조 자동차 취득세율"
+        },
+        "url": "https://www.law.go.kr/LSW/lsLawLinkInfo.do?chrClsCd=010202&lsJoLnkSeq=1000382461"
+      }
+    ],
+    "description": {
+      "ko": "차량 종류와 취득세 과세표준으로 취득세와 기타 등록비용을 계산합니다."
+    }
+  },
+  {
+    "id": 91,
+    "slug": "electricity-bill-calculator",
+    "title": {
+      "ko": "전기요금 계산기"
+    },
+    "fields": [
+      {
+        "id": "kwh",
+        "label": {
+          "ko": "월 전력 사용량 (kWh)"
+        },
+        "value": 350,
+        "type": "number",
+        "min": 0,
+        "max": 1000000,
+        "step": "any"
+      },
+      {
+        "id": "voltage",
+        "label": {
+          "ko": "주택용 전력 유형"
+        },
+        "value": "low",
+        "type": "select",
+        "options": [
+          {
+            "value": "low",
+            "label": {
+              "ko": "주택용 저압"
+            }
+          },
+          {
+            "value": "high",
+            "label": {
+              "ko": "주택용 고압"
+            }
+          }
+        ]
+      },
+      {
+        "id": "season",
+        "label": {
+          "ko": "검침 기간 요금 계절"
+        },
+        "value": "standard",
+        "type": "select",
+        "options": [
+          {
+            "value": "standard",
+            "label": {
+              "ko": "봄·가을·기타"
+            }
+          },
+          {
+            "value": "summer",
+            "label": {
+              "ko": "하계 (7~8월)"
+            }
+          },
+          {
+            "value": "winter",
+            "label": {
+              "ko": "동계 (12~2월)"
+            }
+          }
+        ]
+      },
+      {
+        "id": "fuelRate",
+        "label": {
+          "ko": "연료비조정단가 (원/kWh)"
+        },
+        "value": 5,
+        "type": "number",
+        "min": -10,
+        "max": 10,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "base",
+        "label": {
+          "ko": "기본요금"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "energy",
+        "label": {
+          "ko": "누진 전력량요금"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "climate",
+        "label": {
+          "ko": "기후환경요금"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "fuel",
+        "label": {
+          "ko": "연료비조정요금"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "vat",
+        "label": {
+          "ko": "부가가치세"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "fund",
+        "label": {
+          "ko": "전력산업기반기금"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "total",
+        "label": {
+          "ko": "예상 전기요금"
+        },
+        "unit": "원"
+      }
+    ],
+    "note": {
+      "ko": "주택용 저압·고압 누진제와 부가가치세 10%, 전력산업기반기금 2.7%를 적용합니다. 기후환경요금은 9원/kWh, 연료비조정단가 기본값은 2026년 4분기 5원/kWh입니다. 복지·가구 할인, 검침기간의 계절 경계, 아파트 공용 전기료는 제외합니다."
+    },
+    "aliases": [
+      "전기세 계산",
+      "에어컨 전기요금",
+      "전기요금 누진제"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "에너지경제연구원 주택용 전기요금표"
+        },
+        "url": "https://kesis.keei.re.kr/boardDownload.es?bid=0047&list_no=1060&seq=2#page=169"
+      },
+      {
+        "label": {
+          "ko": "한국전력 2026년 4분기 연료비조정단가"
+        },
+        "url": "https://www.kepco.co.kr/home/media/newsroom/notice/boardView.do?boardMngNo=14&boardNo=2759"
+      },
+      {
+        "label": {
+          "ko": "전기사업법 시행령 제36조 부담금 기준"
+        },
+        "url": "https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lspttninfSeq=118786"
+      }
+    ],
+    "description": {
+      "ko": "검침월 사용량, 전력 유형, 계절을 선택해 주택용 전기요금을 계산합니다."
+    }
+  },
+  {
+    "id": 92,
+    "slug": "appliance-electricity-cost-calculator",
+    "title": {
+      "ko": "가전제품 전기요금 계산기"
+    },
+    "fields": [
+      {
+        "id": "watts",
+        "label": {
+          "ko": "제품의 평균 소비전력 (W)"
+        },
+        "value": 1000,
+        "type": "number",
+        "min": 0,
+        "max": 1000000,
+        "step": "any"
+      },
+      {
+        "id": "hours",
+        "label": {
+          "ko": "하루 사용 시간"
+        },
+        "value": 4,
+        "type": "number",
+        "min": 0,
+        "max": 24,
+        "step": "any"
+      },
+      {
+        "id": "days",
+        "label": {
+          "ko": "이번 달 사용일수"
+        },
+        "value": 30,
+        "type": "number",
+        "min": 0,
+        "max": 31,
+        "step": 1
+      },
+      {
+        "id": "kwh",
+        "label": {
+          "ko": "제품 사용 전 월 전력 사용량 (kWh)"
+        },
+        "value": 250,
+        "type": "number",
+        "min": 0,
+        "max": 1000000,
+        "step": "any"
+      },
+      {
+        "id": "voltage",
+        "label": {
+          "ko": "주택용 전력 유형"
+        },
+        "value": "low",
+        "type": "select",
+        "options": [
+          {
+            "value": "low",
+            "label": {
+              "ko": "주택용 저압"
+            }
+          },
+          {
+            "value": "high",
+            "label": {
+              "ko": "주택용 고압"
+            }
+          }
+        ]
+      },
+      {
+        "id": "season",
+        "label": {
+          "ko": "검침 기간 요금 계절"
+        },
+        "value": "standard",
+        "type": "select",
+        "options": [
+          {
+            "value": "standard",
+            "label": {
+              "ko": "봄·가을·기타"
+            }
+          },
+          {
+            "value": "summer",
+            "label": {
+              "ko": "하계 (7~8월)"
+            }
+          },
+          {
+            "value": "winter",
+            "label": {
+              "ko": "동계 (12~2월)"
+            }
+          }
+        ]
+      },
+      {
+        "id": "fuelRate",
+        "label": {
+          "ko": "연료비조정단가 (원/kWh)"
+        },
+        "value": 5,
+        "type": "number",
+        "min": -10,
+        "max": 10,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "addedKwh",
+        "label": {
+          "ko": "제품의 추가 월 사용량"
+        },
+        "unit": "kWh"
+      },
+      {
+        "id": "before",
+        "label": {
+          "ko": "제품 사용 전 예상 청구액"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "after",
+        "label": {
+          "ko": "제품 사용 후 예상 청구액"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "extra",
+        "label": {
+          "ko": "예상 추가 전기요금"
+        },
+        "unit": "원"
+      }
+    ],
+    "note": {
+      "ko": "소비전력 ÷ 1,000 × 사용 시간 × 일수로 추가 사용량을 구합니다. 기본 사용량에 더했을 때 누진 구간과 기본요금이 달라지는 경우까지 반영합니다. 인버터 제품 등은 운전 중 측정한 평균 소비전력을 입력하면 실제에 가까워집니다. 할인과 계절 경계는 반영하지 않습니다."
+    },
+    "aliases": [
+      "제습기 전기세",
+      "컴퓨터 전기요금",
+      "제품 소비전력"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "에너지경제연구원 주택용 전기요금표"
+        },
+        "url": "https://kesis.keei.re.kr/boardDownload.es?bid=0047&list_no=1060&seq=2#page=169"
+      },
+      {
+        "label": {
+          "ko": "한국전력 2026년 4분기 연료비조정단가"
+        },
+        "url": "https://www.kepco.co.kr/home/media/newsroom/notice/boardView.do?boardMngNo=14&boardNo=2759"
+      },
+      {
+        "label": {
+          "ko": "전기사업법 시행령 제36조 부담금 기준"
+        },
+        "url": "https://www.law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lspttninfSeq=118786"
+      }
+    ],
+    "description": {
+      "ko": "가전제품의 소비전력과 사용시간으로 추가 전력량과 요금 차이를 계산합니다."
+    }
+  },
+  {
+    "id": 93,
+    "slug": "gas-bill-calculator",
+    "title": {
+      "ko": "가스요금 계산기"
+    },
+    "fields": [
+      {
+        "id": "usage",
+        "label": {
+          "ko": "고지서 검침 사용량 (m³)"
+        },
+        "value": 40,
+        "type": "number",
+        "min": 0,
+        "max": 1000000,
+        "step": "any"
+      },
+      {
+        "id": "correction",
+        "label": {
+          "ko": "청구서 온압 보정계수"
+        },
+        "value": 1,
+        "type": "number",
+        "min": 1e-05,
+        "max": 2,
+        "step": "any"
+      },
+      {
+        "id": "heating",
+        "label": {
+          "ko": "공급사 월평균열량 (MJ/Nm³)"
+        },
+        "value": 42.7,
+        "type": "number",
+        "min": 0,
+        "max": 100,
+        "step": "any"
+      },
+      {
+        "id": "unitPrice",
+        "label": {
+          "ko": "공급사 사용요금 단가 (원/MJ)"
+        },
+        "value": 22,
+        "type": "number",
+        "min": 0,
+        "max": 10000,
+        "step": "any"
+      },
+      {
+        "id": "basic",
+        "label": {
+          "ko": "월 기본료 (원)"
+        },
+        "value": 1250,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      },
+      {
+        "id": "replacement",
+        "label": {
+          "ko": "계량기 교체비 등 부가항목 (원)"
+        },
+        "value": 0,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "usedEnergy",
+        "label": {
+          "ko": "사용열량 (MJ)"
+        }
+      },
+      {
+        "id": "metered",
+        "label": {
+          "ko": "사용요금"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "vat",
+        "label": {
+          "ko": "부가가치세"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "total",
+        "label": {
+          "ko": "예상 도시가스 요금"
+        },
+        "unit": "원"
+      }
+    ],
+    "note": {
+      "ko": "주택용 도시가스 검침량에 보정계수와 평균열량을 곱해 MJ로 바꾼 뒤 단가를 적용합니다. 기본료와 교체비를 합산하고 부가가치세 10%를 더합니다. 사용 단가와 평균열량은 예시입니다. 검침월과 지역의 고지서 수치로 바꿔 계산하세요."
+    },
+    "aliases": [
+      "도시가스 요금 계산",
+      "난방비 예상",
+      "가스비 계산"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "서울도시가스 요금 계산 공식"
+        },
+        "url": "https://www.seoulgas.co.kr/mobile/customer/infoGasPay"
+      },
+      {
+        "label": {
+          "ko": "서울도시가스 청구서 확인 방법"
+        },
+        "url": "https://www.seoulgas.co.kr/front/customer/infoBill"
+      }
+    ],
+    "description": {
+      "ko": "검침량과 도시가스 공급사 단가를 사용해 한 달 가스요금을 계산합니다."
+    }
+  },
+  {
+    "id": 94,
+    "slug": "water-bill-calculator",
+    "title": {
+      "ko": "수도요금 계산기"
+    },
+    "fields": [
+      {
+        "id": "usage",
+        "label": {
+          "ko": "월 사용량 (m³)"
+        },
+        "value": 20,
+        "type": "number",
+        "min": 0,
+        "max": 1000000,
+        "step": "any"
+      },
+      {
+        "id": "waterRate",
+        "label": {
+          "ko": "상수도 요율 (원/m³)"
+        },
+        "value": 580,
+        "type": "number",
+        "min": 0,
+        "max": 1000000,
+        "step": "any"
+      },
+      {
+        "id": "sewerRate",
+        "label": {
+          "ko": "하수도 요율 (원/m³)"
+        },
+        "value": 480,
+        "type": "number",
+        "min": 0,
+        "max": 1000000,
+        "step": "any"
+      },
+      {
+        "id": "burdenRate",
+        "label": {
+          "ko": "물이용부담금 요율 (원/m³)"
+        },
+        "value": 170,
+        "type": "number",
+        "min": 0,
+        "max": 1000000,
+        "step": "any"
+      },
+      {
+        "id": "basic",
+        "label": {
+          "ko": "계량기 구경에 따른 기본료 (원)"
+        },
+        "value": 1080,
+        "type": "number",
+        "min": 0,
+        "max": 100000000000000,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "water",
+        "label": {
+          "ko": "상수도 사용요금"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "sewer",
+        "label": {
+          "ko": "하수도 사용요금"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "burden",
+        "label": {
+          "ko": "물이용부담금"
+        },
+        "unit": "원"
+      },
+      {
+        "id": "total",
+        "label": {
+          "ko": "기본료 포함 예상 수도요금"
+        },
+        "unit": "원"
+      }
+    ],
+    "note": {
+      "ko": "기본값은 2026년 서울 가정용 15mm 계량기 기준입니다. 다른 지역은 고지월의 지자체 요율과 기본료를 확인해 바꿔 입력하세요. 누진 요율이 있는 업종, 격월 정산, 누수·다자녀 등 감면은 이 계산에서 반영하지 않습니다."
+    },
+    "aliases": [
+      "수도 사용량 요금",
+      "물 사용료",
+      "상하수도 요금"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "서울아리수본부 수도요금 요율표"
+        },
+        "url": "https://i121.seoul.go.kr/cyber/front/cgcalc/NR_chargeTypeTariffInfo.do"
+      },
+      {
+        "label": {
+          "ko": "2026년 서울 하수도 사용료 안내"
+        },
+        "url": "https://i121.seoul.go.kr/cyber/front/alim/NR_alimBbsView.do?bbsSe=01&ntcSeq=50"
+      }
+    ],
+    "description": {
+      "ko": "수도 사용량과 상하수도 단가로 한 달 요금을 계산합니다."
+    }
+  }
+]

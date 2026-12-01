@@ -86,3 +86,14 @@ REGIONAL_REVIEW_PATHS = frozenset({
 REVIEW_URLS = {'https://agecalc.cloud' + path for path in KOREAN_REVIEW_PATHS} | {
     f'https://agecalc.cloud/{prefix}/{slug}' for prefix in GLOBAL_PREFIXES for slug in GLOBAL_SLUGS
 } | {'https://agecalc.cloud' + path for path in REGIONAL_REVIEW_PATHS}
+
+
+# The existing public baseline stays independent. The reviewed new catalog has
+# its own complete ID, locale, navigation and routing contract.
+from content.calculator_catalog import CALCULATORS
+from content.locale_config import locale_path
+
+REVIEW_URLS |= {
+    'https://agecalc.cloud' + locale_path(locale, item['slug'])
+    for item in CALCULATORS for locale in item['locales']
+}

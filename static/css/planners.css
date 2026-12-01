@@ -9,3 +9,26 @@
 #planner th { background: #eff2eb; }
 #planner details { padding-block: .6rem; }
 #planner summary { cursor: pointer; font-weight: 600; }
+
+#catalog-calculation .field label { display: block; }
+#catalog-calculation .field :is(input, select) {
+    box-sizing: border-box;
+    min-height: 44px;
+    width: 100%;
+}
+#catalog-calculation [data-calculation-error]:empty { margin: 0; }
+.catalog-metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    gap: .75rem 1.25rem;
+}
+.catalog-metrics[hidden], .catalog-metrics [hidden] { display: none; }
+.catalog-metrics > div { padding-block: .75rem; border-top: 1px solid #cdd4ca; }
+.catalog-metrics dd {
+    margin: .3rem 0 0;
+    overflow-wrap: anywhere;
+    color: #58392e;
+    font-size: clamp(1.125rem, 2.2vw, 1.6rem);
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+}

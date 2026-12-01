@@ -1,0 +1,2562 @@
+[
+  {
+    "id": 56,
+    "slug": "business-day-counter",
+    "title": {
+      "ko": "영업일 계산기",
+      "en": "Business Day Counter",
+      "ja": "営業日カウンター",
+      "es": "Calculadora de días hábiles",
+      "pt-BR": "Contador de dias úteis",
+      "zh-CN": "工作日计数器"
+    },
+    "description": {
+      "ko": "시작일과 종료일 사이에서 주말과 지정한 공휴일을 빼고 영업일을 셉니다.",
+      "en": "Count business days between two dates, excluding weekends and the holidays you enter.",
+      "ja": "開始日と終了日の間から週末と指定した祝日を除き、営業日を数えます。",
+      "es": "Cuenta los días hábiles entre dos fechas y excluye los fines de semana y los festivos que indiques.",
+      "pt-BR": "Conte os dias úteis entre duas datas, descontando fins de semana e os feriados informados.",
+      "zh-CN": "统计两个日期之间的工作日，扣除周末和输入的假日。"
+    },
+    "fields": [
+      {
+        "id": "start",
+        "label": {
+          "ko": "시작일",
+          "en": "Start date",
+          "ja": "開始日",
+          "es": "Fecha de inicio",
+          "pt-BR": "Data de início",
+          "zh-CN": "开始日期"
+        },
+        "type": "date",
+        "value": "2027-01-01",
+        "required": true
+      },
+      {
+        "id": "end",
+        "label": {
+          "ko": "종료일",
+          "en": "End date",
+          "ja": "終了日",
+          "es": "Fecha final",
+          "pt-BR": "Data de término",
+          "zh-CN": "结束日期"
+        },
+        "type": "date",
+        "value": "2027-01-29",
+        "required": true
+      },
+      {
+        "id": "inclusion",
+        "label": {
+          "ko": "기간에 포함할 날짜",
+          "en": "Dates to include",
+          "ja": "集計に含める日付",
+          "es": "Fechas que se incluyen",
+          "pt-BR": "Datas a incluir",
+          "zh-CN": "计入区间的日期"
+        },
+        "type": "select",
+        "value": "both",
+        "options": [
+          {
+            "value": "both",
+            "label": {
+              "ko": "시작일과 종료일 모두",
+              "en": "Start and end",
+              "ja": "開始日と終了日",
+              "es": "Inicio y fin",
+              "pt-BR": "Início e término",
+              "zh-CN": "包括开始日和结束日"
+            }
+          },
+          {
+            "value": "start",
+            "label": {
+              "ko": "시작일만 포함",
+              "en": "Start only",
+              "ja": "開始日のみ",
+              "es": "Solo inicio",
+              "pt-BR": "Só a data inicial",
+              "zh-CN": "仅包括开始日"
+            }
+          }
+        ]
+      },
+      {
+        "id": "holidays",
+        "label": {
+          "ko": "제외할 휴일 (날짜를 쉼표로 구분)",
+          "en": "Holidays to exclude (comma-separated dates)",
+          "ja": "除外する休日（日付をカンマ区切り）",
+          "es": "Festivos que se excluyen (fechas separadas por comas)",
+          "pt-BR": "Feriados a excluir (datas separadas por vírgulas)",
+          "zh-CN": "需排除的假日（日期用逗号分隔）"
+        },
+        "type": "text",
+        "value": "",
+        "placeholder": "2027-01-01, 2027-01-18",
+        "required": false
+      }
+    ],
+    "results": [
+      {
+        "id": "business",
+        "label": {
+          "ko": "영업일",
+          "en": "Business days",
+          "ja": "営業日",
+          "es": "Días hábiles",
+          "pt-BR": "Dias úteis",
+          "zh-CN": "工作日"
+        },
+        "unit": {
+          "ko": "일",
+          "en": "days",
+          "ja": "日",
+          "es": "días",
+          "pt-BR": "dias",
+          "zh-CN": "天"
+        }
+      },
+      {
+        "id": "weekends",
+        "label": {
+          "ko": "주말",
+          "en": "Weekend days",
+          "ja": "週末の日数",
+          "es": "Días de fin de semana",
+          "pt-BR": "Dias de fim de semana",
+          "zh-CN": "周末天数"
+        },
+        "unit": {
+          "ko": "일",
+          "en": "days",
+          "ja": "日",
+          "es": "días",
+          "pt-BR": "dias",
+          "zh-CN": "天"
+        }
+      },
+      {
+        "id": "holidays",
+        "label": {
+          "ko": "제외된 휴일",
+          "en": "Holidays excluded",
+          "ja": "除外した休日",
+          "es": "Festivos excluidos",
+          "pt-BR": "Feriados excluídos",
+          "zh-CN": "已排除的假日"
+        },
+        "unit": {
+          "ko": "일",
+          "en": "days",
+          "ja": "日",
+          "es": "días",
+          "pt-BR": "dias",
+          "zh-CN": "天"
+        }
+      }
+    ],
+    "note": {
+      "ko": "영업일은 월~금입니다. 휴일은 YYYY-MM-DD 형식으로 입력하세요. 주말과 겹치는 휴일은 한 번만 제외됩니다.",
+      "en": "Business days are Monday through Friday. Enter holidays as YYYY-MM-DD. A holiday on a weekend is excluded once.",
+      "ja": "営業日は月曜から金曜です。休日は YYYY-MM-DD 形式で入力してください。週末と重なる休日は一度だけ除外します。",
+      "es": "Los días hábiles son de lunes a viernes. Escribe los festivos en formato AAAA-MM-DD. Cada fecha se descuenta una sola vez.",
+      "pt-BR": "Dias úteis vão de segunda a sexta. Informe os feriados no formato AAAA-MM-DD. Uma data que cai no fim de semana só é descontada uma vez.",
+      "zh-CN": "工作日为周一至周五。请以 YYYY-MM-DD 格式输入假日。与周末重合的假日只扣除一次。"
+    },
+    "aliases": [
+      "주말 제외 날짜 계산",
+      "평일 일수",
+      "업무일 계산"
+    ]
+  },
+  {
+    "id": 57,
+    "slug": "monthly-workdays-calculator",
+    "title": {
+      "ko": "근무일수 계산기",
+      "en": "Monthly Workdays Calculator",
+      "ja": "月間勤務日数計算",
+      "es": "Calculadora mensual de días laborables",
+      "pt-BR": "Calculadora de dias trabalhados no mês",
+      "zh-CN": "每月上班天数计算器"
+    },
+    "description": {
+      "ko": "선택한 달에 주간 근무 패턴과 휴일을 적용해 실제 근무 예정일을 셉니다.",
+      "en": "Apply a weekly work schedule and entered holidays to count workdays in a month.",
+      "ja": "選んだ月の勤務曜日と休日から勤務予定日数を計算します。",
+      "es": "Calcula los días de trabajo de un mes a partir del horario semanal y los festivos que indiques.",
+      "pt-BR": "Conte os dias de trabalho de um mês conforme a escala semanal e os feriados informados.",
+      "zh-CN": "按每周上班安排和输入的假日统计指定月份的上班天数。"
+    },
+    "fields": [
+      {
+        "id": "year",
+        "label": {
+          "ko": "연도",
+          "en": "Year",
+          "ja": "年",
+          "es": "Año",
+          "pt-BR": "Ano",
+          "zh-CN": "年份"
+        },
+        "type": "number",
+        "value": 2027,
+        "min": 1900,
+        "max": 9998,
+        "step": 1
+      },
+      {
+        "id": "month",
+        "label": {
+          "ko": "월",
+          "en": "Month",
+          "ja": "月",
+          "es": "Mes",
+          "pt-BR": "Mês",
+          "zh-CN": "月份"
+        },
+        "type": "number",
+        "value": 1,
+        "min": 1,
+        "max": 12,
+        "step": 1
+      },
+      {
+        "id": "schedule",
+        "label": {
+          "ko": "근무 요일",
+          "en": "Scheduled workdays",
+          "ja": "勤務曜日",
+          "es": "Días de trabajo",
+          "pt-BR": "Dias de trabalho",
+          "zh-CN": "每周上班日"
+        },
+        "type": "select",
+        "value": "five",
+        "options": [
+          {
+            "value": "five",
+            "label": {
+              "ko": "월~금",
+              "en": "Monday to Friday",
+              "ja": "月〜金",
+              "es": "Lunes a viernes",
+              "pt-BR": "Segunda a sexta",
+              "zh-CN": "周一至周五"
+            }
+          },
+          {
+            "value": "six",
+            "label": {
+              "ko": "월~토",
+              "en": "Monday to Saturday",
+              "ja": "月〜土",
+              "es": "Lunes a sábado",
+              "pt-BR": "Segunda a sábado",
+              "zh-CN": "周一至周六"
+            }
+          },
+          {
+            "value": "weekend",
+            "label": {
+              "ko": "토·일",
+              "en": "Saturday and Sunday",
+              "ja": "土・日",
+              "es": "Sábado y domingo",
+              "pt-BR": "Sábado e domingo",
+              "zh-CN": "周六和周日"
+            }
+          }
+        ]
+      },
+      {
+        "id": "holidays",
+        "label": {
+          "ko": "제외할 휴일 (날짜를 쉼표로 구분)",
+          "en": "Holidays to exclude (comma-separated dates)",
+          "ja": "除外する休日（日付をカンマ区切り）",
+          "es": "Festivos que se excluyen (fechas separadas por comas)",
+          "pt-BR": "Feriados a excluir (datas separadas por vírgulas)",
+          "zh-CN": "需排除的假日（日期用逗号分隔）"
+        },
+        "type": "text",
+        "value": "",
+        "placeholder": "2027-01-01, 2027-01-18",
+        "required": false
+      }
+    ],
+    "results": [
+      {
+        "id": "workdays",
+        "label": {
+          "ko": "예정 근무일수",
+          "en": "Scheduled workdays",
+          "ja": "勤務予定日数",
+          "es": "Días laborables previstos",
+          "pt-BR": "Dias de trabalho previstos",
+          "zh-CN": "预计上班天数"
+        },
+        "unit": {
+          "ko": "일",
+          "en": "days",
+          "ja": "日",
+          "es": "días",
+          "pt-BR": "dias",
+          "zh-CN": "天"
+        }
+      },
+      {
+        "id": "daysOff",
+        "label": {
+          "ko": "쉬는 날",
+          "en": "Days off",
+          "ja": "休みの日数",
+          "es": "Días de descanso",
+          "pt-BR": "Dias de folga",
+          "zh-CN": "休息天数"
+        },
+        "unit": {
+          "ko": "일",
+          "en": "days",
+          "ja": "日",
+          "es": "días",
+          "pt-BR": "dias",
+          "zh-CN": "天"
+        }
+      },
+      {
+        "id": "holidays",
+        "label": {
+          "ko": "제외된 휴일",
+          "en": "Holidays excluded",
+          "ja": "除外した休日",
+          "es": "Festivos excluidos",
+          "pt-BR": "Feriados excluídos",
+          "zh-CN": "已排除的假日"
+        },
+        "unit": {
+          "ko": "일",
+          "en": "days",
+          "ja": "日",
+          "es": "días",
+          "pt-BR": "dias",
+          "zh-CN": "天"
+        }
+      }
+    ],
+    "note": {
+      "ko": "매주 같은 요일에 근무한다고 가정합니다. 공휴일이나 회사 휴무일은 YYYY-MM-DD로 직접 입력하세요.",
+      "en": "The schedule repeats every week. Enter public or company holidays as YYYY-MM-DD.",
+      "ja": "毎週同じ曜日に勤務すると仮定します。祝日や会社の休日は YYYY-MM-DD で入力してください。",
+      "es": "Se presupone el mismo horario cada semana. Escribe los festivos y cierres de empresa en formato AAAA-MM-DD.",
+      "pt-BR": "A escala se repete toda semana. Informe feriados e folgas da empresa no formato AAAA-MM-DD.",
+      "zh-CN": "假设每周上班日相同。请自行以 YYYY-MM-DD 格式输入公休日或公司休息日。"
+    },
+    "aliases": [
+      "월 근무일수",
+      "월별 근무일",
+      "2027년 근무일수"
+    ]
+  },
+  {
+    "id": 58,
+    "slug": "remaining-weekdays-calculator",
+    "title": {
+      "ko": "남은 평일 계산기",
+      "en": "Remaining Weekdays Calculator",
+      "ja": "残りの平日計算",
+      "es": "Calculadora de días laborables restantes",
+      "pt-BR": "Calculadora de dias de semana restantes",
+      "zh-CN": "剩余平日计算器"
+    },
+    "description": {
+      "ko": "기준일 다음 날부터 종료일까지 월~금이 며칠 남았는지 확인합니다.",
+      "en": "Find how many Monday-to-Friday days remain after a date through your deadline.",
+      "ja": "基準日の翌日から指定した日までに平日が何日あるか数えます。",
+      "es": "Cuenta cuántos días de lunes a viernes quedan después de una fecha y hasta el plazo indicado.",
+      "pt-BR": "Veja quantos dias de segunda a sexta restam após a data de referência até o prazo escolhido.",
+      "zh-CN": "统计从基准日次日到截止日还剩多少个周一至周五。"
+    },
+    "fields": [
+      {
+        "id": "reference",
+        "label": {
+          "ko": "기준일",
+          "en": "Reference date",
+          "ja": "基準日",
+          "es": "Fecha de referencia",
+          "pt-BR": "Data de referência",
+          "zh-CN": "基准日期"
+        },
+        "type": "date",
+        "value": "today",
+        "required": true
+      },
+      {
+        "id": "end",
+        "label": {
+          "ko": "종료일 (비우면 연말)",
+          "en": "End date (defaults to year end)",
+          "ja": "終了日（空欄なら年末）",
+          "es": "Fecha final (si se omite, fin de año)",
+          "pt-BR": "Data de término (em branco, fim do ano)",
+          "zh-CN": "结束日期（留空则计算到年底）"
+        },
+        "type": "date",
+        "value": "",
+        "required": false
+      }
+    ],
+    "results": [
+      {
+        "id": "weekdays",
+        "label": {
+          "ko": "남은 평일",
+          "en": "Weekdays remaining",
+          "ja": "残りの平日",
+          "es": "Días laborables restantes",
+          "pt-BR": "Dias de semana restantes",
+          "zh-CN": "剩余平日"
+        },
+        "unit": {
+          "ko": "일",
+          "en": "days",
+          "ja": "日",
+          "es": "días",
+          "pt-BR": "dias",
+          "zh-CN": "天"
+        }
+      },
+      {
+        "id": "weekends",
+        "label": {
+          "ko": "주말",
+          "en": "Weekend days",
+          "ja": "週末の日数",
+          "es": "Días de fin de semana",
+          "pt-BR": "Dias de fim de semana",
+          "zh-CN": "周末天数"
+        },
+        "unit": {
+          "ko": "일",
+          "en": "days",
+          "ja": "日",
+          "es": "días",
+          "pt-BR": "dias",
+          "zh-CN": "天"
+        }
+      }
+    ],
+    "note": {
+      "ko": "기준일은 빼고 종료일은 포함합니다. 공휴일은 별도로 빼지 않습니다.",
+      "en": "The reference date is excluded and the end date is included. Public holidays are counted by their weekday.",
+      "ja": "基準日は含めず、終了日は含めます。祝日は曜日に従って集計します。",
+      "es": "Se excluye la fecha de referencia y se incluye la fecha final. Los festivos se cuentan según su día de la semana.",
+      "pt-BR": "A data de referência é excluída e a data de término é incluída. Os feriados são contados pelo dia da semana em que caem.",
+      "zh-CN": "不计基准日，计入结束日。公休日按所在星期计算。"
+    },
+    "aliases": [
+      "올해 남은 평일",
+      "월말까지 평일"
+    ]
+  },
+  {
+    "id": 59,
+    "slug": "military-discharge-date-calculator",
+    "title": {
+      "ko": "전역일 계산기"
+    },
+    "description": {
+      "ko": "입영·소집일과 군별 복무기간으로 예상 전역일 또는 소집해제일과 남은 일수를 계산합니다."
+    },
+    "fields": [
+      {
+        "id": "start",
+        "label": {
+          "ko": "입영·소집일"
+        },
+        "type": "date",
+        "value": "2026-07-01",
+        "required": true,
+        "min": "2022-01-01"
+      },
+      {
+        "id": "branch",
+        "label": {
+          "ko": "복무 종류"
+        },
+        "type": "select",
+        "value": "army",
+        "options": [
+          {
+            "value": "army",
+            "label": {
+              "ko": "육군 · 18개월"
+            }
+          },
+          {
+            "value": "marines",
+            "label": {
+              "ko": "해병대 · 18개월"
+            }
+          },
+          {
+            "value": "navy",
+            "label": {
+              "ko": "해군 · 20개월"
+            }
+          },
+          {
+            "value": "air",
+            "label": {
+              "ko": "공군 · 21개월"
+            }
+          },
+          {
+            "value": "social",
+            "label": {
+              "ko": "사회복무요원 · 21개월"
+            }
+          }
+        ]
+      },
+      {
+        "id": "adjustment",
+        "label": {
+          "ko": "확인된 조정 일수 (연장 +, 단축 −)"
+        },
+        "type": "number",
+        "value": 0,
+        "min": -180,
+        "max": 1000,
+        "step": 1
+      },
+      {
+        "id": "reference",
+        "label": {
+          "ko": "남은 일수 기준일"
+        },
+        "type": "date",
+        "value": "today",
+        "required": true
+      }
+    ],
+    "results": [
+      {
+        "id": "discharge",
+        "label": {
+          "ko": "예상 전역·소집해제일"
+        }
+      },
+      {
+        "id": "months",
+        "label": {
+          "ko": "기본 복무기간"
+        },
+        "unit": "개월"
+      },
+      {
+        "id": "remaining",
+        "label": {
+          "ko": "남은 일수"
+        },
+        "unit": "일"
+      }
+    ],
+    "note": {
+      "ko": "2022년 이후 입영·소집을 대상으로 입영·소집 당일부터 셉니다. 월 단위 기간은 마지막 달의 같은 날짜 전날에 끝나며, 같은 날짜가 없으면 그달 마지막 날입니다. 개인별 연장·단축은 확인된 일수를 입력하고 실제 전역·소집해제일은 소속 부대·기관에서 확인하세요."
+    },
+    "aliases": [
+      "군대 전역일",
+      "전역 디데이",
+      "사회복무요원 소집해제일"
+    ],
+    "sources": [
+      {
+        "label": "병무청 병역이행안내",
+        "url": "https://www.mma.go.kr/seoul/contents.do?mc=usr0000041"
+      },
+      {
+        "label": "병역법 시행령 제27조·제56조",
+        "url": "https://law.go.kr/lsInfoP.do?lsId=003626"
+      },
+      {
+        "label": "민법 제160조",
+        "url": "https://www.law.go.kr/LSW/lsSideInfoP.do?docCls=jo&joBrNo=00&joNo=0160&lsiSeq=284415&urlMode=lsScJoRltInfoR"
+      }
+    ]
+  },
+  {
+    "id": 60,
+    "slug": "gestational-age-calculator",
+    "title": {
+      "ko": "임신 주수 계산기",
+      "en": "Gestational Age Calculator",
+      "ja": "妊娠週数計算",
+      "es": "Calculadora de semanas de embarazo",
+      "pt-BR": "Calculadora de idade gestacional",
+      "zh-CN": "孕周计算器"
+    },
+    "description": {
+      "ko": "마지막 생리 시작일과 기준일로 임신 몇 주 며칠인지 계산합니다.",
+      "en": "Estimate gestational weeks and days from the first day of your last period and a reference date.",
+      "ja": "最終月経の開始日と基準日から妊娠何週何日かを計算します。",
+      "es": "Estima las semanas y días de embarazo desde la última menstruación hasta la fecha de referencia.",
+      "pt-BR": "Estime semanas e dias de gestação a partir da última menstruação e da data de referência.",
+      "zh-CN": "根据末次月经第一天和基准日期估算孕周及天数。"
+    },
+    "fields": [
+      {
+        "id": "start",
+        "label": {
+          "ko": "마지막 생리 시작일",
+          "en": "First day of your last period",
+          "ja": "最終月経の開始日",
+          "es": "Primer día de la última menstruación",
+          "pt-BR": "Primeiro dia da última menstruação",
+          "zh-CN": "末次月经第一天"
+        },
+        "type": "date",
+        "value": "2026-10-18",
+        "required": true
+      },
+      {
+        "id": "reference",
+        "label": {
+          "ko": "기준일",
+          "en": "Reference date",
+          "ja": "基準日",
+          "es": "Fecha de referencia",
+          "pt-BR": "Data de referência",
+          "zh-CN": "基准日期"
+        },
+        "type": "date",
+        "value": "2026-12-01",
+        "required": true
+      }
+    ],
+    "results": [
+      {
+        "id": "weeks",
+        "label": {
+          "ko": "완료한 임신 주",
+          "en": "Completed gestational weeks",
+          "ja": "経過した妊娠週数",
+          "es": "Semanas de embarazo cumplidas",
+          "pt-BR": "Semanas completas de gestação",
+          "zh-CN": "已满孕周"
+        },
+        "unit": {
+          "ko": "주",
+          "en": "weeks",
+          "ja": "週",
+          "es": "semanas",
+          "pt-BR": "semanas",
+          "zh-CN": "周"
+        }
+      },
+      {
+        "id": "days",
+        "label": {
+          "ko": "마지막 주 이후 지난 날",
+          "en": "Additional days",
+          "ja": "週に加える日数",
+          "es": "Días adicionales",
+          "pt-BR": "Dias adicionais",
+          "zh-CN": "整周之外的天数"
+        },
+        "unit": {
+          "ko": "일",
+          "en": "days",
+          "ja": "日",
+          "es": "días",
+          "pt-BR": "dias",
+          "zh-CN": "天"
+        }
+      },
+      {
+        "id": "due",
+        "label": {
+          "ko": "예상 출산일",
+          "en": "Estimated due date",
+          "ja": "出産予定日",
+          "es": "Fecha estimada de parto",
+          "pt-BR": "Data provável do parto",
+          "zh-CN": "预计分娩日期"
+        }
+      }
+    ],
+    "note": {
+      "ko": "마지막 생리 시작일을 0주 0일로 셉니다. 28일 주기를 가정한 날짜 추정값이며, 진료에서 초음파 소견을 바탕으로 주수가 조정될 수 있습니다.",
+      "en": "The first day of your last period is 0 weeks and 0 days. This estimate assumes a 28-day cycle. Ultrasound findings can change the gestational age used in your care.",
+      "ja": "最終月経開始日を妊娠0週0日とします。28日周期での推定です。診察時の超音波所見に基づいて週数が調整されることがあります。",
+      "es": "El primer día de la última menstruación cuenta como 0 semanas y 0 días. Se supone un ciclo de 28 días. La ecografía puede ajustar la edad gestacional.",
+      "pt-BR": "O início da última menstruação conta como 0 semanas e 0 dias. A estimativa usa um ciclo de 28 dias. O ultrassom pode ajustar a idade gestacional usada no pré-natal.",
+      "zh-CN": "末次月经第一天为孕 0 周 0 天。估算假设周期为 28 天，临床孕周可能根据超声检查调整。"
+    },
+    "aliases": [
+      "임신 몇 주",
+      "마지막 생리일 임신주수"
+    ],
+    "sources": [
+      {
+        "label": "PubMed · ACOG Committee Opinion No. 700",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/28426621/"
+      }
+    ]
+  },
+  {
+    "id": 61,
+    "slug": "pregnancy-due-date-calculator",
+    "title": {
+      "ko": "출산 예정일 계산기",
+      "en": "Pregnancy Due Date Calculator",
+      "ja": "出産予定日計算",
+      "es": "Calculadora de fecha probable de parto",
+      "pt-BR": "Calculadora da data provável do parto",
+      "zh-CN": "预产期计算器"
+    },
+    "description": {
+      "ko": "마지막 생리 시작일과 평소 생리 주기를 입력해 예상 출산일을 구합니다.",
+      "en": "Enter the start of your last period and your usual cycle length to estimate the due date.",
+      "ja": "最終月経の開始日と普段の周期から出産予定日を推定します。",
+      "es": "Introduce el inicio de la última menstruación y la duración habitual del ciclo para estimar la fecha de parto.",
+      "pt-BR": "Informe o início da última menstruação e a duração habitual do ciclo para estimar a data do parto.",
+      "zh-CN": "输入末次月经第一天和平时的周期长度，估算预产期。"
+    },
+    "fields": [
+      {
+        "id": "start",
+        "label": {
+          "ko": "마지막 생리 시작일",
+          "en": "First day of your last period",
+          "ja": "最終月経の開始日",
+          "es": "Primer día de la última menstruación",
+          "pt-BR": "Primeiro dia da última menstruação",
+          "zh-CN": "末次月经第一天"
+        },
+        "type": "date",
+        "value": "2026-10-18",
+        "required": true
+      },
+      {
+        "id": "cycle",
+        "label": {
+          "ko": "평균 생리 주기 (일)",
+          "en": "Average cycle length (days)",
+          "ja": "平均月経周期（日）",
+          "es": "Duración media del ciclo (días)",
+          "pt-BR": "Duração média do ciclo (dias)",
+          "zh-CN": "平均月经周期（天）"
+        },
+        "type": "number",
+        "value": 28,
+        "min": 21,
+        "max": 35,
+        "step": 1
+      }
+    ],
+    "results": [
+      {
+        "id": "due",
+        "label": {
+          "ko": "예상 출산일",
+          "en": "Estimated due date",
+          "ja": "出産予定日",
+          "es": "Fecha estimada de parto",
+          "pt-BR": "Data provável do parto",
+          "zh-CN": "预计分娩日期"
+        }
+      }
+    ],
+    "note": {
+      "ko": "28일 주기에서는 마지막 생리 시작일부터 280일 뒤입니다. 규칙적 주기가 28일과 다르면 그 차이만큼 조정합니다. 초음파나 보조생식술로 정한 예정일은 진료 기록을 따르세요.",
+      "en": "For a 28-day cycle, the estimate is 280 days after the last period started. It shifts by the difference for other regular cycle lengths. Follow dating from your clinical team for ultrasound or fertility treatment.",
+      "ja": "28日周期では最終月経の開始日から280日後です。別の規則的な周期では28日との差を補正します。超音波や生殖補助医療で定めた予定日は診療記録を参照してください。",
+      "es": "Para un ciclo de 28 días, la fecha estimada cae 280 días después del inicio de la última menstruación. Se ajusta si tu ciclo regular tiene otra duración. Sigue la fecha del equipo médico si se determinó por ecografía o tratamiento de fertilidad.",
+      "pt-BR": "Em um ciclo de 28 dias, a estimativa é de 280 dias após o início da última menstruação. Para outros ciclos regulares, a diferença na duração ajusta a data. Se houver data definida por ultrassom ou reprodução assistida, siga o registro do pré-natal.",
+      "zh-CN": "28 天周期的估算值为末次月经第一天后 280 天，其他规律周期按与 28 天的差值调整。超声或辅助生殖确定的日期请以临床记录为准。"
+    },
+    "aliases": [
+      "분만 예정일 계산",
+      "임신 예정일",
+      "출산 예정일 언제"
+    ],
+    "sources": [
+      {
+        "label": "PubMed · ACOG Committee Opinion No. 700",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/28426621/"
+      },
+      {
+        "label": "NHS · Due date calculator",
+        "url": "https://www.nhs.uk/pregnancy/finding-out/due-date-calculator/"
+      }
+    ]
+  },
+  {
+    "id": 62,
+    "slug": "ovulation-date-calculator",
+    "title": {
+      "ko": "배란일 계산기",
+      "en": "Ovulation Date Calculator",
+      "ja": "排卵日計算",
+      "es": "Calculadora de ovulación",
+      "pt-BR": "Calculadora de ovulação",
+      "zh-CN": "排卵日计算器"
+    },
+    "description": {
+      "ko": "규칙적인 생리 주기로 배란 예상일과 가임기 예상 범위를 계산합니다.",
+      "en": "Estimate the day of ovulation and the fertile window from a regular menstrual cycle.",
+      "ja": "規則的な月経周期から排卵予定日と妊娠しやすい期間を推定します。",
+      "es": "Estima el día de ovulación y el período fértil a partir de un ciclo menstrual regular.",
+      "pt-BR": "Estime a data de ovulação e a janela fértil a partir de um ciclo menstrual regular.",
+      "zh-CN": "根据规律月经周期估算排卵日和易孕期。"
+    },
+    "fields": [
+      {
+        "id": "start",
+        "label": {
+          "ko": "마지막 생리 시작일",
+          "en": "First day of your last period",
+          "ja": "最終月経の開始日",
+          "es": "Primer día de la última menstruación",
+          "pt-BR": "Primeiro dia da última menstruação",
+          "zh-CN": "末次月经第一天"
+        },
+        "type": "date",
+        "value": "2026-11-18",
+        "required": true
+      },
+      {
+        "id": "cycle",
+        "label": {
+          "ko": "평균 생리 주기 (일)",
+          "en": "Average cycle length (days)",
+          "ja": "平均月経周期（日）",
+          "es": "Duración media del ciclo (días)",
+          "pt-BR": "Duração média do ciclo (dias)",
+          "zh-CN": "平均月经周期（天）"
+        },
+        "type": "number",
+        "value": 28,
+        "min": 21,
+        "max": 35,
+        "step": 1
+      }
+    ],
+    "results": [
+      {
+        "id": "ovulation",
+        "label": {
+          "ko": "예상 배란일",
+          "en": "Estimated ovulation date",
+          "ja": "推定排卵日",
+          "es": "Día estimado de ovulación",
+          "pt-BR": "Data estimada de ovulação",
+          "zh-CN": "预计排卵日"
+        }
+      },
+      {
+        "id": "fertileStart",
+        "label": {
+          "ko": "예상 가임기 시작일",
+          "en": "Estimated fertile window start",
+          "ja": "妊娠しやすい期間の推定開始日",
+          "es": "Inicio estimado del período fértil",
+          "pt-BR": "Início estimado da janela fértil",
+          "zh-CN": "预计易孕期开始日"
+        }
+      },
+      {
+        "id": "fertileEnd",
+        "label": {
+          "ko": "예상 가임기 마지막 날",
+          "en": "Estimated fertile window end",
+          "ja": "妊娠しやすい期間の推定終了日",
+          "es": "Fin estimado del período fértil",
+          "pt-BR": "Fim estimado da janela fértil",
+          "zh-CN": "预计易孕期结束日"
+        }
+      }
+    ],
+    "note": {
+      "ko": "28일 주기라면 생리 시작일을 1일째로 세어 14일째를 배란일로 추정합니다. 예상 가임기는 그날과 그 전 5일입니다. 실제 배란은 달라질 수 있으므로 피임 판단에 사용하지 마세요.",
+      "en": "For a 28-day cycle, estimated ovulation is day 14, counting the first day of the period as day 1. The estimated fertile window includes that day and the five days before it. Actual timing varies. Do not use this estimate for contraception.",
+      "ja": "28日周期の場合、月経開始日を1日目として14日目を推定排卵日とします。妊娠しやすい期間は推定排卵日とその前5日間です。実際の排卵日には個人差があるため、避妊の判断には使わないでください。",
+      "es": "En un ciclo de 28 días, se estima la ovulación el día 14, contando el inicio de la menstruación como día 1. El período fértil estimado incluye ese día y los cinco anteriores. La ovulación real puede variar. No uses el cálculo como anticonceptivo.",
+      "pt-BR": "Em um ciclo de 28 dias, a estimativa é o 14º dia, contando o início da menstruação como dia 1. A janela estimada inclui esse dia e os cinco anteriores. A data real pode variar. Não use o resultado para contracepção.",
+      "zh-CN": "在 28 天周期中，月经第一天记为第 1 天，预计排卵日为第 14 天。预计易孕期包括排卵当天及之前 5 天。实际排卵时间可能不同，请勿将此估算用于避孕。"
+    },
+    "aliases": [
+      "가임기 날짜",
+      "배란 예정일",
+      "예상 가임기"
+    ],
+    "sources": [
+      {
+        "label": "ASRM · Optimizing natural fertility",
+        "url": "https://prod.asrm.org/practice-guidance/practice-committee-documents/optimizing-natural-fertility-a-committee-opinion-2021/"
+      }
+    ]
+  },
+  {
+    "id": 63,
+    "slug": "menstrual-cycle-calculator",
+    "title": {
+      "ko": "생리 주기 계산기",
+      "en": "Menstrual Cycle Calculator",
+      "ja": "月経周期計算",
+      "es": "Calculadora del ciclo menstrual",
+      "pt-BR": "Calculadora do ciclo menstrual",
+      "zh-CN": "月经周期计算器"
+    },
+    "description": {
+      "ko": "최근 생리 시작일·평균 주기·기간으로 다음 두 번의 시작일을 추정합니다.",
+      "en": "Estimate the next two period starts using the last start date, average cycle and period length.",
+      "ja": "前回の月経開始日、平均周期、月経日数から今後2回の開始日を予測します。",
+      "es": "Estima las dos próximas fechas de inicio usando la última fecha, el ciclo medio y la duración del sangrado.",
+      "pt-BR": "Estime os próximos dois inícios da menstruação pela data anterior, pelo ciclo médio e pela duração do sangramento.",
+      "zh-CN": "用上次月经开始日期、平均周期和持续天数估算接下来两次月经的开始日期。"
+    },
+    "fields": [
+      {
+        "id": "start",
+        "label": {
+          "ko": "마지막 생리 시작일",
+          "en": "First day of your last period",
+          "ja": "最終月経の開始日",
+          "es": "Primer día de la última menstruación",
+          "pt-BR": "Primeiro dia da última menstruação",
+          "zh-CN": "末次月经第一天"
+        },
+        "type": "date",
+        "value": "2026-11-18",
+        "required": true
+      },
+      {
+        "id": "cycle",
+        "label": {
+          "ko": "평균 생리 주기 (일)",
+          "en": "Average cycle length (days)",
+          "ja": "平均月経周期（日）",
+          "es": "Duración media del ciclo (días)",
+          "pt-BR": "Duração média do ciclo (dias)",
+          "zh-CN": "平均月经周期（天）"
+        },
+        "type": "number",
+        "value": 28,
+        "min": 15,
+        "max": 90,
+        "step": 1
+      },
+      {
+        "id": "length",
+        "label": {
+          "ko": "보통 며칠간 생리하나요?",
+          "en": "Usual period length (days)",
+          "ja": "通常の月経日数",
+          "es": "Duración habitual del sangrado (días)",
+          "pt-BR": "Duração habitual da menstruação (dias)",
+          "zh-CN": "月经通常持续几天"
+        },
+        "type": "number",
+        "value": 5,
+        "min": 1,
+        "max": 14,
+        "step": 1
+      }
+    ],
+    "results": [
+      {
+        "id": "next",
+        "label": {
+          "ko": "다음 생리 예정일",
+          "en": "Next estimated period start",
+          "ja": "次回の月経開始予定日",
+          "es": "Próximo inicio estimado",
+          "pt-BR": "Próximo início estimado",
+          "zh-CN": "下次月经预计开始日期"
+        }
+      },
+      {
+        "id": "nextEnd",
+        "label": {
+          "ko": "다음 생리 예상 마지막 날",
+          "en": "Estimated end of the next period",
+          "ja": "次回の月経終了予定日",
+          "es": "Fin estimado de la próxima menstruación",
+          "pt-BR": "Fim estimado da próxima menstruação",
+          "zh-CN": "下次月经预计最后一天"
+        }
+      },
+      {
+        "id": "second",
+        "label": {
+          "ko": "다다음 생리 예정일",
+          "en": "Estimated start of the following period",
+          "ja": "その次の月経開始予定日",
+          "es": "Inicio estimado de la menstruación siguiente",
+          "pt-BR": "Início estimado da menstruação seguinte",
+          "zh-CN": "下下次月经预计开始日期"
+        }
+      }
+    ],
+    "note": {
+      "ko": "주기는 생리 시작일부터 다음 생리 시작일까지입니다. 입력한 평균이 유지될 때의 추정값이며, 실제 날짜는 달라질 수 있습니다.",
+      "en": "Cycle length is measured from the first day of one period to the first day of the next. The estimate assumes the average you entered stays the same.",
+      "ja": "周期は月経の開始日から次の月経の開始日までの日数です。入力した平均周期が続くと仮定した推定で、実際の日付は変動します。",
+      "es": "El ciclo se cuenta desde el primer día de una menstruación hasta el primero de la siguiente. Las fechas son estimaciones basadas en el promedio introducido.",
+      "pt-BR": "O ciclo vai do primeiro dia de uma menstruação ao primeiro dia da seguinte. As datas estimadas pressupõem que a média se mantenha.",
+      "zh-CN": "周期按两次月经开始日期之间的天数计算。这里假设平均周期保持不变，实际日期可能不同。"
+    },
+    "aliases": [
+      "다음 생리 예정일",
+      "생리주기",
+      "생리 달력"
+    ],
+    "sources": [
+      {
+        "label": "NHS · Periods",
+        "url": "https://www.nhs.uk/conditions/periods/"
+      }
+    ]
+  },
+  {
+    "id": 64,
+    "slug": "leap-year-calculator",
+    "title": {
+      "ko": "윤년 계산기",
+      "en": "Leap Year Calculator",
+      "ja": "うるう年計算",
+      "es": "Calculadora de año bisiesto",
+      "pt-BR": "Calculadora de ano bissexto",
+      "zh-CN": "闰年计算器"
+    },
+    "description": {
+      "ko": "연도를 입력하고 2월 29일이 있는 윤년인지 확인합니다.",
+      "en": "Enter a year to find whether it includes February 29.",
+      "ja": "年を入力し、2月29日があるうるう年かを確認します。",
+      "es": "Introduce un año para comprobar si tiene 29 de febrero.",
+      "pt-BR": "Informe um ano e confira se tem 29 de fevereiro.",
+      "zh-CN": "输入年份，查看该年是否有 2 月 29 日。"
+    },
+    "fields": [
+      {
+        "id": "year",
+        "label": {
+          "ko": "연도",
+          "en": "Year",
+          "ja": "年",
+          "es": "Año",
+          "pt-BR": "Ano",
+          "zh-CN": "年份"
+        },
+        "type": "number",
+        "value": 2028,
+        "min": 1,
+        "max": 9999,
+        "step": 1
+      }
+    ],
+    "results": [
+      {
+        "id": "february",
+        "label": {
+          "ko": "2월 일수",
+          "en": "Days in February",
+          "ja": "2月の日数",
+          "es": "Días de febrero",
+          "pt-BR": "Dias em fevereiro",
+          "zh-CN": "2 月天数"
+        },
+        "unit": {
+          "ko": "일",
+          "en": "days",
+          "ja": "日",
+          "es": "días",
+          "pt-BR": "dias",
+          "zh-CN": "天"
+        }
+      },
+      {
+        "id": "days",
+        "label": {
+          "ko": "한 해 일수",
+          "en": "Days in the year",
+          "ja": "1年の日数",
+          "es": "Días del año",
+          "pt-BR": "Dias no ano",
+          "zh-CN": "全年天数"
+        },
+        "unit": {
+          "ko": "일",
+          "en": "days",
+          "ja": "日",
+          "es": "días",
+          "pt-BR": "dias",
+          "zh-CN": "天"
+        }
+      }
+    ],
+    "note": {
+      "ko": "그레고리력에서는 4로 나누어 떨어지는 해가 윤년입니다. 100으로 나누어 떨어지되 400으로는 나누어 떨어지지 않는 해는 평년입니다.",
+      "en": "In the Gregorian calendar, a year divisible by 4 is a leap year, except century years that are not divisible by 400.",
+      "ja": "グレゴリオ暦では4で割り切れる年はうるう年です。ただし、100で割り切れ、400で割り切れない年は平年です。",
+      "es": "En el calendario gregoriano, un año divisible por 4 es bisiesto, salvo los años divisibles por 100 y no por 400.",
+      "pt-BR": "No calendário gregoriano, anos divisíveis por 4 são bissextos, exceto os divisíveis por 100 que não são divisíveis por 400.",
+      "zh-CN": "公历年份能被 4 整除时为闰年，但能被 100 整除且不能被 400 整除的年份是平年。"
+    },
+    "aliases": [
+      "윤년 확인",
+      "2월 29일 있는 해"
+    ]
+  },
+  {
+    "id": 65,
+    "slug": "iso-week-calculator",
+    "title": {
+      "ko": "ISO 주차 계산기",
+      "en": "ISO Week Calculator",
+      "ja": "ISO 週番号計算",
+      "es": "Calculadora de semana ISO",
+      "pt-BR": "Calculadora de semana ISO",
+      "zh-CN": "ISO 周次计算器"
+    },
+    "description": {
+      "ko": "날짜가 ISO 8601 기준으로 몇 년 몇 주차인지, 해당 주의 월요일과 일요일은 언제인지 확인합니다.",
+      "en": "Find a date’s ISO 8601 week-year, week number, and the Monday and Sunday of that week.",
+      "ja": "日付が ISO 8601 の何年・第何週に当たるかと、その週の月曜日と日曜日を確認します。",
+      "es": "Obtén el año y número de semana ISO 8601 de una fecha y los días en que empiezan y terminan esa semana.",
+      "pt-BR": "Veja o ano e número da semana ISO 8601 de uma data, além da segunda-feira e do domingo dessa semana.",
+      "zh-CN": "查看给定日期所属的 ISO 8601 周所属年份、周次以及该周的周一和周日。"
+    },
+    "fields": [
+      {
+        "id": "date",
+        "label": {
+          "ko": "기준일",
+          "en": "Reference date",
+          "ja": "基準日",
+          "es": "Fecha de referencia",
+          "pt-BR": "Data de referência",
+          "zh-CN": "基准日期"
+        },
+        "type": "date",
+        "value": "today",
+        "required": true,
+        "max": "9999-12-26"
+      }
+    ],
+    "results": [
+      {
+        "id": "iso",
+        "label": {
+          "ko": "ISO 주차",
+          "en": "ISO week",
+          "ja": "ISO 週番号",
+          "es": "Semana ISO",
+          "pt-BR": "Semana ISO",
+          "zh-CN": "ISO 周次"
+        }
+      },
+      {
+        "id": "monday",
+        "label": {
+          "ko": "주 시작일 (월요일)",
+          "en": "Week start (Monday)",
+          "ja": "週の開始日（月曜）",
+          "es": "Inicio de semana (lunes)",
+          "pt-BR": "Início da semana (segunda-feira)",
+          "zh-CN": "周开始日期（周一）"
+        }
+      },
+      {
+        "id": "sunday",
+        "label": {
+          "ko": "주 종료일 (일요일)",
+          "en": "Week end (Sunday)",
+          "ja": "週の終了日（日曜）",
+          "es": "Fin de semana (domingo)",
+          "pt-BR": "Fim da semana (domingo)",
+          "zh-CN": "周结束日期（周日）"
+        }
+      }
+    ],
+    "note": {
+      "ko": "ISO 주는 월요일에 시작합니다. 그해 첫 목요일이 든 주가 1주차이므로 연초 날짜가 전년도 마지막 주차에 속할 수 있습니다.",
+      "en": "ISO weeks start on Monday. Week 1 contains the year’s first Thursday, so an early January date can belong to the previous week-year.",
+      "ja": "ISOの週は月曜日から始まります。その年最初の木曜日を含む週が第1週なので、年始の日付は前年の最終週に属することがあります。",
+      "es": "Las semanas ISO empiezan el lunes. La semana 1 contiene el primer jueves del año, por lo que un día de enero puede pertenecer a la última semana del año anterior.",
+      "pt-BR": "A semana ISO começa na segunda-feira. A semana 1 contém a primeira quinta-feira do ano, então uma data no início de janeiro pode pertencer à última semana do ano anterior.",
+      "zh-CN": "ISO 周从周一开始，一年的第 1 周包含该年的第一个周四。因此，年初日期可能属于上一年的最后一周。"
+    },
+    "aliases": [
+      "2027년 몇 주차",
+      "이번 주 주차",
+      "주 번호"
+    ],
+    "sources": [
+      {
+        "label": "ISO 8601-1",
+        "url": "https://www.iso.org/standard/70907.html"
+      }
+    ]
+  },
+  {
+    "id": 66,
+    "slug": "basal-metabolic-rate-calculator",
+    "title": {
+      "ko": "기초대사량 계산기",
+      "en": "Basal Metabolic Rate Calculator",
+      "ja": "基礎代謝量計算",
+      "es": "Calculadora de metabolismo basal",
+      "pt-BR": "Calculadora de metabolismo basal",
+      "zh-CN": "基础代谢率计算器"
+    },
+    "description": {
+      "ko": "만 나이, 키, 몸무게로 몸이 쉬는 동안 쓰는 하루 에너지를 추정합니다.",
+      "en": "Estimate daily resting energy expenditure from age, height, weight and sex.",
+      "ja": "年齢・身長・体重・性別から安静時の1日の消費エネルギーを推定します。",
+      "es": "Estima el gasto energético diario en reposo según edad, estatura, peso y sexo.",
+      "pt-BR": "Estime o gasto diário de energia em repouso com idade, altura, peso e sexo.",
+      "zh-CN": "根据年龄、身高、体重和性别估算每日静息能量消耗。"
+    },
+    "fields": [
+      {
+        "id": "sex",
+        "label": {
+          "ko": "공식 적용 성별",
+          "en": "Sex used in the formula",
+          "ja": "計算式で用いる性別",
+          "es": "Sexo utilizado en la fórmula",
+          "pt-BR": "Sexo usado na fórmula",
+          "zh-CN": "公式采用的性别"
+        },
+        "type": "select",
+        "value": "male",
+        "options": [
+          {
+            "value": "male",
+            "label": {
+              "ko": "남성",
+              "en": "Male",
+              "ja": "男性",
+              "es": "Masculino",
+              "pt-BR": "Masculino",
+              "zh-CN": "男性"
+            }
+          },
+          {
+            "value": "female",
+            "label": {
+              "ko": "여성",
+              "en": "Female",
+              "ja": "女性",
+              "es": "Femenino",
+              "pt-BR": "Feminino",
+              "zh-CN": "女性"
+            }
+          }
+        ]
+      },
+      {
+        "id": "age",
+        "label": {
+          "ko": "만 나이",
+          "en": "Age (years)",
+          "ja": "年齢（歳）",
+          "es": "Edad (años)",
+          "pt-BR": "Idade (anos)",
+          "zh-CN": "年龄（周岁）"
+        },
+        "type": "number",
+        "value": 30,
+        "min": 19,
+        "max": 78,
+        "step": 1
+      },
+      {
+        "id": "height",
+        "label": {
+          "ko": "키 (cm)",
+          "en": "Height (cm)",
+          "ja": "身長（cm）",
+          "es": "Estatura (cm)",
+          "pt-BR": "Altura (cm)",
+          "zh-CN": "身高（cm）"
+        },
+        "type": "number",
+        "value": 175,
+        "min": 100,
+        "max": 250,
+        "step": "any"
+      },
+      {
+        "id": "weight",
+        "label": {
+          "ko": "몸무게 (kg)",
+          "en": "Body weight (kg)",
+          "ja": "体重（kg）",
+          "es": "Peso corporal (kg)",
+          "pt-BR": "Peso corporal (kg)",
+          "zh-CN": "体重（kg）"
+        },
+        "type": "number",
+        "value": 70,
+        "min": 30,
+        "max": 350,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "energy",
+        "label": {
+          "ko": "하루 안정 시 에너지 소비량",
+          "en": "Daily resting energy expenditure",
+          "ja": "1日の安静時エネルギー消費量",
+          "es": "Gasto energético diario en reposo",
+          "pt-BR": "Gasto diário de energia em repouso",
+          "zh-CN": "每日静息能量消耗"
+        },
+        "unit": "kcal"
+      }
+    ],
+    "note": {
+      "ko": "Mifflin–St Jeor 식으로 19~78세 대상 연구의 안정 시 에너지 소비량을 추정합니다. 하루 총소비량에는 움직임과 일상 활동 에너지가 추가됩니다.",
+      "en": "The Mifflin–St Jeor equation estimates resting expenditure and was developed in adults aged 19–78. Daily energy expenditure also includes physical activity.",
+      "ja": "19〜78歳の成人を対象に作られたMifflin–St Jeor式で安静時消費量を推定します。1日全体の消費量には身体活動分も加わります。",
+      "es": "La ecuación de Mifflin–St Jeor estima el gasto en reposo y se desarrolló con adultos de 19 a 78 años. El gasto diario total también incluye la actividad física.",
+      "pt-BR": "A equação de Mifflin–St Jeor estima o gasto em repouso e foi desenvolvida com adultos de 19 a 78 anos. O gasto diário total inclui a atividade física.",
+      "zh-CN": "采用基于 19 至 78 岁成人研究的 Mifflin–St Jeor 公式估算静息消耗。每日总消耗还包括身体活动。"
+    },
+    "aliases": [
+      "기초대사량 계산",
+      "BMR",
+      "안정시 에너지"
+    ],
+    "sources": [
+      {
+        "label": "Mifflin et al. · 1990 study",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/2305711/"
+      }
+    ]
+  },
+  {
+    "id": 67,
+    "slug": "daily-calorie-needs-calculator",
+    "title": {
+      "ko": "하루 권장 칼로리 계산기",
+      "en": "Daily Calorie Needs Calculator",
+      "ja": "1日の必要カロリー計算",
+      "es": "Calculadora de calorías diarias",
+      "pt-BR": "Calculadora de calorias diárias",
+      "zh-CN": "每日热量需求计算器"
+    },
+    "description": {
+      "ko": "성인의 키·몸무게·활동 수준으로 현재 체중 유지에 필요한 하루 에너지를 추정합니다.",
+      "en": "Estimate the daily calories needed to maintain an adult’s current weight using their measurements and activity level.",
+      "ja": "成人の体格と活動レベルから、現在の体重を維持するための1日のエネルギー量を推定します。",
+      "es": "Estima las calorías diarias de mantenimiento en adultos según sus medidas y nivel de actividad.",
+      "pt-BR": "Estime as calorias diárias para manter o peso atual de um adulto com suas medidas e nível de atividade.",
+      "zh-CN": "根据成人身体数据和活动水平估算维持当前体重所需的每日热量。"
+    },
+    "fields": [
+      {
+        "id": "sex",
+        "label": {
+          "ko": "공식 적용 성별",
+          "en": "Sex used in the formula",
+          "ja": "計算式で用いる性別",
+          "es": "Sexo utilizado en la fórmula",
+          "pt-BR": "Sexo usado na fórmula",
+          "zh-CN": "公式采用的性别"
+        },
+        "type": "select",
+        "value": "female",
+        "options": [
+          {
+            "value": "male",
+            "label": {
+              "ko": "남성",
+              "en": "Male",
+              "ja": "男性",
+              "es": "Masculino",
+              "pt-BR": "Masculino",
+              "zh-CN": "男性"
+            }
+          },
+          {
+            "value": "female",
+            "label": {
+              "ko": "여성",
+              "en": "Female",
+              "ja": "女性",
+              "es": "Femenino",
+              "pt-BR": "Feminino",
+              "zh-CN": "女性"
+            }
+          }
+        ]
+      },
+      {
+        "id": "age",
+        "label": {
+          "ko": "만 나이",
+          "en": "Age (years)",
+          "ja": "年齢（歳）",
+          "es": "Edad (años)",
+          "pt-BR": "Idade (anos)",
+          "zh-CN": "年龄（周岁）"
+        },
+        "type": "number",
+        "value": 30,
+        "min": 19,
+        "max": 100,
+        "step": 1
+      },
+      {
+        "id": "height",
+        "label": {
+          "ko": "키 (cm)",
+          "en": "Height (cm)",
+          "ja": "身長（cm）",
+          "es": "Estatura (cm)",
+          "pt-BR": "Altura (cm)",
+          "zh-CN": "身高（cm）"
+        },
+        "type": "number",
+        "value": 160,
+        "min": 100,
+        "max": 250,
+        "step": "any"
+      },
+      {
+        "id": "weight",
+        "label": {
+          "ko": "몸무게 (kg)",
+          "en": "Body weight (kg)",
+          "ja": "体重（kg）",
+          "es": "Peso corporal (kg)",
+          "pt-BR": "Peso corporal (kg)",
+          "zh-CN": "体重（kg）"
+        },
+        "type": "number",
+        "value": 60,
+        "min": 30,
+        "max": 350,
+        "step": "any"
+      },
+      {
+        "id": "activity",
+        "label": {
+          "ko": "하루 활동 수준",
+          "en": "Daily activity level",
+          "ja": "日常の活動レベル",
+          "es": "Nivel de actividad diaria",
+          "pt-BR": "Nível de atividade diária",
+          "zh-CN": "日常活动水平"
+        },
+        "type": "select",
+        "value": "low",
+        "options": [
+          {
+            "value": "inactive",
+            "label": {
+              "ko": "비활동적",
+              "en": "Inactive",
+              "ja": "活動量が少ない",
+              "es": "Inactivo",
+              "pt-BR": "Inativo",
+              "zh-CN": "不活跃"
+            }
+          },
+          {
+            "value": "low",
+            "label": {
+              "ko": "활동량 낮음",
+              "en": "Low active",
+              "ja": "やや活動的",
+              "es": "Poco activo",
+              "pt-BR": "Pouco ativo",
+              "zh-CN": "低活动量"
+            }
+          },
+          {
+            "value": "active",
+            "label": {
+              "ko": "활동적",
+              "en": "Active",
+              "ja": "活動的",
+              "es": "Activo",
+              "pt-BR": "Ativo",
+              "zh-CN": "活跃"
+            }
+          },
+          {
+            "value": "very",
+            "label": {
+              "ko": "매우 활동적",
+              "en": "Very active",
+              "ja": "非常に活動的",
+              "es": "Muy activo",
+              "pt-BR": "Muito ativo",
+              "zh-CN": "非常活跃"
+            }
+          }
+        ]
+      }
+    ],
+    "results": [
+      {
+        "id": "energy",
+        "label": {
+          "ko": "하루 체중 유지 칼로리",
+          "en": "Daily maintenance calories",
+          "ja": "体重維持に必要な1日のカロリー",
+          "es": "Calorías diarias de mantenimiento",
+          "pt-BR": "Calorias diárias de manutenção",
+          "zh-CN": "每日维持体重所需热量"
+        },
+        "unit": "kcal"
+      }
+    ],
+    "note": {
+      "ko": "미국·캐나다의 2023 DRI 에너지 추정식을 사용합니다. 19세 이상 성인 중 임신·수유 중이 아닌 경우의 체중 유지 추정치입니다. 활동 수준별 기준과 예시는 출처에서 확인할 수 있습니다.",
+      "en": "This uses the 2023 US and Canadian DRI energy equations to estimate weight maintenance for adults aged 19 and older who are neither pregnant nor breastfeeding. See the source for activity-level examples.",
+      "ja": "米国・カナダの2023年版DRIの式を使い、妊娠中・授乳中を除く19歳以上の成人の体重維持量を推定します。活動レベルの例は出典を参照してください。",
+      "es": "Se usan las ecuaciones DRI de 2023 de Estados Unidos y Canadá para estimar el mantenimiento de peso en adultos desde los 19 años sin embarazo ni lactancia. La fuente ofrece ejemplos de actividad.",
+      "pt-BR": "Usa as equações DRI de 2023 dos EUA e do Canadá para estimar a manutenção de peso de adultos a partir de 19 anos fora da gestação e da amamentação. A fonte traz exemplos de atividade.",
+      "zh-CN": "使用美国与加拿大 2023 年 DRI 公式估算 19 岁及以上非孕期、非哺乳期成人的维持热量。各活动等级示例见来源。"
+    },
+    "aliases": [
+      "유지 칼로리 계산",
+      "하루 칼로리",
+      "권장 칼로리",
+      "TDEE"
+    ],
+    "sources": [
+      {
+        "label": "Health Canada · Equations to estimate energy requirement",
+        "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/equations-estimate-energy-requirement.html"
+      }
+    ]
+  },
+  {
+    "id": 68,
+    "slug": "macronutrient-ratio-calculator",
+    "title": {
+      "ko": "탄단지 비율 계산기",
+      "en": "Macronutrient Ratio Calculator",
+      "ja": "PFCバランス計算",
+      "es": "Calculadora de macronutrientes",
+      "pt-BR": "Calculadora de macronutrientes",
+      "zh-CN": "三大营养素比例计算器"
+    },
+    "description": {
+      "ko": "하루 목표 열량과 탄수화물·단백질·지방 비중을 각각 몇 g인지 바꿔 계산합니다.",
+      "en": "Convert daily calorie shares for carbohydrates, protein, and fat into grams.",
+      "ja": "1日の目標カロリーと炭水化物・たんぱく質・脂質の割合をグラムに換算します。",
+      "es": "Convierte a gramos los porcentajes diarios de calorías asignados a carbohidratos, proteínas y grasa.",
+      "pt-BR": "Converta em gramas a parte das calorias diárias que vem de carboidratos, proteínas e gorduras.",
+      "zh-CN": "输入每日目标热量及碳水化合物、蛋白质和脂肪所占比例，换算各自的克数。"
+    },
+    "fields": [
+      {
+        "id": "energy",
+        "label": {
+          "ko": "하루 목표 칼로리 (kcal)",
+          "en": "Daily calorie target (kcal)",
+          "ja": "1日の目標カロリー（kcal）",
+          "es": "Objetivo diario de calorías (kcal)",
+          "pt-BR": "Meta diária de calorias (kcal)",
+          "zh-CN": "每日目标热量（kcal）"
+        },
+        "type": "number",
+        "value": 2000,
+        "min": 500,
+        "max": 10000,
+        "step": 1
+      },
+      {
+        "id": "carbs",
+        "label": {
+          "ko": "탄수화물 비율 (%)",
+          "en": "Carbohydrate share (%)",
+          "ja": "炭水化物の割合（%）",
+          "es": "Proporción de carbohidratos (%)",
+          "pt-BR": "Parcela de carboidratos (%)",
+          "zh-CN": "碳水化合物占比（%）"
+        },
+        "type": "number",
+        "value": 50,
+        "min": 0,
+        "max": 100,
+        "step": "any"
+      },
+      {
+        "id": "protein",
+        "label": {
+          "ko": "단백질 비율 (%)",
+          "en": "Protein share (%)",
+          "ja": "たんぱく質の割合（%）",
+          "es": "Proporción de proteína (%)",
+          "pt-BR": "Parcela de proteínas (%)",
+          "zh-CN": "蛋白质占比（%）"
+        },
+        "type": "number",
+        "value": 20,
+        "min": 0,
+        "max": 100,
+        "step": "any"
+      },
+      {
+        "id": "fat",
+        "label": {
+          "ko": "지방 비율 (%)",
+          "en": "Fat share (%)",
+          "ja": "脂質の割合（%）",
+          "es": "Proporción de grasa (%)",
+          "pt-BR": "Parcela de gorduras (%)",
+          "zh-CN": "脂肪占比（%）"
+        },
+        "type": "number",
+        "value": 30,
+        "min": 0,
+        "max": 100,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "carbs",
+        "label": {
+          "ko": "탄수화물",
+          "en": "Carbohydrates",
+          "ja": "炭水化物",
+          "es": "Carbohidratos",
+          "pt-BR": "Carboidratos",
+          "zh-CN": "碳水化合物"
+        },
+        "unit": "g"
+      },
+      {
+        "id": "protein",
+        "label": {
+          "ko": "단백질",
+          "en": "Protein",
+          "ja": "たんぱく質",
+          "es": "Proteína",
+          "pt-BR": "Proteínas",
+          "zh-CN": "蛋白质"
+        },
+        "unit": "g"
+      },
+      {
+        "id": "fat",
+        "label": {
+          "ko": "지방",
+          "en": "Fat",
+          "ja": "脂質",
+          "es": "Grasa",
+          "pt-BR": "Gorduras",
+          "zh-CN": "脂肪"
+        },
+        "unit": "g"
+      }
+    ],
+    "note": {
+      "ko": "세 비율의 합을 100%로 맞추세요. 탄수화물과 단백질은 1g당 4kcal, 지방은 1g당 9kcal로 환산합니다.",
+      "en": "The shares must add to 100%. Carbohydrates and protein count as 4 kcal per gram, and fat as 9 kcal per gram.",
+      "ja": "3つの比率を合計100%にしてください。炭水化物とたんぱく質は1g当たり4kcal、脂質は9kcalで計算します。",
+      "es": "Los porcentajes deben sumar 100%. Los carbohidratos y la proteína aportan 4 kcal por gramo y la grasa aporta 9 kcal por gramo.",
+      "pt-BR": "As parcelas precisam somar 100%. Cada grama de carboidrato ou proteína conta como 4 kcal, e cada grama de gordura como 9 kcal.",
+      "zh-CN": "三项比例合计应为 100%。碳水化合物和蛋白质按每克 4 千卡、脂肪按每克 9 千卡换算。"
+    },
+    "aliases": [
+      "탄수화물 단백질 지방 비율",
+      "매크로 계산"
+    ],
+    "sources": [
+      {
+        "label": "USDA · Food and Nutrition Information Center",
+        "url": "https://www.nal.usda.gov/programs/fnic"
+      }
+    ]
+  },
+  {
+    "id": 69,
+    "slug": "protein-intake-calculator",
+    "title": {
+      "ko": "단백질 섭취량 계산기",
+      "en": "Protein Intake Calculator",
+      "ja": "たんぱく質摂取量計算",
+      "es": "Calculadora de ingesta de proteína",
+      "pt-BR": "Calculadora de ingestão de proteínas",
+      "zh-CN": "蛋白质摄入量计算器"
+    },
+    "description": {
+      "ko": "몸무게로 건강한 성인의 단백질 기준량과 꾸준히 운동하는 성인의 참고 범위를 비교합니다.",
+      "en": "Compare a healthy adult’s protein reference intake and an exercising adult’s range based on body weight.",
+      "ja": "体重から健康な成人のたんぱく質摂取基準と、運動を継続する成人の目安を比較します。",
+      "es": "Compara por peso la referencia de proteína de un adulto sano y el rango para adultos que entrenan.",
+      "pt-BR": "Compare, pelo peso, a referência de proteína para adultos saudáveis e a faixa para quem treina com regularidade.",
+      "zh-CN": "按体重比较健康成人的蛋白质参考摄入量和经常运动者的参考范围。"
+    },
+    "fields": [
+      {
+        "id": "weight",
+        "label": {
+          "ko": "몸무게 (kg)",
+          "en": "Body weight (kg)",
+          "ja": "体重（kg）",
+          "es": "Peso corporal (kg)",
+          "pt-BR": "Peso corporal (kg)",
+          "zh-CN": "体重（kg）"
+        },
+        "type": "number",
+        "value": 70,
+        "min": 30,
+        "max": 350,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "rda",
+        "label": {
+          "ko": "일반 성인 권장량 (DRI)",
+          "en": "General adult RDA (DRI)",
+          "ja": "一般成人の推奨量（DRI）",
+          "es": "Ingesta recomendada general (DRI)",
+          "pt-BR": "Referência geral para adultos (DRI)",
+          "zh-CN": "普通成人推荐摄入量（DRI）"
+        },
+        "unit": "g"
+      },
+      {
+        "id": "athleteLow",
+        "label": {
+          "ko": "운동 성인 범위 하한",
+          "en": "Lower exercise reference",
+          "ja": "運動をする成人の目安の下限",
+          "es": "Límite inferior para adultos que entrenan",
+          "pt-BR": "Limite inferior para quem treina",
+          "zh-CN": "运动成人参考下限"
+        },
+        "unit": "g"
+      },
+      {
+        "id": "athleteHigh",
+        "label": {
+          "ko": "운동 성인 범위 상한",
+          "en": "Upper exercise reference",
+          "ja": "運動をする成人の目安の上限",
+          "es": "Límite superior para adultos que entrenan",
+          "pt-BR": "Limite superior para quem treina",
+          "zh-CN": "运动成人参考上限"
+        },
+        "unit": "g"
+      }
+    ],
+    "note": {
+      "ko": "하루 기준으로 일반 성인은 DRI의 체중 1kg당 0.8g, 운동 성인은 ISSN의 1.4~2.0g을 적용했습니다. 신장질환 등으로 식단 지시를 받았다면 그 기준을 따르세요.",
+      "en": "Daily values use the DRI of 0.8 g/kg for healthy adults and the ISSN range of 1.4–2.0 g/kg for exercising adults. Follow your prescribed diet if you have kidney disease or other dietary restrictions.",
+      "ja": "1日当たり、一般成人はDRIの0.8g/kg、運動する成人はISSNの1.4〜2.0g/kgで計算します。腎疾患などで食事の指示がある場合はそちらを優先してください。",
+      "es": "Se aplican 0,8 g/kg al día según las DRI para adultos sanos y 1,4–2,0 g/kg según la ISSN para adultos que entrenan. Sigue tu dieta pautada si tienes enfermedad renal u otras restricciones.",
+      "pt-BR": "Os valores diários usam 0,8 g/kg da DRI para adultos saudáveis e 1,4–2,0 g/kg da ISSN para quem treina. Se você segue uma dieta prescrita por doença renal ou outra condição, mantenha essa orientação.",
+      "zh-CN": "每日参考值采用 DRI 的普通健康成人 0.8 克/千克和 ISSN 的运动成人 1.4–2.0 克/千克。因肾病等原因接受饮食指导时，请遵循医嘱。"
+    },
+    "aliases": [
+      "몸무게별 단백질",
+      "하루 단백질 권장량"
+    ],
+    "sources": [
+      {
+        "label": "National Academies · DRI summary tables",
+        "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK545442/"
+      },
+      {
+        "label": "ISSN · Position stand",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/28642676/"
+      }
+    ]
+  },
+  {
+    "id": 70,
+    "slug": "weight-loss-timeline-calculator",
+    "title": {
+      "ko": "체중 감량 기간 계산기",
+      "en": "Weight Loss Timeline Calculator",
+      "ja": "減量期間計算",
+      "es": "Calculadora de tiempo para perder peso",
+      "pt-BR": "Calculadora de prazo para perder peso",
+      "zh-CN": "减重时间计算器"
+    },
+    "description": {
+      "ko": "현재 체중과 목표의 차이를 입력한 주간 변화율로 나눠 걸리는 기간을 추정합니다.",
+      "en": "Estimate how long it would take to reach a goal weight at the weekly change you enter.",
+      "ja": "現在と目標体重の差から、入力した週ごとの減量ペースが続いた場合の期間を推定します。",
+      "es": "Estima el tiempo hasta el peso objetivo si mantienes el ritmo semanal indicado.",
+      "pt-BR": "Estime o tempo até o peso desejado se a variação semanal informada se mantiver.",
+      "zh-CN": "根据输入的每周减重速度，估算当前体重达到目标体重需要的时间。"
+    },
+    "fields": [
+      {
+        "id": "weight",
+        "label": {
+          "ko": "몸무게 (kg)",
+          "en": "Body weight (kg)",
+          "ja": "体重（kg）",
+          "es": "Peso corporal (kg)",
+          "pt-BR": "Peso corporal (kg)",
+          "zh-CN": "体重（kg）"
+        },
+        "type": "number",
+        "value": 75,
+        "min": 30,
+        "max": 350,
+        "step": "any"
+      },
+      {
+        "id": "goal",
+        "label": {
+          "ko": "목표 체중 (kg)",
+          "en": "Goal weight (kg)",
+          "ja": "目標体重（kg）",
+          "es": "Peso objetivo (kg)",
+          "pt-BR": "Peso desejado (kg)",
+          "zh-CN": "目标体重（kg）"
+        },
+        "type": "number",
+        "value": 70,
+        "min": 30,
+        "max": 350,
+        "step": "any"
+      },
+      {
+        "id": "weekly",
+        "label": {
+          "ko": "가정한 주간 감량 (kg)",
+          "en": "Assumed weekly loss (kg)",
+          "ja": "想定する1週間の減量（kg）",
+          "es": "Pérdida semanal supuesta (kg)",
+          "pt-BR": "Perda semanal estimada (kg)",
+          "zh-CN": "假设每周减重（kg）"
+        },
+        "type": "number",
+        "value": 0.5,
+        "min": 0.1,
+        "max": 1,
+        "step": "any"
+      },
+      {
+        "id": "start",
+        "label": {
+          "ko": "시작일",
+          "en": "Start date",
+          "ja": "開始日",
+          "es": "Fecha de inicio",
+          "pt-BR": "Data de início",
+          "zh-CN": "开始日期"
+        },
+        "type": "date",
+        "value": "today",
+        "required": true
+      }
+    ],
+    "results": [
+      {
+        "id": "lost",
+        "label": {
+          "ko": "목표와의 차이",
+          "en": "Weight difference",
+          "ja": "目標までの体重差",
+          "es": "Diferencia de peso",
+          "pt-BR": "Diferença de peso",
+          "zh-CN": "体重差"
+        },
+        "unit": "kg"
+      },
+      {
+        "id": "weeks",
+        "label": {
+          "ko": "예상 소요 기간",
+          "en": "Estimated duration",
+          "ja": "想定期間",
+          "es": "Tiempo estimado",
+          "pt-BR": "Prazo estimado",
+          "zh-CN": "预计时长"
+        },
+        "unit": {
+          "ko": "주",
+          "en": "weeks",
+          "ja": "週",
+          "es": "semanas",
+          "pt-BR": "semanas",
+          "zh-CN": "周"
+        }
+      },
+      {
+        "id": "date",
+        "label": {
+          "ko": "예상 목표 날짜",
+          "en": "Projected goal date",
+          "ja": "目標到達の予想日",
+          "es": "Fecha estimada del objetivo",
+          "pt-BR": "Data estimada da meta",
+          "zh-CN": "预计达标日期"
+        }
+      }
+    ],
+    "note": {
+      "ko": "주간 감량이 일정하다고 가정한 일정 계산입니다. 실제 변화율은 일정하지 않으며, 이 도구는 개인에게 적합한 체중이나 감량 속도를 정하지 않습니다.",
+      "en": "This is a calendar projection at a constant rate. Actual weight change varies, and the calculator does not set an appropriate goal weight or loss rate for you.",
+      "ja": "一定のペースで減量が進むと仮定した日程です。実際の変化は一定ではなく、ご自身に適した目標体重やペースを示すものではありません。",
+      "es": "La proyección supone un ritmo constante. El peso real cambia a ritmos distintos y la herramienta no determina qué meta ni qué ritmo son adecuados para ti.",
+      "pt-BR": "A projeção considera um ritmo constante. O peso pode mudar em ritmos diferentes, e a ferramenta não indica uma meta nem um ritmo de perda adequado para cada pessoa.",
+      "zh-CN": "此结果假设减重速度不变。实际速度可能波动，本工具不评估适合个人的目标体重或减重速度。"
+    },
+    "aliases": [
+      "5kg 감량 기간",
+      "목표 체중 날짜"
+    ],
+    "sources": [
+      {
+        "label": "CDC · Steps for Losing Weight",
+        "url": "https://www.cdc.gov/healthy-weight-growth/losing-weight/"
+      },
+      {
+        "label": "NIDDK · Body Weight Planner",
+        "url": "https://www.niddk.nih.gov/bwp"
+      }
+    ]
+  },
+  {
+    "id": 71,
+    "slug": "target-heart-rate-calculator",
+    "title": {
+      "ko": "목표 심박수 계산기",
+      "en": "Target Heart Rate Calculator",
+      "ja": "目標心拍数計算",
+      "es": "Calculadora de frecuencia cardíaca objetivo",
+      "pt-BR": "Calculadora de frequência cardíaca alvo",
+      "zh-CN": "目标心率计算器"
+    },
+    "description": {
+      "ko": "나이로 최대 심박수를 추정하고 중강도·고강도 유산소 활동에 해당하는 구간을 확인합니다.",
+      "en": "Estimate maximum heart rate from age and see the moderate and vigorous aerobic ranges.",
+      "ja": "年齢から最大心拍数を推定し、中強度と高強度の有酸素運動の目安を求めます。",
+      "es": "Estima la frecuencia cardíaca máxima por edad y consulta los rangos de ejercicio aeróbico moderado e intenso.",
+      "pt-BR": "Estime a frequência cardíaca máxima pela idade e veja as zonas de exercício aeróbico moderado e intenso.",
+      "zh-CN": "按年龄估算最大心率，并查看中等强度和高强度有氧运动对应的心率范围。"
+    },
+    "fields": [
+      {
+        "id": "age",
+        "label": {
+          "ko": "만 나이",
+          "en": "Age (years)",
+          "ja": "年齢（歳）",
+          "es": "Edad (años)",
+          "pt-BR": "Idade (anos)",
+          "zh-CN": "年龄（周岁）"
+        },
+        "type": "number",
+        "value": 30,
+        "min": 20,
+        "max": 100,
+        "step": 1
+      }
+    ],
+    "results": [
+      {
+        "id": "max",
+        "label": {
+          "ko": "추정 최대 심박수",
+          "en": "Estimated maximum heart rate",
+          "ja": "推定最大心拍数",
+          "es": "Frecuencia cardíaca máxima estimada",
+          "pt-BR": "Frequência cardíaca máxima estimada",
+          "zh-CN": "估算最大心率"
+        },
+        "unit": "bpm"
+      },
+      {
+        "id": "moderate",
+        "label": {
+          "ko": "중강도 (50~70%)",
+          "en": "Moderate intensity (50–70%)",
+          "ja": "中強度（50〜70%）",
+          "es": "Intensidad moderada (50–70%)",
+          "pt-BR": "Intensidade moderada (50–70%)",
+          "zh-CN": "中等强度（50–70%）"
+        },
+        "unit": "bpm"
+      },
+      {
+        "id": "vigorous",
+        "label": {
+          "ko": "고강도 (70~85%)",
+          "en": "Vigorous intensity (70–85%)",
+          "ja": "高強度（70〜85%）",
+          "es": "Intensidad vigorosa (70–85%)",
+          "pt-BR": "Intensidade intensa (70–85%)",
+          "zh-CN": "高强度（70–85%）"
+        },
+        "unit": "bpm"
+      }
+    ],
+    "note": {
+      "ko": "미국심장협회의 220−나이 추정 공식과 운동 강도 구간을 적용합니다. 심장 질환이나 심박수에 영향을 주는 약물이 있다면 진료팀의 목표치를 따르세요.",
+      "en": "This uses the American Heart Association’s 220 minus age approximation and intensity zones. With a heart condition or medication affecting pulse, follow a target set by your healthcare team.",
+      "ja": "米国心臓協会の「220−年齢」の推定式と運動強度の範囲を用います。心臓疾患や心拍数に影響する服薬がある場合は医療機関の指示を優先してください。",
+      "es": "Se aplica la aproximación de 220 menos la edad y las zonas de la American Heart Association. Si tienes una afección cardíaca o tomas medicación que afecta al pulso, sigue el objetivo de tu equipo de salud.",
+      "pt-BR": "Usa a aproximação de 220 menos a idade e as zonas da American Heart Association. Em caso de doença cardíaca ou uso de remédio que altera o pulso, siga a meta indicada pela equipe de saúde.",
+      "zh-CN": "采用美国心脏协会的 220 减年龄估算式及运动强度区间。若有心脏疾病或服用影响心率的药物，请遵循医护团队设定的目标。"
+    },
+    "aliases": [
+      "운동 심박수",
+      "최대심박수 계산"
+    ],
+    "sources": [
+      {
+        "label": "American Heart Association · Target Heart Rates",
+        "url": "https://www.heart.org/en/healthy-living/exercise-and-physical-activity/fitness-basics/target-heart-rates"
+      }
+    ]
+  },
+  {
+    "id": 72,
+    "slug": "daily-water-intake-calculator",
+    "title": {
+      "ko": "수분 섭취량 계산기",
+      "en": "Daily Water Intake Calculator",
+      "ja": "1日の水分摂取量計算",
+      "es": "Calculadora de ingesta diaria de agua",
+      "pt-BR": "Calculadora de ingestão diária de água",
+      "zh-CN": "每日饮水量计算器"
+    },
+    "description": {
+      "ko": "건강한 성인의 하루 총수분과 음료 기준을 구분하고, 이미 마신 양을 빼서 남은 참고량을 확인합니다.",
+      "en": "Compare adult reference amounts for total water and drinks, then subtract what you have already drunk.",
+      "ja": "成人の1日の総水分と飲料由来の目安を表示し、すでに飲んだ量を差し引きます。",
+      "es": "Distingue el agua total y la procedente de bebidas, y resta lo que ya bebiste del valor de referencia.",
+      "pt-BR": "Compare as referências de água total e de líquidos e desconte o que você já bebeu.",
+      "zh-CN": "查看健康成人的每日总水分和饮品参考量，并扣除已经喝下的量。"
+    },
+    "fields": [
+      {
+        "id": "sex",
+        "label": {
+          "ko": "공식 적용 성별",
+          "en": "Sex used in the formula",
+          "ja": "計算式で用いる性別",
+          "es": "Sexo utilizado en la fórmula",
+          "pt-BR": "Sexo usado na fórmula",
+          "zh-CN": "公式采用的性别"
+        },
+        "type": "select",
+        "value": "female",
+        "options": [
+          {
+            "value": "male",
+            "label": {
+              "ko": "남성",
+              "en": "Male",
+              "ja": "男性",
+              "es": "Masculino",
+              "pt-BR": "Masculino",
+              "zh-CN": "男性"
+            }
+          },
+          {
+            "value": "female",
+            "label": {
+              "ko": "여성",
+              "en": "Female",
+              "ja": "女性",
+              "es": "Femenino",
+              "pt-BR": "Feminino",
+              "zh-CN": "女性"
+            }
+          }
+        ]
+      },
+      {
+        "id": "consumed",
+        "label": {
+          "ko": "오늘 마신 물과 음료 (L)",
+          "en": "Water and drinks already consumed (L)",
+          "ja": "本日の水と飲料の摂取量（L）",
+          "es": "Agua y bebidas consumidas hoy (L)",
+          "pt-BR": "Água e bebidas consumidas hoje (L)",
+          "zh-CN": "今天已饮用的水和饮品（L）"
+        },
+        "type": "number",
+        "value": 1,
+        "min": 0,
+        "max": 20,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "total",
+        "label": {
+          "ko": "음식 포함 총수분 참고량",
+          "en": "Total water reference, including food",
+          "ja": "食品を含む総水分の目安",
+          "es": "Referencia de agua total, incluidos alimentos",
+          "pt-BR": "Referência total, incluindo alimentos",
+          "zh-CN": "包括食物的总水分参考量"
+        },
+        "unit": "L"
+      },
+      {
+        "id": "drinks",
+        "label": {
+          "ko": "물·음료 참고량",
+          "en": "Water and drinks reference",
+          "ja": "水・飲料の目安",
+          "es": "Referencia de agua y bebidas",
+          "pt-BR": "Referência de água e bebidas",
+          "zh-CN": "水和饮品参考量"
+        },
+        "unit": "L"
+      },
+      {
+        "id": "remainder",
+        "label": {
+          "ko": "음료 참고량까지 남은 양",
+          "en": "Remaining to the drinks reference",
+          "ja": "飲料の目安までの残り",
+          "es": "Cantidad restante hasta la referencia de bebidas",
+          "pt-BR": "Quantidade restante para a referência de bebidas",
+          "zh-CN": "距饮品参考量还差"
+        },
+        "unit": "L"
+      }
+    ],
+    "note": {
+      "ko": "미국·캐나다 DRI 성인 참고량이며 체중별 처방은 아닙니다. 음식 속 수분도 총수분에 포함됩니다. 운동·기온·임신·수유나 수분 제한 지시에 따라 필요한 양이 달라집니다.",
+      "en": "These are adult US and Canadian DRI reference values. Total water includes food moisture. Needs vary with activity, heat, pregnancy, breastfeeding and prescribed fluid restrictions.",
+      "ja": "米国・カナダの成人向けDRIの目安です。総水分には食品中の水分も含みます。運動や気温、妊娠・授乳、水分制限の指示によって必要量は変わります。",
+      "es": "Son valores de referencia DRI de EE. UU. y Canadá para adultos. El agua total incluye la de los alimentos. Las necesidades varían con ejercicio, calor, embarazo, lactancia o restricciones médicas.",
+      "pt-BR": "São referências DRI dos EUA e do Canadá para adultos. A água total inclui a umidade dos alimentos. Exercício, calor, gestação, amamentação e restrições clínicas mudam a necessidade.",
+      "zh-CN": "这里采用美国与加拿大成人 DRI 参考值。总水分包括食物中的水分。运动、高温、妊娠、哺乳及医嘱限水都会影响需要量。"
+    },
+    "aliases": [
+      "하루 물 섭취량",
+      "하루 수분 섭취량"
+    ],
+    "sources": [
+      {
+        "label": "National Academies · Dietary Reference Intakes for Water",
+        "url": "https://www.nationalacademies.org/read/10925/chapter/6"
+      }
+    ]
+  },
+  {
+    "id": 73,
+    "slug": "running-speed-converter",
+    "title": {
+      "ko": "러닝 속도 변환기",
+      "en": "Running Pace and Speed Converter",
+      "ja": "ランニングペース・速度変換",
+      "es": "Conversor de ritmo y velocidad de carrera",
+      "pt-BR": "Conversor de ritmo e velocidade de corrida",
+      "zh-CN": "跑步配速与速度转换器"
+    },
+    "description": {
+      "ko": "1km당 러닝 페이스와 시속을 서로 바꾸고 마일 단위도 확인합니다.",
+      "en": "Convert between running pace per kilometer and speed, and see the equivalents per mile.",
+      "ja": "1km当たりのランニングペースと時速を相互に変換し、マイル換算も表示します。",
+      "es": "Convierte entre ritmo por kilómetro y velocidad y consulta también las equivalencias en millas.",
+      "pt-BR": "Converta entre ritmo por quilômetro e velocidade e veja os valores em milhas.",
+      "zh-CN": "将每公里跑步配速与时速互相换算，并查看英里单位的结果。"
+    },
+    "fields": [
+      {
+        "id": "mode",
+        "label": {
+          "ko": "변환에 쓸 값",
+          "en": "Input to convert",
+          "ja": "変換する入力値",
+          "es": "Dato de entrada",
+          "pt-BR": "Valor para converter",
+          "zh-CN": "用于换算的数值"
+        },
+        "type": "select",
+        "value": "pace",
+        "options": [
+          {
+            "value": "pace",
+            "label": {
+              "ko": "페이스로 계산",
+              "en": "Use pace",
+              "ja": "ペースから計算",
+              "es": "Usar el ritmo",
+              "pt-BR": "Usar o ritmo",
+              "zh-CN": "使用配速"
+            }
+          },
+          {
+            "value": "speed",
+            "label": {
+              "ko": "시속으로 계산",
+              "en": "Use speed",
+              "ja": "時速から計算",
+              "es": "Usar la velocidad",
+              "pt-BR": "Usar a velocidade",
+              "zh-CN": "使用时速"
+            }
+          }
+        ]
+      },
+      {
+        "id": "pace",
+        "label": {
+          "ko": "페이스 (분:초/km)",
+          "en": "Pace (min:sec/km)",
+          "ja": "ペース（分:秒/km）",
+          "es": "Ritmo (min:s/km)",
+          "pt-BR": "Ritmo (min:s/km)",
+          "zh-CN": "配速（分:秒/km）"
+        },
+        "type": "text",
+        "value": "5:00",
+        "placeholder": "5:00",
+        "required": false
+      },
+      {
+        "id": "speed",
+        "label": {
+          "ko": "시속 (km/h)",
+          "en": "Speed (km/h)",
+          "ja": "時速（km/h）",
+          "es": "Velocidad (km/h)",
+          "pt-BR": "Velocidade (km/h)",
+          "zh-CN": "时速（km/h）"
+        },
+        "type": "number",
+        "value": 12,
+        "min": 0.5,
+        "max": 60,
+        "step": "any",
+        "required": false
+      }
+    ],
+    "results": [
+      {
+        "id": "kph",
+        "label": {
+          "ko": "속도 (km/h)",
+          "en": "Speed (km/h)",
+          "ja": "時速（km/h）",
+          "es": "Velocidad (km/h)",
+          "pt-BR": "Velocidade (km/h)",
+          "zh-CN": "时速（km/h）"
+        },
+        "unit": "km/h"
+      },
+      {
+        "id": "mph",
+        "label": {
+          "ko": "속도 (mph)",
+          "en": "Speed (mph)",
+          "ja": "時速（mph）",
+          "es": "Velocidad (mph)",
+          "pt-BR": "Velocidade (mph)",
+          "zh-CN": "时速（mph）"
+        },
+        "unit": "mph"
+      },
+      {
+        "id": "kmPace",
+        "label": {
+          "ko": "1km당 시간",
+          "en": "Time per kilometer",
+          "ja": "1km当たりの時間",
+          "es": "Tiempo por kilómetro",
+          "pt-BR": "Tempo por quilômetro",
+          "zh-CN": "每公里用时"
+        }
+      },
+      {
+        "id": "milePace",
+        "label": {
+          "ko": "1마일당 시간",
+          "en": "Time per mile",
+          "ja": "1マイル当たりの時間",
+          "es": "Tiempo por milla",
+          "pt-BR": "Tempo por milha",
+          "zh-CN": "每英里用时"
+        }
+      }
+    ],
+    "note": {
+      "ko": "분:초 형식의 1km 페이스 또는 km/h를 선택해 입력하세요. 5:00/km는 12km/h입니다.",
+      "en": "Choose a pace in minutes:seconds per kilometer or speed in km/h. A 5:00/km pace is 12 km/h.",
+      "ja": "分:秒の1kmペースまたはkm/hを選んで入力してください。5:00/kmは12km/hです。",
+      "es": "Elige un ritmo en minutos:segundos por kilómetro o velocidad en km/h. Un ritmo de 5:00/km equivale a 12 km/h.",
+      "pt-BR": "Escolha ritmo em minutos:segundos por quilômetro ou velocidade em km/h. Um ritmo de 5:00/km equivale a 12 km/h.",
+      "zh-CN": "可输入每公里的分:秒配速或 km/h 时速。5:00/km 等于 12 km/h。"
+    },
+    "aliases": [
+      "러닝 페이스 속도 변환",
+      "5분 페이스 시속",
+      "마라톤 속도"
+    ]
+  },
+  {
+    "id": 74,
+    "slug": "one-rep-max-calculator",
+    "title": {
+      "ko": "1RM 계산기",
+      "en": "One-Rep Max Calculator",
+      "ja": "1RM（最大挙上重量）計算",
+      "es": "Calculadora de una repetición máxima",
+      "pt-BR": "Calculadora de uma repetição máxima",
+      "zh-CN": "单次最大重量计算器"
+    },
+    "description": {
+      "ko": "여러 번 든 무게와 반복 횟수로 한 번 들 수 있는 최대 무게를 추정합니다.",
+      "en": "Estimate the heaviest load for one repetition from the weight and number of completed reps.",
+      "ja": "挙げた重量と反復回数から1回で挙げられる最大重量を推定します。",
+      "es": "Estima la carga máxima de una repetición a partir del peso y las repeticiones completadas.",
+      "pt-BR": "Estime a maior carga para uma repetição a partir do peso e do número de repetições concluídas.",
+      "zh-CN": "根据已经举起的重量和完成的次数估算单次最大重量。"
+    },
+    "fields": [
+      {
+        "id": "weight",
+        "label": {
+          "ko": "들어 올린 무게 (kg)",
+          "en": "Weight lifted (kg)",
+          "ja": "挙上重量（kg）",
+          "es": "Peso levantado (kg)",
+          "pt-BR": "Peso levantado (kg)",
+          "zh-CN": "举起的重量（kg）"
+        },
+        "type": "number",
+        "value": 80,
+        "min": 0.1,
+        "max": 1000,
+        "step": "any"
+      },
+      {
+        "id": "repetitions",
+        "label": {
+          "ko": "완료한 반복 횟수",
+          "en": "Repetitions completed",
+          "ja": "完了した反復回数",
+          "es": "Repeticiones completadas",
+          "pt-BR": "Repetições concluídas",
+          "zh-CN": "完成次数"
+        },
+        "type": "number",
+        "value": 5,
+        "min": 1,
+        "max": 10,
+        "step": 1
+      }
+    ],
+    "results": [
+      {
+        "id": "maximum",
+        "label": {
+          "ko": "추정 1RM",
+          "en": "Estimated 1RM",
+          "ja": "推定1RM",
+          "es": "1RM estimada",
+          "pt-BR": "1RM estimada",
+          "zh-CN": "估算 1RM"
+        },
+        "unit": "kg"
+      }
+    ],
+    "note": {
+      "ko": "반복 1~10회의 Brzycki 식을 사용합니다. 실제 최대 중량은 운동 종목, 동작 범위와 컨디션에 따라 다르므로 결과를 중량 기록의 참고로 사용하세요.",
+      "en": "The Brzycki equation applies to sets of 1–10 reps here. Actual maximums vary by lift, range of motion, and condition. Use the estimate as a training reference.",
+      "ja": "1〜10回の反復にBrzycki式を用います。実際の最大重量は種目や可動域、体調で変わるため、トレーニング記録の参考にしてください。",
+      "es": "Se usa la ecuación de Brzycki para 1 a 10 repeticiones. El máximo real depende del ejercicio, el rango de movimiento y tu estado. Usa esta cifra como referencia de entrenamiento.",
+      "pt-BR": "A equação de Brzycki é aplicada a séries de 1 a 10 repetições. O máximo real varia com o exercício, a amplitude e sua condição. Use o valor como referência de treino.",
+      "zh-CN": "使用 Brzycki 公式估算完成 1 至 10 次的训练组。实际极限会随动作、活动范围和身体状态变化，请将结果用作训练记录的参考。"
+    },
+    "aliases": [
+      "벤치프레스 1RM",
+      "스쿼트 최대중량",
+      "최대 1회 중량"
+    ],
+    "sources": [
+      {
+        "label": "Brzycki · 1993 study",
+        "url": "https://doi.org/10.1080/07303084.1993.10606684"
+      }
+    ]
+  },
+  {
+    "id": 75,
+    "slug": "exercise-calorie-calculator",
+    "title": {
+      "ko": "운동 칼로리 계산기",
+      "en": "Exercise Calorie Calculator",
+      "ja": "運動消費カロリー計算",
+      "es": "Calculadora de calorías del ejercicio",
+      "pt-BR": "Calculadora de calorias do exercício",
+      "zh-CN": "运动消耗热量计算器"
+    },
+    "description": {
+      "ko": "걷기·달리기·실내 자전거의 운동 시간과 체중으로 소비 열량을 추정합니다.",
+      "en": "Estimate calories for walking, running, or stationary cycling from weight and duration.",
+      "ja": "ウォーキング・ランニング・固定式自転車の時間と体重から消費カロリーを推定します。",
+      "es": "Estima las calorías de caminar, correr o hacer bicicleta estática mediante el peso y la duración.",
+      "pt-BR": "Estime o gasto de caminhada, corrida ou bicicleta ergométrica com o peso e a duração.",
+      "zh-CN": "根据体重和运动时间，估算步行、跑步或固定自行车的热量消耗。"
+    },
+    "fields": [
+      {
+        "id": "weight",
+        "label": {
+          "ko": "몸무게 (kg)",
+          "en": "Body weight (kg)",
+          "ja": "体重（kg）",
+          "es": "Peso corporal (kg)",
+          "pt-BR": "Peso corporal (kg)",
+          "zh-CN": "体重（kg）"
+        },
+        "type": "number",
+        "value": 70,
+        "min": 30,
+        "max": 350,
+        "step": "any"
+      },
+      {
+        "id": "minutes",
+        "label": {
+          "ko": "운동 시간 (분)",
+          "en": "Exercise time (minutes)",
+          "ja": "運動時間（分）",
+          "es": "Duración del ejercicio (minutos)",
+          "pt-BR": "Duração do exercício (minutos)",
+          "zh-CN": "运动时间（分钟）"
+        },
+        "type": "number",
+        "value": 30,
+        "min": 1,
+        "max": 600,
+        "step": 1
+      },
+      {
+        "id": "activity",
+        "label": {
+          "ko": "운동 종목과 강도",
+          "en": "Activity and intensity",
+          "ja": "運動の種類と強度",
+          "es": "Actividad e intensidad",
+          "pt-BR": "Atividade e intensidade",
+          "zh-CN": "运动类型和强度"
+        },
+        "type": "select",
+        "value": "walk",
+        "options": [
+          {
+            "value": "walk",
+            "label": {
+              "ko": "평지 러닝머신 걷기 (4.8~5.5km/h)",
+              "en": "Level treadmill walk (4.8–5.5 km/h)",
+              "ja": "傾斜なしのトレッドミル歩行（4.8〜5.5km/h）",
+              "es": "Caminar en cinta sin inclinación (4,8–5,5 km/h)",
+              "pt-BR": "Caminhada em esteira plana (4,8–5,5 km/h)",
+              "zh-CN": "平坡跑步机步行（4.8–5.5 km/h）"
+            }
+          },
+          {
+            "value": "run",
+            "label": {
+              "ko": "달리기 (약 9.7~10.1km/h)",
+              "en": "Running (about 9.7–10.1 km/h)",
+              "ja": "ランニング（約9.7〜10.1km/h）",
+              "es": "Correr (unos 9,7–10,1 km/h)",
+              "pt-BR": "Corrida (cerca de 9,7–10,1 km/h)",
+              "zh-CN": "跑步（约 9.7–10.1 km/h）"
+            }
+          },
+          {
+            "value": "bike",
+            "label": {
+              "ko": "실내 자전거 (일반)",
+              "en": "Stationary cycling (general)",
+              "ja": "固定式自転車（一般）",
+              "es": "Bicicleta estática (general)",
+              "pt-BR": "Bicicleta ergométrica (geral)",
+              "zh-CN": "固定自行车（一般强度）"
+            }
+          }
+        ]
+      }
+    ],
+    "results": [
+      {
+        "id": "total",
+        "label": {
+          "ko": "운동 중 총소비 열량",
+          "en": "Total energy during the activity",
+          "ja": "運動中の総消費エネルギー",
+          "es": "Gasto total durante la actividad",
+          "pt-BR": "Gasto total durante a atividade",
+          "zh-CN": "运动期间总消耗"
+        },
+        "unit": "kcal"
+      },
+      {
+        "id": "active",
+        "label": {
+          "ko": "안정 시 소비량을 뺀 열량",
+          "en": "Energy above resting levels",
+          "ja": "安静時消費を除いたエネルギー",
+          "es": "Gasto por encima del reposo",
+          "pt-BR": "Gasto acima do repouso",
+          "zh-CN": "扣除静息消耗后的热量"
+        },
+        "unit": "kcal"
+      },
+      {
+        "id": "met",
+        "label": {
+          "ko": "운동 강도",
+          "en": "Activity intensity",
+          "ja": "運動強度",
+          "es": "Intensidad de la actividad",
+          "pt-BR": "Intensidade da atividade",
+          "zh-CN": "运动强度"
+        },
+        "unit": "MET"
+      }
+    ],
+    "note": {
+      "ko": "2024 Adult Compendium의 MET에 체중(kg)과 운동 시간(시간)을 곱해 근사합니다. 활동 소모량은 같은 시간 동안의 1 MET 안정 시 소비량을 뺀 값입니다.",
+      "en": "This approximates calories as the 2024 Adult Compendium MET value multiplied by weight in kg and duration in hours. Active calories subtract the same time at a 1-MET resting level.",
+      "ja": "2024 Adult CompendiumのMETに体重（kg）と運動時間（時）を掛けた概算です。活動分は同じ時間の安静時1 METを差し引きます。",
+      "es": "Se estima el gasto multiplicando el MET del Adult Compendium de 2024 por el peso en kg y el tiempo en horas. El gasto activo resta el equivalente a 1 MET de reposo durante ese tiempo.",
+      "pt-BR": "A estimativa multiplica o MET do Adult Compendium de 2024 pelo peso em kg e pelo tempo em horas. O gasto ativo desconta o equivalente ao repouso de 1 MET pelo mesmo período.",
+      "zh-CN": "用 2024 Adult Compendium 的 MET 值乘以体重（千克）和时长（小时）估算热量。活动净消耗扣除了同等时长下 1 MET 的静息消耗。"
+    },
+    "aliases": [
+      "걷기 칼로리",
+      "러닝 칼로리 소모",
+      "자전거 운동 칼로리"
+    ],
+    "sources": [
+      {
+        "label": "2024 Adult Compendium",
+        "url": "https://pacompendium.com/adult-compendium/"
+      }
+    ]
+  }
+]

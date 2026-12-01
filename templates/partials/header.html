@@ -69,7 +69,7 @@
                 <strong>{{ hub.title }}</strong>
             </a>
             <div class="mobile-nav-links" aria-label="{{ hub.title }} 계산기 목록">
-                {% for link in hub.tool_links %}
+                {% for link in hub.tool_links[:6] %}
                 <a class="mobile-nav-link{% if current_endpoint == link.endpoint %} is-active{% endif %}" href="{{ url_for(link.endpoint) }}">
                     <strong>{{ tool_icon(link.endpoint) }}{{ link.label }}</strong>
                 </a>
@@ -96,7 +96,7 @@
         <div class="desktop-nav-group">
             <a class="desktop-nav-category" href="{{ hub.path }}">{{ hub.title }}</a>
             <div class="desktop-nav-links">
-                {% for link in hub.tool_links %}
+                {% for link in hub.tool_links[:6] %}
                 <a class="desktop-nav-link" href="{{ url_for(link.endpoint) }}">{{ tool_icon(link.endpoint) }}{{ link.label }}</a>
                 {% endfor %}
             </div>

@@ -1,5 +1,6 @@
 """Curated Korean discovery, intersected with the registry's release policy."""
 from urllib.parse import urlsplit
+from content.calculator_catalog import CALCULATORS, NEW_HUB_TITLES
 from content.korean_holiday_copy import HOLIDAY_COPY
 from content.page_registry import PUBLIC_RELEASE_BATCHES, STATIC_PAGE_REGISTRY
 
@@ -10,13 +11,14 @@ TOOL_FINDER_GROUPS = (
     {'id': 'school', 'label': '학교'},
     {'id': 'anniversary', 'label': '기념일·날짜'},
     {'id': 'work_time', 'label': '근무·시간'},
-    {'id': 'finance', 'label': '금융·급여'},
-    {'id': 'math', 'label': '생활 수학'},
+    {'id': 'finance', 'label': '금융·투자'},
+    {'id': 'math', 'label': '수학·단위 변환'},
     {'id': 'pets', 'label': '반려동물'},
     {'id': 'sports', 'label': '운동·러닝'},
     {'id': 'tax', 'label': '세금'},
-    {'id': 'health-family', 'label': '건강·가족'},
-    {'id': 'daily-tools', 'label': '생활 도구'},
+    {'id': 'health-family', 'label': '건강·운동'},
+    {'id': 'daily-tools', 'label': '쇼핑·생활비'},
+    *({'id': key, 'label': labels['ko']} for key, labels in NEW_HUB_TITLES.items()),
 )
 # Only curation lives here. Titles, canonical paths and summaries remain registry-owned.
 CURATION = (
@@ -62,9 +64,11 @@ CURATION = (
     ('running_pace_calculator', 'sports', ('러닝 페이스', '마라톤', '달리기', '페이스표')),
     ('deposit_interest_calculator', 'finance', ('은행 이자', '정기예금', '적금 만기')),
     ('percentage_calculator', 'math', ('퍼센트', '할인 역산', '증가율')),
-    ('hourly_pay_calculator', 'finance', ('주급', '알바 급여', '기본급')),
+    ('hourly_pay_calculator', 'pay-work', ('주급', '알바 급여', '기본급')),
     ('savings_goal_calculator', 'finance', ('목돈 마련', '저축 계획', '월 저축액')),
-    *((key, category, aliases) for key, _, _, category, _, aliases in PHOTO_TOOLS),
+    *((key, 'pay-work' if category == 'finance' else category, aliases)
+      for key, _, _, category, _, aliases in PHOTO_TOOLS),
+    *((item['key'], item['hub'], tuple(item.get('aliases', ()))) for item in CALCULATORS),
 )
 
 
