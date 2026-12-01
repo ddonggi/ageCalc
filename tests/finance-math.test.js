@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { interest, percent, wages, goal } = require('../static/js/finance-math.js');
+const { interest, percent, wages, goal, goalDate } = require('../static/js/finance-math.js');
 
 test('같은 원금의 예금과 월초 적금 이자와 선택 세율', () => {
     assert.deepEqual(interest(1200000,100000,12,5,10), [[1200000,60000,6000,1254000],[1200000,32500,3250,1229250]]);
@@ -35,4 +35,55 @@ test('errors identify the same calculation boundary in every language', () => {
     assert.throws(() => percent('change', 0, 1), {message: 'previous'});
     assert.throws(() => percent('original', 50, 100), {message: 'original_rate'});
     assert.throws(() => goal(10, 1, '2028-01-01', '2028-01-01'), {message: 'date_order'});
+});
+
+test('목표 도달일은 첫 납입부터 세고 매달 최초 일자 또는 그달 말일에 납입한다', () => {
+    const examples = [
+        [[1000000, 0, 400000, '2027-01-31'], 3, '2027-03-31'],
+        [[800000, 0, 400000, '2027-01-31'], 2, '2027-02-28'],
+        [[800000, 0, 400000, '2028-01-31'], 2, '2028-02-29'],
+        [[800000, 0, 400000, '2027-12-31'], 2, '2028-01-31'],
+        [[100000, 99999, 1, '2027-01-31'], 1, '2027-01-31'],
+        [[600, 0, 1, '2027-01-31'], 600, '2076-12-31'],
+        [[100000000000, 0, 100000000000, '9999-12-31'], 1, '9999-12-31'],
+        [[100000000000, 1, 49999999999, '1000-01-01'], 3, '1000-03-01'],
+        [[2, 0, 1, '2100-01-31'], 2, '2100-02-28'],
+        [[2, 0, 1, '2000-01-31'], 2, '2000-02-29']
+    ];
+    for (const [inputs, count, date] of examples) {
+        assert.deepEqual(goalDate(...inputs), {status: 'projected', count, date}, inputs.join(', '));
+    }
+});
+
+test('달성 완료·납입 없음·횟수 제한·날짜 범위를 구분한다', () => {
+    const examples = [
+        [[100000, 100000, 0, '2027-01-31'], 'already_reached', 0],
+        [[100000, 100000000000, 100000, '2027-01-31'], 'already_reached', 0],
+        [[100000, 99999, 0, '2027-01-31'], 'no_progress', null],
+        [[601, 0, 1, '2027-01-31'], 'term_limit', null],
+        [[2, 0, 1, '9999-12-31'], 'date_range', null]
+    ];
+    for (const [inputs, status, count] of examples) {
+        assert.deepEqual(goalDate(...inputs), {status, count, date: null}, inputs.join(', '));
+    }
+});
+
+test('도달일 계산은 정수 범위를 벗어난 금액과 유효하지 않은 달력 날짜를 거부한다', () => {
+    const start = '2027-01-31';
+    const invalidAmounts = [
+        [0, 1, 0], [100000000001, 0, 1], [1, -1, 1], [1, 100000000001, 1],
+        [1, 0, -1], [1, 0, 100000000001], ['1', 0, 1], [1, 0.5, 1],
+        [1, 0, 0.5], [Infinity, 0, 1], [1, 0, NaN], [1, null, 1]
+    ];
+    for (const [target, saved, monthly] of invalidAmounts) {
+        assert.throws(() => goalDate(target, saved, monthly, start), {message: 'invalid_parameters'});
+    }
+    const invalidDates = [
+        undefined, 20270131, '', '0999-12-31', '10000-01-01', '2027-1-31',
+        '2027-01-31T00:00:00Z', '2027-01-31\n', '2027-13-01', '2027-01-00',
+        '2027-04-31', '2027-02-29'
+    ];
+    for (const date of invalidDates) {
+        assert.throws(() => goalDate(1, 1, 0, date), {message: 'invalid_parameters'});
+    }
 });

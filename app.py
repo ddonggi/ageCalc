@@ -447,7 +447,7 @@ def add_security_headers(response):
     response.headers["X-Frame-Options"] = "DENY"
     hide_referrer = (
         request.endpoint in {"hundred_day_calculator", "birthday_dday_calculator", "parent_child", "life_timeline"}
-        or request.path in {"/days-between-dates", "/d-day", "/time-duration-calculator"}
+        or request.path in {"/days-between-dates", "/d-day", "/time-duration-calculator", "/savings-goal-calculator"}
     )
     response.headers.setdefault("Referrer-Policy", "no-referrer" if hide_referrer else "strict-origin-when-cross-origin")
     response.headers["Permissions-Policy"] = "geolocation=(), microphone=(), camera=()"
@@ -1967,13 +1967,13 @@ def weekly_work_hours_calculator():
     return render_template('weekly-work-hours-calculator.html', navigation_language_links=())
 
 
-def _render_private_planner(template):
+def _render_private_planner(template, **context):
     """Keep planner inputs client-side and result queries out of the index."""
     if request.query_string:
         _mark_result_query_noindex()
         g.private_result_query = True
     page = find_page(request.endpoint, request.view_args)
-    context = {'today': _current_local_date().isoformat()}
+    context['today'] = _current_local_date().isoformat()
     if not page.get('localization'):
         context['navigation_language_links'] = ()
     return render_template(template, **context)
@@ -2031,7 +2031,8 @@ def hourly_pay_calculator():
 
 @app.route('/savings-goal-calculator')
 def savings_goal_calculator():
-    return _render_private_planner('savings-goal-calculator.html')
+    date_copy = page_copy('savings_goal_calculator', 'ko')['goal_date']
+    return _render_private_planner('savings-goal-calculator.html', goal_date_copy=date_copy)
 
 
 @app.route('/shift-calendar')

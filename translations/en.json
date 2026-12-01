@@ -361,6 +361,22 @@
       ]
     },
     "savings_goal_calculator": {
+      "goal_date": {
+        "mode_label": "Calculation mode",
+        "monthly_mode": "Monthly savings",
+        "date_mode": "Projected goal date",
+        "monthly_amount": "Monthly payment (KRW)",
+        "help": "Start with your savings balance just before the first payment. Add the same amount on the first payment date and on that day each month. If a month has no such day, use its last day. The calculation excludes interest and taxes.",
+        "count": "Payments needed",
+        "date": "Estimated goal date",
+        "already_reached": "Your current savings already meet your goal.",
+        "no_progress": "A monthly payment of KRW 0 will leave you short of your goal.",
+        "term_limit": "Reaching your goal would take more than 600 payments. The calculator supports up to 600.",
+        "date_range": "The estimated goal date falls after the year 9999.",
+        "invalid_parameters": "Check the amounts and the first payment date.",
+        "example_heading": "Goal date example",
+        "example": "If you start with KRW 0 and save KRW 400,000 each month starting on 31 January 2027, you’ll reach your KRW 1,000,000 goal with the third payment on 31 March 2027."
+      },
       "title": "Savings goal calculator | AgeCalc",
       "h1": "Savings goal calculator",
       "description": "Find how many monthly payments fit before your target date and how much to save each time in Korean won.",

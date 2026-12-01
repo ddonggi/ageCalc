@@ -54,4 +54,29 @@ function goal(target, saved, start, end) {
     return [months, remaining, Math.ceil(remaining / months)];
 }
 
-if (typeof module !== 'undefined') module.exports = {interest, percent, wages, goal};
+function goalDate(target, saved, monthly, start) {
+    const maxAmount = 100_000_000_000;
+    const validAmounts = [target, saved, monthly].every(
+        amount => Number.isInteger(amount) && amount >= 0 && amount <= maxAmount
+    );
+    if (!validAmounts || target < 1 || typeof start !== 'string' || !/^[1-9]\d{3}-\d{2}-\d{2}$/.test(start)) {
+        throw Error('invalid_parameters');
+    }
+    const first = new Date(`${start}T00:00:00Z`);
+    if (!Number.isFinite(first.getTime()) || first.toISOString().slice(0, 10) !== start) {
+        throw Error('invalid_parameters');
+    }
+
+    if (saved >= target) return {status: 'already_reached', count: 0, date: null};
+    if (monthly === 0) return {status: 'no_progress', count: null, date: null};
+    const count = Math.ceil((target - saved) / monthly);
+    if (count > 600) return {status: 'term_limit', count: null, date: null};
+
+    // Day zero of the following month gives the last day of payment number count.
+    const payday = new Date(Date.UTC(first.getUTCFullYear(), first.getUTCMonth() + count, 0));
+    if (payday.getUTCFullYear() > 9999) return {status: 'date_range', count: null, date: null};
+    payday.setUTCDate(Math.min(first.getUTCDate(), payday.getUTCDate()));
+    return {status: 'projected', count, date: payday.toISOString().slice(0, 10)};
+}
+
+if (typeof module !== 'undefined') module.exports = {interest, percent, wages, goal, goalDate};

@@ -15,6 +15,15 @@
     const won = amount => copy ? currency.format(amount) : format.format(amount) + '원';
     const tool = form.dataset.tool;
     const fragment = new URLSearchParams(location.hash.slice(1));
+    const goalMode = byId('goal-mode');
+    const dateMode = () => goalMode?.value === 'date';
+    const goalDateCopy = goalMode ? JSON.parse(byId('goal-date-copy').textContent) : null;
+    const interestLink = byId('interest-link');
+    const interestHref = interestLink?.getAttribute('href');
+    const nativeValidation = !form.noValidate;
+    const goalDateFormat = goalMode && new Intl.DateTimeFormat(locale, {
+        calendar: 'gregory', timeZone: 'UTC', year: 'numeric', month: 'long', day: 'numeric'
+    });
 
     function fragmentNumber(key, max) {
         const raw = fragment.get(key);
@@ -24,7 +33,7 @@
 
     function element(tag, value) {
         const item = document.createElement(tag);
-        item.textContent = value;
+        item.append(value);
         return item;
     }
 
@@ -74,6 +83,21 @@
         const day = String(now.getDate()).padStart(2, '0');
         byId('start').value = [now.getFullYear(), month, day].join('-');
     }
+    function updateGoalMode() {
+        const isDate = dateMode();
+        const end = byId('end');
+        const monthly = byId('goal-monthly');
+        end.closest('label').hidden = end.disabled = isDate;
+        monthly.closest('label').hidden = monthly.disabled = !isDate;
+        byId('goal-monthly-help').hidden = isDate;
+        byId('goal-date-help').hidden = !isDate;
+        form.noValidate = isDate || !nativeValidation;
+    }
+    if (goalMode) {
+        updateGoalMode();
+        goalMode.addEventListener('input', updateGoalMode);
+        goalMode.addEventListener('change', updateGoalMode);
+    }
     if (tool === 'hourly_pay_calculator') {
         const minutes = fragmentNumber('minutes', 10080);
         if (minutes !== null) {
@@ -119,20 +143,52 @@
             amounts('pay-rows', copy ? copy.results : ['기본급','수당','공제','예상 지급액'], values.map(won));
         },
         savings_goal_calculator() {
+            if (dateMode()) {
+                const {status, count, date} = goalDate(number('target'), number('saved'), number('goal-monthly'), byId('start').value);
+                if (status === 'already_reached') {
+                    const message = byId('goal-status');
+                    message.textContent = goalDateCopy.already_reached;
+                    message.hidden = false;
+                    amounts('goal-rows', [goalDateCopy.count], [format.format(count)]);
+                    return;
+                }
+                if (status !== 'projected') throw Error(status);
+                const day = element('time', goalDateFormat.format(new Date(date + 'T00:00:00Z')));
+                day.dateTime = date;
+                amounts('goal-rows', [goalDateCopy.date, goalDateCopy.count], [day, format.format(count)]);
+                return;
+            }
             const [months, remaining, monthly] = goal(number('target'), number('saved'), byId('start').value, byId('end').value);
             amounts('goal-rows', copy ? copy.results : ['목표일까지 납입 기회','더 모을 금액','월 저축액'], [copy ? format.format(months) : months + '회', won(remaining), won(monthly)]);
-            byId('interest-link').hash = new URLSearchParams({months, monthly}).toString();
+            if (interestLink) {
+                interestLink.hash = new URLSearchParams({months, monthly}).toString();
+                interestLink.hidden = false;
+            }
         }
     };
     function invalidate() {
         result.hidden = true;
         byId('finance-error').textContent = '';
+        if (goalMode) {
+            byId('goal-rows').replaceChildren();
+            const message = byId('goal-status');
+            message.textContent = '';
+            message.hidden = true;
+            if (interestLink) {
+                interestLink.setAttribute('href', interestHref);
+                interestLink.hidden = true;
+            }
+        }
     }
     function onEdit() {
         const previousInvalid = form.querySelector('[aria-invalid]');
         if (previousInvalid) {
             previousInvalid.removeAttribute('aria-invalid');
-            previousInvalid.removeAttribute('aria-describedby');
+            if (previousInvalid.id === 'goal-monthly') {
+                previousInvalid.setAttribute('aria-describedby', 'goal-date-help');
+            } else {
+                previousInvalid.removeAttribute('aria-describedby');
+            }
         }
         if (tool === 'deposit_interest_calculator' && form.checkValidity()) {
             calculators.deposit_interest_calculator();
@@ -149,9 +205,10 @@
         if (form.noValidate && !form.checkValidity()) {
             const invalid = form.querySelector('input:invalid');
             invalid.setAttribute('aria-invalid', 'true');
-            invalid.setAttribute('aria-describedby', 'finance-error');
-            byId('finance-error').textContent = invalid.validity.valueMissing
-                ? copy.required : errors.invalid_parameters;
+            invalid.setAttribute('aria-describedby',
+                invalid.id === 'goal-monthly' ? 'goal-date-help finance-error' : 'finance-error');
+            byId('finance-error').textContent = dateMode() ? goalDateCopy.invalid_parameters
+                : invalid.validity.valueMissing ? copy.required : errors.invalid_parameters;
             invalid.focus();
             return;
         }
@@ -160,7 +217,8 @@
             result.hidden = false;
             byId('finance-heading').focus();
         } catch (error) {
-            byId('finance-error').textContent = errors[error.message] || errors.invalid_parameters;
+            const activeErrors = dateMode() ? goalDateCopy : errors;
+            byId('finance-error').textContent = activeErrors[error.message] || activeErrors.invalid_parameters;
         }
     });
     form.querySelector('fieldset').disabled = false;

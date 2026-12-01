@@ -333,6 +333,22 @@
       ]
     },
     "savings_goal_calculator": {
+      "goal_date": {
+        "mode_label": "Modo de cálculo",
+        "monthly_mode": "Ahorro mensual",
+        "date_mode": "Fecha estimada",
+        "monthly_amount": "Aportación mensual (KRW)",
+        "help": "Parte del saldo justo antes de la primera aportación. Aporta el mismo importe desde esa fecha y repite el mismo día de cada mes. Si un mes no tiene ese día, usa el último del mes. El cálculo excluye intereses e impuestos.",
+        "count": "Aportaciones necesarias",
+        "date": "Fecha estimada para alcanzar la meta",
+        "already_reached": "El dinero que ya has ahorrado cubre tu meta.",
+        "no_progress": "Con una aportación mensual de 0 KRW no alcanzarás la meta.",
+        "term_limit": "Alcanzar la meta requeriría más de 600 aportaciones. El cálculo admite hasta 600.",
+        "date_range": "La fecha estimada para alcanzar la meta es posterior al año 9999.",
+        "invalid_parameters": "Revisa los importes y la fecha de la primera aportación.",
+        "example_heading": "Ejemplo de cálculo de la fecha",
+        "example": "Si empiezas con 0 KRW y aportas 400.000 KRW al mes desde el 31 de enero de 2027, alcanzarás tu meta de 1.000.000 KRW con la tercera aportación, el 31 de marzo de 2027."
+      },
       "title": "Calculadora de ahorro para una meta | AgeCalc",
       "h1": "Calculadora de ahorro para una meta",
       "description": "Calcula cuántas aportaciones mensuales puedes hacer antes de la fecha objetivo y cuánto necesitas ahorrar cada mes en wones coreanos.",

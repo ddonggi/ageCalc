@@ -341,6 +341,22 @@
       ]
     },
     "savings_goal_calculator": {
+      "goal_date": {
+        "mode_label": "Modo de cálculo",
+        "monthly_mode": "Economia mensal",
+        "date_mode": "Data prevista",
+        "monthly_amount": "Aporte mensal (KRW)",
+        "help": "Considere o saldo logo antes do primeiro aporte. A partir dessa data, deposite o mesmo valor no mesmo dia de cada mês. Se o mês não tiver esse dia, use o último dia. O cálculo exclui juros e impostos.",
+        "count": "Aportes necessários",
+        "date": "Data estimada para atingir a meta",
+        "already_reached": "O valor que você já guardou cobre a meta.",
+        "no_progress": "Com um aporte mensal de 0 KRW, você não atinge a meta.",
+        "term_limit": "Para atingir a meta, seriam necessários mais de 600 aportes. O cálculo considera até 600.",
+        "date_range": "A data estimada para atingir a meta ultrapassa o ano de 9999.",
+        "invalid_parameters": "Confira os valores e a data do primeiro aporte.",
+        "example_heading": "Exemplo de cálculo da data",
+        "example": "Se você começar com 0 KRW e guardar 400.000 KRW por mês a partir de 31 de janeiro de 2027, vai atingir a meta de 1.000.000 KRW no terceiro aporte, em 31 de março de 2027."
+      },
       "title": "Calculadora de meta de economia | AgeCalc",
       "h1": "Calculadora de meta de economia",
       "description": "Descubra quantos aportes mensais cabem antes da sua data-alvo e quanto guardar por mês em won sul-coreano para atingir a meta.",

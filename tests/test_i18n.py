@@ -90,6 +90,46 @@ class LocalizedPageTests(unittest.TestCase):
                     self.assertNotIn('qa-private', html)
                     self.assertNotRegex(html, r'<script[^>]+src="[^"]*(?:clarity\.ms|googletagmanager|googlesyndication)')
 
+    def test_savings_goal_date_mode_renders_privately_in_all_six_languages(self):
+        for lang, prefix in LANGUAGES.items():
+            directory = f'/{prefix}' if prefix else ''
+            path = directory + '/savings-goal-calculator'
+            with self.subTest(lang=lang):
+                self.client.set_cookie('cookieConsent', 'accepted')
+                response = self.client.get(path + '?monthly=qa-private-savings')
+                self.assertEqual(200, response.status_code)
+                self.assertEqual('no-referrer', response.headers['Referrer-Policy'])
+                self.assertEqual('noindex, follow', response.headers['X-Robots-Tag'])
+                self.assertEqual('no-store', response.headers['Cache-Control'])
+                self.assertEqual(405, self.client.post(path).status_code)
+                html = response.get_data(as_text=True)
+                markup = Markup(html)
+                self.assertNotIn('qa-private-savings', html)
+                self.assertEqual([lang], [entry['lang'] for entry in markup.attrs('html')])
+                self.assertEqual(1, len(markup.attrs('select', id='goal-mode')))
+                self.assertEqual(1, len(markup.attrs('input', id='goal-monthly')))
+                self.assertTrue(all('name' not in attrs for attrs in markup.attrs('input')))
+                self.assertEqual([directory + '/deposit-interest-calculator'],
+                                 [a['href'] for a in markup.attrs('a', id='interest-link')])
+                match = re.search(r'<script id="goal-date-copy"[^>]*>(.*?)</script>', html, re.S)
+                self.assertIsNotNone(match)
+                self.assertEqual(catalog(lang)['pages']['savings_goal_calculator']['goal_date'], json.loads(match[1]))
+                self.assertNotRegex(html, r'<script[^>]+src="[^"]*(?:clarity\.ms|googletagmanager|googlesyndication)')
+
+    def test_korean_savings_goal_omits_referrer_without_changing_other_finance_pages(self):
+        for suffix in ('', '?target=private-savings-sentinel'):
+            with self.subTest(query=bool(suffix)):
+                response = self.client.get('/savings-goal-calculator' + suffix)
+                self.assertEqual(200, response.status_code)
+                self.assertEqual('no-referrer', response.headers['Referrer-Policy'])
+                if suffix:
+                    self.assertEqual('noindex, follow', response.headers['X-Robots-Tag'])
+                    self.assertEqual('no-store', response.headers['Cache-Control'])
+                    self.assertNotIn('private-savings-sentinel', response.get_data(as_text=True))
+        for path in ('/deposit-interest-calculator', '/hourly-pay-calculator', '/percentage-calculator'):
+            with self.subTest(path=path):
+                self.assertEqual('strict-origin-when-cross-origin', self.client.get(path).headers['Referrer-Policy'])
+
     def test_time_duration_modes_preserve_private_calculation_across_languages(self):
         for lang, prefix in LANGUAGES.items():
             path = (f'/{prefix}' if prefix else '') + '/time-duration-calculator'

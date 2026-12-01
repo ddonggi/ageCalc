@@ -1,0 +1,26 @@
+{% macro mode(copy) %}
+<label for="goal-mode">{{ copy.mode_label }}
+    <select id="goal-mode">
+        <option value="monthly">{{ copy.monthly_mode }}</option>
+        <option value="date">{{ copy.date_mode }}</option>
+    </select>
+</label>
+{% endmacro %}
+
+{% macro fields(end_label, copy) %}
+<label for="end">{{ end_label }}
+    <input type="date" min="1000-01-01" max="9999-12-31" id="end" required>
+</label>
+<label for="goal-monthly" hidden>{{ copy.monthly_amount }}
+    <input type="number" min="0" max="100000000000" step="1" id="goal-monthly" required disabled aria-describedby="goal-date-help">
+</label>
+{% endmacro %}
+
+{% macro help(forward, copy) %}
+<span id="goal-monthly-help">{{ forward }}</span>
+<span id="goal-date-help" hidden>{{ copy.help }}</span>
+{% endmacro %}
+
+{% macro example(copy) %}
+<h2>{{ copy.example_heading }}</h2><p>{{ copy.example }}</p>
+{% endmacro %}

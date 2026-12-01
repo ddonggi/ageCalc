@@ -1,6 +1,7 @@
 {% import 'partials/sketch-localized.html' as sketch with context %}
 {% from 'sketch-icons.html' import sprite %}
 {% from 'partials/finance-fields.html' import number %}
+{% import 'partials/savings-goal-date.html' as goal_date %}
 <!DOCTYPE html>
 <html lang="{{ locale_code }}">
 <head>
@@ -27,6 +28,9 @@
         'required': ui.required, 'errors': copy.errors, 'results': copy.get('results', []),
         'modes': copy.get('modes', {})
     } | tojson }}</script>
+    {% if page_key == 'savings_goal_calculator' %}
+    <script id="goal-date-copy" type="application/json" nonce="{{ csp_nonce }}">{{ copy.goal_date | tojson }}</script>
+    {% endif %}
     <script src="{{ versioned_static('js/finance-math.js') }}" defer></script>
     <script src="{{ versioned_static('js/finance-form.js') }}" defer></script>
 </head>
@@ -68,14 +72,14 @@
                         {{ number('allowance', copy.fields.allowance, 0, 100000000000) }}
                         {{ number('deduction', copy.fields.deduction, 0, 100000000000) }}
                     {% elif page_key == 'savings_goal_calculator' %}
+                        {{ goal_date.mode(copy.goal_date) }}
                         {{ number('target', copy.fields.target, 10000000, 100000000000, 1) }}
                         {{ number('saved', copy.fields.saved, 0, 100000000000) }}
-                        {% for field in ('start', 'end') %}
-                        <label>{{ copy.fields[field] }}<input type="date" min="1000-01-01" max="9999-12-31" id="{{ field }}" required></label>
-                        {% endfor %}
+                        <label>{{ copy.fields.start }}<input type="date" min="1000-01-01" max="9999-12-31" id="start" required></label>
+                        {{ goal_date.fields(copy.fields.end, copy.goal_date) }}
                     {% endif %}
                     </div>
-                    <p>{{ copy.help }}</p>
+                    <p>{% if page_key == 'savings_goal_calculator' %}{{ goal_date.help(copy.help, copy.goal_date) }}{% else %}{{ copy.help }}{% endif %}</p>
                     <div class="global-actions"><button type="submit">{{ ui.calculate }}</button></div>
                 </fieldset>
             </form>
@@ -93,9 +97,10 @@
             {% elif page_key == 'hourly_pay_calculator' %}
                 <dl id="pay-rows"></dl>
             {% elif page_key == 'savings_goal_calculator' %}
+                <p id="goal-status" hidden></p>
                 <dl id="goal-rows"></dl>
                 {% for tool in global_nav if tool.key == 'deposit_interest_calculator' %}
-                <a id="interest-link" href="{{ tool.url }}">{{ copy.interest_link }}</a>
+                <a id="interest-link" href="{{ tool.url }}" hidden>{{ copy.interest_link }}</a>
                 {% endfor %}
             {% endif %}
         </section>
@@ -106,6 +111,9 @@
                 {% for paragraph in section.paragraphs %}<p>{{ paragraph }}</p>{% endfor %}
             </section>
             {% endfor %}
+            {% if page_key == 'savings_goal_calculator' %}
+            <section>{{ goal_date.example(copy.goal_date) }}</section>
+            {% endif %}
             <section><h2>{{ ui.faq }}</h2>
                 {% for faq in copy.faq %}<details><summary>{{ faq.question }}</summary><p>{{ faq.answer }}</p></details>{% endfor %}
             </section>
