@@ -1,0 +1,112 @@
+{% extends 'planner-base.html' %}
+{% from 'partials/photo-pay-fields.html' import month_select, sources %}
+{% block title %}4대보험 계산기{% endblock %}
+{% block description %}2026년 한국 직장가입자의 국민연금, 건강보험과 장기요양보험, 고용보험, 산재보험을 근로자·사업주 부담으로 나눠 계산합니다.{% endblock %}
+{% block intro %}보험료 적용 월과 보수를 입력해 급여에서 공제될 보험료를 보고, 사업장 규모와 업종을 골라 사업주 부담까지 계산하세요.{% endblock %}
+{% block scripts %}<script defer src="{{ versioned_static('js/photo-pay.js') }}"></script>{% endblock %}
+{% block content %}
+<section class="global-panel" aria-labelledby="photo-pay-form-heading">
+    <h2 id="photo-pay-form-heading">직장가입자 월 보험료</h2>
+    <noscript><p>월 보험료를 계산하려면 JavaScript를 켜 주세요.</p></noscript>
+    <form data-photo-pay="insurance" autocomplete="off">
+        <fieldset disabled>
+            <legend>월 보수와 사업장 조건</legend>
+            <div class="planner-fields">
+                {{ month_select() }}
+                <label>보험료 산정 월 보수 (원)
+                    <input name="amount" type="number" inputmode="numeric" min="1" max="1000000000" step="1" required aria-describedby="photo-insurance-basis">
+                </label>
+                <label>사업주 고용안정·직업능력개발 요율
+                    <select name="training">
+                        <option value="25">0.25% · 150명 미만</option>
+                        <option value="45">0.45% · 150명 이상 우선지원대상기업</option>
+                        <option value="65">0.65% · 그 외 150~999명</option>
+                        <option value="85">0.85% · 그 외 1,000명 이상 또는 국가·지자체 직접 사업</option>
+                    </select>
+                </label>
+                <label>산재 고시상 사업 종류
+                    <select name="industry" aria-describedby="photo-industry-help">
+                        <option value="">업종 선택 또는 건너뛰기</option>
+                        <optgroup label="서비스·운수">
+                            <option value="8">도소매·음식·숙박업 · 0.8%</option>
+                            <option value="6">전문·보건·교육·여가 관련 서비스업 · 0.6%</option>
+                            <option value="8">시설관리 및 사업지원 서비스업 · 0.8%</option>
+                            <option value="7">부동산 및 임대업 · 0.7%</option>
+                            <option value="5">금융 및 보험업 · 0.5%</option>
+                            <option value="8">철도·항공·창고·운수 관련 서비스업 · 0.8%</option>
+                            <option value="18">육상 및 수상운수업 · 1.8%</option>
+                            <option value="9">통신업 · 0.9%</option>
+                            <option value="9">국가 및 지방자치단체의 사업 · 0.9%</option>
+                            <option value="8">기타의 각종사업 · 0.8%</option>
+                        </optgroup>
+                        <optgroup label="제조업">
+                            <option value="16">식료품 제조업 · 1.6%</option>
+                            <option value="11">섬유 및 섬유제품 제조업 · 1.1%</option>
+                            <option value="20">목재 및 종이제품 제조업 · 2.0%</option>
+                            <option value="9">출판·인쇄·제본업 · 0.9%</option>
+                            <option value="13">화학 및 고무제품 제조업 · 1.3%</option>
+                            <option value="7">의약품·화장품·연탄·석유제품 제조업 · 0.7%</option>
+                            <option value="13">기계기구·금속·비금속광물제품 제조업 · 1.3%</option>
+                            <option value="10">금속제련업 · 1.0%</option>
+                            <option value="6">전기기계기구·정밀기구·전자제품 제조업 · 0.6%</option>
+                            <option value="24">선박건조 및 수리업 · 2.4%</option>
+                            <option value="12">수제품 및 기타제품 제조업 · 1.2%</option>
+                        </optgroup>
+                        <optgroup label="건설·공공설비·광업·농림어업">
+                            <option value="35">건설업 · 3.5%</option>
+                            <option value="7">전기·가스·증기·수도사업 · 0.7%</option>
+                            <option value="185">석탄광업 및 채석업 · 18.5%</option>
+                            <option value="57">석회석·금속·비금속·기타광업 · 5.7%</option>
+                            <option value="20">농업 · 2.0%</option>
+                            <option value="58">임업 · 5.8%</option>
+                            <option value="27">어업 · 2.7%</option>
+                        </optgroup>
+                    </select>
+                </label>
+            </div>
+            <p id="photo-insurance-basis">공단에 신고하는 보험료 산정 기준 보수를 입력하세요. 세전 급여와 다를 수 있습니다. 이 계산기는 보험별 신고액이 모두 같다고 가정합니다.</p>
+            <p id="photo-industry-help">업종 요율에는 통상 출퇴근재해 요율 0.06%를 더합니다. 업종을 모르면 비워 두고 근로자 부담부터 확인하세요.</p>
+            <button class="btn btn-primary" type="submit">보험료 계산하기</button>
+        </fieldset>
+    </form>
+    <p id="photo-pay-status" role="status"></p>
+</section>
+<section class="global-panel" id="photo-pay-result" aria-labelledby="photo-pay-result-heading" hidden>
+    <h2 id="photo-pay-result-heading" tabindex="-1">예상 월 보험료</h2>
+    <div class="planner-scroll"><table>
+        <thead><tr><th scope="col">항목</th><th scope="col">근로자</th><th scope="col">사업주</th></tr></thead>
+        <tbody>
+            {% for key, label in [('pension', '국민연금'), ('health', '건강보험'), ('care', '장기요양보험')] %}
+            <tr><th scope="row">{{ label }}</th><td data-pay-output="{{ key }}"></td><td data-pay-output="{{ key }}"></td></tr>
+            {% endfor %}
+            <tr><th scope="row">고용보험</th><td data-pay-output="employment"></td><td data-pay-output="employerEmployment"></td></tr>
+            <tr><th scope="row">산재보험</th><td>0원</td><td data-pay-output="accident"></td></tr>
+        </tbody>
+        <tfoot><tr><th scope="row">월 부담 합계</th><td data-pay-output="workerTotal"></td><td data-pay-output="employerTotal"></td></tr></tfoot>
+    </table></div>
+    <p>사업주 고용보험료에는 실업급여 보험료와 고용안정·직업능력개발 보험료를 합산합니다.</p>
+</section>
+<section class="global-panel direct-answer">
+    <h2>월 보수 300만 원이면 4대보험은 얼마인가요?</h2>
+    <p>2026년 12월에 보험료 산정 보수가 300만 원인 일반 근로자는 월 291,520원을 부담합니다. 국민연금 142,500원, 건강보험 107,850원, 장기요양보험 14,170원, 고용보험 27,000원입니다. 도소매·음식·숙박업에 속하고 상시근로자가 150명 미만이라면 사업주 부담은 산재보험료 25,800원을 포함해 324,820원입니다.</p>
+    <h3>보험료 적용 월을 고르는 이유</h3>
+    <p>국민연금 기준소득월액의 상·하한은 7월에 바뀝니다. 2026년 1~6월에는 40만~637만 원, 7~12월에는 41만~659만 원을 적용합니다. 국민연금 보험료는 기준소득월액을 천 원 단위로 내린 뒤 그 범위 안에서 계산합니다. 두 기간 모두 근로자와 사업주가 각각 4.75%를 부담합니다. 같은 급여라도 상한을 넘는다면 6월과 7월의 결과가 달라질 수 있습니다.</p>
+    <h3>건강보험과 장기요양보험을 계산하는 순서</h3>
+    <p>일반 직장가입자 건강보험의 부담률은 양쪽 각각 3.595%입니다. 근로자와 사업주의 건강보험료 각각에 하한 10,080원과 상한 4,591,740원을 적용합니다. 그 보험료를 바탕으로 장기요양보험을 산정합니다. 건강보험료가 상한에 도달하면 월 보수가 더 늘어도 두 금액은 같습니다.</p>
+    <h3>산재보험의 업종은 어디에서 확인하나요?</h3>
+    <p class="editorial-disclaimer">직원의 직무나 회사 소개에 나온 업종명만으로 결정하기 어려울 수 있습니다. 근로복지공단에 등록된 사업장 업종을 확인해 고시상 항목을 선택하세요. 산재보험료는 이 화면의 일반 근로자 기준에서 전액 사업주 부담입니다. 사업장별 산재 개별실적요율, 건설업 특례, 보험료 지원·경감, 입사·퇴사월 정산, 연령별 가입 예외는 실제 고지 내역에서 확인하세요.</p>
+</section>
+<section class="editorial-meta">
+    <h2>적용 기간과 공식 자료</h2>
+    <p>2026년 1~12월분 일반 직장가입자 기준을 제공하며, 2026년 12월 1일에 공식 자료를 확인했습니다. 2027년분은 해당 연도 기준 전체를 확인한 뒤 적용할 수 있습니다. 결과는 월 보수에 각 요율을 적용한 추정치입니다. 입력값은 브라우저에서 계산합니다.</p>
+    {{ sources() }}
+    <p><a href="https://www.law.go.kr/conAdmrulByLsPop.do?lsiSeq=247481">고용노동부 2026년 사업종류별 산재보험료율 고시</a></p>
+</section>
+<nav class="related-paths" aria-label="관련 급여 계산기">
+    <h2>관련 급여 계산기</h2>
+    <ul>
+        <li><a href="{{ url_for('salary_calculator') }}">연봉·월급 환산과 예상 실수령액</a></li>
+        <li><a href="{{ url_for('hourly_pay_calculator') }}">시급과 근무시간으로 기본급 계산</a></li>
+    </ul>
+</nav>
+{% endblock %}

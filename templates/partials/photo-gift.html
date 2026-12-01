@@ -1,0 +1,67 @@
+{% extends 'partials/photo-tax.html' %}
+{% block title %}증여세 계산기{% endblock %}
+{% block description %}국내 거주자가 현금을 증여받았을 때 관계별 공제, 최근 10년 증여, 기납부세액을 반영해 예상 증여세를 계산합니다.{% endblock %}
+{% block intro %}국내 거주자가 현금을 받은 경우, 관계별 공제와 최근 10년 증여 내역을 반영해 예상 증여세를 확인하세요.{% endblock %}
+{% block calculator %}gift{% endblock %}
+{% block form_heading %}이번 증여와 수증자 관계{% endblock %}
+{% block form_legend %}일반 현금 증여 기준{% endblock %}
+{% block submit_label %}예상 증여세 계산{% endblock %}
+{% block fields %}
+<p>수증자는 증여를 받는 사람입니다. 혼인·출산 공제와 세대생략 할증이 없는 현금 증여에 적용합니다.</p>
+<div class="planner-fields">
+    {{ amount_input('photo-tax-amount', '이번에 받은 현금') }}
+    <label for="photo-tax-relationship">수증자 기준으로 본 증여자
+        <select id="photo-tax-relationship" required>
+            <option value="">관계를 선택하세요</option>
+            <option value="spouse">법률상 배우자</option>
+            <option value="ancestorAdult">직계존속에게 받은 성인</option>
+            <option value="ancestorMinor">직계존속에게 받은 미성년자</option>
+            <option value="descendant">직계비속 (자녀 등)</option>
+            <option value="relative">그 밖의 4촌 이내 혈족 또는 3촌 이내 인척</option>
+            <option value="other">그 밖의 관계</option>
+        </select>
+    </label>
+</div>
+<details>
+    <summary>최근 10년 증여와 이미 사용한 공제 입력</summary>
+    <div class="planner-fields">
+        {{ amount_input('photo-tax-past', '같은 증여자의 이전 증여금', '직계존속이 준 경우 그 직계존속의 배우자가 준 금액도 포함하세요.', false) }}
+        {{ amount_input('photo-tax-past-deduction', '같은 증여자의 이전 일반 공제액', '위의 이전 증여에서 실제 적용한 증여재산공제입니다.', false) }}
+        {{ amount_input('photo-tax-other-deduction', '다른 증여자의 이전 일반 공제액', '같은 공제 범주에 속한 다른 증여자로부터 받은 증여에서 이미 사용한 공제만 입력하세요.', false) }}
+        {{ amount_input('photo-tax-previous-tax', '합산하는 이전 증여의 산출세액', '납부액 대신 이전 신고서의 공제 전 산출세액을 입력하세요. 합산 대상에 세금이 없었다면 0원을 입력할 수 있습니다.', false) }}
+    </div>
+</details>
+<p><label><input id="photo-tax-timely" type="checkbox" checked> 기한 내 신고세액공제 3% 적용</label></p>
+{% endblock %}
+{% block result_rows %}
+{{ amount_row('payable', '이번 증여의 예상 납부세액') }}
+{{ amount_row('added', '합산한 과거 증여금') }}
+{{ amount_row('deduction', '이번에 적용한 증여재산공제') }}
+{{ amount_row('base', '합산 과세표준') }}
+{{ amount_row('assessed', '산출세액') }}
+{{ amount_row('previousCredit', '이전 증여에 대한 세액공제') }}
+{{ amount_row('filingCredit', '기한 내 신고세액공제') }}
+{% endblock %}
+{% block guide %}
+<section class="global-panel direct-answer">
+    <h2>성인 자녀에게 현금 1억 원을 주면?</h2>
+    <p>최근 10년 동안 직계존속에게 받은 증여가 없고 다른 특례가 없다면, 1억 원에서 기본공제 5,000만 원을 뺍니다. 과세표준 5,000만 원에 세율 10%를 적용하면 산출세액은 500만 원입니다. 기한 안에 신고해 3%인 15만 원을 공제받으면 예상 납부세액은 485만 원입니다. 미성년 수증자가 직계존속으로부터 받는 기본공제 한도는 2,000만 원입니다.</p>
+</section>
+<section class="global-panel">
+    <h2>최근 10년 증여를 입력하는 방법</h2>
+    <p>같은 증여자에게 최근 10년간 받은 증여금의 합계가 1,000만 원 이상이면 이번 증여와 합산합니다. 아버지가 증여한다면 아버지와 그 배우자가 준 금액을 합쳐 입력합니다. 증여재산공제는 관계 범주별 10년 한도라서, 합산할 증여가 없는 경우에도 앞서 사용한 공제액만큼 이번 한도가 줄어들 수 있습니다. 할아버지에게 받은 증여에서 직계존속 공제를 쓴 내역이 있다면 아버지가 증여할 때 ‘다른 증여자의 이전 일반 공제액’에 입력합니다.</p>
+    <p>합산되는 과거 증여에 이미 산출된 세금은 또 내지 않도록 한도 안에서 공제합니다. 이 한도는 합산 산출세액에서 과거 증여의 과세표준이 차지하는 비율을 적용해 구합니다. 합산 과세표준이 50만 원 미만이면 증여세가 부과되지 않습니다. 기한 내 신고세액공제는 이전 증여 관련 세액공제 후 남은 금액에 적용합니다.</p>
+    <details><summary>신고기한과 별도 확인이 필요한 증여는?</summary>
+        <p class="editorial-disclaimer">일반 증여는 증여받은 날이 속한 달의 말일부터 3개월 이내에 신고합니다. 여기서는 일반 국내 현금 증여를 계산하며 혼인·출산 추가 공제, 세대생략 할증, 비거주자, 부동산·부담부증여, 증여자가 대신 내주는 세금, 가산세는 홈택스에서 별도 확인해야 합니다.</p>
+    </details>
+</section>
+{% endblock %}
+{% block sources %}
+<li><a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7960">국세청 증여세 가산액·공제·세율 안내</a></li>
+<li><a href="https://www.nts.go.kr/nts/na/ntt/selectNttList.do?bbsId=50839&amp;nttSn=1346298">국세청 홈택스 현금 증여 간편신고 안내</a></li>
+<li><a href="https://www.law.go.kr/LSW/lsInfoP.do?ancYnChk=0&amp;efYd=20260101&amp;joNo=002100&amp;lsiSeq=280353">상속세 및 증여세법 제47·53·55·56·58·68·69조</a></li>
+{% endblock %}
+{% block related %}
+<li><a href="{{ url_for('lottery_tax_calculator') }}">로또 당첨금의 세후 수령액 계산하기</a></li>
+<li><a href="{{ url_for('savings_goal_calculator') }}">목돈 목표에 필요한 월 저축액 계산하기</a></li>
+{% endblock %}

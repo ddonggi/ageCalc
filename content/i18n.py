@@ -8,14 +8,17 @@ from datetime import date
 
 from flask import g, make_response, redirect, render_template, request
 
-from content.hub_pages import HUB_PAGE_BY_KEY
+from content.hub_pages import HUB_PAGE_BY_KEY, NAVIGATION_HUBS
 from content.locale_config import LOCALE_CONFIG, LOCALE_FEATURES, locale_path
 from content.page_registry import FINANCE_CALCULATOR_KEYS, PRIVACY_NO_THIRD_PARTY_PATHS, PUBLIC_PAGE_REGISTRY
 from content.regional_pages import REGIONAL_COPY, regional_copy
+from content.photo_lifestyle_copy import COPY as LIFESTYLE_COPY
+from content.photo_wellness_copy import COPY as WELLNESS_COPY
 from models.regional_calculators import calculate as calculate_regional
 
 TRANSLATION_ROOT = Path(__file__).resolve().parent.parent / 'translations'
 PAGE_BY_KEY = {page['key']: page for page in PUBLIC_PAGE_REGISTRY}
+PHOTO_PAGE_COPY = {**WELLNESS_COPY, **LIFESTYLE_COPY}
 
 
 @lru_cache(maxsize=None)
@@ -29,7 +32,14 @@ def supported_locales(page):
     return tuple(page.get('supported_locales', ('ko',)))
 
 
+def has_page_copy(page_key, locale):
+    return ((page_key, locale) in REGIONAL_COPY or (page_key, locale) in PHOTO_PAGE_COPY
+            or page_key in catalog(locale)['pages'])
+
+
 def page_copy(page_key, locale):
+    if (page_key, locale) in PHOTO_PAGE_COPY:
+        return PHOTO_PAGE_COPY[page_key, locale]
     if (page_key, locale) in REGIONAL_COPY:
         return regional_copy(page_key, locale)
     return catalog(locale)['pages'][page_key]
@@ -102,7 +112,7 @@ def _leaf_strings(value, path=''):
     if isinstance(value, dict):
         for key, item in value.items():
             yield from _leaf_strings(item, f'{path}.{key}')
-    elif isinstance(value, list):
+    elif isinstance(value, (list, tuple)):
         for index, item in enumerate(value):
             yield from _leaf_strings(item, f'{path}[{index}]')
     elif isinstance(value, str):
@@ -173,15 +183,24 @@ def validate_translations():
                 raise ValueError(f'Duplicate locale URL: {path}')
             paths.add(path)
             if locale != 'ko' or (page.get('localization') or {}).get('register_ko'):
-                if page['key'] not in catalog(locale)['pages'] and (page['key'], locale) not in REGIONAL_COPY:
+                if not has_page_copy(page['key'], locale):
                     raise ValueError(f'Missing page translation: {locale}/{page["key"]}')
                 # Compare only real language equivalents; a culture-specific page
                 # need not exist in English or in every other foreign catalog.
                 reference_locale = next(
                     code for code in supported_locales(page)
-                    if (page['key'], code) in REGIONAL_COPY or page['key'] in catalog(code)['pages']
+                    if has_page_copy(page['key'], code)
                 )
-                validate_section(page_copy(page['key'], locale), page_copy(page['key'], reference_locale), locale)
+                actual = page_copy(page['key'], locale)
+                baseline = page_copy(page['key'], reference_locale)
+                if (page['key'], locale) in WELLNESS_COPY:
+                    variable = {'notes', 'sources', 'categories'}
+                    for key in variable.intersection(actual):
+                        if not actual[key] or not all(value.strip() for _, value in _leaf_strings(actual[key])):
+                            raise ValueError(f'Invalid translation: {locale}/{page["key"]}/{key}')
+                    actual = {key: value for key, value in actual.items() if key not in variable}
+                    baseline = {key: value for key, value in baseline.items() if key not in variable}
+                validate_section(actual, baseline, locale)
 
 
 def _regional_display(page_key, locale, result):
@@ -224,7 +243,9 @@ def register_localized_routes(app, base_url):
         canonical_path = localized_url(page_key, locale)
         g.page_canonical_url = base_url + canonical_path
         private_input_page = canonical_path in PRIVACY_NO_THIRD_PARTY_PATHS
-        if request.query_string and (page_key in FINANCE_CALCULATOR_KEYS or page_key == 'time_duration_calculator'):
+        if request.query_string and (page_key in FINANCE_CALCULATOR_KEYS
+                                     or page_key == 'time_duration_calculator'
+                                     or (page_key, locale) in PHOTO_PAGE_COPY):
             g.result_query_noindex = True
             g.private_result_query = True
         resources = catalog(locale)
@@ -236,19 +257,25 @@ def register_localized_routes(app, base_url):
         for candidate in PUBLIC_PAGE_REGISTRY:
             if locale not in supported_locales(candidate) or not candidate.get('localization'):
                 continue
-            translated = (
-                (candidate['key'], locale) in REGIONAL_COPY
-                or candidate['key'] in resources['pages']
-            )
+            translated = has_page_copy(candidate['key'], locale)
             label = page_copy(candidate['key'], locale)['h1'] if translated else candidate['title']
             nav.append({'key': candidate['key'], 'url': localized_url(candidate['key'], locale), 'label': label})
         available = {item['key']: item for item in nav}
-        new_tools = []
-        if page_key == 'hub:new-calculators':
-            for link in HUB_PAGE_BY_KEY[page['hub']]['tool_links']:
-                key = link['endpoint']
-                if key in available:
-                    new_tools.append({**available[key], 'summary': page_copy(key, locale)['description']})
+        category_keys = [f"hub:{hub['key']}" for hub in NAVIGATION_HUBS]
+        global_categories = [available[key] for key in category_keys if key in available]
+        category_tools = []
+        if page_key.startswith('hub:'):
+            if page_key == 'hub:new-calculators':
+                keys = category_keys
+            else:
+                keys = [link['endpoint'] for link in HUB_PAGE_BY_KEY[page['hub']]['tool_links']]
+                if page['hub'] == 'education':
+                    keys.append('school_year')
+            category_tools = [
+                {**available[key], 'summary': page_copy(key, locale)['description']}
+                for key in keys if key in available
+            ]
+        nav = [tool for tool in nav if not tool['key'].startswith('hub:')]
         # Reverse links also surface relevant localized tools when a domestic tool
         # in the original recommendation list is unavailable in this language.
         related_keys = dict.fromkeys((*page['related_endpoints'], *(
@@ -293,7 +320,7 @@ def register_localized_routes(app, base_url):
         response = make_response(render_template(
             page['localization']['template'], copy=copy, ui=ui,
             finance_nav=[available[key] for key in FINANCE_CALCULATOR_KEYS if key in available],
-            new_tools=new_tools, global_nav=nav, related_tools=related_tools, global_schema=schema, page_key=page_key,
+            category_tools=category_tools, global_categories=global_categories, global_nav=nav, related_tools=related_tools, global_schema=schema, page_key=page_key,
             global_breadcrumbs=breadcrumb_items,
             global_home=localized_url(home_key, locale),
             private_input_page=private_input_page,

@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>{{ copy.title }}</title>
     <meta name="description" content="{{ copy.description }}">
-    {% if adsense_review_mode %}<meta name="robots" content="noindex,follow" />{% endif %}
+    {% if adsense_review_mode or page_key == "hub:new-calculators" %}<meta name="robots" content="noindex,follow" />{% endif %}
     <link rel="canonical" href="{{ page_canonical_url }}">
     {% include 'partials/hreflang.html' %}
     <meta property="og:type" content="website">
@@ -38,7 +38,7 @@
         </nav>
         {{ sketch.hero() }}
         <nav class="global-next new-calculator-list" aria-label="{{ copy.h1 }}">
-            <ul>{% for tool in new_tools %}
+            <ul>{% for tool in category_tools %}
                 <li><a href="{{ tool.url }}">
                     <span><strong>{{ tool.label }}</strong><small>{{ tool.summary }}</small></span>
                     <span aria-hidden="true">→</span>

@@ -20,7 +20,7 @@
     </a>
 
     <nav class="mega-nav" aria-label="계산 카테고리 메뉴">
-        {% for hub in life_hubs %}
+        {% for hub in header_hubs %}
         <a class="hub-nav-direct{% if current_hub_key == hub.key %} is-active{% endif %}"
             data-hub-key="{{ hub.key }}" href="{{ hub.path }}"{% if current_hub_key == hub.key %} aria-current="{{ 'page' if current_endpoint == 'life_hub' else 'location' }}"{% endif %}>{{ hub.nav_label }}</a>
         {% endfor %}

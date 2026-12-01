@@ -129,11 +129,53 @@
         "invalid_work_minutes": "Enter a whole number of target minutes from 0 to 59."
       }
     },
+    "hub:age": {
+      "title": "Age | AgeCalc",
+      "h1": "Age",
+      "description": "Find calculators for ages, age differences, and baby months.",
+      "intro": "Find calculators for ages, age differences, and baby months."
+    },
+    "hub:anniversary": {
+      "title": "Dates & anniversaries | AgeCalc",
+      "h1": "Dates & anniversaries",
+      "description": "Count down to an event or calculate the time between dates.",
+      "intro": "Count down to an event or calculate the time between dates."
+    },
+    "hub:finance": {
+      "title": "Money & pay | AgeCalc",
+      "h1": "Money & pay",
+      "description": "Compare savings interest, plan monthly deposits, or calculate hourly pay.",
+      "intro": "Compare savings interest, plan monthly deposits, or calculate hourly pay."
+    },
+    "hub:math": {
+      "title": "Everyday math | AgeCalc",
+      "h1": "Everyday math",
+      "description": "Calculate discounts, proportions, and percentage changes.",
+      "intro": "Calculate discounts, proportions, and percentage changes."
+    },
+    "hub:work-time": {
+      "title": "Work & time | AgeCalc",
+      "h1": "Work & time",
+      "description": "Calculate hours worked or find your clock-out time, including breaks.",
+      "intro": "Calculate hours worked or find your clock-out time, including breaks."
+    },
+    "hub:health-family": {
+      "title": "Health & family | AgeCalc",
+      "h1": "Health & family",
+      "intro": "Explore adult BMI and body-fat estimates or see how ABO blood types can be inherited.",
+      "description": "Explore adult BMI and body-fat estimates or see how ABO blood types can be inherited."
+    },
+    "hub:daily-tools": {
+      "title": "Everyday tools | AgeCalc",
+      "h1": "Everyday tools",
+      "intro": "Pick lunch based on your preferences or come up with a nickname.",
+      "description": "Pick lunch based on your preferences or come up with a nickname."
+    },
     "hub:new-calculators": {
-      "title": "New calculators for savings, pay and percentages | AgeCalc",
-      "h1": "New calculators",
-      "description": "Explore four new calculators for deposit interest, savings goals, hourly pay and percentage changes or discounts. Financial amounts are in Korean won (KRW).",
-      "intro": "Compare interest, plan monthly savings, estimate pay from hours worked or work out a discount. Choose a calculator to get started."
+      "title": "Calculator categories | AgeCalc",
+      "h1": "Calculator categories",
+      "description": "Choose a category to find a calculator for the task you have in mind.",
+      "intro": "Choose a category to find a calculator for the task you have in mind."
     },
     "deposit_interest_calculator": {
       "title": "Deposit and savings interest calculator | AgeCalc",

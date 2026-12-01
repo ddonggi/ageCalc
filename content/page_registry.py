@@ -2,8 +2,9 @@ from __future__ import annotations
 from content.korean_holiday_copy import HOLIDAY_COPY
 
 from content.guide_pages import GUIDE_PAGES
-from content.hub_pages import HUB_PAGE_BY_KEY, HUB_PAGES
+from content.hub_pages import HUB_PAGE_BY_KEY, HUB_PAGES, LOCALIZED_HUB_LOCALES
 from content.locale_config import ALL_LOCALES, locale_path
+from content.photo_tools import GLOBAL_TOOLS, KOREAN_TOOLS, PHOTO_TOOLS
 
 
 FINANCE_CALCULATOR_KEYS = (
@@ -12,6 +13,9 @@ FINANCE_CALCULATOR_KEYS = (
 
 # These are functional equivalents; Korean paths remain the established paths.
 LOCALIZED_PAGE_SETTINGS = {
+    **{key: {'slug': key.replace('_', '-'), 'template': f'partials/{template}.html',
+             'lastmod': '2026-12-01', 'register_ko': True}
+       for key, _, _, _, template, _ in GLOBAL_TOOLS},
     **{key: {'slug': key.replace('_', '-'), 'template': 'partials/finance-localized.html', 'lastmod': '2026-11-30'}
        for key in FINANCE_CALCULATOR_KEYS},
     'lunar_birthday': {'slug': 'lunar-birthday-calculator', 'template': 'partials/regional-calculator.html', 'register_ko': True, 'lastmod': '2026-09-15'},
@@ -35,6 +39,9 @@ LOCALIZED_PAGE_SETTINGS = {
 PRIVACY_NO_THIRD_PARTY_PATHS = frozenset({
     *(locale_path(locale, LOCALIZED_PAGE_SETTINGS[key]['slug'])
       for key in FINANCE_CALCULATOR_KEYS for locale in ALL_LOCALES),
+    *(locale_path(locale, key.replace('_', '-'))
+      for key, _, _, _, _, _ in GLOBAL_TOOLS for locale in ALL_LOCALES),
+    *(locale_path('ko', key.replace('_', '-')) for key, _, _, _, _, _ in KOREAN_TOOLS),
     "/world-time-converter",
     *(locale_path(locale, LOCALIZED_PAGE_SETTINGS['time_duration_calculator']['slug']) for locale in ALL_LOCALES),
     "/weekly-work-hours-calculator",
@@ -138,6 +145,11 @@ def _page(
 
 
 STATIC_PAGE_REGISTRY = (
+    *(_page(key, '/' + key.replace('_', '-'), hub, title, summary,
+            related_endpoints=tuple(other for other, _, _, category, _, _ in PHOTO_TOOLS
+                                    if other != key and category == hub),
+            lastmod='2026-12-01')
+      for key, title, summary, hub, _, _ in PHOTO_TOOLS),
     _page(
         "korean_holiday_calendar", "/korean-holiday-calendar", "anniversary",
         HOLIDAY_COPY["registry_title"], HOLIDAY_COPY["search_intent"],
@@ -625,12 +637,12 @@ HUB_PAGE_REGISTRY = tuple(
         "title": hub["title"],
         "search_intent": f"{hub['title']} 관련 계산기와 기준 탐색",
         "content_action": "keep",
-        "indexable": True,
+        "indexable": hub["key"] != "new-calculators",
         "release_batch": "foundation",
-        **({"supported_locales": ALL_LOCALES, "localization": {
-            "slug": hub["slug"] + "/", "template": "partials/new-calculators.html", "lastmod": "2026-11-30",
-        }} if hub["key"] == "new-calculators" else {}),
-        "lastmod": "2026-11-30" if hub["key"] in {"finance", "math", "new-calculators"} else "2026-06-22",
+        **({"supported_locales": ("ko", *LOCALIZED_HUB_LOCALES[hub["key"]]), "localization": {
+            "slug": hub["slug"] + "/", "template": "partials/new-calculators.html", "lastmod": "2026-12-01" if hub["key"] in {"finance", "health-family", "daily-tools"} else "2026-11-30",
+        }} if hub["key"] in LOCALIZED_HUB_LOCALES else {}),
+        "lastmod": "2026-12-01" if hub["key"] in {"finance", "tax", "health-family", "daily-tools"} else "2026-11-30" if hub["key"] in {"finance", "math", "new-calculators", "work-time", "sports"} else "2026-06-22",
         "priority": "core",
         "related_endpoints": tuple(link["endpoint"] for link in hub["primary_links"]),
         "related_link_groups": _related_link_groups(
@@ -781,7 +793,11 @@ SITEMAP_GROUPS = (
     "pets",
     "finance",
     "math",
-    "new-calculators",
+    "work-time",
+    "sports",
+    "tax",
+    "health-family",
+    "daily-tools",
     "guides",
 )
 

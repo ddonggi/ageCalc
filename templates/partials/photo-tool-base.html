@@ -1,0 +1,56 @@
+{% import 'partials/sketch-localized.html' as sketch with context %}
+{% from 'sketch-icons.html' import sprite %}
+<!doctype html>
+<html lang="{{ locale_code }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ copy.title }}</title>
+    <meta name="description" content="{{ copy.description }}">
+    <link rel="canonical" href="{{ page_canonical_url }}">
+    {% include 'partials/hreflang.html' %}
+    <meta property="og:title" content="{{ copy.title }}">
+    <meta property="og:description" content="{{ copy.description }}">
+    <meta property="og:url" content="{{ page_canonical_url }}">
+    {% for sheet in ('i18n', 'sketch-global', 'sketch-collections', 'planners') %}
+    <link rel="stylesheet" href="{{ versioned_static('css/' ~ sheet ~ '.css') }}">
+    {% endfor %}
+    {% for schema in global_schema if locale_code != 'ko' %}
+    <script type="application/ld+json" nonce="{{ csp_nonce }}">{{ schema | tojson }}</script>
+    {% endfor %}
+    {% block tool_scripts %}{% endblock %}
+</head>
+<body class="global-page sketch-localized" data-disable-clarity="true" data-disable-analytics="true">
+{% if locale_code != 'ko' %}{{ sprite() }}{% endif %}
+<div class="container">
+    {% if locale_code == 'ko' %}
+        {% include 'partials/header.html' %}
+    {% else %}
+        {{ sketch.header() }}
+    {% endif %}
+    <main id="planner">
+        {% if locale_code != 'ko' %}
+        <nav class="breadcrumbs" aria-label="{{ ui.tools }}">
+            {% for item in global_breadcrumbs %}
+            {% if loop.last %}<span aria-current="page">{{ item.label }}</span>
+            {% else %}<a href="{{ item.url }}">{{ item.label }}</a> / {% endif %}
+            {% endfor %}
+        </nav>
+        {% endif %}
+        {{ sketch.hero() }}
+        {% block tool_form %}{% endblock %}
+        {% block tool_notes %}{% endblock %}
+        {{ sketch.related() }}
+    </main>
+    {% if locale_code == 'ko' %}
+        {% include 'partials/footer.html' %}
+    {% else %}
+        <footer class="global-footer">
+            {{ sketch.finance_links() }}
+            <nav>{% for endpoint in ('about', 'contact', 'privacy', 'terms') %}<a href="{{ url_for(endpoint) }}">{{ ui[endpoint] }} ({{ ui.korean_only }})</a>{% endfor %}</nav>
+            <p class="small">© 2026 AgeCalc. {{ ui.copyright }}</p>
+        </footer>
+    {% endif %}
+</div>
+</body>
+</html>

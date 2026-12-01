@@ -3,6 +3,15 @@ KOREAN_REVIEW_PATHS = frozenset('''
 /
 /about
 /contact
+/vat-calculator
+/lottery-tax-calculator
+/gift-tax-calculator
+/four-insurance-calculator
+/salary-calculator
+/bmi-calculator
+/baby-blood-type-calculator
+/lunch-menu-picker
+/nickname-generator
 /references
 /privacy
 /terms
@@ -64,7 +73,7 @@ KOREAN_REVIEW_PATHS = frozenset('''
 /guides/baby-anniversary-calculation-guide
 /guides/parent-child-age-gap-guide
 '''.split())
-GLOBAL_SLUGS = ('deposit-interest-calculator', 'percentage-calculator', 'hourly-pay-calculator', 'savings-goal-calculator', 'age-calculator', 'birthday-dday-calculator', 'd-day', 'baby-months', '100-day-calculator', 'age-gap-calculator', 'days-between-dates', 'date-add-subtract-calculator', 'time-duration-calculator')
+GLOBAL_SLUGS = ('bmi-calculator', 'baby-blood-type-calculator', 'lunch-menu-picker', 'nickname-generator', 'deposit-interest-calculator', 'percentage-calculator', 'hourly-pay-calculator', 'savings-goal-calculator', 'age-calculator', 'birthday-dday-calculator', 'd-day', 'baby-months', '100-day-calculator', 'age-gap-calculator', 'days-between-dates', 'date-add-subtract-calculator', 'time-duration-calculator')
 GLOBAL_PREFIXES = ('en', 'ja', 'es', 'pt-br', 'zh-cn')
 REGIONAL_REVIEW_PATHS = frozenset({
     '/ja/business-days-calculator',

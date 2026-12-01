@@ -15,7 +15,7 @@ from sqlalchemy.orm import sessionmaker
 
 import app as app_module
 import content.guide_pages as guide_pages_module
-from content.hub_pages import HUB_PAGES
+from content.hub_pages import HEADER_HUBS, HUB_PAGES, NAVIGATION_HUBS
 from content.page_registry import PUBLIC_PAGE_REGISTRY
 from app import PUBLIC_SITEMAP_ENDPOINTS, app, _current_local_date
 from tests.i18n_expected import REVIEW_URLS
@@ -545,7 +545,7 @@ assert.strictEqual(publisherRefreshes, 0);
         cases = {
             "age-tools": "나이 계산기",
             "education": "학교 계산기",
-            "anniversary": "기념일 계산기",
+            "anniversary": "기념일·날짜 계산기",
             "pets": "반려동물 계산기",
         }
 
@@ -967,7 +967,7 @@ assert.strictEqual(publisherRefreshes, 0);
                 self.assertIn('"adsense_client": ""', html)
 
         home_html = client.get("/").get_data(as_text=True)
-        for path in ("/age-tools/", "/education/", "/anniversary/", "/pets/", "/finance/", "/math/", "/new-calculators/"):
+        for path in ("/age-tools/", "/education/", "/anniversary/", "/pets/", "/finance/", "/math/", "/work-time/", "/sports/"):
             self.assertIn(f'href="{path}"', home_html)
 
     # This contract checks the reviewed, available snapshot; expiry has separate coverage.
@@ -1247,6 +1247,9 @@ assert.strictEqual(publisherRefreshes, 0);
                 ("school_grade_calculator", "학년 계산기"),
                 ("college_entry_year_calculator", "학번 계산기"),
                 ("grade_birth_year_table", "학년별 나이 계산기"),
+                ("study_plan_calculator", "시험일까지 하루 공부량 계산기"),
+                ("lecture_time_calculator", "인강 배속·완강 시간 계산기"),
+                ("presentation_timer_planner", "발표 시간 배분표"),
             ],
         )
 
@@ -2026,20 +2029,20 @@ assert.doesNotMatch(html, /birth_date=|year=|month=|day=/);
             },
             "education": {
                 "school_grade_calculator", "college_entry_year_calculator",
-                "grade_birth_year_table",
+                "grade_birth_year_table", "study_plan_calculator", "lecture_time_calculator", "presentation_timer_planner",
             },
-            "anniversary": {"d_day", "birthday_dday_calculator", "hundred_day_calculator"},
-            "pets": {"dog", "cat", "pet_age_table", "pet_months_table"},
-            "finance": {"deposit_interest_calculator", "hourly_pay_calculator", "savings_goal_calculator"},
+            "anniversary": {"d_day", "birthday_dday_calculator", "hundred_day_calculator", "wedding_anniversary_calendar", "days_between_dates", "date_add_subtract"},
+            "pets": {"dog", "cat", "pet_age_table", "pet_months_table", "pet_anniversary_calendar"},
+            "finance": {"deposit_interest_calculator", "hourly_pay_calculator", "savings_goal_calculator", "four_insurance_calculator", "salary_calculator"},
+            "tax": {"vat_calculator", "lottery_tax_calculator", "gift_tax_calculator"},
+            "health-family": {"bmi_calculator", "baby_blood_type_calculator"},
+            "daily-tools": {"lunch_menu_picker", "nickname_generator"},
             "math": {"percentage_calculator"},
-            "new-calculators": {
-                "deposit_interest_calculator", "percentage_calculator", "hourly_pay_calculator", "savings_goal_calculator",
-                "wedding_anniversary_calendar", "pet_anniversary_calendar", "presentation_timer_planner",
-                "running_pace_calculator", "study_plan_calculator", "lecture_time_calculator", "meeting_planner", "shift_calendar",
-            },
+            "work-time": {"time_duration_calculator", "weekly_work_hours_calculator", "shift_calendar", "world_time_converter", "meeting_planner"},
+            "sports": {"running_pace_calculator"},
         }
 
-        for hub in HUB_PAGES:
+        for hub in NAVIGATION_HUBS:
             with self.subTest(key=hub["key"]):
                 html = client.get(hub["path"]).get_data(as_text=True)
 
@@ -2056,7 +2059,7 @@ assert.doesNotMatch(html, /birth_date=|year=|month=|day=/);
         html = app.test_client().get("/anniversary/").get_data(as_text=True)
         tool_section = html.split('class="section-shell life-hub-tools"', 1)[1].split("</section>", 1)[0]
 
-        self.assertEqual(3, tool_section.count("<a "))
+        self.assertEqual(6, tool_section.count("<a "))
         for path in ("/d-day", "/birthday-dday-calculator", "/100-day-calculator"):
             self.assertIn(f'href="{path}"', tool_section)
         for path in ("/parent-child", "/baby-months", "/guide"):
@@ -3635,10 +3638,10 @@ assert.doesNotMatch(html, /birth_date=|year=|month=|day=/);
         with app.test_request_context("/"):
             html = render_template("partials/header.html", blog_public_indexable=True)
 
-        for label in ["나이", "학교", "기념일", "반려동물", "금융·급여", "생활 수학", "새 계산기"]:
+        for label in ["나이", "학교", "기념일·날짜", "반려동물", "금융·급여", "생활 수학", "근무·시간"]:
             self.assertIn('class="hub-nav-direct"', html)
             self.assertIn(f">{label}</a>", html)
-        for hub in HUB_PAGES:
+        for hub in NAVIGATION_HUBS:
             self.assertIn(f'data-hub-key="{hub["key"]}"', html)
             self.assertIn(f'href="{hub["path"]}"', html)
         self.assertIn("블로그", html)
@@ -3651,7 +3654,7 @@ assert.doesNotMatch(html, /birth_date=|year=|month=|day=/);
 
     def test_age_and_anniversary_pages_share_the_header_categories_and_destinations(self):
         client = app.test_client()
-        expected_links = [(hub["path"], hub["nav_label"]) for hub in HUB_PAGES]
+        expected_links = [(hub["path"], hub["nav_label"]) for hub in HEADER_HUBS]
         for path in ("/", "/age", "/d-day", "/birth-year-age-table", "/guide"):
             with self.subTest(path=path):
                 html = client.get(path).get_data(as_text=True)
@@ -3670,11 +3673,11 @@ assert.doesNotMatch(html, /birth_date=|year=|month=|day=/);
         with app.test_request_context("/"):
             html = render_template("partials/header.html", blog_public_indexable=False)
 
-        self.assertEqual(7, html.count('class="mobile-hub-group"'))
+        self.assertEqual(11, html.count('class="mobile-hub-group"'))
         self.assertNotIn("mobile-nav-group-toggle", html)
         self.assertNotIn("mobile-nav-home", html)
-        self.assertIn("카테고리 7개", html)
-        for hub in HUB_PAGES:
+        self.assertIn("카테고리 11개", html)
+        for hub in NAVIGATION_HUBS:
             key = str(hub["key"])
             block = html.split(f'id="mobile-hub-{key}"', 1)[1].split("</section>", 1)[0]
             tool_links = tuple(hub["tool_links"])
@@ -4338,9 +4341,9 @@ assert.doesNotMatch(html, /birth_date=|year=|month=|day=/);
 
         self.assertEqual(response.status_code, 200)
         html = response.get_data(as_text=True)
-        self.assertIn("7개의 계산기 카테고리", html)
-        self.assertEqual(7, html.count('class="home-life-hub-card'))
-        for hub in HUB_PAGES:
+        self.assertIn("11개의 계산기 카테고리", html)
+        self.assertEqual(11, html.count('class="home-life-hub-card'))
+        for hub in NAVIGATION_HUBS:
             self.assertIn(f'href="{hub["path"]}"', html)
         self.assertNotIn("표·비교 모음", html)
 
@@ -4850,6 +4853,9 @@ assert.doesNotMatch(html, /birth_date=|year=|month=|day=/);
             "https://agecalc.cloud/sitemaps/pets.xml",
             "https://agecalc.cloud/sitemaps/finance.xml",
             "https://agecalc.cloud/sitemaps/math.xml",
+            "https://agecalc.cloud/sitemaps/tax.xml",
+            "https://agecalc.cloud/sitemaps/health-family.xml",
+            "https://agecalc.cloud/sitemaps/daily-tools.xml",
             "https://agecalc.cloud/sitemaps/guides.xml",
         }
         self.assertEqual(expected_children, set(child_locations))

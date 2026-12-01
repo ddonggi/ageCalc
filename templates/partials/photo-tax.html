@@ -1,0 +1,42 @@
+{% extends 'planner-base.html' %}
+{% macro amount_input(id, label, help='', required=true, max_length=19) %}
+<label for="{{ id }}">{{ label }} (원)
+    <input id="{{ id }}" type="text" inputmode="numeric" maxlength="{{ max_length }}"{% if required %} required{% endif %}{% if help %} aria-describedby="{{ id }}-help"{% endif %}>
+    {% if help %}<small id="{{ id }}-help">{{ help }}</small>{% endif %}
+</label>
+{% endmacro %}
+
+{% macro amount_row(key, label) %}
+<div class="global-result-row"><dt>{{ label }}</dt><dd data-amount="{{ key }}"></dd></div>
+{% endmacro %}
+
+{% block scripts %}<script defer src="{{ versioned_static('js/photo-tax.js') }}"></script>{% endblock %}
+
+{% block content %}
+<section class="global-panel">
+    <h2>{% block form_heading %}{% endblock %}</h2>
+    <noscript><p>금액을 계산하려면 JavaScript를 켜 주세요.</p></noscript>
+    <form id="photo-tax-form" data-calculator="{% block calculator %}{% endblock %}" autocomplete="off">
+        <fieldset disabled>
+            <legend>{% block form_legend %}{% endblock %}</legend>
+            {% block fields %}{% endblock %}
+            <div class="planner-actions">
+                <button class="btn btn-primary" type="submit">{% block submit_label %}{% endblock %}</button>
+            </div>
+        </fieldset>
+    </form>
+    <p id="photo-tax-error" role="alert" tabindex="-1"></p>
+</section>
+<section class="global-panel" id="photo-tax-result" aria-labelledby="photo-tax-answer" hidden>
+    <h2 id="photo-tax-answer" tabindex="-1">계산 결과</h2>
+    <dl>{% block result_rows %}{% endblock %}</dl>
+</section>
+{% block guide %}{% endblock %}
+<aside class="editorial-meta">
+    <p>공식 기준 확인 <time datetime="2026-12-01">2026년 12월 1일</time> · <a href="{{ url_for('about') }}">AgeCalc</a></p>
+    <ul data-official-source="true">{% block sources %}{% endblock %}</ul>
+</aside>
+<nav class="related-paths" aria-label="관련 계산기">
+    <ul>{% block related %}{% endblock %}</ul>
+</nav>
+{% endblock %}

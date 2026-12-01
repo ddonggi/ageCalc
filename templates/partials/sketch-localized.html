@@ -4,17 +4,16 @@
 <header class="site-header agecalc-mast">
     <div class="agecalc-mast-inner">
         <a class="agecalc-wordmark" rel="home" href="{{ global_home }}">{{ icon('cal') }}<span>AgeCalc</span></a>
-        {% set short_labels = {'birthday_dday_calculator': ui.birthday, 'd_day': ui.until} %}
         <nav class="mega-nav global-shortcuts" aria-label="{{ ui.tools }}">
-            {% for tool in global_nav if tool.key in ('age', 'birthday_dday_calculator', 'd_day', 'hub:new-calculators') %}
-            <a href="{{ tool.url }}" data-shortcut="{{ tool.key }}" title="{{ tool.label }}"{% if tool.url == request.path %} class="is-active" aria-current="page"{% endif %}>{{ short_labels.get(tool.key, tool.label) }}</a>
+            {% for tool in global_categories %}
+            <a href="{{ tool.url }}" data-shortcut="{{ tool.key }}" title="{{ tool.label }}"{% if tool.url == request.path %} class="is-active" aria-current="page"{% endif %}>{{ tool.label }}</a>
             {% endfor %}
         </nav>
         <div class="agecalc-mast-actions">
             {% include 'partials/language-switcher.html' %}
             <details class="global-directory">
                 <summary class="agecalc-mast-control" aria-label="{{ ui.tools }}"><span class="global-directory-label">{{ ui.tools }}</span><span class="agecalc-menu-icon" aria-hidden="true"></span></summary>
-                <nav aria-label="{{ ui.tools }}">{% for tool in global_nav %}
+                <nav aria-label="{{ ui.tools }}">{% for tool in global_categories + global_nav %}
                     <a href="{{ tool.url }}"{% if tool.url == request.path %} aria-current="page"{% endif %}>{{ tool_icon(tool.key) }}{{ tool.label }}</a>
                 {% endfor %}</nav>
             </details>

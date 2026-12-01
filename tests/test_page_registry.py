@@ -20,10 +20,10 @@ from content.page_registry import (
 
 class PageRegistryTests(unittest.TestCase):
     def test_registry_covers_current_static_and_guide_pages(self):
-        self.assertEqual(54, len(STATIC_PAGE_REGISTRY))
-        self.assertEqual(7, len(HUB_PAGE_REGISTRY))
+        self.assertEqual(63, len(STATIC_PAGE_REGISTRY))
+        self.assertEqual(12, len(HUB_PAGE_REGISTRY))
         self.assertEqual(20, len(GUIDE_PAGE_REGISTRY))
-        self.assertEqual(81, len(PUBLIC_PAGE_REGISTRY))
+        self.assertEqual(95, len(PUBLIC_PAGE_REGISTRY))
 
         self.assertEqual(
             {"index", "age", "blog_list"},

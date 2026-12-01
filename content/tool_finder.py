@@ -3,6 +3,8 @@ from urllib.parse import urlsplit
 from content.korean_holiday_copy import HOLIDAY_COPY
 from content.page_registry import PUBLIC_RELEASE_BATCHES, STATIC_PAGE_REGISTRY
 
+from content.photo_tools import PHOTO_TOOLS
+
 TOOL_FINDER_GROUPS = (
     {'id': 'age', 'label': '나이'},
     {'id': 'school', 'label': '학교'},
@@ -11,6 +13,10 @@ TOOL_FINDER_GROUPS = (
     {'id': 'finance', 'label': '금융·급여'},
     {'id': 'math', 'label': '생활 수학'},
     {'id': 'pets', 'label': '반려동물'},
+    {'id': 'sports', 'label': '운동·러닝'},
+    {'id': 'tax', 'label': '세금'},
+    {'id': 'health-family', 'label': '건강·가족'},
+    {'id': 'daily-tools', 'label': '생활 도구'},
 )
 # Only curation lives here. Titles, canonical paths and summaries remain registry-owned.
 CURATION = (
@@ -53,11 +59,12 @@ CURATION = (
     ('wedding_anniversary_calendar', 'anniversary', ('결혼기념일', '결혼 주년', '결혼 몇 주년')),
     ('pet_anniversary_calendar', 'pets', ('입양기념일', '반려동물 생일', '입양일')),
     ('presentation_timer_planner', 'school', ('발표 시간', '슬라이드 시간', '발표 연습')),
-    ('running_pace_calculator', 'work_time', ('러닝 페이스', '마라톤', '달리기', '페이스표')),
+    ('running_pace_calculator', 'sports', ('러닝 페이스', '마라톤', '달리기', '페이스표')),
     ('deposit_interest_calculator', 'finance', ('은행 이자', '정기예금', '적금 만기')),
     ('percentage_calculator', 'math', ('퍼센트', '할인 역산', '증가율')),
     ('hourly_pay_calculator', 'finance', ('주급', '알바 급여', '기본급')),
     ('savings_goal_calculator', 'finance', ('목돈 마련', '저축 계획', '월 저축액')),
+    *((key, category, aliases) for key, _, _, category, _, aliases in PHOTO_TOOLS),
 )
 
 

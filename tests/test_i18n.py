@@ -14,6 +14,10 @@ from flask import g
 
 
 PATHS = {
+    '/bmi-calculator': 'bmi-calculator',
+    '/baby-blood-type-calculator': 'baby-blood-type-calculator',
+    '/lunch-menu-picker': 'lunch-menu-picker',
+    '/nickname-generator': 'nickname-generator',
     '/time-duration-calculator': 'time-duration-calculator',
     '/deposit-interest-calculator': 'deposit-interest-calculator',
     '/percentage-calculator': 'percentage-calculator',
@@ -119,18 +123,32 @@ class LocalizedPageTests(unittest.TestCase):
                     body = page.get_data(as_text=True)
                     listing = re.search(r'<nav class="global-next new-calculator-list"[^>]*>(.*?)</nav>', body, re.S)[1]
                     hrefs = [a['href'] for a in Markup(listing).attrs('a')]
-                    slugs = ('deposit-interest', 'hourly-pay', 'savings-goal', 'percentage')
-                    self.assertCountEqual(hrefs, [f'/{LANGUAGES[lang]}/{slug}-calculator' for slug in slugs])
+                    slugs = ['age-tools', 'anniversary', 'finance', 'math', 'work-time', 'health-family', 'daily-tools']
+                    if lang == 'ja':
+                        slugs.append('education')
+                    self.assertCountEqual(hrefs, [f'/{LANGUAGES[lang]}/{slug}/' for slug in slugs])
+                    self.assertNotIn(f'href="{path}"', re.search(r'<nav class="mega-nav.*?</nav>', body, re.S)[0])
+                    for category in hrefs:
+                        response = self.client.get(category)
+                        self.assertEqual(200, response.status_code)
+                        listing = re.search(r'<nav class="global-next new-calculator-list"[^>]*>(.*?)</nav>',
+                                            response.get_data(as_text=True), re.S)[1]
+                        calculators = [a['href'] for a in Markup(listing).attrs('a')]
+                        self.assertTrue(calculators)
+                        for calculator in calculators:
+                            self.assertTrue(calculator.startswith(f'/{LANGUAGES[lang]}/'))
+                            self.assertEqual(200, self.client.get(calculator).status_code)
                 self.assertIn('noindex', page.headers['X-Robots-Tag'])
                 self.assertEqual({key: 'https://agecalc.cloud' + url for key, url in paths.items()},
                                  {a['hreflang']: a['href'] for a in markup.attrs('link', rel='alternate')})
                 self.assertEqual('https://agecalc.cloud' + path, markup.attrs('link', rel='canonical')[0]['href'])
         with patch('app.ADSENSE_REVIEW_MODE', False):
-            xml = self.client.get('/sitemaps/new-calculators.xml').get_data(as_text=True)
-            self.assertEqual(set(paths.values()), {url.removeprefix('https://agecalc.cloud')
-                             for url in re.findall(r'<loc>(.*?)</loc>', xml)})
+            self.assertEqual(404, self.client.get('/sitemaps/new-calculators.xml').status_code)
             for path in paths.values():
-                self.assertNotIn('noindex', self.client.get(path).headers.get('X-Robots-Tag', ''))
+                self.assertIn('noindex', self.client.get(path).headers.get('X-Robots-Tag', ''))
+            xml = self.client.get('/sitemaps/work-time.xml').get_data(as_text=True)
+            self.assertEqual({url.replace('new-calculators', 'work-time') for url in paths.values()},
+                             {url.removeprefix('https://agecalc.cloud') for url in re.findall(r'<loc>(.*?)</loc>', xml)})
 
     def test_global_content_is_rendered_without_javascript(self):
         titles = {'en': 'Age Calculator', 'ja': '年齢計算', 'es': 'Calculadora de edad',

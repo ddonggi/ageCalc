@@ -30,7 +30,7 @@ class PlannerPageTests(unittest.TestCase):
         '/wedding-anniversary-calendar': 'anniversary',
         '/pet-anniversary-calendar': 'pets',
         '/presentation-timer-planner': 'school',
-        '/running-pace-calculator': 'work_time',
+        '/running-pace-calculator': 'sports',
     }
 
     def setUp(self):

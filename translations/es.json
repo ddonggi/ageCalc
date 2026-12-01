@@ -101,11 +101,53 @@
         "invalid_work_minutes": "Introduce un número entero de 0 a 59 para los minutos que quieres trabajar."
       }
     },
+    "hub:age": {
+      "title": "Edad | AgeCalc",
+      "h1": "Edad",
+      "description": "Calcula la edad, la diferencia de edad o los meses de un bebé.",
+      "intro": "Calcula la edad, la diferencia de edad o los meses de un bebé."
+    },
+    "hub:anniversary": {
+      "title": "Fechas y aniversarios | AgeCalc",
+      "h1": "Fechas y aniversarios",
+      "description": "Calcula los días hasta un evento o la duración entre dos fechas.",
+      "intro": "Calcula los días hasta un evento o la duración entre dos fechas."
+    },
+    "hub:finance": {
+      "title": "Dinero y sueldo | AgeCalc",
+      "h1": "Dinero y sueldo",
+      "description": "Compara intereses de ahorro, planifica aportes o calcula el sueldo por hora.",
+      "intro": "Compara intereses de ahorro, planifica aportes o calcula el sueldo por hora."
+    },
+    "hub:math": {
+      "title": "Matemáticas cotidianas | AgeCalc",
+      "h1": "Matemáticas cotidianas",
+      "description": "Calcula descuentos, proporciones y variaciones porcentuales.",
+      "intro": "Calcula descuentos, proporciones y variaciones porcentuales."
+    },
+    "hub:work-time": {
+      "title": "Trabajo y tiempo | AgeCalc",
+      "h1": "Trabajo y tiempo",
+      "description": "Calcula las horas trabajadas o la hora de salida, con descansos.",
+      "intro": "Calcula las horas trabajadas o la hora de salida, con descansos."
+    },
+    "hub:health-family": {
+      "title": "Salud y familia | AgeCalc",
+      "h1": "Salud y familia",
+      "intro": "Consulta el IMC, estima la grasa corporal o explora la herencia del grupo sanguíneo ABO.",
+      "description": "Consulta el IMC, estima la grasa corporal o explora la herencia del grupo sanguíneo ABO."
+    },
+    "hub:daily-tools": {
+      "title": "Herramientas cotidianas | AgeCalc",
+      "h1": "Herramientas cotidianas",
+      "intro": "Elige qué comer al mediodía o genera un apodo con el estilo que prefieras.",
+      "description": "Elige qué comer al mediodía o genera un apodo con el estilo que prefieras."
+    },
     "hub:new-calculators": {
-      "title": "Nuevas calculadoras de ahorro, salarios y porcentajes | AgeCalc",
-      "h1": "Nuevas calculadoras",
-      "description": "Descubre cuatro calculadoras para comparar intereses, planificar tu ahorro, estimar el salario por horas y calcular descuentos o variaciones porcentuales.",
-      "intro": "Elige qué quieres calcular: los intereses de un depósito, cuánto ahorrar al mes, el salario según las horas trabajadas o un porcentaje. Los importes se expresan en wones coreanos (KRW)."
+      "title": "Categorías de calculadoras | AgeCalc",
+      "h1": "Categorías de calculadoras",
+      "description": "Elige una categoría para encontrar la calculadora que necesitas.",
+      "intro": "Elige una categoría para encontrar la calculadora que necesitas."
     },
     "deposit_interest_calculator": {
       "title": "Calculadora de intereses de depósitos y ahorro mensual | AgeCalc",

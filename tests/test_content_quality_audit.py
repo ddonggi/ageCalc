@@ -188,7 +188,7 @@ class ContentQualityAuditTests(unittest.TestCase):
     def test_operational_audit_has_no_public_page_warnings(self):
         report = audit_local_pages()
 
-        self.assertEqual(67, len(report.results))
+        self.assertEqual(76, len(report.results))
         self.assertEqual(0, report.error_count)
         self.assertEqual(report.warning_count, 0)
         self.assertTrue(report.ok)

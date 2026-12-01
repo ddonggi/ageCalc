@@ -1,0 +1,19 @@
+{% macro month_select() %}
+<label>보험료 적용 월
+    <select name="month" required>
+        {% for month in range(1, 13) %}
+        <option value="{{ month }}"{% if month == 12 %} selected{% endif %}>2026년 {{ month }}월</option>
+        {% endfor %}
+    </select>
+</label>
+{% endmacro %}
+
+{% macro sources() %}
+<ul data-official-source="true">
+    <li><a href="https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0038M0.do?menuId=MN24001113&amp;tab=tab5">국민연금공단 기준소득월액 상·하한</a></li>
+    <li><a href="https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0016M0.do?menuId=MN24001107">국민연금공단 연금보험료율과 부담 기준</a></li>
+    <li><a href="https://edi.nhis.or.kr/portal/images/popup/20251204_pop01longdesc.html">국민건강보험공단 2026년 건강보험·장기요양보험 요율</a></li>
+    <li><a href="https://www.law.go.kr/admRulLsInfoP.do?admRulSeq=2100000270472">건강보험료 상·하한 고시</a></li>
+    <li><a href="https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=280527">고용보험료율 시행령 제12조</a></li>
+</ul>
+{% endmacro %}

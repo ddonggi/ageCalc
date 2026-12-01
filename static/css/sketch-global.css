@@ -132,15 +132,18 @@ html:lang(ja) .sketch-localized main, html:lang(zh-CN) .sketch-localized main {
     html body.sketch-localized .agecalc-mast .global-shortcuts { flex: 1; min-width: 0; flex-wrap: wrap; }
     html body.sketch-localized .agecalc-mast .global-shortcuts a { white-space: normal; padding-inline: 6px; line-height: 1.25; }
 }
-@media (min-width: 901px) and (max-width: 1100px) {
-    html body.sketch-localized .global-shortcuts :is([data-shortcut="birthday_dday_calculator"], [data-shortcut="d_day"]) { display: none; }
-}
 @media (max-width: 900px) {
     .global-directory-label { display: none; }
     .global-directory summary { width: 44px; justify-content: center; }
     .sketch-localized .agecalc-mast-inner { position: relative; }
     .sketch-localized .agecalc-mast-actions, .sketch-localized .agecalc-mast-actions details { position: static; }
     .sketch-localized .agecalc-mast-actions nav { inset-inline-end: 0; top: 100%; }
+}
+@media (max-width: 360px) {
+    html body.sketch-localized .agecalc-mast .agecalc-wordmark { font-size: 27px; }
+    html body.sketch-localized .agecalc-mast .agecalc-wordmark .icon { width: 25px; height: 25px; }
+    html body.sketch-localized .agecalc-mast .agecalc-mast-actions { gap: 4px; }
+    html body.sketch-localized .agecalc-mast .language-switcher summary { padding-inline: 6px; }
 }
 @media (max-width: 719px) {
     .sketch-localized .container { width: min(calc(100% - 32px), 580px); }

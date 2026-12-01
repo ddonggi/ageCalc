@@ -8,7 +8,7 @@
 
     <title>{{ hub.title }} | AgeCalc 라이프 허브</title>
     <meta name="description" content="{{ hub.description }}" />
-    {% if adsense_review_mode %}
+    {% if adsense_review_mode or hub.key == "new-calculators" %}
     <meta name="robots" content="noindex,follow" />
     {% endif %}
     <link rel="canonical" href="{{ hub.canonical }}" />
@@ -36,6 +36,7 @@
 <body class="life-hub-page hub-theme-{{ hub.accent }}{% if hub.key == 'age' %} age-hub-page{% endif %}">
     <div class="container">
         {% include 'partials/header.html' %}
+        <main>
         {% include 'partials/home_coupang_rails.html' %}
 
         <section class="section-shell life-hub-tools" aria-labelledby="hub-tools-title">
@@ -46,6 +47,11 @@
                 <p class="small">{{ hub.description }}</p>
             </div>
             <div class="life-hub-link-list hub-tool-link-list">
+                {% if hub.key == 'new-calculators' %}
+                {% for category in life_hubs %}
+                <a href="{{ category.path }}"><strong>{{ category.title }}</strong><span>{{ category.description }}</span></a>
+                {% endfor %}
+                {% endif %}
                 {% for link in hub.tool_links %}
                 <a href="{{ url_for(link.endpoint) }}">
                     <strong>{{ tool_icon(link.endpoint) }}{{ link.label }}</strong>
@@ -119,7 +125,7 @@
                 </div>
                 {% endfor %}
             </div>
-            {% if hub.key not in ('finance', 'math', 'new-calculators') %}
+            {% if hub.key not in ('finance', 'math', 'new-calculators', 'tax', 'health-family', 'daily-tools') %}
             <p class="small">
                 {{ hub.title }}의 계산 공식과 참고 범위는 <a href="{{ url_for('references') }}">계산 기준과 참고 자료</a>에 정리해 두었습니다.
                 {{ hub.title }}와 관련한 제도·건강 판단은 관계 기관과 전문가의 최신 안내를 우선하세요.
@@ -127,6 +133,7 @@
             {% endif %}
         </section>
 
+        </main>
         {% include 'partials/footer.html' %}
     </div>
 

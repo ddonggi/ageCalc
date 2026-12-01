@@ -27,8 +27,9 @@ from content.guide_pages import (
     INDEXABLE_GUIDE_PAGES,
     NON_INDEXABLE_GUIDE_PATHS,
 )
-from content.hub_pages import HUB_PAGE_BY_KEY, HUB_PAGE_BY_SLUG, HUB_PAGES
+from content.hub_pages import HEADER_HUBS, HUB_PAGE_BY_KEY, HUB_PAGE_BY_SLUG, HUB_PAGES, NAVIGATION_HUBS
 from content.tool_finder import TOOL_FINDER_GROUPS, build_tool_finder_items
+from content.photo_tools import KOREAN_TOOLS
 from content.page_registry import (
     STATIC_PAGE_REGISTRY,
     HUB_PAGE_REGISTRY,
@@ -408,7 +409,8 @@ def inject_csp_nonce():
         "coupang_partners_enabled": _coupang_partners_is_enabled(),
         "coupang_active_baby_promotions": _active_coupang_baby_promotions(),
         "coupang_event_promotions": _active_coupang_event_promotions(),
-        "life_hubs": HUB_PAGES,
+        "life_hubs": NAVIGATION_HUBS,
+        "header_hubs": HEADER_HUBS,
         "primary_life_hubs": HUB_PAGES[:4],
         "current_hub_key": current_hub_key,
         "current_page": current_page,
@@ -439,7 +441,7 @@ def add_security_headers(response):
         response.headers["X-Robots-Tag"] = "noindex, nofollow"
     elif getattr(g, "result_query_noindex", False):
         response.headers["X-Robots-Tag"] = "noindex, follow"
-    elif ADSENSE_REVIEW_MODE and request.path in ADSENSE_REVIEW_HUB_PATHS:
+    elif request.path in ADSENSE_REVIEW_HUB_PATHS and (ADSENSE_REVIEW_MODE or request.path.endswith("/new-calculators/")):
         response.headers["X-Robots-Tag"] = "noindex, follow"
     response.headers["X-Content-Type-Options"] = "nosniff"
     response.headers["X-Frame-Options"] = "DENY"
@@ -743,7 +745,7 @@ def _adsense_is_enabled_for_path(path: str, *, blog_public_indexable: bool | Non
         return False
     if path in NON_INDEXABLE_GUIDE_PATHS:
         return False
-    if ADSENSE_REVIEW_MODE and path in ADSENSE_REVIEW_HUB_PATHS:
+    if path in ADSENSE_REVIEW_HUB_PATHS and (ADSENSE_REVIEW_MODE or path.endswith("/new-calculators/")):
         return False
     if path == "/blog" or path.startswith("/blog/"):
         if blog_public_indexable is None:
@@ -3228,6 +3230,12 @@ def blog_review_approve(post_id):
         db_session.commit()
         _invalidate_blog_public_count_cache()
     return redirect(url_for('blog_detail', slug=post.slug))
+
+for key, _, _, _, template, _ in KOREAN_TOOLS:
+    app.add_url_rule(
+        '/' + key.replace('_', '-'), endpoint=key, view_func=_render_private_planner,
+        defaults={'template': f'partials/{template}.html'},
+    )
 
 register_localized_routes(app, SITE_BASE_URL)
 

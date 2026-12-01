@@ -1,0 +1,101 @@
+{% extends 'partials/photo-tool-base.html' %}
+{% set is_bmi = page_key == 'bmi_calculator' %}
+{% set blood_types = ('A', 'B', 'AB', 'O') %}
+
+{% block tool_scripts %}
+<script defer src="{{ versioned_static('js/photo-wellness.js') }}"></script>
+{% endblock %}
+
+{% block tool_form %}
+<section class="global-panel">
+    <h2 id="wellness-form-title">{{ copy.form_heading }}</h2>
+    <form id="wellness-form" aria-labelledby="wellness-form-title" autocomplete="off"
+        data-tool="{{ 'bmi' if is_bmi else 'abo' }}" data-error="{{ copy.error }}"
+        {% if is_bmi %}data-reference="{{ copy.reference }}" data-categories="{{ copy.categories|tojson|forceescape }}"
+        {% else %}data-unknown="{{ copy.unknown }}"{% endif %}>
+        <fieldset disabled>
+            <p id="wellness-form-hint" class="small">{{ copy.form_hint }}</p>
+            {% if is_bmi %}
+            <div class="planner-fields">
+                <label for="wellness-height">{{ copy.height }}
+                    <input id="wellness-height" type="number" min="0.01" step="any" inputmode="decimal" required>
+                </label>
+                <label for="wellness-weight">{{ copy.weight }}
+                    <input id="wellness-weight" type="number" min="0.01" step="any" inputmode="decimal" required>
+                </label>
+                <label for="wellness-age">{{ copy.age }}
+                    <input id="wellness-age" type="number" min="20" step="1" inputmode="numeric" aria-describedby="wellness-form-hint">
+                </label>
+                <label for="wellness-sex">{{ copy.sex }}
+                    <select id="wellness-sex" aria-describedby="wellness-form-hint">
+                        <option value="">{{ copy.choose }}</option>
+                        <option value="female">{{ copy.female }}</option>
+                        <option value="male">{{ copy.male }}</option>
+                    </select>
+                </label>
+            </div>
+            {% else %}
+            {% for parent in (1, 2) %}
+            <div class="planner-fields">
+                <label for="wellness-type-{{ parent }}">{{ copy.parents[loop.index0] }}
+                    <select id="wellness-type-{{ parent }}" required>
+                        <option value="">{{ copy.choose }}</option>
+                        {% for blood_type in blood_types %}<option value="{{ blood_type }}">{{ blood_type }}</option>{% endfor %}
+                    </select>
+                </label>
+                <label for="wellness-genotype-{{ parent }}">{{ copy.parent_genotypes[loop.index0] }}
+                    <select id="wellness-genotype-{{ parent }}" aria-describedby="wellness-form-hint" disabled>
+                        <option value="">{{ copy.unknown }}</option>
+                    </select>
+                </label>
+            </div>
+            {% endfor %}
+            {% endif %}
+            <div class="global-actions"><button type="submit">{{ copy.calculate }}</button></div>
+        </fieldset>
+    </form>
+    <p id="wellness-error" class="global-error" role="alert"></p>
+    <noscript><p>{{ copy.noscript }}</p></noscript>
+</section>
+<section class="global-panel regional-result" id="wellness-result" aria-labelledby="wellness-answer" hidden>
+    <h2 id="wellness-answer" tabindex="-1">{{ copy.result_heading }}</h2>
+    {% if is_bmi %}
+    <p><strong id="wellness-bmi"></strong> · <span id="wellness-category"></span></p>
+    <p class="small">{{ copy.reference_label }}</p>
+    <p id="wellness-fat-result" hidden>{{ copy.fat_result }} <strong id="wellness-fat"></strong></p>
+    <p id="wellness-fat-optional" class="small" hidden>{{ copy.fat_optional }}</p>
+    <p id="wellness-fat-outside" class="small" hidden>{{ copy.fat_outside }}</p>
+    {% else %}
+    <p><strong id="wellness-possible"></strong></p>
+    <p id="wellness-unresolved" class="small" hidden>{{ copy.unresolved }}</p>
+    <div id="wellness-probabilities" hidden>
+        <p>{{ copy.combination }} <strong id="wellness-combination"></strong></p>
+        <table>
+            <caption>{{ copy.probabilities }}</caption>
+            <thead><tr><th scope="col">{{ copy.blood_type }}</th><th scope="col">{{ copy.probability }}</th></tr></thead>
+            <tbody>
+                {% for blood_type in blood_types %}
+                <tr><th scope="row">{{ blood_type }}</th><td id="wellness-probability-{{ blood_type }}"></td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}
+
+{% block tool_notes %}
+<section class="global-panel direct-answer">
+    {% for heading, paragraphs in copy.notes %}
+    <h2>{{ heading }}</h2>
+    {% for paragraph in paragraphs %}<p>{{ paragraph }}</p>{% endfor %}
+    {% endfor %}
+</section>
+<aside class="global-panel editorial-meta">
+    <h2>{{ copy.sources_heading }}</h2>
+    <ul>
+        {% for label, url in copy.sources %}<li><a href="{{ url }}">{{ label }}</a></li>{% endfor %}
+    </ul>
+    <p>{{ copy.privacy }}</p>
+</aside>
+{% endblock %}

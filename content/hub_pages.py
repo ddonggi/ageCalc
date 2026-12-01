@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from content.photo_tools import PHOTO_TOOLS
+
 
 def _link(endpoint: str, label: str, summary: str) -> dict[str, str]:
     return {
@@ -239,15 +241,61 @@ _LEGACY_HUB_PAGES = (
 )
 
 HUB_USAGE_GUIDES = {
-    "new-calculators": {
-        "title": "어떤 도구를 찾으시나요?",
-        "intro": "모을 돈, 남은 시간, 다음 기념일처럼 먼저 구하려는 결과를 정하고 계산기를 선택하세요.",
+    "tax": {
+        "title": "계산할 금액부터 확인하세요",
+        "intro": "상품 가격, 복권 당첨금, 증여받은 금액은 각각 다른 방식으로 계산합니다.",
         "steps": (
-            ("저축과 급여", "목표 저축액에서 필요한 월 납입액을 구한 뒤 같은 조건으로 적금 이자를 비교할 수 있습니다."),
-            ("근무와 공부", "교대근무 달력은 반복되는 근무조를, 공부량 계산기는 시험일까지 끝낼 분량을 날짜별로 보여줍니다."),
-            ("기념일과 운동", "결혼·반려동물 기념일은 다음 날짜를, 러닝 페이스표는 목표 기록에 맞는 구간 통과 시간을 보여줍니다."),
+            ("부가세", "입력할 금액에 부가세가 포함되어 있는지 확인하세요."),
+            ("로또", "당첨 증서에 표시된 세전 금액을 확인하세요."),
+            ("증여", "받은 날짜와 증여자와의 관계, 이전 증여를 확인하세요."),
         ),
-        "note": "각 계산기에서 예시를 확인한 뒤 원하는 조건으로 바꿔 계산하세요.",
+        "note": "적용 기준과 계산 범위는 각 도구에서 확인할 수 있습니다.",
+    },
+    "health-family": {
+        "title": "어떤 기준인지 확인하세요",
+        "intro": "성인 신체 지표를 확인하거나 부모 혈액형 조합에서 가능한 자녀 혈액형을 살펴보세요.",
+        "steps": (
+            ("BMI와 체지방", "키와 체중을 기준으로 계산한 BMI와 추정 체지방률을 별도로 확인하세요."),
+            ("ABO 혈액형", "부모의 혈액형을 골라 유전 가능한 조합을 확인합니다."),
+        ),
+        "note": "계산 결과는 참고용이며 개인의 건강 상태나 실제 혈액형은 검사로 확인합니다.",
+    },
+    "daily-tools": {
+        "title": "후보 고르기",
+        "intro": "식사나 온라인 닉네임처럼 여러 후보 가운데 하나를 고를 때 활용하세요.",
+        "steps": (
+            ("메뉴 정하기", "오늘 먹고 싶은 음식 유형을 선택하고 제외할 메뉴를 입력하세요."),
+            ("이름 정하기", "원하는 분위기와 길이를 골라 닉네임을 추천받으세요."),
+        ),
+        "note": "같은 조건에서 다시 실행하면 다른 후보가 나올 수 있습니다.",
+    },
+    "work-time": {
+        "title": "근무시간과 일정을 계산하는 법",
+        "intro": "근무시간을 구할 때는 휴게시간을 확인하고, 해외 일정을 잡을 때는 각 도시의 날짜와 시각을 확인하세요.",
+        "steps": (
+            ("퇴근 시각", "출근 시각에 목표 근무시간과 휴게시간을 더해 예상 퇴근 시각을 확인합니다."),
+            ("주간 근무", "요일별로 실제 근무한 시간과 휴게시간을 입력해 일주일의 순근무시간을 합산합니다."),
+            ("교대와 해외 일정", "교대근무 달력에 근무 순서를 넣거나, 회의 도구에서 참여자들의 가능한 시간을 비교하세요."),
+        ),
+        "note": "근무표나 회의 초대에 반영하기 전에 날짜와 시간대를 확인하세요.",
+    },
+    "sports": {
+        "title": "목표 기록으로 구간 계획 짜기",
+        "intro": "목표 완주 시간과 코스 거리를 정하면 필요한 평균 페이스와 거리별 목표 기록을 확인할 수 있습니다.",
+        "steps": (
+            ("목표 기록 정하기", "5km, 10km, 하프·풀마라톤 또는 원하는 거리를 고릅니다."),
+            ("구간 기록 확인하기", "목표 시간에 맞춰 각 거리 표지판을 통과할 시점을 확인합니다."),
+        ),
+        "note": "결과는 일정한 페이스를 가정한 목표 기록입니다.",
+    },
+    "new-calculators": {
+        "title": "카테고리에서 계산기 찾기",
+        "intro": "필요한 계산을 고르면 해당 카테고리에서 이름과 설명을 확인할 수 있습니다.",
+        "steps": (
+            ("일정 준비", "기념일과 날짜, 교대근무와 회의는 각 카테고리에서 찾을 수 있습니다."),
+            ("돈과 수치 계산", "이자·급여는 금융·급여, 할인과 증감률은 생활 수학에서 찾을 수 있습니다."),
+        ),
+        "note": "이름으로도 홈에서 도구를 검색할 수 있습니다.",
     },
     "finance": {
         "title": "이렇게 시작하세요",
@@ -372,7 +420,13 @@ def _tools(*endpoints: str) -> tuple[dict[str, str], ...]:
     return tuple(_LEGACY_LINKS[endpoint] for endpoint in endpoints)
 
 
+def _photo_links(category: str):
+    return tuple(_link(key, title, summary)
+                 for key, title, summary, hub, _, _ in PHOTO_TOOLS if hub == category)
+
+
 _FINANCE_LINKS = (
+    *_photo_links("finance"),
     _link("deposit_interest_calculator", "예금·적금 이자 계산기", "원금과 세전 이자, 세액과 예상 만기액을 나란히 봅니다."),
     _link("hourly_pay_calculator", "시급·기본급 계산기", "근무시간과 시급으로 기본급을 구하고 수당과 공제를 반영합니다."),
     _link("savings_goal_calculator", "목표 저축액 계산기", "목표 날짜까지 필요한 월 저축액을 구합니다."),
@@ -400,19 +454,25 @@ HUB_PAGES = (
         "School",
         "현재 학년, 입학연도, 학년별 나이와 대학 학번을 확인합니다.",
         "출생연도에 맞는 학교 계산기를 선택해 현재 학년과 입학 시기를 확인하세요.",
-        _tools("school_grade_calculator", "college_entry_year_calculator", "grade_birth_year_table"),
+        (*_tools("school_grade_calculator", "college_entry_year_calculator", "grade_birth_year_table"),
+         _link("study_plan_calculator", "시험일까지 하루 공부량 계산기", "남은 분량을 공부할 날짜에 나눕니다."),
+         _link("lecture_time_calculator", "인강 배속·완강 시간 계산기", "배속과 휴식 시간을 반영해 완강 시간을 구합니다."),
+         _link("presentation_timer_planner", "발표 시간 배분표", "슬라이드별 발표 시간을 배분합니다.")),
         (),
         (("학교 계산 결과가 실제 재학 상태와 다른가요?", "조기입학과 입학유예 등 개인별 사정은 학교 안내를 함께 확인하세요."),),
         accent="mustard",
     ),
     _hub(
         "anniversary",
-        "기념일",
-        "기념일",
+        "기념일·날짜",
+        "기념일·날짜",
         "Anniversary",
         "생일, 백일과 여러 기념일까지 남은 날짜를 계산합니다. 시작일 포함 여부와 반복 여부를 구분해 일정 준비에 필요한 날짜를 확인하세요.",
         "반복되는 생일과 특정 목표일, 시작일을 포함하는 백일 계산을 목적에 맞게 선택하세요.",
-        _tools("d_day", "birthday_dday_calculator", "hundred_day_calculator"),
+        (*_tools("d_day", "birthday_dday_calculator", "hundred_day_calculator"),
+         _link("wedding_anniversary_calendar", "결혼기념일 달력", "다음 결혼기념일과 주요 주년을 확인합니다."),
+         _link("days_between_dates", "두 날짜 사이 일수", "시작일과 종료일 사이의 기간을 계산합니다."),
+         _link("date_add_subtract", "날짜 더하기·빼기", "날짜에 일·주·개월을 더하거나 뺍니다.")),
         (),
         (("100일째는 어떻게 계산하나요?", "시작일을 1일째로 보면 시작일에 99일을 더한 날입니다."),),
         accent="terracotta",
@@ -422,16 +482,17 @@ HUB_PAGES = (
         "반려동물",
         "반려동물",
         "Pets",
-        "강아지와 고양이의 나이와 생애 단계를 확인합니다.",
+        "강아지와 고양이의 나이와 생애 단계를 확인하고 다음 생일이나 입양기념일 날짜를 계산합니다.",
         "반려동물의 종류와 현재 연령에 맞는 계산기 또는 나이표를 선택하세요. 필요한 정보를 한곳에서 확인할 수 있습니다.",
-        _tools("dog", "cat", "pet_age_table", "pet_months_table"),
+        (*_tools("dog", "cat", "pet_age_table", "pet_months_table"),
+         _link("pet_anniversary_calendar", "반려동물 생일·입양기념일 달력", "다음 생일과 입양기념일을 확인합니다.")),
         (),
         (("환산 나이로 건강 상태를 알 수 있나요?", "환산값은 돌봄 참고 기준이며 진단은 수의사의 검진이 필요합니다."),),
         accent="olive",
     ),
     _hub(
         "finance", "금융·급여", "금융·급여", "Finance",
-        "예금과 적금 이자, 목표 저축액, 시급에 따른 기본급을 계산합니다.",
+        "예금·적금 이자, 목표 저축액, 시급과 연봉·월급, 4대보험료를 계산합니다.",
         "목돈을 한 번 맡길 때와 매달 모을 때의 만기액을 비교하거나 일한 시간에 맞는 급여를 확인하세요.",
         _FINANCE_LINKS,
         (),
@@ -448,23 +509,59 @@ HUB_PAGES = (
         accent="mustard",
     ),
     _hub(
-        "new-calculators", "새 계산기", "새 계산기", "New calculators",
-        "최근 추가된 저축·급여, 생활 수학, 기념일, 근무·공부 계획, 러닝 계산기를 모았습니다.",
-        "새로 추가된 계산기에서 필요한 도구를 골라 바로 계산하세요.",
+        "work-time", "근무·시간", "근무·시간", "Work and time",
+        "퇴근 시각, 주간 근무시간, 교대 일정과 여러 도시의 회의 시간을 계산합니다.",
+        "퇴근 시간을 구하거나 교대근무와 해외 회의 일정을 준비하세요.",
         (
-            *_FINANCE_LINKS,
-            *_MATH_LINKS,
-            _link("wedding_anniversary_calendar", "결혼기념일 달력", "다음 기념일과 주요 결혼 주년 날짜를 확인합니다."),
-            _link("pet_anniversary_calendar", "반려동물 생일·입양기념일 달력", "생일과 입양일을 각각 달력으로 확인합니다."),
-            _link("presentation_timer_planner", "발표 시간 배분표", "질의응답을 빼고 슬라이드별 발표 시간을 배분합니다."),
-            _link("running_pace_calculator", "러닝 목표 기록·구간 페이스표", "목표 기록에 맞는 평균 페이스와 누적 구간 시간을 구합니다."),
-            _link("study_plan_calculator", "시험일까지 하루 공부량 계산기", "남은 분량을 공부할 날짜에 나누어 계획을 세웁니다."),
-            _link("lecture_time_calculator", "인강 배속·완강 시간 계산기", "강의 배속과 휴식 시간을 적용해 완강 시각을 확인합니다."),
-            _link("meeting_planner", "해외 회의 가능한 시간 찾기", "도시별로 회의가 가능한 시간이 겹치는 구간을 찾습니다."),
-            _link("shift_calendar", "교대근무 달력", "반복되는 근무 순서를 입력해 날짜별 근무 유형을 확인합니다."),
+            _link("time_duration_calculator", "퇴근 시각·근무시간 계산기", "출근 시각, 근무시간과 휴게시간으로 퇴근 시각을 구합니다."),
+            _link("weekly_work_hours_calculator", "주간 근무시간 계산기", "휴게를 뺀 일주일 근무시간을 합산합니다."),
+            _link("shift_calendar", "교대근무 달력", "반복되는 근무 순서를 날짜별로 확인합니다."),
+            _link("world_time_converter", "세계 시간 변환기", "동일한 시각을 도시별 현지 시간으로 봅니다."),
+            _link("meeting_planner", "해외 회의 가능한 시간 찾기", "도시별 가능한 시간이 겹치는 구간을 찾습니다."),
         ),
         (),
-        (("기존 계산기도 찾을 수 있나요?", "홈의 전체 도구 검색에서 계산기 이름이나 필요한 기능을 검색하세요."),),
+        (("휴게시간을 반영할 수 있나요?", "근무시간이나 퇴근 시각을 계산할 때 휴게시간을 분으로 입력하세요."),),
+        accent="olive",
+    ),
+    _hub(
+        "sports", "운동·러닝", "운동·러닝", "Running",
+        "러닝 목표 기록에 맞는 평균 페이스와 누적 구간 시간을 구합니다.",
+        "완주 목표를 기준으로 구간 통과 시각을 계획하세요.",
+        (_link("running_pace_calculator", "러닝 목표 기록·구간 페이스표", "거리와 목표 완주 시간으로 구간 기록을 계산합니다."),),
+        (),
+        (("마라톤 이외의 거리도 되나요?", "원하는 거리를 직접 입력할 수 있습니다."),),
+        accent="mustard",
+    ),
+    _hub(
+        "tax", "세금", "세금", "Tax",
+        "부가세, 로또 당첨금 세금, 일반 현금 증여세를 각각 계산합니다.",
+        "입력할 금액과 우리나라의 계산 기준을 확인한 뒤 도구를 선택하세요.",
+        _photo_links("tax"), (),
+        (("부가세 포함 가격에서 세액을 구할 수 있나요?", "부가세 계산기에서 포함 금액을 선택하면 공급가액과 세액을 나눠서 보여줍니다."),),
+        accent="mustard",
+    ),
+    _hub(
+        "health-family", "건강·가족", "건강·가족", "Health and family",
+        "성인 BMI와 체지방률을 살펴보고 부모 조합에서 가능한 자녀의 ABO 혈액형을 확인합니다.",
+        "궁금한 기준을 골라 계산하고 적용 범위를 확인하세요.",
+        _photo_links("health-family"), (),
+        (("가능한 혈액형이 여러 개인 이유는?", "겉으로 보이는 혈액형이 같아도 물려줄 수 있는 유전형이 다를 수 있습니다."),),
+        accent="olive",
+    ),
+    _hub(
+        "daily-tools", "생활 도구", "생활 도구", "Everyday tools",
+        "음식 종류와 제외 조건으로 점심을 고르고, 원하는 분위기의 닉네임을 만듭니다.",
+        "오늘 먹을 점심이나 온라인에서 사용할 닉네임 후보를 찾아보세요.",
+        _photo_links("daily-tools"), (),
+        (("마음에 드는 후보가 없으면?", "조건을 바꾸거나 다시 추천받아 보세요."),),
+        accent="terracotta",
+    ),
+    _hub(
+        "new-calculators", "계산기 카테고리", "계산기 카테고리", "Calculator categories",
+        "나이, 학교, 기념일, 근무·시간, 금융·급여 등 주제별 계산기 목록입니다.",
+        "찾는 계산기의 카테고리를 선택하세요.",
+        (), (),
+        (("이름으로 검색할 수 있나요?", "홈의 도구 찾기에서 계산기 이름이나 필요한 기능을 검색하세요."),),
         accent="mustard",
     ),
 )
@@ -477,6 +574,22 @@ HUB_PAGES = tuple(
     }
     for hub in HUB_PAGES
 )
+
+NAVIGATION_HUBS = tuple(hub for hub in HUB_PAGES if hub["key"] != "new-calculators")
+HEADER_HUBS = tuple(hub for hub in NAVIGATION_HUBS if hub["key"] != "sports")
+
+# Each localized hub has at least one existing calculator in its published locales.
+LOCALIZED_HUB_LOCALES = {
+    "age": ("en", "ja", "es", "pt-BR", "zh-CN"),
+    "anniversary": ("en", "ja", "es", "pt-BR", "zh-CN"),
+    "education": ("ja",),
+    "finance": ("en", "ja", "es", "pt-BR", "zh-CN"),
+    "math": ("en", "ja", "es", "pt-BR", "zh-CN"),
+    "work-time": ("en", "ja", "es", "pt-BR", "zh-CN"),
+    "health-family": ("en", "ja", "es", "pt-BR", "zh-CN"),
+    "daily-tools": ("en", "ja", "es", "pt-BR", "zh-CN"),
+    "new-calculators": ("en", "ja", "es", "pt-BR", "zh-CN"),
+}
 
 HUB_PAGE_BY_KEY = {hub["key"]: hub for hub in HUB_PAGES}
 HUB_PAGE_BY_SLUG = {hub["slug"]: hub for hub in HUB_PAGES}

@@ -1,0 +1,88 @@
+{% extends 'planner-base.html' %}
+{% from 'partials/photo-pay-fields.html' import month_select, sources %}
+{% block title %}연봉·월급·실수령액 계산기{% endblock %}
+{% block description %}세전 연봉과 월급을 12개월 기준으로 환산하고, 2026년 직장가입자 보험료와 직접 입력한 월 원천징수세액을 뺀 예상 실수령액을 확인하세요.{% endblock %}
+{% block intro %}세전 연봉이나 월급을 입력해 환산하세요. 2026년 직장가입자 보험료를 계산하고 월 원천징수액을 더하면 예상 월 실수령액을 확인할 수 있습니다.{% endblock %}
+{% block scripts %}<script defer src="{{ versioned_static('js/photo-pay.js') }}"></script>{% endblock %}
+{% block content %}
+<section class="global-panel" aria-labelledby="photo-pay-form-heading">
+    <h2 id="photo-pay-form-heading">급여 조건과 월 공제액</h2>
+    <noscript><p>급여를 계산하려면 JavaScript를 켜 주세요.</p></noscript>
+    <form data-photo-pay="salary" autocomplete="off">
+        <fieldset disabled>
+            <legend>세전 금액과 비과세액</legend>
+            <div class="planner-fields">
+                <label>입력 금액의 기준
+                    <select name="mode"><option value="annual">세전 연봉</option><option value="monthly">세전 월급</option></select>
+                </label>
+                <label>세전 급여 (원)
+                    <input name="amount" type="number" inputmode="numeric" min="1" max="1000000000" step="1" required>
+                </label>
+                {{ month_select() }}
+                <label>세전 월급에 포함된 비과세액 (원)
+                    <input name="exempt" type="number" inputmode="numeric" min="0" max="1000000000" step="1" value="0" required aria-describedby="photo-salary-exempt">
+                </label>
+            </div>
+            <p id="photo-salary-exempt">연봉을 입력해도 비과세액은 월 단위로 입력하세요. 보험료 산정 보수가 따로 신고됐으면 실제 공제 내역과 차이가 날 수 있습니다.</p>
+        </fieldset>
+        <fieldset disabled>
+            <legend>월 원천징수세액 직접 입력</legend>
+            <div class="planner-fields">
+                <label>근로소득세 (원)
+                    <input name="incomeTax" type="number" inputmode="numeric" min="0" max="1000000000" step="1" aria-describedby="photo-salary-lookup">
+                </label>
+                <label>지방소득세 (원)
+                    <input name="localTax" type="number" inputmode="numeric" min="0" max="1000000000" step="1" aria-describedby="photo-salary-lookup">
+                </label>
+            </div>
+            <p id="photo-salary-lookup">같은 달의 급여명세서나 공식 간이세액표에서 확인한 금액을 넣으세요. 실제 세액이 0원이면 0을 입력하세요. 모르는 경우 비워 두면 보험료 공제 후 금액까지 계산합니다.</p>
+            <p><a href="https://mob.tbht.hometax.go.kr/jsonAction.do?actionId=UTBSFAAM07F001" target="_blank" rel="noopener noreferrer">국세청 홈택스 근로소득 간이세액표 조회 (새 창)</a></p>
+            <button class="btn btn-primary" type="submit">급여 계산하기</button>
+        </fieldset>
+    </form>
+    <p id="photo-pay-status" role="status"></p>
+</section>
+<section class="global-panel" id="photo-pay-result" aria-labelledby="photo-pay-result-heading" hidden>
+    <h2 id="photo-pay-result-heading" tabindex="-1">급여 환산과 예상 월 실수령액</h2>
+    <div class="planner-scroll"><table>
+        <thead><tr><th scope="col">항목</th><th scope="col">금액</th></tr></thead>
+        <tbody>
+            {% for key, label in [
+                ('annual', '세전 연봉'), ('monthly', '세전 월급'), ('taxable', '월 과세 급여'),
+                ('pension', '국민연금'), ('health', '건강보험'), ('care', '장기요양보험'), ('employment', '고용보험'),
+                ('workerTotal', '근로자 보험료 합계'), ('afterInsurance', '보험료 공제 후 월급'),
+                ('incomeTax', '근로소득세 (직접 입력)'), ('localTax', '지방소득세 (직접 입력)'),
+                ('takeHome', '예상 월 실수령액')
+            ] %}
+            <tr><th scope="row">{{ label }}</th><td data-pay-output="{{ key }}"></td></tr>
+            {% endfor %}
+        </tbody>
+    </table></div>
+</section>
+<section class="global-panel direct-answer">
+    <h2>세전 연봉 4,200만 원이면 월급은 얼마인가요?</h2>
+    <p>같은 급여를 12개월 받는다면 세전 월급은 350만 원입니다. 비과세액이 없고 2026년 12월 기준이라면 근로자 보험료 공제액은 340,100원이고, 세금을 빼기 전에는 3,159,900원이 남습니다. 근로소득세 127,220원과 지방소득세 12,720원을 입력하면 예상 월 실수령액은 3,019,960원입니다. 이 세액은 공제대상가족이 본인 한 명인 표준 원천징수 비율의 예입니다.</p>
+    <h3>간이세액표에서 월급은 어떤 금액을 넣나요?</h3>
+    <p>세전 월급에서 비과세 급여와 별도로 제외할 학자금 지원 등 해당 금액을 뺀 뒤 공제대상가족 수를 함께 선택합니다. 본인도 한 명으로 셉니다. 가족 중 만 8~20세 자녀가 있다면 해당 인원도 선택하고, 회사에서 적용하는 원천징수 비율이 80%, 100%, 120% 중 무엇인지 확인하세요. 급여명세서가 있다면 같은 달의 근로소득세와 지방소득세를 그대로 입력할 수 있습니다.</p>
+    <h3>비과세액을 넣으면 실수령액이 어떻게 달라지나요?</h3>
+    <p>이 계산기에서 비과세액은 세전 월급 안에 들어 있는 값입니다. 예를 들어 세전 월급 370만 원에 비과세 20만 원이 이미 포함됐다면 월 과세 급여는 350만 원입니다. 임금 총액은 370만 원으로 유지하면서, 일반 직장가입자 보험료는 월 과세 급여를 공통 산정 보수로 보고 추정합니다. 보험료 산정 기준이 급여명세서의 과세액과 다를 수 있으므로 신고 보수가 따로 있으면 고지서와 비교하세요.</p>
+    <h3>연봉에 성과급이나 별도 지급분이 있다면</h3>
+    <p class="editorial-disclaimer">12개월에 같은 금액을 받는 조건으로 환산하고 월 금액은 원 단위로 반올림합니다. 특정 달에만 나온 상여·성과급, 퇴직금, 중도 입·퇴사 정산, 복리후생 공제, 보험료 감면은 개별 급여명세서를 확인하세요. 월 원천징수액은 매월 미리 내는 세금이므로 연말정산에서 계산하는 최종 세금과 차이가 날 수 있습니다.</p>
+</section>
+<section class="editorial-meta">
+    <h2>적용 기간과 공식 자료</h2>
+    <p>2026년 1~12월분 일반 직장가입자 보험료 기준을 사용합니다. 2026년 12월 1일 공식 자료 확인. 급여와 세액은 이 브라우저에서 처리합니다. 홈택스 링크를 열어도 이 화면의 입력값은 전송되지 않습니다.</p>
+    {{ sources() }}
+    <ul>
+        <li><a href="https://law.go.kr/flDownload.do?bylClsCd=110201&amp;flSeq=163623339&amp;gubun=">소득세법 시행령 별표 2 근로소득 간이세액표</a></li>
+        <li><a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7862&amp;mi=6426">국세청 월 근로소득 원천징수 안내</a></li>
+    </ul>
+</section>
+<nav class="related-paths" aria-label="관련 급여 계산기">
+    <h2>관련 급여 계산기</h2>
+    <ul>
+        <li><a href="{{ url_for('four_insurance_calculator') }}">근로자·사업주 4대보험 부담 비교</a></li>
+        <li><a href="{{ url_for('hourly_pay_calculator') }}">시급과 근무시간으로 기본급 계산</a></li>
+    </ul>
+</nav>
+{% endblock %}
