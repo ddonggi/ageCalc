@@ -19,17 +19,6 @@
         {{ icon('cal') }}<span>AgeCalc</span>
     </a>
 
-    <nav class="mega-nav" aria-label="계산 카테고리 메뉴">
-        {% for hub in header_hubs %}
-        <a class="hub-nav-direct{% if current_hub_key == hub.key %} is-active{% endif %}"
-            data-hub-key="{{ hub.key }}" href="{{ hub.path }}"{% if current_hub_key == hub.key %} aria-current="{{ 'page' if current_endpoint == 'life_hub' else 'location' }}"{% endif %}>{{ hub.nav_label }}</a>
-        {% endfor %}
-
-        {% if blog_public_indexable %}
-        <a class="mega-nav-link{% if current_endpoint.startswith('blog') %} is-active{% endif %}" href="{{ url_for('blog_list') }}">블로그</a>
-        {% endif %}
-    </nav>
-
     <div class="header-actions agecalc-mast-actions">
         {% include 'partials/language-switcher.html' %}
         <noscript><a class="agecalc-nojs-menu" href="{{ url_for('index') }}#tool-finder">전체 도구</a></noscript>
@@ -43,6 +32,13 @@
     </div>
 
     </div>
+
+    <nav class="mega-nav" aria-label="계산 카테고리 메뉴">
+        {% for hub in header_hubs %}
+        <a class="hub-nav-direct{% if current_hub_key == hub.key %} is-active{% endif %}"
+            data-hub-key="{{ hub.key }}" href="{{ hub.path }}"{% if current_hub_key == hub.key %} aria-current="{{ 'page' if current_endpoint == 'life_hub' else 'location' }}"{% endif %}>{{ hub.nav_label }}</a>
+        {% endfor %}
+    </nav>
     {% if reading_progress_enabled %}
     {% include 'partials/reading-progress.html' %}
     {% endif %}

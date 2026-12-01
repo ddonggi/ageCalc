@@ -4,11 +4,6 @@
 <header class="site-header agecalc-mast">
     <div class="agecalc-mast-inner">
         <a class="agecalc-wordmark" rel="home" href="{{ global_home }}">{{ icon('cal') }}<span>AgeCalc</span></a>
-        <nav class="mega-nav global-shortcuts" aria-label="{{ ui.tools }}">
-            {% for tool in global_categories %}
-            <a href="{{ tool.url }}" data-shortcut="{{ tool.key }}" title="{{ tool.label }}"{% if tool.url == request.path %} class="is-active" aria-current="page"{% endif %}>{{ tool.label }}</a>
-            {% endfor %}
-        </nav>
         <div class="agecalc-mast-actions">
             {% include 'partials/language-switcher.html' %}
             <details class="global-directory">
@@ -19,6 +14,11 @@
             </details>
         </div>
     </div>
+    <nav class="mega-nav" aria-label="{{ ui.tools }}">
+        {% for tool in header_categories %}
+        <a href="{{ tool.url }}" data-shortcut="{{ tool.key }}" title="{{ tool.label }}"{% if tool.url == request.path %} class="is-active" aria-current="page"{% endif %}>{{ tool.label }}</a>
+        {% endfor %}
+    </nav>
 </header>
 {% endmacro %}
 

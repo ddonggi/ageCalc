@@ -9,7 +9,7 @@ from datetime import date
 from flask import g, make_response, redirect, render_template, request
 
 from content.calculator_catalog import CALCULATOR_BY_KEY, HUB_CATALOG_TITLES, calculator_copy, calculator_form
-from content.hub_pages import HUB_PAGE_BY_KEY, NAVIGATION_HUBS
+from content.hub_pages import HEADER_HUBS, HUB_PAGE_BY_KEY, NAVIGATION_HUBS
 from content.locale_config import LOCALE_CONFIG, LOCALE_FEATURES, locale_path
 from content.page_registry import FINANCE_CALCULATOR_KEYS, PRIVACY_NO_THIRD_PARTY_PATHS, PUBLIC_PAGE_REGISTRY
 from content.regional_pages import REGIONAL_COPY, regional_copy
@@ -270,6 +270,8 @@ def register_localized_routes(app, base_url):
         available = {item['key']: item for item in nav}
         category_keys = [f"hub:{hub['key']}" for hub in NAVIGATION_HUBS]
         global_categories = [available[key] for key in category_keys if key in available]
+        header_keys = {f"hub:{hub['key']}" for hub in HEADER_HUBS}
+        header_categories = [tool for tool in global_categories if tool['key'] in header_keys]
         category_tools = []
         if page_key.startswith('hub:'):
             if page_key == 'hub:new-calculators':
@@ -330,7 +332,7 @@ def register_localized_routes(app, base_url):
         response = make_response(render_template(
             page['localization']['template'], copy=copy, ui=ui,
             finance_nav=[available[key] for key in FINANCE_CALCULATOR_KEYS if key in available],
-            category_tools=category_tools, global_categories=global_categories, global_nav=nav, related_tools=related_tools, global_schema=schema, page_key=page_key,
+            category_tools=category_tools, header_categories=header_categories, global_categories=global_categories, global_nav=nav, related_tools=related_tools, global_schema=schema, page_key=page_key,
             global_breadcrumbs=breadcrumb_items,
             global_home=localized_url(home_key, locale),
             private_input_page=private_input_page,

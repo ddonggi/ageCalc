@@ -63,27 +63,39 @@ html body .agecalc-mast .agecalc-wordmark span {
     background: linear-gradient(177deg, transparent 73%, #ffe397 74% 86%, transparent 87%);
 }
 html body .agecalc-mast .mega-nav {
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    flex-wrap: wrap;
-    min-width: 0;
-    gap: 4px;
-    margin: 0;
-    padding: 0;
+    display: none;
+    width: min(1220px, 91%);
+    margin: 0 auto;
+    padding: 4px 0;
+    border-top: 1px solid #e1d7c6;
+}
+@media (min-width: 1024px) {
+    html body .agecalc-mast .mega-nav {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 0 4px;
+    }
 }
 html body .agecalc-mast .mega-nav a {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
+    min-width: 0;
     min-height: 44px;
-    padding: 0 12px;
+    padding: 4px 8px;
     border: 0;
     border-radius: 0;
     color: var(--mast-ink);
     font: 650 15px/1.4 var(--mast-font);
     letter-spacing: 0;
+    text-align: center;
     text-decoration: none;
-    white-space: nowrap;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+html body .agecalc-mast .mega-nav a:focus-visible {
+    outline: 2px solid var(--mast-ink);
+    outline-offset: -3px;
 }
 html body .agecalc-mast .mega-nav a:is(.is-active,:hover,:focus-visible) {
     background: linear-gradient(178deg, transparent 18%, #ffebaf 19% 82%, transparent 84%);
@@ -91,6 +103,7 @@ html body .agecalc-mast .mega-nav a:is(.is-active,:hover,:focus-visible) {
 html body .agecalc-mast .agecalc-mast-actions {
     display: flex;
     position: relative;
+    z-index: 1;
     align-items: center;
     justify-content: flex-end;
     gap: 8px;
@@ -157,7 +170,7 @@ html body .agecalc-mast .reading-progress-fill { display: block; height: 100%; b
     .agecalc-mast .agecalc-mast-inner { width: calc(100% - 48px); min-height: 58px; gap: 8px; }
     html body .agecalc-mast .agecalc-wordmark { font-size: 32px; }
     html body .agecalc-mast .agecalc-wordmark .icon { width: 31px; height: 31px; }
-    html body .agecalc-mast :is(.mega-nav,.desktop-menu-toggle) { display: none; }
+    html body .agecalc-mast .desktop-menu-toggle { display: none; }
     html body .agecalc-mast .menu-toggle { display: inline-flex; }
     html body .agecalc-mast .language-switcher { position: static; }
     html body .agecalc-mast .language-switcher > nav { right: 0; }

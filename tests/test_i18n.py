@@ -191,6 +191,27 @@ class LocalizedPageTests(unittest.TestCase):
             self.assertEqual({url.replace('new-calculators', 'work-time') for url in paths.values()},
                              {url.removeprefix('https://agecalc.cloud') for url in re.findall(r'<loc>(.*?)</loc>', xml)})
 
+    def test_localized_header_keeps_featured_categories_and_full_directory(self):
+        featured = ('age', 'education', 'anniversary', 'pets', 'finance',
+                    'math', 'work-time', 'sports', 'tax', 'health-family')
+        for lang, prefix in LANGUAGES.items():
+            if not prefix:
+                continue
+            with self.subTest(lang=lang):
+                response = self.client.get(f'/{prefix}/finance/')
+                self.assertEqual(200, response.status_code)
+                html = response.get_data(as_text=True)
+                subnav = re.search(r'<nav class="mega-nav"[^>]*>(.*?)</nav>', html, re.S)
+                self.assertIsNotNone(subnav)
+                self.assertLess(html.index('agecalc-mast-actions'), subnav.start())
+                links = Markup(subnav[1]).attrs('a')
+                self.assertEqual([f'hub:{key}' for key in featured], [a['data-shortcut'] for a in links])
+                directory = html.split('<details class="global-directory">', 1)[1].split('</details>', 1)[0]
+                self.assertIn(f'href="/{prefix}/audio/"', directory)
+                for link in links:
+                    self.assertTrue(link['href'].startswith(f'/{prefix}/'))
+                    self.assertIn(f'href="{link["href"]}"', directory)
+
     def test_global_content_is_rendered_without_javascript(self):
         titles = {'en': 'Age Calculator', 'ja': '年齢計算', 'es': 'Calculadora de edad',
                   'pt-br': 'Calculadora de idade', 'zh-cn': '年龄计算器'}

@@ -15,7 +15,7 @@ from sqlalchemy.orm import sessionmaker
 
 import app as app_module
 import content.guide_pages as guide_pages_module
-from content.hub_pages import HEADER_HUBS, HUB_PAGES, NAVIGATION_HUBS
+from content.hub_pages import HUB_PAGES, NAVIGATION_HUBS
 from content.page_registry import PUBLIC_PAGE_REGISTRY
 from app import PUBLIC_SITEMAP_ENDPOINTS, app, _current_local_date
 from tests.i18n_expected import REVIEW_URLS
@@ -3648,13 +3648,11 @@ assert.doesNotMatch(html, /birth_date=|year=|month=|day=/);
         with app.test_request_context("/"):
             html = render_template("partials/header.html", blog_public_indexable=True)
 
-        for label in ["나이", "교육·시험", "기념일·날짜", "반려동물·수족관", "금융·투자", "수학·단위 변환", "근무·시간", "직장·급여", "부동산·주거", "교통·여행", "디지털·개발", "운동·스포츠"]:
-            self.assertIn('class="hub-nav-direct"', html)
-            self.assertIn(f">{label}</a>", html)
-        for hub in NAVIGATION_HUBS:
-            self.assertIn(f'data-hub-key="{hub["key"]}"', html)
-            self.assertIn(f'href="{hub["path"]}"', html)
-        self.assertIn("블로그", html)
+        for drawer in ('<aside class="mobile-nav-panel', '<aside class="desktop-nav-panel'):
+            region = html.split(drawer, 1)[1].split("</aside>", 1)[0]
+            for hub in NAVIGATION_HUBS:
+                self.assertIn(f'href="{hub["path"]}"', region)
+            self.assertIn("블로그", region)
         self.assertIn("메뉴 열기", html)
         self.assertNotIn("전체 허브", html)
         self.assertNotIn("mega-menu-panel", html)
@@ -3664,12 +3662,16 @@ assert.doesNotMatch(html, /birth_date=|year=|month=|day=/);
 
     def test_age_and_anniversary_pages_share_the_header_categories_and_destinations(self):
         client = app.test_client()
-        expected_links = [(hub["path"], hub["nav_label"]) for hub in HEADER_HUBS]
+        featured = ("age", "education", "anniversary", "pets", "finance",
+                    "math", "work-time", "sports", "tax", "health-family")
+        hubs = {hub["key"]: hub for hub in NAVIGATION_HUBS}
+        expected_links = [(hubs[key]["path"], hubs[key]["nav_label"]) for key in featured]
         for path in ("/", "/age", "/d-day", "/birth-year-age-table", "/guide"):
             with self.subTest(path=path):
                 html = client.get(path).get_data(as_text=True)
                 menu = re.search(r'<nav class="mega-nav"[^>]*>(.*?)</nav>', html, re.S)
                 self.assertIsNotNone(menu)
+                self.assertLess(html.index("agecalc-mast-actions"), menu.start())
                 self.assertEqual(expected_links, re.findall(
                     r'<a class="hub-nav-direct[^"]*"[^>]*href="([^"]+)"[^>]*>([^<]+)</a>',
                     menu.group(1),

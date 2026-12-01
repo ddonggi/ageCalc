@@ -90,7 +90,7 @@ body.home-page #home-main:focus { outline: none; }
 body.home-page .home-tool-finder { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,2fr); column-gap: 32px; align-items: start; }
 body.home-page .home-tool-finder .section-heading { grid-column: 1; }
 body.home-page .home-tool-finder .tool-finder-controls { grid-column: 2; }
-body.home-page .home-tool-finder .tool-finder-list, body.home-page .home-tool-finder [data-tool-empty] { grid-column: 1 / -1; }
+body.home-page .home-tool-finder > :is(nav, [data-tool-empty]) { grid-column: 1 / -1; }
 }
 @media(max-width: 760px) {
 body.home-page .editorial-hero-copy h1 { font-size: 32px; letter-spacing: -.03em; line-height: 1.25; }

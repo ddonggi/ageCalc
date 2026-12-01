@@ -4,6 +4,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const desktopToggle = document.querySelector('[data-desktop-nav-toggle]');
   const desktopClose = document.querySelector('[data-desktop-nav-close]');
   const desktopMedia = window.matchMedia('(min-width: 901px)');
+  const toggleButton = document.querySelector("[data-nav-toggle]");
   if (desktopPanel && desktopOverlay && desktopToggle && desktopClose) {
     // Keep fixed positioning relative to the viewport, outside page layout wrappers.
     document.body.append(desktopOverlay, desktopPanel);
@@ -61,12 +62,16 @@ document.addEventListener("DOMContentLoaded", () => {
     });
     window.addEventListener('resize', () => {
       if (!opened) return;
-      if (!desktopMedia.matches) closeDesktop(false);
-      else updateTop();
+      if (desktopMedia.matches) {
+        updateTop();
+        return;
+      }
+      const focusInMenu = desktopPanel.contains(document.activeElement) || document.activeElement === desktopToggle;
+      closeDesktop(false);
+      if (focusInMenu) toggleButton?.focus();
     });
   }
   const body = document.body;
-  const toggleButton = document.querySelector("[data-nav-toggle]");
   const closeButton = document.querySelector("[data-nav-close]");
   const panel = document.querySelector("[data-mobile-nav-panel]");
   const overlay = document.querySelector("[data-mobile-nav-overlay]");
@@ -134,7 +139,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
   overlay.addEventListener("click", () => closePanel({ returnFocus: false }));
   desktopMedia.addEventListener('change', () => {
-    if (desktopMedia.matches && !panel.hidden) closePanel({ returnFocus: false });
+    if (!desktopMedia.matches || panel.hidden) return;
+    const focusInMenu = panel.contains(document.activeElement) || document.activeElement === toggleButton;
+    closePanel({ returnFocus: false });
+    if (focusInMenu) desktopToggle?.focus();
   });
 
   document.addEventListener("keydown", (event) => {

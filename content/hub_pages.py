@@ -606,7 +606,10 @@ HUB_PAGES = tuple(
 )
 
 NAVIGATION_HUBS = tuple(hub for hub in HUB_PAGES if hub["key"] != "new-calculators")
-HEADER_HUBS = NAVIGATION_HUBS
+HEADER_HUBS = tuple(hub for hub in NAVIGATION_HUBS if hub["key"] in {
+    "age", "education", "anniversary", "pets", "finance",
+    "math", "work-time", "sports", "tax", "health-family",
+})
 
 # Each localized hub has at least one existing calculator in its published locales.
 LOCALIZED_HUB_LOCALES = {
