@@ -238,10 +238,7 @@
                 <p>계산 기준 확인일: <time datetime="2026-10-25">2026년 10월 25일</time>. 결과가 예상과 다르면 입력한 날짜와 계산 단위를 확인한 뒤 <a href="{{ url_for('contact') }}">문의 페이지</a>로 알려주세요.</p>
             </aside>
             {% endif %}
-            {% set card_paths = related_tool_state().cards|map(attribute='path')|list %}
-            <nav class="related-paths" aria-label="{{ ui.related }}"><h2>{{ ui.related }}</h2><div class="global-tools">
-                {% for tool in global_nav if tool.url != request.path %}<a href="{{ tool.url }}"{% if tool.url in card_paths %} data-also-in-result{% endif %}>{{ tool_icon(tool.key) }}{{ tool.label }}</a>{% endfor %}
-            </div></nav>
+            {{ sketch.more_calculators() }}
         </main>
         <footer class="global-footer">
             {{ sketch.finance_links() }}

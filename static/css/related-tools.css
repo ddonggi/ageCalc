@@ -23,7 +23,7 @@
     gap: 12px;
 }
 
-.related-tools .related-tool-card {
+.related-tools:not(.calculator-recommendations) .related-tool-card {
     display: grid;
     align-content: start;
     gap: 6px;

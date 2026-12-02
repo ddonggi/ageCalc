@@ -291,6 +291,12 @@ def register_localized_routes(app, base_url):
             key for key in available if not key.startswith('hub:') and page_key in PAGE_BY_KEY[key]['related_endpoints']
         )))
         related_tools = [available[key] for key in related_keys if key in available and key != page_key][:3]
+        if not related_tools and page_key in CALCULATOR_BY_KEY:
+            hub_tools = HUB_PAGE_BY_KEY[page['hub']]['tool_links']
+            related_tools = [
+                available[link['endpoint']]
+                for link in hub_tools if link['endpoint'] in available and link['endpoint'] != page_key
+            ][:3]
         home_key = 'age' if locale in supported_locales(PAGE_BY_KEY['age']) else page_key
         breadcrumb_items = [
             {'label': f"AgeCalc ({resources['common']['korean_only']})", 'url': base_url + '/'},

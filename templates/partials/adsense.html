@@ -28,6 +28,7 @@
 <meta name="google-adsense-account" content="{{ adsense_client_id }}">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ adsense_client_id }}" crossorigin="anonymous"></script>
 {% endif %}
+{% if not adsense_only | default(false) %}
 <script id="tracking-config" type="application/json" nonce="{{ csp_nonce }}">
 {
   "ga_measurement_id": "G-M0RLS343N4",
@@ -35,3 +36,4 @@
   "adsense_client": "{{ adsense_client_id if adsense_enabled else '' }}"
 }
 </script>
+{% endif %}

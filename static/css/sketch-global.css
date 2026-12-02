@@ -107,16 +107,6 @@ html:lang(ja) .sketch-localized main, html:lang(zh-CN) .sketch-localized main {
 .sketch-localized .global-result-row:first-child dd, .sketch-localized .regional-result dl > div:first-child dd { font-size: clamp(1.35rem, 2.3vw, 2rem); line-height: 1.2; color: #58392e; }
 .sketch-localized .regional-result .regional-kicker { color: var(--sk-ink); font: 700 30px/1.1 var(--sk-hand); letter-spacing: 0; text-transform: none; }
 .sketch-localized .global-next { margin: 28px 0; }
-.global-next ul { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,220px),1fr)); gap: 12px; padding: 0; margin: 0; list-style: none; }
-.global-next li { margin: 0; }
-.global-next a {
-    display: flex; align-items: center; gap: 10px; min-height: 60px; height: 100%; box-sizing: border-box;
-    padding: 10px 16px; text-decoration: none; font-weight: 650; border: 1.5px solid var(--sk-ink);
-    border-radius: var(--sk-edge); background: #fff0c9;
-}
-.global-next li:nth-child(2) a { background: #f9e3d8; }
-.global-next li:nth-child(3) a { background: var(--sk-sky); }
-.global-next a span:last-child { margin-inline-start: auto; }
 .new-calculator-list strong, .new-calculator-list small { display: block; overflow-wrap: anywhere; }
 .new-calculator-list small { margin-top: .35rem; color: var(--sk-muted); font-size: .9rem; font-weight: 400; }
 .sketch-localized .global-copy { max-width: 78ch; line-height: 1.7; }

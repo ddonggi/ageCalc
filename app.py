@@ -34,6 +34,7 @@ from content.page_registry import (
     STATIC_PAGE_REGISTRY,
     HUB_PAGE_REGISTRY,
     PUBLIC_PAGE_REGISTRY,
+    CATALOG_CALCULATOR_PATHS,
     PRIVACY_NO_THIRD_PARTY_PATHS,
     PUBLIC_SITEMAP_ENDPOINTS,
     SITEMAP_GROUPS,
@@ -42,13 +43,16 @@ from content.page_registry import (
     indexable_pages_for_sitemap,
 )
 from content.related_tools import RELATED_TOOLS, baseline_destinations, related_tool_state
-from content.i18n import i18n_context, localized_sitemap_entries, page_copy, register_localized_routes
+from content.i18n import catalog, i18n_context, localized_sitemap_entries, page_copy, register_localized_routes
 from db import SessionLocal, close_db_session, init_db
 from models.blog_models import GeneratedPost, PageFeedback
 from scripts.adsense_blog_review import audit_post
 
 PROJECT_ROOT = Path(__file__).resolve().parent
 STATIC_ROOT = (PROJECT_ROOT / "static").resolve()
+HUB_CALCULATOR_ENDPOINTS = frozenset(
+    link['endpoint'] for hub in HUB_PAGES for link in hub['tool_links']
+)
 ENV_FILE = PROJECT_ROOT / ".env.rss"
 
 
@@ -383,8 +387,14 @@ def inject_csp_nonce():
             ],
         }
 
+    calculator_recommendations = (
+        related_source in HUB_CALCULATOR_ENDPOINTS or related_source in RELATED_TOOLS
+    ) and related_source != 'index' and request.path not in CATALOG_CALCULATOR_PATHS
+
     return {
         **i18n_context(current_page, SITE_BASE_URL),
+        "calculator_recommendations": calculator_recommendations,
+        "calculator_recommendations_heading": catalog(getattr(g, 'locale_code', 'ko'))['common']['related'],
         "csp_nonce": getattr(g, "csp_nonce", ""),
         "versioned_static": versioned_static,
         "has_related_tools": related_source in RELATED_TOOLS,
@@ -736,6 +746,8 @@ def _coupang_partners_is_enabled() -> bool:
 
 
 def _adsense_is_enabled_for_path(path: str, *, blog_public_indexable: bool | None = None) -> bool:
+    if path in CATALOG_CALCULATOR_PATHS:
+        return bool(ADSENSE_CLIENT_ID) and request.method == "GET" and not request.query_string
     if path == "/korean-holiday-calendar":
         return False
     if path in PRIVACY_NO_THIRD_PARTY_PATHS:

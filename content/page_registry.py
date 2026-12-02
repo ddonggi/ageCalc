@@ -39,9 +39,13 @@ LOCALIZED_PAGE_SETTINGS = {
 }
 
 
-# No third-party collection scripts on these input-sensitive calculator pages.
+CATALOG_CALCULATOR_PATHS = frozenset(
+    locale_path(locale, item['slug']) for item in CALCULATORS for locale in item['locales']
+)
+
+# Keep user inputs out of third-party collection on these calculator pages.
 PRIVACY_NO_THIRD_PARTY_PATHS = frozenset({
-    *(locale_path(locale, item['slug']) for item in CALCULATORS for locale in item['locales']),
+    *CATALOG_CALCULATOR_PATHS,
     *(locale_path(locale, LOCALIZED_PAGE_SETTINGS[key]['slug'])
       for key in FINANCE_CALCULATOR_KEYS for locale in ALL_LOCALES),
     *(locale_path(locale, key.replace('_', '-'))

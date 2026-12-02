@@ -50,8 +50,21 @@ class CalculatorCatalogTest(unittest.TestCase):
                     self.assertIn(f'data-calculation="{item["id"]}"', html)
                     self.assertFalse(any('name' in attrs for attrs in markup.attrs('input') + markup.attrs('select') + markup.attrs('textarea')))
                     self.assertNotIn('tracking-config', html)
-                    self.assertNotIn('adsbygoogle.js', html)
+                    self.assertEqual(1, html.count('adsbygoogle.js'))
+                    self.assertIn('data-page-recommendations', html)
+                    self.assertIn('id="cookie-banner"', html)
 
+
+    def test_catalog_ad_loader_uses_existing_client_without_analytics(self):
+        client = app.test_client()
+        for path in ('/pressure-unit-converter', '/en/regular-expression-tester'):
+            with self.subTest(path=path):
+                html = client.get(path).get_data(as_text=True)
+                self.assertEqual(1, html.count('adsbygoogle.js'))
+                self.assertIn('id="consent-defaults"', html)
+                self.assertNotIn('tracking-config', html)
+                self.assertNotIn('analytics.js', html)
+                self.assertNotIn('clarity-init.js', html)
 
     def test_weight_timeline_loads_calendar_math_before_its_engine(self):
         html = app.test_client().get('/weight-loss-timeline-calculator').get_data(as_text=True)
@@ -72,6 +85,10 @@ class CalculatorCatalogTest(unittest.TestCase):
         for locale in ALL_LOCALES[1:]:
             self.assertEqual(404, client.get(locale_path(locale, domestic['slug'])).status_code)
         response = client.get(f'{path}?salary=catalog-private-sentinel')
-        self.assertNotIn('catalog-private-sentinel', response.get_data(as_text=True))
+        html = response.get_data(as_text=True)
+        self.assertNotIn('catalog-private-sentinel', html)
+        self.assertNotIn('adsbygoogle.js', html)
+        self.assertNotIn('tracking-config', html)
+        self.assertNotIn('id="cookie-banner"', html)
         self.assertEqual('no-store', response.headers.get('Cache-Control'))
         self.assertEqual('noindex, follow', response.headers.get('X-Robots-Tag'))

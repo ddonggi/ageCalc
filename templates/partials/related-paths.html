@@ -1,5 +1,16 @@
 {% from 'sketch-icons.html' import tool_icon %}
+{% import 'partials/sketch-localized.html' as sketch with context %}
 {% if related_paths %}
+{% set contextual_cards = (related_paths.groups.after_result + related_paths.groups.adjacent_tools)[:3] if calculator_recommendations else [] %}
+{% set initial_paths = [] %}
+{% set result_paths = [] %}
+{% if has_related_tools and related_layout == 'cards' and related_source != 'index' %}
+    {% set initial_paths = related_tool_state(initial=true).cards | map(attribute='path') | list %}
+    {% set result_paths = related_tool_state().cards | map(attribute='path') | list %}
+{% endif %}
+{% set page_paths = related_tools | default([]) | map(attribute='url') | list %}
+{% set contextual_paths = contextual_cards | map(attribute='path') | list %}
+{{ sketch.recommendation_cards(contextual_cards, calculator_recommendations_heading, fallback=true) }}
 {% set group_labels = {
     "before_calculation": ("계산 전에", "기준 먼저 읽기"),
     "after_result": ("결과 다음", "다음 생활 시점 보기"),
@@ -25,7 +36,16 @@
             {% if group_links %}
             <ul>
                 {% for link in group_links %}
-                <li>
+                {% set duplicate = [] %}
+                {% if group_name in ("after_result", "adjacent_tools") %}
+                    {% set duplicate = [
+                        'result' if link.path in result_paths else '',
+                        'initial' if link.path in initial_paths else '',
+                        'page' if link.path in page_paths else '',
+                        'context' if link.path in contextual_paths else ''
+                    ] | reject('equalto', '') | list %}
+                {% endif %}
+                <li{% if duplicate %} data-recommendation-duplicate="{{ duplicate | join(' ') }}"{% endif %}>
                     <a href="{{ link.path }}">{% if group_name == "adjacent_tools" %}{{ tool_icon(link.path) }}{% endif %}{{ link.label }}</a>
                     <span>{{ link.summary }}</span>
                 </li>

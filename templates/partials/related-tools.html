@@ -1,7 +1,8 @@
 {% from 'sketch-icons.html' import tool_icon %}
+{% import 'partials/sketch-localized.html' as sketch with context %}
 {% if has_related_tools %}
 {% set next_tools = related_tool_state() %}
-<nav class="related-tools" data-related-tools data-source="{{ related_source }}" data-locale="{{ locale_code }}"
+<nav class="related-tools{% if related_source != 'index' %} global-next calculator-recommendations{% endif %}" data-related-tools data-source="{{ related_source }}" data-locale="{{ locale_code }}"
      data-layout="{{ related_layout }}" data-ssr-success="{{ 'true' if next_tools.success else 'false' }}"
      data-result="{{ 'true' if next_tools.success else 'false' }}" aria-label="{{ next_tools.heading }}"
      {% if related_layout == 'baseline' or not next_tools.success or not next_tools.cards %}hidden{% endif %}>
@@ -9,15 +10,26 @@
     <script type="application/json" nonce="{{ csp_nonce }}" data-baseline-destinations>{{ baseline_destinations(locale_code) | tojson }}</script>
     {% else %}
     <h2 class="related-tools-heading">{{ next_tools.heading }}</h2>
-    <div class="related-tools-cards" data-related-cards>
+    {% if related_source == 'index' %}<div class="related-tools-cards" data-related-cards>
+    {% else %}<ul data-related-cards>{% endif %}
         {% for card in next_tools.cards %}
+        {% if related_source != 'index' %}<li>{% endif %}
         <a class="related-tool-card" href="{{ card.href }}" referrerpolicy="no-referrer" data-tool="{{ card.key }}" data-calculator-url="{{ card.path }}"
            data-measurable="{{ 'true' if card.measurable else 'false' }}"{% if related_source == 'index' and card.key == 'school_grade_calculator' %} id="home-grade-link"{% endif %}>
-            <strong{% if related_source == 'index' %} id="{{ 'home-grade-result' if card.key == 'school_grade_calculator' else 'home-birthday-result' }}"{% endif %}>{{ tool_icon(card.key) }}{{ card.title }}</strong>
+            {% if related_source == 'index' %}
+            <strong id="{{ 'home-grade-result' if card.key == 'school_grade_calculator' else 'home-birthday-result' }}">{{ tool_icon(card.key) }}{{ card.title }}</strong>
             <span>{{ card.description }}</span>
+            {% else %}
+            {{ tool_icon(card.key) }}<span>{{ card.title }}<small>{{ card.description }}</small></span><span aria-hidden="true">→</span>
+            {% endif %}
         </a>
+        {% if related_source != 'index' %}</li>{% endif %}
         {% endfor %}
-    </div>
+    {% if related_source == 'index' %}</div>{% else %}</ul>{% endif %}
     {% endif %}
 </nav>
+{% if related_source != 'index' and page_key is undefined and related_layout == 'cards' %}
+    {% set initial_tools = related_tool_state(initial=true) %}
+    {{ sketch.recommendation_cards(initial_tools.cards, calculator_recommendations_heading, fallback=true, initial=true) }}
+{% endif %}
 {% endif %}

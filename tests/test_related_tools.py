@@ -46,6 +46,14 @@ class RelatedToolTests(unittest.TestCase):
     def setUp(self):
         self.client = app.test_client()
 
+    def test_existing_calculators_show_catalog_style_recommendations_on_load(self):
+        client = app.test_client()
+        for path in ('/age', '/shift-calendar', '/deposit-interest-calculator', '/en/deposit-interest-calculator', '/en/hourly-pay-calculator'):
+            with self.subTest(path=path):
+                html = client.get(path).get_data(as_text=True)
+                self.assertIn('data-calculator-recommendations', html)
+                self.assertIn('class="global-next calculator-recommendations"', html)
+
     def test_all_localized_base_urls_have_one_hidden_navigation_with_native_links(self):
         self.assertEqual(31, len(RELATED_TOOLS))
         counts = []

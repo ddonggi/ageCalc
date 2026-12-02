@@ -274,3 +274,33 @@ html body .agecalc-directory-panel a:is(:hover,:focus-visible,.is-active) { back
 @media (prefers-reduced-motion: reduce) {
     html body > :is(.agecalc-directory-panel,.agecalc-directory-overlay) { transition: none; }
 }
+
+.global-next ul { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,220px),1fr)); gap: 12px; padding: 0; margin: 0; list-style: none; }
+.global-next li { margin: 0; }
+.global-next a {
+    display: flex; align-items: center; gap: 10px; min-height: 60px; height: 100%; box-sizing: border-box;
+    padding: 10px 16px; text-decoration: none; font-weight: 650; border: 1.5px solid var(--sk-ink, #332e31);
+    border-radius: var(--sk-edge, 14px 19px 15px 12px / 17px 12px 20px 13px); background: #fff0c9;
+}
+.global-next li:nth-child(2) a { background: #f9e3d8; }
+.global-next li:nth-child(3) a { background: var(--sk-sky, #e5eff1); }
+.global-next a span:last-child { margin-inline-start: auto; }
+
+.calculator-recommendations { margin-block: 24px; }
+.calculator-recommendations h2 { margin: 0 0 12px; }
+.calculator-recommendations a { color: inherit; overflow-wrap: anywhere; }
+.calculator-recommendations a:focus-visible { outline: 3px solid var(--sk-focus, #295c91); outline-offset: 3px; }
+.calculator-recommendations .icon { width: 24px; height: 24px; flex: none; }
+.calculator-recommendations small { display: block; font-weight: 400; }
+body:has(.related-tools.calculator-recommendations:not([hidden])) :is([data-context-recommendations], [data-page-recommendations]),
+body:has([data-page-recommendations], [data-initial-recommendations]) [data-context-recommendations]:not([data-initial-recommendations]) {
+    display: none;
+}
+
+/* Keep an actionable destination in the visible calculator cards only once. */
+body:has(.related-tools.calculator-recommendations:not([hidden])) :is([data-recommendation-duplicate~="result"], [data-link-group]:has(li):not(:has(li:not([data-recommendation-duplicate~="result"])))),
+body:has([data-initial-recommendations]):not(:has(.related-tools.calculator-recommendations:not([hidden]))) :is([data-recommendation-duplicate~="initial"], [data-link-group]:has(li):not(:has(li:not([data-recommendation-duplicate~="initial"])))),
+body:has([data-page-recommendations]):not(:has([data-initial-recommendations], .related-tools.calculator-recommendations:not([hidden]))) :is([data-recommendation-duplicate~="page"], [data-link-group]:has(li):not(:has(li:not([data-recommendation-duplicate~="page"])))),
+body:has([data-context-recommendations]):not(:has([data-initial-recommendations], [data-page-recommendations], .related-tools.calculator-recommendations:not([hidden]))) :is([data-recommendation-duplicate~="context"], [data-link-group]:has(li):not(:has(li:not([data-recommendation-duplicate~="context"])))) {
+    display: none;
+}

@@ -39,17 +39,34 @@
 </aside>
 {% endmacro %}
 
-{% macro related() %}
-{% if related_tools %}
-<nav class="global-next" aria-label="{{ ui.related }}">
-    <h2>{{ ui.related }}</h2>
-    <ul>{% for tool in related_tools %}
-        <li><a href="{{ tool.url }}">{{ tool_icon(tool.key) }}<span>{{ tool.label }}</span><span aria-hidden="true">→</span></a></li>
+{% macro recommendation_cards(tools, heading, fallback=false, initial=false) %}
+{% if tools %}
+<nav class="global-next calculator-recommendations" aria-label="{{ heading }}" data-calculator-recommendations{% if fallback %} data-context-recommendations{% else %} data-page-recommendations{% endif %}{% if initial %} data-initial-recommendations{% endif %}>
+    <h2>{{ heading }}</h2>
+    <ul>{% for tool in tools %}
+        <li><a href="{{ tool.url | default(tool.path) }}" referrerpolicy="no-referrer">{{ tool_icon(tool.key | default(tool.endpoint)) }}<span>{{ tool.label | default(tool.title) }}</span><span aria-hidden="true">→</span></a></li>
     {% endfor %}</ul>
 </nav>
 {% endif %}
 {% endmacro %}
 
+{% macro related() %}
+{{ recommendation_cards(related_tools, ui.related) }}
+{% endmacro %}
+
+
+{% macro more_calculators() %}
+{% set current_cards = related_tool_state().cards | map(attribute='path') | list %}
+{% set default_cards = related_tools | map(attribute='url') | list %}
+<nav class="related-paths" aria-label="{{ ui.tools }}"><h2>{{ ui.tools }}</h2>
+    <div class="global-tools">
+        {% for tool in global_nav if tool.url != request.path %}
+        {% set duplicate = ['result' if tool.url in current_cards else '', 'page' if tool.url in default_cards else ''] | reject('equalto', '') | join(' ') %}
+        <a href="{{ tool.url }}"{% if duplicate %} data-recommendation-duplicate="{{ duplicate }}"{% endif %}{% if tool.url in current_cards %} data-also-in-result{% endif %}>{{ tool_icon(tool.key) }}{{ tool.label }}</a>
+        {% endfor %}
+    </div>
+</nav>
+{% endmacro %}
 
 {% macro finance_links(contextual=false) %}
 {% if finance_nav %}

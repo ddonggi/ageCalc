@@ -18,6 +18,10 @@
     {% for schema in global_schema if locale_code != 'ko' %}
     <script type="application/ld+json" nonce="{{ csp_nonce }}">{{ schema | tojson }}</script>
     {% endfor %}
+    {% if catalog_form and adsense_enabled %}
+    {% with adsense_only=true %}{% include 'partials/adsense.html' %}{% endwith %}
+    <script src="{{ versioned_static('js/cookie-consent.js') }}" defer></script>
+    {% endif %}
     {% block tool_scripts %}{% endblock %}
 </head>
 <body class="global-page sketch-localized" data-disable-clarity="true" data-disable-analytics="true">
@@ -52,5 +56,8 @@
         </footer>
     {% endif %}
 </div>
+{% if catalog_form and adsense_enabled %}
+    {% include 'partials/cookie-banner.html' %}
+{% endif %}
 </body>
 </html>

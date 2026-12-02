@@ -118,6 +118,8 @@
                 {% for faq in copy.faq %}<details><summary>{{ faq.question }}</summary><p>{{ faq.answer }}</p></details>{% endfor %}
             </section>
         </div>
+        {% set finance_recommendations = related_tools or (finance_nav | rejectattr('key', 'equalto', page_key) | list) %}
+        {{ sketch.recommendation_cards(finance_recommendations, ui.related) }}
         <aside class="editorial-meta">
             <a href="{{ url_for('about') }}">AgeCalc ({{ ui.korean_only }})</a>
             · <time datetime="{{ current_page.lastmod }}">{{ current_page.lastmod }}</time>

@@ -2739,7 +2739,7 @@ assert.doesNotMatch(html, /birth_date=|year=|month=|day=/);
                 self.assertNotIn(path, hrefs)
 
     def test_public_sitemap_pages_render_adsense_approval_code(self):
-        from content.page_registry import PRIVACY_NO_THIRD_PARTY_PATHS
+        from content.page_registry import CATALOG_CALCULATOR_PATHS, PRIVACY_NO_THIRD_PARTY_PATHS
 
         client = app.test_client()
 
@@ -2751,6 +2751,10 @@ assert.doesNotMatch(html, /birth_date=|year=|month=|day=/);
                 response = client.get(path)
                 self.assertEqual(response.status_code, 200)
                 html = response.get_data(as_text=True)
+                if path in CATALOG_CALCULATOR_PATHS:
+                    self.assertEqual(1, html.count("pagead/js/adsbygoogle.js"))
+                    self.assertNotIn("tracking-config", html)
+                    continue
                 if path in PRIVACY_NO_THIRD_PARTY_PATHS:
                     self.assertNotIn("pagead/js/adsbygoogle.js", html)
                     self.assertNotIn("tracking-config", html)

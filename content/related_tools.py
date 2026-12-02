@@ -169,11 +169,11 @@ def validate_related_copy(locale, copy):
 
 
 @pass_context
-def related_tool_state(context):
+def related_tool_state(context, *, initial=False):
     source = context["related_source"]
     locale = context["locale_code"]
     result_key, _ = RELATED_TOOLS[source]
-    result = context.get(result_key) if result_key else None
+    result = context.get(result_key) if result_key and not initial else None
     copy = catalog(locale)["related_tools"]
     cards = []
     seen = {source}

@@ -130,8 +130,7 @@
                 <p><time datetime="2026-09-15">2026-09-15</time> · AgeCalc</p>
             </aside>
         </div>
-        {% set card_paths = related_tool_state().cards|map(attribute='path')|list %}
-        <nav class="related-paths" aria-label="{{ ui.related }}"><h2>{{ ui.related }}</h2><div class="global-tools">{% for tool in global_nav if tool.url != request.path %}<a href="{{ tool.url }}"{% if tool.url in card_paths %} data-also-in-result{% endif %}>{{ tool_icon(tool.key) }}{{ tool.label }}</a>{% endfor %}</div></nav>
+        {{ sketch.more_calculators() }}
     </main>
     <footer class="global-footer">
         {{ sketch.finance_links() }}

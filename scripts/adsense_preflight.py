@@ -22,7 +22,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from content.page_registry import PRIVACY_NO_THIRD_PARTY_PATHS
+from content.page_registry import CATALOG_CALCULATOR_PATHS, PRIVACY_NO_THIRD_PARTY_PATHS
 
 FORBIDDEN_SITEMAP_PREFIXES = ("/minigames", "/blog/drafts", "/blog/review")
 AFFILIATE_HTML_MARKERS = (
@@ -154,7 +154,12 @@ def _validate_public_page(path: str, response, html: str, adsense_client_id: str
 
     adsense_account = f'<meta name="google-adsense-account" content="{adsense_client_id}">'
     adsense_script = f"pagead/js/adsbygoogle.js?client={adsense_client_id}"
-    if path in PRIVACY_NO_THIRD_PARTY_PATHS:
+    if path in CATALOG_CALCULATOR_PATHS:
+        if adsense_account not in html or html.count(adsense_script) != 1:
+            report.add_issue("adsense_code_missing", path, "계산기 공개 페이지에 공통 AdSense 코드가 한 번 필요합니다.")
+        if any(marker in html for marker in ('tracking-config', 'analytics.js', 'clarity-init.js')):
+            report.add_issue("privacy_page_third_party_script", path, "계산기 페이지에 별도의 분석 스크립트가 있습니다.")
+    elif path in PRIVACY_NO_THIRD_PARTY_PATHS:
         # An explicit input-privacy policy, not a general exemption for missing ads.
         scripts = re.findall(r"<script\b[^>]*>.*?</script>", html, re.I | re.S)
         if any(re.search(r"(?:src\s*=\s*['\"](?:https?:)?//|analytics\.js|clarity-init\.js|googlesyndication|googletagmanager|google-analytics|clarity\.ms)", script, re.I) for script in scripts):
