@@ -166,7 +166,8 @@ class LocalizedPageTests(unittest.TestCase):
                     slugs = ['age-tools', 'anniversary', 'finance', 'math', 'work-time', 'health-family', 'daily-tools', 'pay-work', 'housing', 'transport', 'digital',
                              'education', 'pets', 'sports', 'tax', 'construction', 'statistics', 'physics',
                              'energy', 'photo-video', 'cooking', 'logistics', 'productivity', 'chemistry',
-                             'automotive', 'gardening', 'marketing', 'crafts', 'audio']
+                             'automotive', 'gardening', 'marketing', 'crafts', 'audio',
+                             'text-tools', 'web-seo', 'game-math', 'size-fit', 'manufacturing', 'everyday-tools']
                     self.assertCountEqual(hrefs, [f'/{LANGUAGES[lang]}/{slug}/' for slug in slugs])
                     self.assertNotIn(f'href="{path}"', re.search(r'<nav class="mega-nav.*?</nav>', body, re.S)[0])
                     for category in hrefs:
