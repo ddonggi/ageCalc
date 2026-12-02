@@ -54,6 +54,16 @@ class RelatedToolTests(unittest.TestCase):
                 self.assertIn('data-calculator-recommendations', html)
                 self.assertIn('class="global-next calculator-recommendations"', html)
 
+    def test_finance_footer_keeps_only_links_outside_the_recommendations(self):
+        html = self.client.get('/en/deposit-interest-calculator').get_data(as_text=True)
+        cards = re.search(r'<nav class="global-next calculator-recommendations".*?</nav>', html, re.S)
+        footer = re.search(r'<footer class="global-footer">.*?</footer>', html, re.S)
+        self.assertIsNotNone(cards)
+        self.assertIsNotNone(footer)
+        destinations = set(re.findall(r'href="([^"]+)"', cards.group()))
+        self.assertTrue(destinations)
+        self.assertTrue(destinations.isdisjoint(re.findall(r'href="([^"]+)"', footer.group())))
+
     def test_all_localized_base_urls_have_one_hidden_navigation_with_native_links(self):
         self.assertEqual(31, len(RELATED_TOOLS))
         counts = []

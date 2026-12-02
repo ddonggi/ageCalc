@@ -68,10 +68,11 @@
 </nav>
 {% endmacro %}
 
-{% macro finance_links(contextual=false) %}
-{% if finance_nav %}
+{% macro finance_links(contextual=false, exclude_keys=()) %}
+{% set finance_links = finance_nav | rejectattr('key', 'in', exclude_keys) | list %}
+{% if finance_links %}
 <nav{% if contextual %} class="related-paths"{% endif %} aria-label="{{ ui.tools }}">
-    {% for tool in finance_nav %}<a href="{{ tool.url }}"{% if tool.url == request.path %} aria-current="page"{% endif %}>{{ tool.label }}</a>{% endfor %}
+    {% for tool in finance_links %}<a href="{{ tool.url }}"{% if tool.url == request.path %} aria-current="page"{% endif %}>{{ tool.label }}</a>{% endfor %}
 </nav>
 {% endif %}
 {% endmacro %}
