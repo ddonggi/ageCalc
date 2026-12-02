@@ -4891,6 +4891,12 @@ assert.doesNotMatch(html, /birth_date=|year=|month=|day=/);
             "https://agecalc.cloud/sitemaps/marketing.xml",
             "https://agecalc.cloud/sitemaps/crafts.xml",
             "https://agecalc.cloud/sitemaps/audio.xml",
+            "https://agecalc.cloud/sitemaps/text-tools.xml",
+            "https://agecalc.cloud/sitemaps/web-seo.xml",
+            "https://agecalc.cloud/sitemaps/game-math.xml",
+            "https://agecalc.cloud/sitemaps/size-fit.xml",
+            "https://agecalc.cloud/sitemaps/manufacturing.xml",
+            "https://agecalc.cloud/sitemaps/everyday-tools.xml",
             "https://agecalc.cloud/sitemaps/guides.xml",
         }
         self.assertEqual(expected_children, set(child_locations))
