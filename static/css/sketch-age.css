@@ -1,3 +1,16 @@
+.workbench { gap: clamp(16px, 2.5vw, 28px); }
+.workbench :is(.form, .result) { border-radius: 14px; padding: clamp(16px, 2.5vw, 28px); }
+#birth-input { min-height: 48px; border-radius: 10px; padding: 8px 12px; font-size: 1rem; line-height: 1.5; }
+.form > label { font-size: 1rem; }
+.choice { border-radius: 10px; }
+.calculate { min-height: 48px; padding: 8px 16px; border-radius: 10px; line-height: 1.5; }
+.more-result button { min-height: 44px; padding: 8px 16px; border-radius: 10px; }
+
+@media (max-width: 719px) {
+  main.wrap { width: min(580px, calc(100% - 32px)); }
+  .workbench .result { margin-top: 16px; }
+}
+
 /* Layout for the Korean age page's existing editorial and advertising slots. */
 .mast { position: relative; }
 .reading-progress { position: absolute; inset: auto 0 -2px; height: 3px; pointer-events: none; }

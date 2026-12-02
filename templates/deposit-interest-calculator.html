@@ -11,6 +11,7 @@
 {{ number('tax','이자에 적용할 세율 (%)',0,100,0,0.001) }}
 {% endblock %}
 {% block help %}예금과 적금에 같은 연이율을 적용합니다. 세전 비교는 세율을 0으로 두고, 세후 예상액이 필요하면 상품에 적용할 세율을 입력하세요.{% endblock %}
+{% block table_region %} tabindex="0" role="region" aria-labelledby="finance-heading"{% endblock %}
 {% block result %}
 <table><caption>예금과 적금의 예상 만기 금액</caption><thead><tr><th scope="col">항목</th><th scope="col">예금</th><th scope="col">적금</th></tr></thead><tbody id="interest-rows"></tbody></table>
 {% endblock %}

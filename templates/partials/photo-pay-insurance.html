@@ -73,7 +73,7 @@
 </section>
 <section class="global-panel" id="photo-pay-result" aria-labelledby="photo-pay-result-heading" hidden>
     <h2 id="photo-pay-result-heading" tabindex="-1">예상 월 보험료</h2>
-    <div class="planner-scroll"><table>
+    <div class="planner-scroll" tabindex="0" role="region" aria-labelledby="photo-pay-result-heading"><table>
         <thead><tr><th scope="col">항목</th><th scope="col">근로자</th><th scope="col">사업주</th></tr></thead>
         <tbody>
             {% for key, label in [('pension', '국민연금'), ('health', '건강보험'), ('care', '장기요양보험')] %}

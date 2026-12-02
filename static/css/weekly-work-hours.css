@@ -1,13 +1,13 @@
 .weekly-work-hours-page { --site-font: "Pretendard", -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif; }
-.weekly-work-hours-page main { min-width: 0; }
+.weekly-work-hours-page main { max-width: 60rem; min-width: 0; margin-inline: auto; }
 .weekly-work-hours-page .global-panel { margin-bottom: 24px; min-width: 0; }
 .weekly-work-hours-page #weekly-inputs { min-width: 0; }
 .weekly-days { display: grid; gap: 16px; }
 .weekly-day { min-width: 0; padding: 12px 16px 16px; border: 1px solid #d6ded7; border-radius: 8px; }
 .weekly-day legend { padding: 0 8px; font-weight: 700; }
 .weekly-fields { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; align-items: end; }
-.weekly-fields label { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
-.weekly-fields input { box-sizing: border-box; min-width: 0; width: 100%; max-width: 100%; min-height: 44px; }
+.weekly-fields label { min-width: 0; display: flex; flex-direction: column; gap: 5px; margin: 0; }
+.weekly-fields input { box-sizing: border-box; min-width: 0; width: 100%; max-width: 100%; margin: 0; }
 .weekly-fields label.weekly-checkbox { flex-direction: row; align-items: center; min-height: 44px; }
 .weekly-fields .weekly-checkbox input { width: 20px; min-height: 20px; flex: 0 0 20px; }
 .weekly-fields input[aria-invalid=true] { border-color: #a02929; }
@@ -17,8 +17,8 @@
 #weekly-result-title:focus { outline: 2px solid #32634c; outline-offset: 4px; }
 .weekly-export { margin: 20px 0 36px; flex-wrap: wrap; }
 .weekly-table-wrap { overflow-x: auto; }
-.weekly-table { border-collapse: collapse; width: 100%; font-size: .9rem; }
-.weekly-table th, .weekly-table td { border: 1px solid #c9d0ca; padding: 9px; text-align: left; white-space: nowrap; }
+.weekly-table { border-collapse: collapse; width: 100%; font-size: .9rem; font-variant-numeric: tabular-nums; }
+.weekly-table th, .weekly-table td { border: 1px solid #c9d0ca; padding: 10px; text-align: start; white-space: nowrap; }
 .weekly-table tfoot { font-weight: 700; }
 #weekly-print-report { display: none; }
 @media (max-width: 760px) { .weekly-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

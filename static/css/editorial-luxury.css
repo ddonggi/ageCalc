@@ -1693,7 +1693,9 @@ body [class*="-hero"]::before {
 }
 
 /* Section shells follow the editorial-meta rhythm: canvas, spacing, and one divider. */
-body .section-shell {
+body:where(:not(.calculator-flat-page, .editorial-content-page, .trust-page, .life-hub-page)) .section-shell,
+body:where(.calculator-flat-page) .section-shell:where(:not(:has(> .age-form))),
+body:where(.editorial-content-page, .trust-page, .life-hub-page) .section-shell:where(.section-card-grid) {
   border: 0 !important;
   border-top: 1px solid var(--lux-border-strong) !important;
   border-radius: 0 !important;

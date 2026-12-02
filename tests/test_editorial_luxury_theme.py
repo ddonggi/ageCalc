@@ -311,7 +311,12 @@ class EditorialLuxuryThemeTests(unittest.TestCase):
         theme_css = Path("static/css/editorial-luxury.css").read_text()
         public_selector = "body"
 
-        section_shell_rules = self._css_rule_bodies(theme_css, f"{public_selector} .section-shell")
+        section_shell_rules = self._css_rule_bodies(
+            theme_css,
+            "body:where(:not(.calculator-flat-page, .editorial-content-page, .trust-page, .life-hub-page)) .section-shell",
+        )
+        self.assertIn(".section-shell:where(:not(:has(> .age-form)))", theme_css)
+        self.assertIn(".section-shell:where(.section-card-grid)", theme_css)
         self.assertIn("border: 0 !important;", section_shell_rules)
         self.assertIn("border-top: 1px solid var(--lux-border-strong) !important;", section_shell_rules)
         self.assertIn("border-radius: 0 !important;", section_shell_rules)

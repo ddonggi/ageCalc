@@ -88,7 +88,7 @@
         <section id="finance-result" class="global-panel" aria-labelledby="finance-heading" hidden>
             <h2 id="finance-heading" tabindex="-1">{{ ui.result }}</h2>
             {% if page_key == 'deposit_interest_calculator' %}
-                <div class="planner-scroll"><table aria-labelledby="finance-heading">
+                <div class="planner-scroll" tabindex="0" role="region" aria-labelledby="finance-heading"><table aria-labelledby="finance-heading">
                     <thead><tr>{% for label in copy.columns %}<th scope="col">{{ label }}</th>{% endfor %}</tr></thead>
                     <tbody id="interest-rows"></tbody>
                 </table></div>

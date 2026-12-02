@@ -181,35 +181,54 @@ html body.calculator-flat-page:not(.age-page) .calculator-page-heading .hero-met
   background: transparent;
   padding: 8px 12px;
 }
+html body.calculator-flat-page:not(.age-page) .container > :is(.age-form,.result-container.show) {
+  width: min(100%, 760px);
+  margin-inline: auto;
+}
+html body.calculator-flat-page:not(.age-page) .age-form { gap: 16px; }
 html body.calculator-flat-page:not(.age-page) :is(.age-form,.section-shell:has(> .age-form),.editorial-calculator-shell .age-form) {
-  padding: clamp(16px, 3vw, 30px);
+  padding: clamp(16px, 2.5vw, 28px);
   border: 1.7px solid var(--color-ink);
-  border-radius: var(--sketch-edge);
+  border-radius: 14px;
   background: var(--color-sheet);
   box-shadow: 2px 3px 0 #e4dac6;
 }
 html body.calculator-flat-page:not(.age-page) .section-shell > .age-form { padding: 0; border: 0; border-radius: 0; box-shadow: none; }
 html body.calculator-flat-page:not(.age-page) .age-form :is(input:not([type="radio"]):not([type="checkbox"]), select, textarea) {
+  min-height: 48px;
+  padding: 8px 12px;
   color: var(--color-ink);
   border: 1.5px solid var(--color-rule-2);
-  border-radius: 8px 10px 7px 9px;
+  border-radius: 10px;
   background: #fffefa;
 }
+html body.calculator-flat-page:not(.age-page) .age-form input[inputmode="numeric"] {
+  font-size: 1rem;
+  letter-spacing: normal;
+}
+html body.calculator-flat-page:not(.age-page) .age-form :is(input,select,textarea):is(.error,[aria-invalid=true]) {
+  border-color: var(--color-error);
+}
 html body.calculator-flat-page:not(.age-page) .age-form :is(button[type="submit"],.btn-primary) {
+  min-height: 48px;
+  padding: 8px 16px;
   background: var(--color-accent);
   color: var(--color-ink);
   border: 1.5px solid var(--color-ink);
-  border-radius: 10px 8px 12px 9px;
+  border-radius: 10px;
   box-shadow: 1px 2px 0 var(--color-ink);
 }
 html body.calculator-flat-page:not(.age-page) .age-form :is(button[type="submit"],.btn-primary):hover { background: var(--color-accent-2); }
 html body.calculator-flat-page:not(.age-page) :is(.result-container.show,.birth-year-summary) {
-  padding: clamp(16px, 2.6vw, 28px);
+  padding: clamp(16px, 2.5vw, 28px);
   border: 1.7px solid var(--color-ink);
-  border-radius: var(--sketch-edge);
+  border-radius: 14px;
   background: #fff8df;
   box-shadow: 2px 3px 0 #e8dfcc;
 }
+html body.calculator-flat-page:not(.age-page) .calendar-toggle { border-radius: 10px; }
+html body.calculator-flat-page:not(.age-page) .calendar-toggle label { min-height: 44px; }
+html body.calculator-flat-page:not(.age-page) .toggle-slider { border-radius: 6px; }
 html body.calculator-flat-page .result-container .result { background: transparent; color: var(--color-ink); }
 html body.life-hub-page .life-hub-link-list {
   display: grid;
@@ -241,26 +260,33 @@ html body :focus-visible { outline: 3px solid var(--color-focus); outline-offset
 @media screen {
   html body:is(.weekly-work-hours-page,.time-duration-page,.world-time-page) .global-hero { padding-block: 24px 16px; }
   html body:is(.weekly-work-hours-page,.time-duration-page,.world-time-page) .global-panel {
-    padding: clamp(16px, 3vw, 30px);
+    padding: clamp(16px, 2.5vw, 28px);
     background: var(--color-sheet);
     border: 1.5px solid var(--color-ink);
-    border-radius: var(--sketch-edge);
+    border-radius: 14px;
     box-shadow: 2px 3px #e4dac6;
   }
   html body:is(.weekly-work-hours-page,.time-duration-page,.world-time-page) .global-panel[id$="-result"] { background: #fff8df; }
   html body:is(.weekly-work-hours-page,.time-duration-page,.world-time-page) .global-actions button {
     border: 1.5px solid var(--color-ink);
-    border-radius: 9px 11px 8px 10px;
+    border-radius: 10px;
     min-height: 44px;
+    padding: 8px 16px;
+    line-height: 1.5;
     background: var(--color-sheet);
     color: var(--color-ink);
   }
-  html body:is(.weekly-work-hours-page,.time-duration-page,.world-time-page) .global-actions button:first-child { background: var(--color-accent); }
+  html body:is(.weekly-work-hours-page,.time-duration-page,.world-time-page) .global-actions button:first-child:not(.secondary) { min-height: 48px; background: var(--color-accent); }
   html body:is(.weekly-work-hours-page,.time-duration-page,.world-time-page) .global-panel :is(input:not([type=checkbox]):not([type=radio]),select) {
+    min-height: 48px;
+    padding: 8px 12px;
     border: 1px solid var(--color-rule-2);
-    border-radius: 8px;
+    border-radius: 10px;
     background: var(--color-sheet);
+    font-size: 1rem;
+    line-height: 1.5;
   }
+  html body:is(.weekly-work-hours-page,.time-duration-page,.world-time-page) .global-panel :is(input,select)[aria-invalid=true] { border-color: var(--color-error); }
   html body.weekly-work-hours-page .weekly-day { border: 0; border-top: 1px dashed var(--color-rule); border-radius: 0; padding-inline: 0; }
   html body.weekly-work-hours-page .weekly-day legend { background: #fff4d3; }
   html body:is(.weekly-work-hours-page,.world-time-page) table th { background: var(--sketch-sky); }

@@ -5,6 +5,24 @@ document.addEventListener("DOMContentLoaded", () => {
   const desktopClose = document.querySelector('[data-desktop-nav-close]');
   const desktopMedia = window.matchMedia('(min-width: 901px)');
   const toggleButton = document.querySelector("[data-nav-toggle]");
+
+  const connectFinder = (drawer, close) => {
+    drawer.querySelector('a.sketch-finder-link')?.addEventListener('click', (event) => {
+      const link = event.currentTarget;
+      const url = new URL(link.href);
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey
+          || url.origin !== location.origin || url.pathname !== location.pathname || url.search !== location.search) return;
+      const finder = document.getElementById('tool-finder');
+      const field = document.getElementById('tool-finder-input');
+      if (url.hash !== '#tool-finder' || !finder || !field) return;
+      event.preventDefault();
+      close();
+      if (location.hash !== url.hash) history.pushState(history.state, '', url.hash);
+      finder.scrollIntoView({block: 'start'});
+      field.focus({preventScroll: true});
+    });
+  };
+
   if (desktopPanel && desktopOverlay && desktopToggle && desktopClose) {
     // Keep fixed positioning relative to the viewport, outside page layout wrappers.
     document.body.append(desktopOverlay, desktopPanel);
@@ -18,6 +36,7 @@ document.addEventListener("DOMContentLoaded", () => {
       desktopToggle.setAttribute('aria-expanded', 'false');
       document.body.classList.remove('desktop-nav-open');
       if (returnFocus) desktopToggle.focus();
+      desktopPanel.inert = true;
       timer = window.setTimeout(() => {
         desktopPanel.hidden = true;
         desktopOverlay.hidden = true;
@@ -36,6 +55,7 @@ document.addEventListener("DOMContentLoaded", () => {
       opened = true;
       updateTop();
       desktopPanel.hidden = false;
+      desktopPanel.inert = false;
       desktopOverlay.hidden = false;
       desktopPanel.getBoundingClientRect();
       desktopPanel.classList.add('is-open');
@@ -45,6 +65,7 @@ document.addEventListener("DOMContentLoaded", () => {
       desktopClose.focus();
     });
     desktopClose.addEventListener('click', () => closeDesktop());
+    connectFinder(desktopPanel, () => closeDesktop(false));
     desktopOverlay.addEventListener('click', () => closeDesktop());
     document.addEventListener('keydown', (event) => {
       if (!opened) return;
@@ -91,6 +112,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const showPanel = () => {
     panel.hidden = false;
+    panel.inert = false;
     overlay.hidden = false;
   };
 
@@ -102,12 +124,9 @@ document.addEventListener("DOMContentLoaded", () => {
     body.classList.remove("no-scroll");
     toggleButton.setAttribute("aria-expanded", "false");
 
-    closeTimer = window.setTimeout(() => {
-      hidePanel();
-      if (returnFocus) {
-        toggleButton.focus();
-      }
-    }, 180);
+    if (returnFocus) toggleButton.focus();
+    panel.inert = true;
+    closeTimer = window.setTimeout(hidePanel, 180);
   };
 
   const openPanel = () => {
@@ -138,6 +157,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   overlay.addEventListener("click", () => closePanel({ returnFocus: false }));
+  connectFinder(panel, () => closePanel({ returnFocus: false }));
   desktopMedia.addEventListener('change', () => {
     if (!desktopMedia.matches || panel.hidden) return;
     const focusInMenu = panel.contains(document.activeElement) || document.activeElement === toggleButton;

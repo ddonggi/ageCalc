@@ -53,10 +53,10 @@ html:lang(ja) .sketch-localized main, html:lang(zh-CN) .sketch-localized main {
 .sketch-localized .global-hero p { color: var(--sk-muted); font-size: 1rem; margin: 0; max-width: 72ch; }
 .sketch-localized .global-workspace {
     display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
-    align-items: start; gap: clamp(20px, 3vw, 40px); margin: 4px 0 28px;
+    align-items: start; gap: clamp(16px, 2.5vw, 28px); margin: 4px 0 28px;
 }
 .sketch-localized .global-panel {
-    border: 1.6px solid var(--sk-ink); border-radius: var(--sk-edge); padding: clamp(18px, 2.3vw, 32px);
+    border: 1.6px solid var(--sk-ink); border-radius: 14px; padding: clamp(16px, 2.5vw, 28px);
     background: var(--sk-sheet); box-shadow: 2px 3px #ded3bd;
 }
 .sketch-localized .global-date-fields { display: flex; }
@@ -71,21 +71,23 @@ html:lang(ja) .sketch-localized main, html:lang(zh-CN) .sketch-localized main {
 .sketch-localized .global-panel fieldset { border: 0; padding: 0; }
 .sketch-localized .global-panel input:not([type=radio]):not([type=checkbox]),
 .sketch-localized .global-panel select, .sketch-localized .global-panel textarea {
-    color: var(--sk-ink); border: 1.4px solid #6a625a; border-radius: 8px 11px 8px 9px; background: #fffefa;
-    min-width: 0; font-size: 1rem; font-variant-numeric: tabular-nums;
+    color: var(--sk-ink); border: 1.4px solid #6a625a; border-radius: 10px; background: #fffefa;
+    min-width: 0; min-height: 48px; padding: 8px 12px;
+    font-size: 1rem; line-height: 1.5; font-variant-numeric: tabular-nums;
 }
+.sketch-localized .global-panel :is(input,select,textarea)[aria-invalid=true] { border-color: #962f24; }
 .sketch-localized .global-panel input[type=radio], .sketch-localized .global-panel input[type=checkbox] { width: 17px; height: 17px; flex: none; margin: 0; accent-color: #795234; }
 .sketch-localized .global-options label {
     display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin: 0; padding: 0 10px;
-    border: 1px solid var(--sk-rule); border-radius: 10px 9px 12px 8px; cursor: pointer;
+    border: 1px solid var(--sk-rule); border-radius: 10px; cursor: pointer;
 }
 .sketch-localized .global-options label:has(:checked) { background: #ffedbd; border-color: var(--sk-ink); }
 .sketch-localized .global-actions button, .sketch-localized .global-panel button.secondary {
-    min-height: 46px; color: var(--sk-ink); border: 1.5px solid var(--sk-ink); border-radius: 20px 16px 18px 15px;
-    background: var(--sk-sheet); padding: 8px 17px; font-weight: 650;
+    min-height: 44px; color: var(--sk-ink); border: 1.5px solid var(--sk-ink); border-radius: 10px;
+    background: var(--sk-sheet); padding: 8px 16px; font-weight: 650; line-height: 1.5;
 }
 .sketch-localized .global-panel button[type=submit] {
-    display: flex; justify-content: center; align-items: center; gap: 8px; flex: 1;
+    display: flex; justify-content: center; align-items: center; gap: 8px; flex: 1; min-height: 48px;
     background: var(--sk-peach); box-shadow: 1px 2px var(--sk-ink);
 }
 .sketch-localized .global-panel .small { color: var(--sk-muted); }
@@ -136,13 +138,14 @@ html:lang(ja) .sketch-localized main, html:lang(zh-CN) .sketch-localized main {
     .sketch-localized .global-hero { align-items: start; gap: 10px; flex-direction: row-reverse; justify-content: space-between; padding: 8px 0 18px; }
     .sketch-localized .global-hero img { width: clamp(46px, 13vw, 70px); }
     .sketch-localized .global-hero h1 { font-size: clamp(32px, 8vw, 43px); }
-    .sketch-localized .global-workspace { grid-template-columns: minmax(0,1fr); }
+    .sketch-localized .global-workspace { grid-template-columns: minmax(0, 1fr); }
+    .sketch-localized .global-panel { padding: 16px; }
     .sketch-localized :is(#global-result,.global-empty,.regional-result) { min-height: 0; background: var(--sk-sky); box-shadow: 2px 3px #c3d8d9; }
     .sketch-localized .global-empty > div { display: block; text-align: start; padding: 0; }
     .sketch-localized .global-empty img { display: none; }
     .sketch-localized .global-empty h2 { margin-bottom: 6px; }
     .sketch-localized .global-next { margin: 22px 0; }
-    .sketch-localized .global-date-fields select { padding-inline: 4px; }
+    .sketch-localized .global-date-fields :is(input,select) { padding-inline: 6px; }
 }
 @media (hover: hover) {
     .sketch-localized .global-panel button[type=submit]:hover { background: #ffae88; }

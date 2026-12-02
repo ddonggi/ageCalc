@@ -50,7 +50,6 @@
 <aside class="mobile-nav-panel agecalc-directory-panel" role="dialog" aria-modal="true" id="mobile-nav-panel" hidden data-mobile-nav-panel aria-label="모바일 계산 카테고리 메뉴">
     <div class="mobile-nav-head">
         <div>
-            <p class="eyebrow">전체 탐색</p>
             <h3>카테고리 {{ life_hubs|length }}개</h3>
         </div>
         <button class="mobile-nav-close" type="button" data-nav-close aria-label="메뉴 닫기">×</button>
@@ -61,7 +60,6 @@
         {% for hub in life_hubs %}
         <section class="mobile-hub-group" id="mobile-hub-{{ hub.key }}" data-hub-key="{{ hub.key }}">
             <a class="mobile-hub-title{% if current_hub_key == hub.key %} is-active{% endif %}" href="{{ hub.path }}">
-                <span>{{ "%02d"|format(loop.index) }}</span>
                 <strong>{{ hub.title }}</strong>
             </a>
             <div class="mobile-nav-links" aria-label="{{ hub.title }} 계산기 목록">

@@ -1,5 +1,5 @@
 {% import 'partials/sketch-localized.html' as sketch with context %}
-{% from 'sketch-icons.html' import sprite %}
+{% from 'sketch-icons.html' import sprite, tool_icon %}
 <!DOCTYPE html>
 <html lang="{{ locale_code }}">
 <head>
@@ -40,7 +40,7 @@
         <nav class="global-next new-calculator-list" aria-label="{{ copy.h1 }}">
             <ul>{% for tool in category_tools %}
                 <li><a href="{{ tool.url }}">
-                    <span><strong>{{ tool.label }}</strong><small>{{ tool.summary }}</small></span>
+                    <span><strong>{% if not tool.key.startswith('hub:') %}{{ tool_icon(tool.key) }}{% endif %}{{ tool.label }}</strong><small>{{ tool.summary }}</small></span>
                     <span aria-hidden="true">→</span>
                 </a></li>
             {% endfor %}</ul>

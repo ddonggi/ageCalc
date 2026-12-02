@@ -18,7 +18,7 @@
 </section>
 <section class="global-panel" id="finance-result" hidden>
     <h2 id="finance-heading" tabindex="-1">계산 결과</h2>
-    <div class="planner-scroll">{% block result %}{% endblock %}</div>
+    <div class="planner-scroll"{% block table_region %}{% endblock %}>{% block result %}{% endblock %}</div>
 </section>
 <section class="global-panel direct-answer">{% block example %}{% endblock %}</section>
 {% endblock %}

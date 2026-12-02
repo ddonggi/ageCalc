@@ -205,3 +205,133 @@ html body svg.tool-list-icon {
   color: var(--collection-ink);
 }
 .global-next a svg.tool-list-icon { margin-inline-end: 0; }
+
+@media screen {
+  body:is(.editorial-content-page, .trust-page, .life-hub-page) {
+    --reading-measure: 46rem;
+    --reading-pad: clamp(1rem, 2.4vw, 1.5rem);
+  }
+
+  body.editorial-content-page .editorial-index {
+    max-inline-size: 65rem;
+    margin-inline: auto;
+    gap: clamp(1.125rem, 2.4vw, 1.75rem);
+  }
+  html body.editorial-content-page .editorial-index > .section-shell {
+    margin-block: 0;
+  }
+  body.editorial-content-page .editorial-index > .editorial-story-list-shell {
+    padding: 0;
+    border: 0;
+    overflow: visible;
+  }
+  body.editorial-content-page .editorial-article {
+    inline-size: 100%;
+    max-inline-size: calc(var(--reading-measure) + 2 * var(--reading-pad));
+    grid-template-columns: minmax(0, 1fr);
+    margin-inline: auto;
+  }
+  body.editorial-content-page .editorial-article-header {
+    gap: .75rem;
+    padding-block: 0;
+  }
+  body:is(.editorial-content-page, .trust-page) :is(
+    .editorial-article-header h1, .page-header h1, .container > h1
+  ) {
+    color: var(--collection-ink);
+    font: 700 clamp(35px, 4vw, 56px)/1.14 var(--sketch-hand);
+    letter-spacing: -.04em;
+    overflow-wrap: anywhere;
+  }
+  body.editorial-content-page .editorial-article .blog-hero {
+    block-size: auto;
+    max-block-size: none;
+    border-radius: var(--collection-edge);
+    box-shadow: none;
+  }
+  body.editorial-content-page :is(.editorial-index, .editorial-article) .editorial-prose {
+    inline-size: 100%;
+    max-inline-size: var(--reading-measure);
+    min-inline-size: 0;
+  }
+  body.editorial-content-page .editorial-prose > :is(section, div, dl) {
+    min-inline-size: 0;
+  }
+
+  html body:is(.editorial-content-page, .trust-page, .life-hub-page) :is(
+    .editorial-article, .section-shell:not(.editorial-story-list-shell, .section-card-grid),
+    .guide-related-box, .guide-faq, .editorial-meta, .question-item,
+    .container > .notice, .faq > div
+  ) {
+    padding: var(--reading-pad);
+    border: 1px solid var(--collection-rule);
+    border-radius: var(--collection-edge);
+    background: var(--collection-sheet);
+    color: var(--collection-ink);
+    box-shadow: none;
+  }
+  html body.editorial-content-page .editorial-article .section-shell {
+    margin-block: 0;
+  }
+  body.editorial-content-page .editorial-article-header > .editorial-meta {
+    margin-block: 0;
+  }
+  body.editorial-content-page .editorial-article .editorial-meta .notice {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  body.trust-policy-page .container > :is(h1, .page-intro, section),
+  body.trust-page .container > :is(.faq, .notice) {
+    max-inline-size: var(--reading-measure);
+    margin-inline: auto;
+    overflow-wrap: anywhere;
+  }
+  body.trust-policy-page .container > h1 {
+    text-align: start;
+  }
+  body.trust-page .page-intro {
+    margin-block: .75rem 0;
+  }
+  body.trust-page .container > .page-header {
+    padding-inline: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  body.editorial-content-page :is(.back-link, .guide-faq summary),
+  body.trust-page .section-shell .footer-links a,
+  body.life-hub-page .hub-tool-link-list a,
+  body.sketch-localized .new-calculator-list a {
+    min-block-size: 44px;
+  }
+  body.editorial-content-page .guide-faq summary {
+    padding-block: .5rem;
+  }
+  body.trust-page .section-shell .footer-links a {
+    display: inline-flex;
+    align-items: center;
+  }
+  body.editorial-content-page :is(.editorial-filter-nav, .editorial-article .article-links) a,
+  body.sketch-localized .new-calculator-list a {
+    border-color: var(--collection-outline);
+    border-radius: var(--collection-edge);
+    background: var(--collection-sheet);
+    color: var(--collection-ink);
+    box-shadow: none;
+  }
+  body.editorial-content-page :is(.editorial-filter-nav, .editorial-article .article-links) a:is(:hover, :focus-visible),
+  body.sketch-localized .new-calculator-list a:is(:hover, :focus-visible) {
+    background: var(--collection-yellow);
+  }
+  body.sketch-localized .new-calculator-list svg.tool-list-icon { margin-inline-end: .4em; }
+  html body.life-hub-page .container :is(.life-hub-tools, .life-hub-support) .life-hub-link-list a {
+    border-radius: var(--collection-edge);
+  }
+
+  @media (max-width: 640px) {
+    html body.life-hub-page > .container { padding-inline: 1rem; }
+  }
+}

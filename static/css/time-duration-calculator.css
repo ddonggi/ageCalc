@@ -5,6 +5,12 @@
 .time-duration-page #time-inputs input[type=time] { max-width: 100%; }
 .time-duration-page #time-inputs input[aria-invalid=true] { border-color: #a02929; }
 .time-duration-page #time-inputs .time-mode-fields { margin: 0; }
+.time-duration-page.sketch-localized #calculate-time {
+    flex: 1;
+    min-height: 48px;
+    background: var(--sk-peach);
+    box-shadow: 1px 2px var(--sk-ink);
+}
 .time-duration-page.sketch-localized > .container { grid-template-columns: minmax(0, 1fr); }
 
 @media (max-width: 359px) {

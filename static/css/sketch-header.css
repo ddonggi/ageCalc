@@ -32,7 +32,7 @@ html body .site-header.agecalc-mast {
     display: flex;
     align-items: center;
     gap: clamp(20px, 3.5vw, 54px);
-    width: min(1220px, 91%);
+    width: min(1220px, calc(100% - 48px));
     max-width: none;
     min-height: 64px;
     margin: 0 auto;
@@ -64,7 +64,7 @@ html body .agecalc-mast .agecalc-wordmark span {
 }
 html body .agecalc-mast .mega-nav {
     display: none;
-    width: min(1220px, 91%);
+    width: min(1220px, calc(100% - 48px));
     margin: 0 auto;
     padding: 4px 0;
     border-top: 1px solid #e1d7c6;
@@ -120,7 +120,7 @@ html body .agecalc-mast :is(.agecalc-mast-control,.language-switcher summary) {
     margin: 0;
     padding: 0 12px;
     border: 1.5px solid var(--mast-ink);
-    border-radius: 14px 11px 14px 10px;
+    border-radius: 10px;
     background: var(--mast-sheet);
     box-shadow: none;
     color: var(--mast-ink);
@@ -156,8 +156,8 @@ html body .agecalc-mast .language-switcher > nav {
     background: var(--mast-sheet);
     color: var(--mast-ink);
     border: 1.5px solid var(--mast-ink);
-    border-radius: 10px;
-    box-shadow: 2px 3px #ded3bd;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px #332e311c;
     font: 400 14px/1.5 var(--mast-font);
 }
 html body .agecalc-mast .language-switcher nav a { color: var(--mast-ink); }
@@ -180,6 +180,39 @@ html body .agecalc-mast .reading-progress-fill { display: block; height: 100%; b
 }
 @media print { html body .site-header.agecalc-mast { display: none; } }
 
+html body .breadcrumbs {
+    box-sizing: border-box;
+    width: 100%;
+    margin-block: 12px;
+    padding-inline: 2px;
+    white-space: normal;
+    overflow: visible;
+    overflow-wrap: anywhere;
+    color: var(--sk-muted, #615b54);
+    font-size: .875rem;
+    line-height: 1.5;
+}
+html body .breadcrumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+html body .breadcrumbs li {
+    display: inline-flex;
+    align-items: baseline;
+    min-width: 0;
+    gap: 8px;
+}
+html body .breadcrumbs li:not(:last-child)::after {
+    content: "/";
+    color: #766b60;
+}
+html body .breadcrumbs a:focus-visible { outline: 2px solid #295c91; outline-offset: 2px; }
+
+
 /* The drawers are mounted under body, including on the standalone age worksheet. */
 html body:has(.agecalc-directory-panel.is-open) { overflow: hidden; }
 html body > .agecalc-directory-panel, html body > .agecalc-directory-overlay {
@@ -198,16 +231,17 @@ html body > .agecalc-directory-panel {
     display: block;
     inset: 0 0 0 auto;
     z-index: 1020;
-    width: min(420px, 94vw);
+    box-sizing: border-box;
+    width: min(420px, 100%);
     max-width: 100%;
-    padding: 18px 20px 28px;
+    padding: 16px clamp(16px, 4.5vw, 24px) max(24px, env(safe-area-inset-bottom));
     overflow: auto;
     overscroll-behavior: contain;
     background: #fffdf8;
     border: 0;
     border-left: 1.5px solid #332e31;
     border-radius: 0;
-    box-shadow: -4px 0 0 #332e3112;
+    box-shadow: -8px 0 24px #332e3119;
     color: #332e31;
     transform: translateX(101%);
     font: 400 15px/1.45 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
@@ -256,7 +290,7 @@ html body .agecalc-directory-panel :is(.mobile-nav-link,.desktop-nav-link,.mobil
     width: 100%;
     padding: 6px 8px;
     border: 0;
-    border-radius: 5px;
+    border-radius: 8px;
     box-shadow: none;
     color: inherit;
     background: none;
@@ -278,9 +312,9 @@ html body .agecalc-directory-panel a:is(:hover,:focus-visible,.is-active) { back
 .global-next ul { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,220px),1fr)); gap: 12px; padding: 0; margin: 0; list-style: none; }
 .global-next li { margin: 0; }
 .global-next a {
-    display: flex; align-items: center; gap: 10px; min-height: 60px; height: 100%; box-sizing: border-box;
-    padding: 10px 16px; text-decoration: none; font-weight: 650; border: 1.5px solid var(--sk-ink, #332e31);
-    border-radius: var(--sk-edge, 14px 19px 15px 12px / 17px 12px 20px 13px); background: #fff0c9;
+    display: flex; align-items: center; gap: 12px; min-height: 52px; height: 100%; box-sizing: border-box;
+    padding: 12px 16px; text-decoration: none; font-weight: 650; border: 1.5px solid var(--sk-ink, #332e31);
+    border-radius: 12px; background: #fff0c9;
 }
 .global-next li:nth-child(2) a { background: #f9e3d8; }
 .global-next li:nth-child(3) a { background: var(--sk-sky, #e5eff1); }
@@ -303,4 +337,10 @@ body:has([data-initial-recommendations]):not(:has(.related-tools.calculator-reco
 body:has([data-page-recommendations]):not(:has([data-initial-recommendations], .related-tools.calculator-recommendations:not([hidden]))) :is([data-recommendation-duplicate~="page"], [data-link-group]:has(li):not(:has(li:not([data-recommendation-duplicate~="page"])))),
 body:has([data-context-recommendations]):not(:has([data-initial-recommendations], [data-page-recommendations], .related-tools.calculator-recommendations:not([hidden]))) :is([data-recommendation-duplicate~="context"], [data-link-group]:has(li):not(:has(li:not([data-recommendation-duplicate~="context"])))) {
     display: none;
+}
+
+.agecalc-mast :is(.agecalc-mast-control,.language-switcher summary):focus-visible,
+.agecalc-directory-panel :is(a,button):focus-visible {
+    outline: 2px solid #295c91;
+    outline-offset: 2px;
 }
