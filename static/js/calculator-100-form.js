@@ -35,6 +35,7 @@
         results.hidden = true;
         hint.hidden = false;
         error.textContent = '';
+        form.dispatchEvent(new Event('catalog-clear'));
         if (schedule) {
             schedule.hidden = true;
             schedule.open = false;
@@ -89,6 +90,9 @@
             }
             hint.hidden = true;
             results.hidden = false;
+            if (answer.graphic || answer.clock) {
+                form.dispatchEvent(new CustomEvent('catalog-result', {detail: answer}));
+            }
         } catch (exception) {
             if (request.signal.aborted) return;
             form.removeAttribute('aria-busy');

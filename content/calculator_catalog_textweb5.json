@@ -1,0 +1,3210 @@
+[
+  {
+    "id": 401,
+    "slug": "character-counter",
+    "title": {
+      "ko": "글자 수 세기",
+      "en": "Character counter",
+      "ja": "文字数カウンター",
+      "es": "Contador de caracteres",
+      "pt-BR": "Contador de caracteres",
+      "zh-CN": "字符计数器"
+    },
+    "note": {
+      "ko": "화면에서 한 글자로 보이는 단위로 셉니다. 공백 제외 값은 스페이스, 탭, 줄바꿈을 지운 뒤 셉니다.",
+      "en": "Counts visible characters as grapheme clusters. The second count removes spaces, tabs, and line breaks first.",
+      "ja": "見た目で一文字にあたる単位を数えます。空白を除いた数では、スペース、タブ、改行を先に取り除きます。",
+      "es": "Cuenta caracteres visibles como grupos de grafemas. El segundo total elimina primero los espacios, tabulaciones y saltos de línea.",
+      "pt-BR": "Conta caracteres visíveis como grupos de grafemas. O segundo total remove primeiro espaços, tabulações e quebras de linha.",
+      "zh-CN": "按用户看到的字符单位计数。去空白计数会先移除空格、制表符和换行。"
+    },
+    "fields": [
+      {
+        "id": "input",
+        "label": {
+          "ko": "입력 텍스트",
+          "en": "Text to check",
+          "ja": "入力テキスト",
+          "es": "Texto para revisar",
+          "pt-BR": "Texto para conferir",
+          "zh-CN": "输入文本"
+        },
+        "value": {
+          "ko": "짧은 글을 입력해 보세요. 🙂",
+          "en": "Try a short piece of text. 🙂",
+          "ja": "短い文章を入力してみましょう。 🙂",
+          "es": "Prueba con un texto corto. 🙂",
+          "pt-BR": "Experimente um texto curto. 🙂",
+          "zh-CN": "试着输入一小段文字。🙂"
+        },
+        "type": "textarea",
+        "maxlength": 20000,
+        "required": false
+      }
+    ],
+    "results": [
+      {
+        "id": "characters",
+        "label": {
+          "ko": "전체 글자 수",
+          "en": "Characters",
+          "ja": "文字数",
+          "es": "Caracteres",
+          "pt-BR": "Caracteres",
+          "zh-CN": "字符数"
+        }
+      },
+      {
+        "id": "nonspace",
+        "label": {
+          "ko": "공백 제외 글자 수",
+          "en": "Characters without whitespace",
+          "ja": "空白を除く文字数",
+          "es": "Caracteres sin espacios",
+          "pt-BR": "Caracteres sem espaços",
+          "zh-CN": "去空白字符数"
+        }
+      }
+    ],
+    "aliases": [
+      "글자수 세기",
+      "공백 제외 글자수",
+      "character counter",
+      "文字カウント",
+      "contar caracteres",
+      "统计字数"
+    ],
+    "sources": []
+  },
+  {
+    "id": 402,
+    "slug": "word-counter",
+    "title": {
+      "ko": "단어 수 세기",
+      "en": "Word counter",
+      "ja": "単語数カウンター",
+      "es": "Contador de palabras",
+      "pt-BR": "Contador de palavras",
+      "zh-CN": "词数统计"
+    },
+    "note": {
+      "ko": "언어별 단어 경계를 기준으로 셉니다. 숫자도 포함하며 구두점과 이모지만 있는 부분은 제외합니다.",
+      "en": "Counts words using language-aware boundaries. Numbers count as words. Standalone punctuation and emoji do not.",
+      "ja": "言語ごとの単語境界で数えます。数字は含め、単独の句読点や絵文字は除きます。",
+      "es": "Cuenta palabras según los límites del idioma. Incluye números y omite signos de puntuación y emojis aislados.",
+      "pt-BR": "Conta palavras pelos limites do idioma. Inclui números e ignora sinais de pontuação e emojis isolados.",
+      "zh-CN": "按语言划分词语。数字计入词数，独立的标点和表情符号不计入。"
+    },
+    "fields": [
+      {
+        "id": "input",
+        "label": {
+          "ko": "입력 텍스트",
+          "en": "Text to check",
+          "ja": "入力テキスト",
+          "es": "Texto para revisar",
+          "pt-BR": "Texto para conferir",
+          "zh-CN": "输入文本"
+        },
+        "value": {
+          "ko": "짧은 글을 입력해 보세요. 🙂",
+          "en": "Try a short piece of text. 🙂",
+          "ja": "短い文章を入力してみましょう。 🙂",
+          "es": "Prueba con un texto corto. 🙂",
+          "pt-BR": "Experimente um texto curto. 🙂",
+          "zh-CN": "试着输入一小段文字。🙂"
+        },
+        "type": "textarea",
+        "maxlength": 20000,
+        "required": false
+      }
+    ],
+    "results": [
+      {
+        "id": "words",
+        "label": {
+          "ko": "전체 단어 수",
+          "en": "Total words",
+          "ja": "総単語数",
+          "es": "Total de palabras",
+          "pt-BR": "Total de palavras",
+          "zh-CN": "总词数"
+        }
+      }
+    ],
+    "aliases": [
+      "영어 단어수 세기",
+      "word counter",
+      "英単語数",
+      "contar palabras",
+      "contagem de palavras",
+      "单词计数"
+    ],
+    "sources": []
+  },
+  {
+    "id": 403,
+    "slug": "ai-token-estimator",
+    "title": {
+      "ko": "AI 토큰 추정 계산기",
+      "en": "AI token estimator",
+      "ja": "AI トークン数の目安",
+      "es": "Estimador de tokens de IA",
+      "pt-BR": "Estimador de tokens de IA",
+      "zh-CN": "AI Token 估算器"
+    },
+    "note": {
+      "ko": "UTF-8 바이트 수를 토큰당 평균 바이트로 나누고 올림합니다. 언어와 내용, 모델에 따라 실제 토큰 수가 달라집니다.",
+      "en": "Divides UTF-8 bytes by the assumed average bytes per token and rounds up. Actual counts vary by language, content, and model.",
+      "ja": "UTF-8 のバイト数をトークンあたりの平均バイト数で割り、切り上げます。実際の数は言語や文章、モデルで変わります。",
+      "es": "Divide los bytes UTF-8 entre los bytes medios por token y redondea hacia arriba. El total real depende del idioma, el contenido y el modelo.",
+      "pt-BR": "Divide os bytes em UTF-8 pela média de bytes por token e arredonda para cima. A contagem real varia com o idioma, o conteúdo e o modelo.",
+      "zh-CN": "用 UTF-8 字节数除以假设的每 Token 平均字节数，再向上取整。实际数量取决于语言、内容和模型。"
+    },
+    "fields": [
+      {
+        "id": "input",
+        "label": {
+          "ko": "입력 텍스트",
+          "en": "Text to check",
+          "ja": "入力テキスト",
+          "es": "Texto para revisar",
+          "pt-BR": "Texto para conferir",
+          "zh-CN": "输入文本"
+        },
+        "value": {
+          "ko": "짧은 글을 입력해 보세요. 🙂",
+          "en": "Try a short piece of text. 🙂",
+          "ja": "短い文章を入力してみましょう。 🙂",
+          "es": "Prueba con un texto corto. 🙂",
+          "pt-BR": "Experimente um texto curto. 🙂",
+          "zh-CN": "试着输入一小段文字。🙂"
+        },
+        "type": "textarea",
+        "maxlength": 20000,
+        "required": false
+      },
+      {
+        "id": "rate",
+        "label": {
+          "ko": "토큰당 평균 바이트",
+          "en": "Average bytes per token",
+          "ja": "トークンあたりの平均バイト数",
+          "es": "Promedio de bytes por token",
+          "pt-BR": "Média de bytes por token",
+          "zh-CN": "每 Token 平均字节数"
+        },
+        "value": 4,
+        "type": "number",
+        "min": 0.1,
+        "max": 100,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "tokens",
+        "label": {
+          "ko": "추정 토큰 수",
+          "en": "Estimated tokens",
+          "ja": "推定トークン数",
+          "es": "Tokens estimados",
+          "pt-BR": "Tokens estimados",
+          "zh-CN": "估算 Token 数"
+        }
+      },
+      {
+        "id": "bytes",
+        "label": {
+          "ko": "UTF-8 바이트 수",
+          "en": "UTF-8 size",
+          "ja": "UTF-8 バイト数",
+          "es": "Tamaño en UTF-8",
+          "pt-BR": "Tamanho em UTF-8",
+          "zh-CN": "UTF-8 字节数"
+        },
+        "unit": {
+          "ko": "바이트",
+          "en": "bytes",
+          "ja": "バイト",
+          "es": "bytes",
+          "pt-BR": "bytes",
+          "zh-CN": "字节"
+        }
+      }
+    ],
+    "aliases": [
+      "GPT 토큰 계산",
+      "LLM token counter",
+      "トークン見積もり",
+      "contador de tokens",
+      "contagem de tokens",
+      "大模型令牌估算"
+    ],
+    "sources": []
+  },
+  {
+    "id": 404,
+    "slug": "text-reading-time-calculator",
+    "title": {
+      "ko": "텍스트 읽기 시간 계산기",
+      "en": "Reading time calculator",
+      "ja": "読了時間計算機",
+      "es": "Calculadora de tiempo de lectura",
+      "pt-BR": "Calculadora de tempo de leitura",
+      "zh-CN": "阅读时间计算器"
+    },
+    "note": {
+      "ko": "언어별로 나눈 단어 수를 분당 읽는 단어 수로 나눕니다. 내용과 독자에 따라 속도를 조정하세요.",
+      "en": "Divides the language-aware word count by your reading speed in words per minute. Adjust the speed for your text and audience.",
+      "ja": "言語に応じて数えた単語数を毎分の読書速度で割ります。文章や読み手に合わせて速度を変えてください。",
+      "es": "Divide el número de palabras, según el idioma, entre las palabras que lees por minuto. Ajusta el ritmo al texto y al lector.",
+      "pt-BR": "Divide a contagem de palavras por idioma pela velocidade em palavras por minuto. Ajuste o ritmo ao texto e ao leitor.",
+      "zh-CN": "按当前语言统计词数，再除以每分钟阅读词数。可根据文章和读者调整速度。"
+    },
+    "fields": [
+      {
+        "id": "input",
+        "label": {
+          "ko": "입력 텍스트",
+          "en": "Text to check",
+          "ja": "入力テキスト",
+          "es": "Texto para revisar",
+          "pt-BR": "Texto para conferir",
+          "zh-CN": "输入文本"
+        },
+        "value": {
+          "ko": "짧은 글을 입력해 보세요. 🙂",
+          "en": "Try a short piece of text. 🙂",
+          "ja": "短い文章を入力してみましょう。 🙂",
+          "es": "Prueba con un texto corto. 🙂",
+          "pt-BR": "Experimente um texto curto. 🙂",
+          "zh-CN": "试着输入一小段文字。🙂"
+        },
+        "type": "textarea",
+        "maxlength": 20000,
+        "required": false
+      },
+      {
+        "id": "speed",
+        "label": {
+          "ko": "읽기 속도 (단어/분)",
+          "en": "Reading speed (words/min)",
+          "ja": "読書速度（語/分）",
+          "es": "Ritmo de lectura (palabras/min)",
+          "pt-BR": "Ritmo de leitura (palavras/min)",
+          "zh-CN": "阅读速度（词/分钟）"
+        },
+        "value": 200,
+        "type": "number",
+        "min": 1,
+        "max": 10000,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "minutes",
+        "label": {
+          "ko": "예상 읽기 시간",
+          "en": "Estimated reading time",
+          "ja": "推定読了時間",
+          "es": "Tiempo estimado de lectura",
+          "pt-BR": "Tempo estimado de leitura",
+          "zh-CN": "预计阅读用时"
+        },
+        "unit": {
+          "ko": "분",
+          "en": "min",
+          "ja": "分",
+          "es": "min",
+          "pt-BR": "min",
+          "zh-CN": "分钟"
+        }
+      },
+      {
+        "id": "words",
+        "label": {
+          "ko": "전체 단어 수",
+          "en": "Total words",
+          "ja": "総単語数",
+          "es": "Total de palabras",
+          "pt-BR": "Total de palavras",
+          "zh-CN": "总词数"
+        }
+      }
+    ],
+    "aliases": [
+      "글 읽는 시간",
+      "reading time calculator",
+      "読書時間",
+      "duración de lectura",
+      "tempo para ler",
+      "读完需要多久"
+    ],
+    "sources": []
+  },
+  {
+    "id": 405,
+    "slug": "remove-duplicate-lines",
+    "title": {
+      "ko": "텍스트 중복 제거 도구",
+      "en": "Remove duplicate lines",
+      "ja": "重複行削除ツール",
+      "es": "Eliminar líneas duplicadas",
+      "pt-BR": "Remover linhas duplicadas",
+      "zh-CN": "文本行去重工具"
+    },
+    "note": {
+      "ko": "내용이 완전히 같은 줄은 처음 나온 줄만 남깁니다. 대소문자나 공백이 다르면 별개로 봅니다.",
+      "en": "Keeps the first copy of each identical line. Case and spaces affect whether two lines match.",
+      "ja": "内容が同じ行は最初の一行だけを残します。大文字・小文字や空白の違いを区別します。",
+      "es": "Conserva la primera copia de cada línea idéntica. Las mayúsculas y los espacios cuentan al comparar.",
+      "pt-BR": "Mantém a primeira cópia de cada linha idêntica. Maiúsculas e espaços contam na comparação.",
+      "zh-CN": "内容完全相同的行只保留第一次出现的行。比较时区分大小写和空格。"
+    },
+    "fields": [
+      {
+        "id": "input",
+        "label": {
+          "ko": "입력 텍스트",
+          "en": "Text to check",
+          "ja": "入力テキスト",
+          "es": "Texto para revisar",
+          "pt-BR": "Texto para conferir",
+          "zh-CN": "输入文本"
+        },
+        "value": {
+          "ko": "사과\n배\n사과",
+          "en": "Apple\nPear\nApple",
+          "ja": "りんご\nなし\nりんご",
+          "es": "Manzana\nPera\nManzana",
+          "pt-BR": "Maçã\nPera\nMaçã",
+          "zh-CN": "苹果\n梨\n苹果"
+        },
+        "type": "textarea",
+        "maxlength": 20000,
+        "required": false
+      }
+    ],
+    "results": [
+      {
+        "id": "output",
+        "label": {
+          "ko": "중복 제거 결과",
+          "en": "Unique lines",
+          "ja": "重複を除いた行",
+          "es": "Líneas únicas",
+          "pt-BR": "Linhas únicas",
+          "zh-CN": "去重后的行"
+        }
+      },
+      {
+        "id": "removed",
+        "label": {
+          "ko": "제거된 줄 수",
+          "en": "Lines removed",
+          "ja": "削除した行数",
+          "es": "Líneas eliminadas",
+          "pt-BR": "Linhas removidas",
+          "zh-CN": "删除的行数"
+        }
+      }
+    ],
+    "aliases": [
+      "중복 문장 삭제",
+      "remove duplicate lines",
+      "重複テキスト削除",
+      "quitar líneas repetidas",
+      "apagar duplicatas",
+      "删除重复行"
+    ],
+    "sources": []
+  },
+  {
+    "id": 406,
+    "slug": "case-converter",
+    "title": {
+      "ko": "대소문자 변환기",
+      "en": "Case converter",
+      "ja": "大文字・小文字変換",
+      "es": "Conversor de mayúsculas y minúsculas",
+      "pt-BR": "Conversor de maiúsculas e minúsculas",
+      "zh-CN": "大小写转换器"
+    },
+    "note": {
+      "ko": "입력한 글을 대문자와 소문자 두 가지로 변환합니다. 줄 순서와 줄바꿈은 유지합니다.",
+      "en": "Shows uppercase and lowercase versions of your text. Both keep the original line order and breaks.",
+      "ja": "入力を大文字と小文字に変換します。行の順序と改行はそのままです。",
+      "es": "Muestra el texto en mayúsculas y en minúsculas. Ambas versiones mantienen el orden y los saltos de línea.",
+      "pt-BR": "Mostra o texto em maiúsculas e minúsculas. As duas versões mantêm a ordem e as quebras de linha.",
+      "zh-CN": "同时输出大写和小写版本，保留原有行序和换行。"
+    },
+    "fields": [
+      {
+        "id": "input",
+        "label": {
+          "ko": "입력 텍스트",
+          "en": "Text to check",
+          "ja": "入力テキスト",
+          "es": "Texto para revisar",
+          "pt-BR": "Texto para conferir",
+          "zh-CN": "输入文本"
+        },
+        "value": "AgeCalc\nStraße",
+        "type": "textarea",
+        "maxlength": 20000,
+        "required": false
+      }
+    ],
+    "results": [
+      {
+        "id": "upper",
+        "label": {
+          "ko": "대문자",
+          "en": "Uppercase",
+          "ja": "大文字",
+          "es": "Mayúsculas",
+          "pt-BR": "Maiúsculas",
+          "zh-CN": "大写"
+        }
+      },
+      {
+        "id": "lower",
+        "label": {
+          "ko": "소문자",
+          "en": "Lowercase",
+          "ja": "小文字",
+          "es": "Minúsculas",
+          "pt-BR": "Minúsculas",
+          "zh-CN": "小写"
+        }
+      }
+    ],
+    "aliases": [
+      "영어 대문자 소문자 변환",
+      "case converter",
+      "英字大小変換",
+      "cambiar mayúsculas",
+      "converter caixa de texto",
+      "英文大小写转换"
+    ],
+    "sources": []
+  },
+  {
+    "id": 407,
+    "slug": "remove-line-breaks",
+    "title": {
+      "ko": "텍스트 줄바꿈 제거 도구",
+      "en": "Remove line breaks",
+      "ja": "改行削除ツール",
+      "es": "Eliminar saltos de línea",
+      "pt-BR": "Remover quebras de linha",
+      "zh-CN": "去除换行工具"
+    },
+    "note": {
+      "ko": "줄바꿈을 각각 공백 하나로 바꾸거나 바로 이어 붙입니다. 원래 줄 안의 공백은 그대로 둡니다.",
+      "en": "Replace each line break with one space or join the lines directly. Spaces within a line stay in place.",
+      "ja": "改行を一つずつ空白に置き換えるか、そのままつなぎます。行内の空白は残ります。",
+      "es": "Sustituye cada salto por un espacio o une las líneas directamente. Se conservan los espacios internos.",
+      "pt-BR": "Substitua cada quebra por um espaço ou junte as linhas diretamente. Os espaços que já estão nas linhas são mantidos.",
+      "zh-CN": "把每处换行替换成一个空格，或直接拼接各行。行内原有空格会保留。"
+    },
+    "fields": [
+      {
+        "id": "input",
+        "label": {
+          "ko": "입력 텍스트",
+          "en": "Text to check",
+          "ja": "入力テキスト",
+          "es": "Texto para revisar",
+          "pt-BR": "Texto para conferir",
+          "zh-CN": "输入文本"
+        },
+        "value": {
+          "ko": "사과\n배\n사과",
+          "en": "Apple\nPear\nApple",
+          "ja": "りんご\nなし\nりんご",
+          "es": "Manzana\nPera\nManzana",
+          "pt-BR": "Maçã\nPera\nMaçã",
+          "zh-CN": "苹果\n梨\n苹果"
+        },
+        "type": "textarea",
+        "maxlength": 20000,
+        "required": false
+      },
+      {
+        "id": "join",
+        "label": {
+          "ko": "이어 붙이는 방법",
+          "en": "Join with",
+          "ja": "行のつなぎ方",
+          "es": "Unir con",
+          "pt-BR": "Unir com",
+          "zh-CN": "拼接方式"
+        },
+        "value": "space",
+        "type": "select",
+        "options": [
+          {
+            "value": "space",
+            "label": {
+              "ko": "공백 하나",
+              "en": "One space",
+              "ja": "空白一つ",
+              "es": "Un espacio",
+              "pt-BR": "Um espaço",
+              "zh-CN": "一个空格"
+            }
+          },
+          {
+            "value": "none",
+            "label": {
+              "ko": "구분자 없음",
+              "en": "No separator",
+              "ja": "区切りなし",
+              "es": "Sin separador",
+              "pt-BR": "Sem separador",
+              "zh-CN": "无分隔符"
+            }
+          }
+        ]
+      }
+    ],
+    "results": [
+      {
+        "id": "output",
+        "label": {
+          "ko": "한 줄 텍스트",
+          "en": "Single-line text",
+          "ja": "一行にしたテキスト",
+          "es": "Texto en una línea",
+          "pt-BR": "Texto em uma linha",
+          "zh-CN": "单行文本"
+        }
+      }
+    ],
+    "aliases": [
+      "줄바꿈 삭제",
+      "remove line breaks",
+      "改行を消す",
+      "quitar saltos de línea",
+      "juntar linhas",
+      "删除换行符"
+    ],
+    "sources": []
+  },
+  {
+    "id": 408,
+    "slug": "text-line-sorter",
+    "title": {
+      "ko": "텍스트 정렬 도구",
+      "en": "Text line sorter",
+      "ja": "行の並べ替えツール",
+      "es": "Ordenar líneas de texto",
+      "pt-BR": "Ordenar linhas de texto",
+      "zh-CN": "文本行排序工具"
+    },
+    "note": {
+      "ko": "현재 언어의 정렬 규칙으로 한 줄씩 순서를 정합니다. 숫자는 2, 10처럼 숫자 크기대로 정렬합니다.",
+      "en": "Sorts whole lines using this language’s collation. Numbers sort by value, so 2 comes before 10 in ascending order.",
+      "ja": "表示言語の規則で行を並べ替えます。昇順では 2、10 のように数字を値の順に並べます。",
+      "es": "Ordena líneas completas según el idioma. Los números se ordenan por su valor, así que 2 precede a 10 en orden ascendente.",
+      "pt-BR": "Ordena linhas completas conforme o idioma. Os números seguem seu valor: 2 vem antes de 10 em ordem crescente.",
+      "zh-CN": "按当前语言的排序规则排列整行文本。数字按数值排序，升序时 2 在 10 前面。"
+    },
+    "fields": [
+      {
+        "id": "input",
+        "label": {
+          "ko": "입력 텍스트",
+          "en": "Text to check",
+          "ja": "入力テキスト",
+          "es": "Texto para revisar",
+          "pt-BR": "Texto para conferir",
+          "zh-CN": "输入文本"
+        },
+        "value": {
+          "ko": "사과\n배\n사과",
+          "en": "Apple\nPear\nApple",
+          "ja": "りんご\nなし\nりんご",
+          "es": "Manzana\nPera\nManzana",
+          "pt-BR": "Maçã\nPera\nMaçã",
+          "zh-CN": "苹果\n梨\n苹果"
+        },
+        "type": "textarea",
+        "maxlength": 20000,
+        "required": false
+      },
+      {
+        "id": "order",
+        "label": {
+          "ko": "정렬 순서",
+          "en": "Sort order",
+          "ja": "並べる順序",
+          "es": "Orden",
+          "pt-BR": "Ordem",
+          "zh-CN": "排序方向"
+        },
+        "value": "asc",
+        "type": "select",
+        "options": [
+          {
+            "value": "asc",
+            "label": {
+              "ko": "오름차순",
+              "en": "Ascending",
+              "ja": "昇順",
+              "es": "Ascendente",
+              "pt-BR": "Crescente",
+              "zh-CN": "升序"
+            }
+          },
+          {
+            "value": "desc",
+            "label": {
+              "ko": "내림차순",
+              "en": "Descending",
+              "ja": "降順",
+              "es": "Descendente",
+              "pt-BR": "Decrescente",
+              "zh-CN": "降序"
+            }
+          }
+        ]
+      }
+    ],
+    "results": [
+      {
+        "id": "output",
+        "label": {
+          "ko": "정렬한 텍스트",
+          "en": "Sorted text",
+          "ja": "並べ替えたテキスト",
+          "es": "Texto ordenado",
+          "pt-BR": "Texto ordenado",
+          "zh-CN": "排序后的文本"
+        }
+      }
+    ],
+    "aliases": [
+      "가나다순 정렬",
+      "alphabetical order tool",
+      "五十音順ソート",
+      "orden alfabético",
+      "ordem alfabética",
+      "文本按字母排序"
+    ],
+    "sources": []
+  },
+  {
+    "id": 409,
+    "slug": "text-diff-checker",
+    "title": {
+      "ko": "두 텍스트 비교 도구",
+      "en": "Text diff checker",
+      "ja": "テキスト差分比較",
+      "es": "Comparador de textos",
+      "pt-BR": "Comparador de textos",
+      "zh-CN": "双文本差异比较"
+    },
+    "note": {
+      "ko": "두 입력을 줄 단위로 비교합니다. +는 추가, −는 삭제입니다. 대소문자와 공백을 구분하며 각 입력은 최대 600줄입니다.",
+      "en": "Compares up to 600 lines per input. A plus sign marks an addition and a minus sign marks a removal. Case and whitespace are significant.",
+      "ja": "各入力を最大600行まで比較します。+ は追加、− は削除です。大文字・小文字と空白を区別します。",
+      "es": "Compara hasta 600 líneas por texto. El signo + indica una adición y − una eliminación. Distingue mayúsculas y espacios.",
+      "pt-BR": "Compara até 600 linhas por texto. O sinal + indica uma adição e −, uma remoção. Diferencia maiúsculas e espaços.",
+      "zh-CN": "逐行比较，每段文本最多 600 行。+ 表示新增，− 表示删除。比较时区分大小写与空白。"
+    },
+    "fields": [
+      {
+        "id": "before",
+        "label": {
+          "ko": "원본 텍스트",
+          "en": "Original text",
+          "ja": "元のテキスト",
+          "es": "Texto original",
+          "pt-BR": "Texto original",
+          "zh-CN": "原始文本"
+        },
+        "value": "First line\nOld detail\nFinal line",
+        "type": "textarea",
+        "maxlength": 20000,
+        "required": false
+      },
+      {
+        "id": "after",
+        "label": {
+          "ko": "수정한 텍스트",
+          "en": "Revised text",
+          "ja": "変更後のテキスト",
+          "es": "Texto revisado",
+          "pt-BR": "Texto revisado",
+          "zh-CN": "修改后的文本"
+        },
+        "value": "First line\nNew detail\nFinal line",
+        "type": "textarea",
+        "maxlength": 20000,
+        "required": false
+      }
+    ],
+    "results": [
+      {
+        "id": "added",
+        "label": {
+          "ko": "추가된 줄",
+          "en": "Added lines",
+          "ja": "追加行",
+          "es": "Líneas añadidas",
+          "pt-BR": "Linhas adicionadas",
+          "zh-CN": "新增行"
+        }
+      },
+      {
+        "id": "removed",
+        "label": {
+          "ko": "삭제된 줄",
+          "en": "Removed lines",
+          "ja": "削除行",
+          "es": "Líneas eliminadas",
+          "pt-BR": "Linhas removidas",
+          "zh-CN": "删除行"
+        }
+      },
+      {
+        "id": "diff",
+        "label": {
+          "ko": "줄별 차이",
+          "en": "Line differences",
+          "ja": "行ごとの差分",
+          "es": "Diferencias por línea",
+          "pt-BR": "Diferenças por linha",
+          "zh-CN": "逐行差异"
+        }
+      }
+    ],
+    "aliases": [
+      "문서 차이 비교",
+      "text diff checker",
+      "二つの文章を比較",
+      "comparar documentos",
+      "diferença entre textos",
+      "对比两个文本"
+    ],
+    "sources": []
+  },
+  {
+    "id": 410,
+    "slug": "text-byte-counter",
+    "title": {
+      "ko": "텍스트 바이트 계산기",
+      "en": "Text byte counter",
+      "ja": "テキストのバイト数計算",
+      "es": "Contador de bytes de texto",
+      "pt-BR": "Contador de bytes de texto",
+      "zh-CN": "文本字节计数器"
+    },
+    "note": {
+      "ko": "UTF-8과 UTF-16 바이트 수를 BOM 없이 계산합니다. 유니코드 코드 포인트 수는 화면에서 보이는 글자 수와 다를 수 있습니다.",
+      "en": "Counts UTF-8 and UTF-16 bytes without a byte-order mark. Unicode code points can differ from visible characters.",
+      "ja": "BOM を含めずに UTF-8 と UTF-16 のバイト数を数えます。コードポイント数は見た目の文字数と異なる場合があります。",
+      "es": "Cuenta los bytes UTF-8 y UTF-16 sin marca de orden de bytes. Los puntos de código pueden diferir de los caracteres visibles.",
+      "pt-BR": "Conta os bytes em UTF-8 e UTF-16 sem marca de ordem de bytes. O total de pontos de código pode diferir dos caracteres visíveis.",
+      "zh-CN": "计算 UTF-8 和 UTF-16 字节数，不计入字节顺序标记。码点数可能与肉眼看到的字符数不同。"
+    },
+    "fields": [
+      {
+        "id": "input",
+        "label": {
+          "ko": "입력 텍스트",
+          "en": "Text to check",
+          "ja": "入力テキスト",
+          "es": "Texto para revisar",
+          "pt-BR": "Texto para conferir",
+          "zh-CN": "输入文本"
+        },
+        "value": {
+          "ko": "짧은 글을 입력해 보세요. 🙂",
+          "en": "Try a short piece of text. 🙂",
+          "ja": "短い文章を入力してみましょう。 🙂",
+          "es": "Prueba con un texto corto. 🙂",
+          "pt-BR": "Experimente um texto curto. 🙂",
+          "zh-CN": "试着输入一小段文字。🙂"
+        },
+        "type": "textarea",
+        "maxlength": 20000,
+        "required": false
+      }
+    ],
+    "results": [
+      {
+        "id": "utf8",
+        "label": {
+          "ko": "UTF-8 크기",
+          "en": "UTF-8 size",
+          "ja": "UTF-8 のサイズ",
+          "es": "Tamaño en UTF-8",
+          "pt-BR": "Tamanho em UTF-8",
+          "zh-CN": "UTF-8 大小"
+        },
+        "unit": {
+          "ko": "바이트",
+          "en": "bytes",
+          "ja": "バイト",
+          "es": "bytes",
+          "pt-BR": "bytes",
+          "zh-CN": "字节"
+        }
+      },
+      {
+        "id": "utf16",
+        "label": {
+          "ko": "UTF-16 크기",
+          "en": "UTF-16 size",
+          "ja": "UTF-16 のサイズ",
+          "es": "Tamaño en UTF-16",
+          "pt-BR": "Tamanho em UTF-16",
+          "zh-CN": "UTF-16 大小"
+        },
+        "unit": {
+          "ko": "바이트",
+          "en": "bytes",
+          "ja": "バイト",
+          "es": "bytes",
+          "pt-BR": "bytes",
+          "zh-CN": "字节"
+        }
+      },
+      {
+        "id": "points",
+        "label": {
+          "ko": "유니코드 코드 포인트 수",
+          "en": "Unicode code points",
+          "ja": "Unicode コードポイント数",
+          "es": "Puntos de código Unicode",
+          "pt-BR": "Pontos de código Unicode",
+          "zh-CN": "Unicode 码点数"
+        }
+      }
+    ],
+    "aliases": [
+      "한글 UTF-8 바이트 계산",
+      "byte counter",
+      "UTF-8 バイト数",
+      "contar bytes UTF-8",
+      "bytes UTF-16",
+      "UTF-8 字节长度"
+    ],
+    "sources": []
+  },
+  {
+    "id": 411,
+    "slug": "meta-title-preview",
+    "title": {
+      "ko": "메타 제목 미리보기 도구",
+      "en": "SEO title preview",
+      "ja": "検索タイトルのプレビュー",
+      "es": "Vista previa de título SEO",
+      "pt-BR": "Prévia do título SEO",
+      "zh-CN": "SEO 标题预览"
+    },
+    "note": {
+      "ko": "입력한 길이까지 제목을 표시하고 넘치면 말줄임표를 붙입니다. 실제 검색 제목은 화면 너비에 따라 잘리거나 다른 문구로 표시될 수 있습니다.",
+      "en": "Shows the title up to your character limit and adds an ellipsis when it runs longer. Search engines may truncate or rewrite the title that appears.",
+      "ja": "設定した文字数までタイトルを表示し、超えたら省略記号を付けます。実際の検索タイトルは表示幅で省略されたり、書き換えられたりします。",
+      "es": "Muestra el título hasta el límite indicado y añade puntos suspensivos si lo supera. Los buscadores pueden acortar o reescribir el título mostrado.",
+      "pt-BR": "Mostra o título até o limite indicado e acrescenta reticências se ultrapassá-lo. Os buscadores podem encurtar ou reescrever o título exibido.",
+      "zh-CN": "按设定的字符上限预览标题，超出时添加省略号。搜索引擎可能根据显示宽度截断标题，也可能改写标题。"
+    },
+    "fields": [
+      {
+        "id": "input",
+        "label": {
+          "ko": "페이지 제목",
+          "en": "Page title",
+          "ja": "ページタイトル",
+          "es": "Título de la página",
+          "pt-BR": "Título da página",
+          "zh-CN": "页面标题"
+        },
+        "value": {
+          "ko": "봄을 위한 정원 안내서",
+          "en": "A spring garden guide",
+          "ja": "春の庭づくりガイド",
+          "es": "Guía de jardinería para primavera",
+          "pt-BR": "Guia de jardinagem para a primavera",
+          "zh-CN": "春季园艺指南"
+        },
+        "type": "textarea",
+        "maxlength": 4000,
+        "required": false
+      },
+      {
+        "id": "limit",
+        "label": {
+          "ko": "미리보기 글자 수",
+          "en": "Preview character limit",
+          "ja": "プレビューの文字数上限",
+          "es": "Límite de caracteres de la vista previa",
+          "pt-BR": "Limite de caracteres da prévia",
+          "zh-CN": "预览字符上限"
+        },
+        "value": 60,
+        "type": "number",
+        "min": 1,
+        "max": 500,
+        "step": 1
+      }
+    ],
+    "results": [
+      {
+        "id": "preview",
+        "label": {
+          "ko": "검색 제목 미리보기",
+          "en": "Search title preview",
+          "ja": "検索タイトルの表示例",
+          "es": "Vista previa del título de búsqueda",
+          "pt-BR": "Prévia do título na busca",
+          "zh-CN": "搜索标题预览"
+        }
+      },
+      {
+        "id": "length",
+        "label": {
+          "ko": "정리한 문구의 글자 수",
+          "en": "Characters after normalizing spaces",
+          "ja": "空白を整えた後の文字数",
+          "es": "Caracteres tras normalizar los espacios",
+          "pt-BR": "Caracteres após normalizar os espaços",
+          "zh-CN": "整理空白后的字符数"
+        }
+      }
+    ],
+    "aliases": [
+      "SEO title 길이",
+      "SERP title preview",
+      "タイトルタグ文字数",
+      "longitud título SEO",
+      "tamanho do título SEO",
+      "搜索标题长度"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "Google Search Central",
+          "en": "Google Search Central",
+          "ja": "Google Search Central",
+          "es": "Google Search Central",
+          "pt-BR": "Google Search Central",
+          "zh-CN": "Google Search Central"
+        },
+        "url": "https://developers.google.com/search/docs/appearance/title-link"
+      }
+    ]
+  },
+  {
+    "id": 412,
+    "slug": "meta-description-preview",
+    "title": {
+      "ko": "메타 설명 미리보기 도구",
+      "en": "Meta description preview",
+      "ja": "メタディスクリプションのプレビュー",
+      "es": "Vista previa de metadescripción",
+      "pt-BR": "Prévia da meta descrição",
+      "zh-CN": "元描述预览"
+    },
+    "note": {
+      "ko": "설명에 있는 연속 공백과 줄바꿈을 줄이고 설정한 길이만큼 표시합니다. 실제 검색 설명은 검색어와 화면에 따라 달라질 수 있습니다.",
+      "en": "Normalizes whitespace and shows up to the chosen character limit. The actual search snippet can vary with the query and device.",
+      "ja": "連続する空白や改行を整理し、設定した文字数まで表示します。実際のスニペットは検索語句や端末によって変わります。",
+      "es": "Normaliza los espacios y muestra hasta el límite elegido. El fragmento real puede variar según la búsqueda y el dispositivo.",
+      "pt-BR": "Normaliza os espaços e mostra até o limite escolhido. O trecho exibido na busca pode mudar conforme a consulta e o dispositivo.",
+      "zh-CN": "合并连续空白与换行，并按设定的长度预览。实际搜索摘要可能随搜索词和设备而变化。"
+    },
+    "fields": [
+      {
+        "id": "input",
+        "label": {
+          "ko": "페이지 설명",
+          "en": "Page description",
+          "ja": "ページの説明",
+          "es": "Descripción de la página",
+          "pt-BR": "Descrição da página",
+          "zh-CN": "页面描述"
+        },
+        "value": {
+          "ko": "씨앗 고르기부터 물 주기까지 봄 정원에 필요한 일들을 정리했습니다.",
+          "en": "Plan your spring garden, from choosing seeds to watering new plants.",
+          "ja": "種選びから水やりまで、春の庭づくりを順に紹介します。",
+          "es": "Prepara el jardín de primavera, desde elegir las semillas hasta regar las plantas nuevas.",
+          "pt-BR": "Planeje seu jardim de primavera, da escolha das sementes à rega das novas plantas.",
+          "zh-CN": "从选种到浇水，一步步打理春季花园。"
+        },
+        "type": "textarea",
+        "maxlength": 4000,
+        "required": false
+      },
+      {
+        "id": "limit",
+        "label": {
+          "ko": "미리보기 글자 수",
+          "en": "Preview character limit",
+          "ja": "プレビューの文字数上限",
+          "es": "Límite de caracteres de la vista previa",
+          "pt-BR": "Limite de caracteres da prévia",
+          "zh-CN": "预览字符上限"
+        },
+        "value": 155,
+        "type": "number",
+        "min": 1,
+        "max": 500,
+        "step": 1
+      }
+    ],
+    "results": [
+      {
+        "id": "preview",
+        "label": {
+          "ko": "미리보기",
+          "en": "Preview",
+          "ja": "プレビュー",
+          "es": "Vista previa",
+          "pt-BR": "Prévia",
+          "zh-CN": "预览"
+        }
+      },
+      {
+        "id": "length",
+        "label": {
+          "ko": "정리한 문구의 글자 수",
+          "en": "Characters after normalizing spaces",
+          "ja": "空白を整えた後の文字数",
+          "es": "Caracteres tras normalizar los espacios",
+          "pt-BR": "Caracteres após normalizar os espaços",
+          "zh-CN": "整理空白后的字符数"
+        }
+      }
+    ],
+    "aliases": [
+      "meta description 길이",
+      "검색 설명 미리보기",
+      "メタ説明文文字数",
+      "longitud meta descripción",
+      "tamanho da meta descrição",
+      "搜索摘要长度"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "Google Search Central",
+          "en": "Google Search Central",
+          "ja": "Google Search Central",
+          "es": "Google Search Central",
+          "pt-BR": "Google Search Central",
+          "zh-CN": "Google Search Central"
+        },
+        "url": "https://developers.google.com/search/docs/appearance/snippet"
+      }
+    ]
+  },
+  {
+    "id": 413,
+    "slug": "keyword-density-calculator",
+    "title": {
+      "ko": "키워드 밀도 계산기",
+      "en": "Keyword density calculator",
+      "ja": "キーワード出現率計算機",
+      "es": "Calculadora de densidad de palabras clave",
+      "pt-BR": "Calculadora de densidade de palavras-chave",
+      "zh-CN": "关键词密度计算器"
+    },
+    "note": {
+      "ko": "대소문자를 무시하고 단어 경계에서 키워드나 구를 셉니다. 밀도는 겹치지 않은 일치 횟수를 전체 단어 수로 나눈 비율입니다.",
+      "en": "Matches whole words or phrases regardless of case. Density is nonoverlapping matches divided by total words.",
+      "ja": "大文字・小文字を区別せず、単語単位で語句を照合します。密度は重ならない一致数を総単語数で割った割合です。",
+      "es": "Busca palabras o frases completas sin distinguir mayúsculas. La densidad divide las coincidencias sin solapamientos entre el total de palabras.",
+      "pt-BR": "Busca palavras ou frases inteiras sem distinguir maiúsculas. A densidade divide as ocorrências sem sobreposição pelo total de palavras.",
+      "zh-CN": "按完整词或词组匹配，忽略大小写。密度等于不重叠的匹配次数除以总词数。"
+    },
+    "fields": [
+      {
+        "id": "input",
+        "label": {
+          "ko": "입력 텍스트",
+          "en": "Text to check",
+          "ja": "入力テキスト",
+          "es": "Texto para revisar",
+          "pt-BR": "Texto para conferir",
+          "zh-CN": "输入文本"
+        },
+        "value": {
+          "ko": "씨앗 고르기부터 물 주기까지 봄 정원에 필요한 일들을 정리했습니다.",
+          "en": "Plan your spring garden, from choosing seeds to watering new plants.",
+          "ja": "種選びから水やりまで、春の庭づくりを順に紹介します。",
+          "es": "Prepara el jardín de primavera, desde elegir las semillas hasta regar las plantas nuevas.",
+          "pt-BR": "Planeje seu jardim de primavera, da escolha das sementes à rega das novas plantas.",
+          "zh-CN": "从选种到浇水，一步步打理春季花园。"
+        },
+        "type": "textarea",
+        "maxlength": 20000,
+        "required": false
+      },
+      {
+        "id": "keyword",
+        "label": {
+          "ko": "키워드 또는 구",
+          "en": "Keyword or phrase",
+          "ja": "キーワードまたは語句",
+          "es": "Palabra clave o frase",
+          "pt-BR": "Palavra-chave ou expressão",
+          "zh-CN": "关键词或词组"
+        },
+        "value": {
+          "ko": "봄 정원",
+          "en": "spring garden",
+          "ja": "春",
+          "es": "jardín",
+          "pt-BR": "jardim",
+          "zh-CN": "春季"
+        },
+        "type": "text",
+        "maxlength": 200,
+        "required": true
+      }
+    ],
+    "results": [
+      {
+        "id": "density",
+        "label": {
+          "ko": "키워드 밀도",
+          "en": "Keyword density",
+          "ja": "キーワード出現率",
+          "es": "Densidad de palabras clave",
+          "pt-BR": "Densidade de palavras-chave",
+          "zh-CN": "关键词密度"
+        },
+        "unit": {
+          "ko": "%",
+          "en": "%",
+          "ja": "%",
+          "es": "%",
+          "pt-BR": "%",
+          "zh-CN": "%"
+        }
+      },
+      {
+        "id": "matches",
+        "label": {
+          "ko": "일치 횟수",
+          "en": "Matches",
+          "ja": "一致回数",
+          "es": "Coincidencias",
+          "pt-BR": "Ocorrências",
+          "zh-CN": "匹配次数"
+        }
+      },
+      {
+        "id": "words",
+        "label": {
+          "ko": "전체 단어 수",
+          "en": "Total words",
+          "ja": "総単語数",
+          "es": "Total de palabras",
+          "pt-BR": "Total de palavras",
+          "zh-CN": "总词数"
+        }
+      }
+    ],
+    "aliases": [
+      "키워드 반복 빈도",
+      "keyword density checker",
+      "キーワード出現頻度",
+      "frecuencia de palabras clave",
+      "frequência de termos",
+      "关键词出现频率"
+    ],
+    "sources": []
+  },
+  {
+    "id": 414,
+    "slug": "utm-link-builder",
+    "title": {
+      "ko": "UTM 링크 생성기",
+      "en": "UTM link builder",
+      "ja": "UTM パラメータ付き URL 作成",
+      "es": "Generador de enlaces UTM",
+      "pt-BR": "Gerador de links UTM",
+      "zh-CN": "UTM 链接生成器"
+    },
+    "note": {
+      "ko": "HTTP 또는 HTTPS 주소에 캠페인 값을 인코딩해 붙입니다. 입력한 UTM 키의 기존 값은 교체하고 다른 매개변수와 # 조각은 유지합니다.",
+      "en": "Adds encoded campaign values to an HTTP or HTTPS URL. Supplied UTM fields replace existing values for those keys. Other parameters and the fragment are retained.",
+      "ja": "HTTP または HTTPS の URL にエンコードしたキャンペーン値を追加します。入力した UTM 項目の既存値だけを置き換え、他のパラメータとフラグメントは残します。",
+      "es": "Añade valores de campaña codificados a una URL HTTP o HTTPS. Sustituye los valores UTM indicados y conserva los demás parámetros y el fragmento.",
+      "pt-BR": "Adiciona valores de campanha codificados a uma URL HTTP ou HTTPS. Substitui os valores UTM informados e mantém os outros parâmetros e o fragmento.",
+      "zh-CN": "在 HTTP 或 HTTPS 网址中添加经过编码的广告系列值。替换已填写的同名 UTM 参数，保留其他参数和片段。"
+    },
+    "fields": [
+      {
+        "id": "url",
+        "label": {
+          "ko": "페이지 URL",
+          "en": "Page URL",
+          "ja": "ページの URL",
+          "es": "URL de la página",
+          "pt-BR": "URL da página",
+          "zh-CN": "页面网址"
+        },
+        "value": "https://example.com/",
+        "type": "text",
+        "maxlength": 2047,
+        "required": true
+      },
+      {
+        "id": "source",
+        "label": {
+          "ko": "유입 출처",
+          "en": "Source",
+          "ja": "参照元",
+          "es": "Fuente",
+          "pt-BR": "Origem",
+          "zh-CN": "来源"
+        },
+        "value": "newsletter",
+        "type": "text",
+        "maxlength": 200,
+        "required": true
+      },
+      {
+        "id": "medium",
+        "label": {
+          "ko": "유입 매체",
+          "en": "Medium",
+          "ja": "メディア",
+          "es": "Medio",
+          "pt-BR": "Mídia",
+          "zh-CN": "媒介"
+        },
+        "value": "email",
+        "type": "text",
+        "maxlength": 200,
+        "required": true
+      },
+      {
+        "id": "campaign",
+        "label": {
+          "ko": "캠페인 이름",
+          "en": "Campaign name",
+          "ja": "キャンペーン名",
+          "es": "Nombre de campaña",
+          "pt-BR": "Nome da campanha",
+          "zh-CN": "广告系列名称"
+        },
+        "value": "spring",
+        "type": "text",
+        "maxlength": 200,
+        "required": true
+      },
+      {
+        "id": "term",
+        "label": {
+          "ko": "검색어 (선택)",
+          "en": "Term (optional)",
+          "ja": "キーワード（任意）",
+          "es": "Término (opcional)",
+          "pt-BR": "Termo (opcional)",
+          "zh-CN": "关键词（可选）"
+        },
+        "value": "",
+        "type": "text",
+        "maxlength": 200,
+        "required": false
+      },
+      {
+        "id": "content",
+        "label": {
+          "ko": "콘텐츠 식별값 (선택)",
+          "en": "Content (optional)",
+          "ja": "コンテンツ（任意）",
+          "es": "Contenido (opcional)",
+          "pt-BR": "Conteúdo (opcional)",
+          "zh-CN": "内容标识（可选）"
+        },
+        "value": "",
+        "type": "text",
+        "maxlength": 200,
+        "required": false
+      }
+    ],
+    "results": [
+      {
+        "id": "output",
+        "label": {
+          "ko": "UTM이 붙은 주소",
+          "en": "Campaign URL",
+          "ja": "UTM 付き URL",
+          "es": "URL de campaña",
+          "pt-BR": "URL da campanha",
+          "zh-CN": "广告系列网址"
+        }
+      }
+    ],
+    "aliases": [
+      "UTM 생성",
+      "campaign URL builder",
+      "UTM URL 生成",
+      "creador de enlaces de campaña",
+      "parâmetros UTM",
+      "广告跟踪链接"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "Google Analytics",
+          "en": "Google Analytics",
+          "ja": "Google Analytics",
+          "es": "Google Analytics",
+          "pt-BR": "Google Analytics",
+          "zh-CN": "Google Analytics"
+        },
+        "url": "https://support.google.com/analytics/answer/10917952"
+      }
+    ]
+  },
+  {
+    "id": 415,
+    "slug": "robots-txt-generator",
+    "title": {
+      "ko": "robots.txt 생성기",
+      "en": "robots.txt generator",
+      "ja": "robots.txt 生成ツール",
+      "es": "Generador de robots.txt",
+      "pt-BR": "Gerador de robots.txt",
+      "zh-CN": "robots.txt 生成器"
+    },
+    "note": {
+      "ko": "크롤러 한 그룹의 규칙을 작성합니다. 경로는 /로 시작하고 한 줄에 하나씩 입력하세요. 파일은 크롤링을 안내하며 접근 권한은 서버에서 설정합니다.",
+      "en": "Builds rules for one crawler group. Enter one path beginning with / per line. The file guides crawling. Access permissions are set on the server.",
+      "ja": "一つのクローラーグループのルールを作ります。/ で始まるパスを一行ずつ入れてください。クロール用の指示で、閲覧権限はサーバーで設定します。",
+      "es": "Crea reglas para un grupo de rastreadores. Escribe en cada línea una ruta que empiece por /. El archivo guía el rastreo. Los permisos de acceso se configuran en el servidor.",
+      "pt-BR": "Cria regras para um grupo de rastreadores. Digite um caminho que comece com / por linha. O arquivo orienta o rastreamento. As permissões de acesso são definidas no servidor.",
+      "zh-CN": "为一个抓取工具组生成规则，每行输入一条以 / 开头的路径。文件只用于指导抓取，访问权限由服务器设置。"
+    },
+    "fields": [
+      {
+        "id": "agent",
+        "label": {
+          "ko": "크롤러 이름 또는 *",
+          "en": "Crawler name or *",
+          "ja": "クローラー名または *",
+          "es": "Nombre del rastreador o *",
+          "pt-BR": "Nome do rastreador ou *",
+          "zh-CN": "抓取工具名称或 *"
+        },
+        "value": "*",
+        "type": "text",
+        "maxlength": 100,
+        "required": true
+      },
+      {
+        "id": "disallow",
+        "label": {
+          "ko": "차단할 경로",
+          "en": "Disallowed paths",
+          "ja": "拒否するパス",
+          "es": "Rutas bloqueadas",
+          "pt-BR": "Caminhos bloqueados",
+          "zh-CN": "禁止抓取的路径"
+        },
+        "value": "/drafts/",
+        "type": "textarea",
+        "maxlength": 4000,
+        "required": false
+      },
+      {
+        "id": "allow",
+        "label": {
+          "ko": "허용할 경로",
+          "en": "Allowed paths",
+          "ja": "許可するパス",
+          "es": "Rutas permitidas",
+          "pt-BR": "Caminhos permitidos",
+          "zh-CN": "允许抓取的路径"
+        },
+        "value": "/drafts/public/",
+        "type": "textarea",
+        "maxlength": 4000,
+        "required": false
+      },
+      {
+        "id": "sitemap",
+        "label": {
+          "ko": "사이트맵 주소 (선택)",
+          "en": "Sitemap URL (optional)",
+          "ja": "サイトマップ URL（任意）",
+          "es": "URL del sitemap (opcional)",
+          "pt-BR": "URL do sitemap (opcional)",
+          "zh-CN": "站点地图网址（可选）"
+        },
+        "value": "https://example.com/sitemap.xml",
+        "type": "text",
+        "maxlength": 2047,
+        "required": false
+      }
+    ],
+    "results": [
+      {
+        "id": "output",
+        "label": {
+          "ko": "robots.txt 내용",
+          "en": "robots.txt contents",
+          "ja": "robots.txt の内容",
+          "es": "Contenido de robots.txt",
+          "pt-BR": "Conteúdo do robots.txt",
+          "zh-CN": "robots.txt 文件内容"
+        }
+      }
+    ],
+    "aliases": [
+      "robots.txt generator",
+      "검색 로봇 설정",
+      "クロール制御",
+      "reglas de rastreo",
+      "regras de rastreamento",
+      "爬虫规则生成"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "RFC 9309",
+          "en": "RFC 9309",
+          "ja": "RFC 9309",
+          "es": "RFC 9309",
+          "pt-BR": "RFC 9309",
+          "zh-CN": "RFC 9309"
+        },
+        "url": "https://www.rfc-editor.org/rfc/rfc9309.html"
+      }
+    ]
+  },
+  {
+    "id": 416,
+    "slug": "xml-sitemap-generator",
+    "title": {
+      "ko": "XML 사이트맵 생성기",
+      "en": "XML sitemap generator",
+      "ja": "XML サイトマップ生成ツール",
+      "es": "Generador de sitemap XML",
+      "pt-BR": "Gerador de sitemap XML",
+      "zh-CN": "XML 站点地图生成器"
+    },
+    "note": {
+      "ko": "프로토콜·호스트·포트가 같은 HTTP(S) 주소를 한 줄에 하나씩 넣으세요. 최대 200줄이며 중복은 합치고 # 조각이 붙은 주소는 받지 않습니다.",
+      "en": "Enter one HTTP(S) URL per line, all with the same scheme, host, and port. The tool accepts up to 200 lines, deduplicates URLs, and rejects fragments.",
+      "ja": "同じスキーム・ホスト・ポートの HTTP(S) URL を一行ずつ、最大200行入れてください。重複をまとめ、フラグメント付き URL は受け付けません。",
+      "es": "Introduce una URL HTTP(S) por línea. Todas deben usar el mismo esquema, host y puerto. Admite hasta 200 líneas, elimina duplicados y rechaza fragmentos.",
+      "pt-BR": "Insira uma URL HTTP(S) por linha. Use o mesmo esquema, host e porta em todas. Aceita até 200 linhas, remove duplicatas e rejeita fragmentos.",
+      "zh-CN": "每行填写一个 HTTP(S) 网址，协议、主机和端口须相同。最多支持 200 行，自动去重，网址不能带片段。"
+    },
+    "fields": [
+      {
+        "id": "input",
+        "label": {
+          "ko": "공개 페이지 주소 목록",
+          "en": "Public page URLs",
+          "ja": "公開ページの URL 一覧",
+          "es": "URLs de páginas públicas",
+          "pt-BR": "URLs de páginas públicas",
+          "zh-CN": "公开页面网址列表"
+        },
+        "value": "https://example.com/\nhttps://example.com/guide",
+        "type": "textarea",
+        "maxlength": 20000,
+        "required": true
+      }
+    ],
+    "results": [
+      {
+        "id": "output",
+        "label": {
+          "ko": "XML 사이트맵",
+          "en": "Sitemap XML",
+          "ja": "サイトマップ XML",
+          "es": "XML del sitemap",
+          "pt-BR": "XML do sitemap",
+          "zh-CN": "站点地图 XML"
+        }
+      },
+      {
+        "id": "count",
+        "label": {
+          "ko": "고유 주소 수",
+          "en": "Unique URLs",
+          "ja": "重複を除いた URL 数",
+          "es": "URLs únicas",
+          "pt-BR": "URLs únicas",
+          "zh-CN": "唯一网址数"
+        }
+      }
+    ],
+    "aliases": [
+      "sitemap XML generator",
+      "사이트맵 만들기",
+      "サイトマップ作成",
+      "mapa de sitio XML",
+      "criar sitemap",
+      "生成网站地图"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "Sitemaps.org",
+          "en": "Sitemaps.org",
+          "ja": "Sitemaps.org",
+          "es": "Sitemaps.org",
+          "pt-BR": "Sitemaps.org",
+          "zh-CN": "Sitemaps.org"
+        },
+        "url": "https://www.sitemaps.org/protocol.html"
+      }
+    ]
+  },
+  {
+    "id": 417,
+    "slug": "hreflang-tag-generator",
+    "title": {
+      "ko": "hreflang 태그 생성기",
+      "en": "hreflang tag generator",
+      "ja": "hreflang タグ生成ツール",
+      "es": "Generador de etiquetas hreflang",
+      "pt-BR": "Gerador de tags hreflang",
+      "zh-CN": "hreflang 标签生成器"
+    },
+    "note": {
+      "ko": "한 줄에 언어 코드와 전체 주소를 공백으로 구분해 넣으세요. en, pt-BR, zh-Hans, x-default 같은 코드를 씁니다. 언어마다 자신을 포함한 동일한 태그 목록을 추가합니다.",
+      "en": "Enter one language code and absolute URL per line, separated by a space. Examples include en, pt-BR, zh-Hans, and x-default. Add the full list to every version, including its own tag.",
+      "ja": "言語コードと絶対 URL を一行に一組、空白で区切って入れます。例は en、pt-BR、zh-Hans、x-default です。自分自身を含む同じ一覧を各ページに追加します。",
+      "es": "Introduce un código de idioma y una URL absoluta por línea, separados por un espacio. Por ejemplo, en, pt-BR, zh-Hans o x-default. Añade la lista completa a cada versión, incluida su etiqueta propia.",
+      "pt-BR": "Insira um código de idioma e uma URL absoluta por linha, separados por espaço. Exemplos: en, pt-BR, zh-Hans e x-default. Adicione a lista completa a cada versão, incluindo sua própria tag.",
+      "zh-CN": "每行填写一组语言代码和绝对网址，中间用空格隔开，例如 en、pt-BR、zh-Hans、x-default。每个版本都应包含完整且相同的标签列表，包括指向自身的标签。"
+    },
+    "fields": [
+      {
+        "id": "input",
+        "label": {
+          "ko": "언어 코드와 전체 주소",
+          "en": "Language code and full URL",
+          "ja": "言語コードと絶対 URL",
+          "es": "Código de idioma y URL completa",
+          "pt-BR": "Código de idioma e URL completa",
+          "zh-CN": "语言代码和完整网址"
+        },
+        "value": "ko https://example.com/ko/\nen https://example.com/en/\nx-default https://example.com/",
+        "type": "textarea",
+        "maxlength": 20000,
+        "required": true
+      }
+    ],
+    "results": [
+      {
+        "id": "output",
+        "label": {
+          "ko": "hreflang 링크 태그",
+          "en": "hreflang link tags",
+          "ja": "hreflang リンクタグ",
+          "es": "Etiquetas de enlace hreflang",
+          "pt-BR": "Tags de link hreflang",
+          "zh-CN": "hreflang 链接标签"
+        }
+      },
+      {
+        "id": "count",
+        "label": {
+          "ko": "생성한 태그 수",
+          "en": "Tags generated",
+          "ja": "生成したタグ数",
+          "es": "Etiquetas generadas",
+          "pt-BR": "Tags geradas",
+          "zh-CN": "生成的标签数"
+        }
+      }
+    ],
+    "aliases": [
+      "hreflang generator",
+      "다국어 SEO 태그",
+      "言語別リンクタグ",
+      "etiquetas SEO multilingüe",
+      "SEO multilíngue",
+      "多语言 SEO 标签"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "Google Search Central",
+          "en": "Google Search Central",
+          "ja": "Google Search Central",
+          "es": "Google Search Central",
+          "pt-BR": "Google Search Central",
+          "zh-CN": "Google Search Central"
+        },
+        "url": "https://developers.google.com/search/docs/specialty/international/localized-versions"
+      }
+    ]
+  },
+  {
+    "id": 418,
+    "slug": "structured-data-generator",
+    "title": {
+      "ko": "구조화 데이터 생성기",
+      "en": "Structured data generator",
+      "ja": "構造化データ生成ツール",
+      "es": "Generador de datos estructurados",
+      "pt-BR": "Gerador de dados estruturados",
+      "zh-CN": "结构化数据生成器"
+    },
+    "note": {
+      "ko": "웹페이지, 사이트, 글을 설명하는 기본 JSON-LD를 만듭니다. 결과는 JSON 본문이며 검색 기능에 따라 발행일이나 이미지 등 추가 속성이 필요할 수 있습니다.",
+      "en": "Creates basic JSON-LD for a page, website, or article. The output is plain JSON. Search features may require fields such as publication date or an image.",
+      "ja": "ページ、サイト、記事の基本的な JSON-LD を作ります。出力は JSON 本体です。検索機能によっては公開日や画像などの追加項目が必要です。",
+      "es": "Genera JSON-LD básico para una página, un sitio o un artículo. El resultado es JSON. Algunas funciones de búsqueda pueden requerir fecha de publicación o imagen.",
+      "pt-BR": "Gera JSON-LD básico para página, site ou artigo. O resultado é JSON. Alguns recursos de busca podem exigir propriedades como data de publicação ou imagem.",
+      "zh-CN": "为网页、网站或文章生成基础 JSON-LD。输出为 JSON 正文，部分搜索结果功能还需要发布日期或图片等属性。"
+    },
+    "fields": [
+      {
+        "id": "type",
+        "label": {
+          "ko": "데이터 유형",
+          "en": "Data type",
+          "ja": "データタイプ",
+          "es": "Tipo de dato",
+          "pt-BR": "Tipo de dado",
+          "zh-CN": "数据类型"
+        },
+        "value": "WebPage",
+        "type": "select",
+        "options": [
+          {
+            "value": "WebPage",
+            "label": {
+              "ko": "웹페이지",
+              "en": "Web page",
+              "ja": "ウェブページ",
+              "es": "Página web",
+              "pt-BR": "Página web",
+              "zh-CN": "网页"
+            }
+          },
+          {
+            "value": "WebSite",
+            "label": {
+              "ko": "웹사이트",
+              "en": "Website",
+              "ja": "ウェブサイト",
+              "es": "Sitio web",
+              "pt-BR": "Site",
+              "zh-CN": "网站"
+            }
+          },
+          {
+            "value": "Article",
+            "label": {
+              "ko": "글",
+              "en": "Article",
+              "ja": "記事",
+              "es": "Artículo",
+              "pt-BR": "Artigo",
+              "zh-CN": "文章"
+            }
+          }
+        ]
+      },
+      {
+        "id": "url",
+        "label": {
+          "ko": "페이지 URL",
+          "en": "Page URL",
+          "ja": "ページの URL",
+          "es": "URL de la página",
+          "pt-BR": "URL da página",
+          "zh-CN": "页面网址"
+        },
+        "value": "https://example.com/",
+        "type": "text",
+        "maxlength": 2047,
+        "required": true
+      },
+      {
+        "id": "name",
+        "label": {
+          "ko": "이름 또는 제목",
+          "en": "Name or headline",
+          "ja": "名前または見出し",
+          "es": "Nombre o titular",
+          "pt-BR": "Nome ou título",
+          "zh-CN": "名称或标题"
+        },
+        "value": {
+          "ko": "봄을 위한 정원 안내서",
+          "en": "A spring garden guide",
+          "ja": "春の庭づくりガイド",
+          "es": "Guía de jardinería para primavera",
+          "pt-BR": "Guia de jardinagem para a primavera",
+          "zh-CN": "春季园艺指南"
+        },
+        "type": "text",
+        "maxlength": 300,
+        "required": true
+      },
+      {
+        "id": "description",
+        "label": {
+          "ko": "설명 (선택)",
+          "en": "Description (optional)",
+          "ja": "説明（任意）",
+          "es": "Descripción (opcional)",
+          "pt-BR": "Descrição (opcional)",
+          "zh-CN": "描述（可选）"
+        },
+        "value": {
+          "ko": "씨앗 고르기부터 물 주기까지 봄 정원에 필요한 일들을 정리했습니다.",
+          "en": "Plan your spring garden, from choosing seeds to watering new plants.",
+          "ja": "種選びから水やりまで、春の庭づくりを順に紹介します。",
+          "es": "Prepara el jardín de primavera, desde elegir las semillas hasta regar las plantas nuevas.",
+          "pt-BR": "Planeje seu jardim de primavera, da escolha das sementes à rega das novas plantas.",
+          "zh-CN": "从选种到浇水，一步步打理春季花园。"
+        },
+        "type": "textarea",
+        "maxlength": 2000,
+        "required": false
+      }
+    ],
+    "results": [
+      {
+        "id": "output",
+        "label": {
+          "ko": "JSON-LD 본문",
+          "en": "JSON-LD body",
+          "ja": "JSON-LD 本体",
+          "es": "Contenido JSON-LD",
+          "pt-BR": "Conteúdo JSON-LD",
+          "zh-CN": "JSON-LD 正文"
+        }
+      }
+    ],
+    "aliases": [
+      "JSON-LD generator",
+      "schema markup",
+      "構造化データ作成",
+      "crear marcado schema",
+      "gerar schema",
+      "架构标记生成"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "Schema.org",
+          "en": "Schema.org",
+          "ja": "Schema.org",
+          "es": "Schema.org",
+          "pt-BR": "Schema.org",
+          "zh-CN": "Schema.org"
+        },
+        "url": "https://schema.org/WebPage"
+      }
+    ]
+  },
+  {
+    "id": 419,
+    "slug": "url-slug-generator",
+    "title": {
+      "ko": "URL 슬러그 생성기",
+      "en": "URL slug generator",
+      "ja": "URL スラッグ生成ツール",
+      "es": "Generador de slugs de URL",
+      "pt-BR": "Gerador de slugs de URL",
+      "zh-CN": "URL 路径别名生成器"
+    },
+    "note": {
+      "ko": "글자와 숫자를 유지하고 소문자로 바꿉니다. 공백과 구두점은 하이픈으로 묶으며 주소에 넣을 수 있도록 퍼센트 인코딩한 값도 제공합니다.",
+      "en": "Keeps letters and numbers, converts to lowercase, and replaces runs of spaces and punctuation with hyphens. Also shows a percent-encoded URL path segment.",
+      "ja": "文字と数字を残して小文字にし、連続する空白や句読点をハイフンにします。パーセントエンコードした URL のパス用文字列も表示します。",
+      "es": "Conserva letras y números, convierte a minúsculas y sustituye espacios y signos consecutivos por guiones. También da el segmento codificado para la URL.",
+      "pt-BR": "Preserva letras e números, converte para minúsculas e troca sequências de espaços e pontuação por hífens. Também mostra o segmento da URL com codificação percentual.",
+      "zh-CN": "保留字母和数字并转换为小写，用连字符替换连续的空格与标点，同时提供经过百分号编码的路径片段。"
+    },
+    "fields": [
+      {
+        "id": "input",
+        "label": {
+          "ko": "페이지 제목",
+          "en": "Page title",
+          "ja": "ページタイトル",
+          "es": "Título de la página",
+          "pt-BR": "Título da página",
+          "zh-CN": "页面标题"
+        },
+        "value": {
+          "ko": "봄을 위한 정원 안내서",
+          "en": "A spring garden guide",
+          "ja": "春の庭づくりガイド",
+          "es": "Guía de jardinería para primavera",
+          "pt-BR": "Guia de jardinagem para a primavera",
+          "zh-CN": "春季园艺指南"
+        },
+        "type": "text",
+        "maxlength": 300,
+        "required": true
+      }
+    ],
+    "results": [
+      {
+        "id": "slug",
+        "label": {
+          "ko": "읽기 쉬운 슬러그",
+          "en": "Readable slug",
+          "ja": "読みやすいスラッグ",
+          "es": "Slug legible",
+          "pt-BR": "Slug legível",
+          "zh-CN": "可读路径别名"
+        }
+      },
+      {
+        "id": "encoded",
+        "label": {
+          "ko": "퍼센트 인코딩한 슬러그",
+          "en": "Percent-encoded slug",
+          "ja": "パーセントエンコード済みスラッグ",
+          "es": "Slug con codificación porcentual",
+          "pt-BR": "Slug com codificação percentual",
+          "zh-CN": "百分号编码后的别名"
+        }
+      }
+    ],
+    "aliases": [
+      "URL slug generator",
+      "한글 URL 변환",
+      "URL パス 変換",
+      "crear slug",
+      "converter título em URL",
+      "生成 URL 路径"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "Google Search Central",
+          "en": "Google Search Central",
+          "ja": "Google Search Central",
+          "es": "Google Search Central",
+          "pt-BR": "Google Search Central",
+          "zh-CN": "Google Search Central"
+        },
+        "url": "https://developers.google.com/search/docs/crawling-indexing/url-structure"
+      }
+    ]
+  },
+  {
+    "id": 420,
+    "slug": "seo-traffic-calculator",
+    "title": {
+      "ko": "SEO 트래픽 예상 계산기",
+      "en": "SEO traffic estimator",
+      "ja": "SEO 流入予測計算機",
+      "es": "Estimador de tráfico SEO",
+      "pt-BR": "Estimador de tráfego SEO",
+      "zh-CN": "SEO 流量估算器"
+    },
+    "note": {
+      "ko": "월간 검색량에 예상 클릭률을 곱해 클릭 수를 구하고, 클릭 수에 전환율을 곱해 전환을 추정합니다. 순위, 수요, 검색 결과 구성에 따라 실제 수치는 달라집니다.",
+      "en": "Multiplies monthly search volume by click-through rate, then clicks by conversion rate. Actual traffic depends on rankings, demand, and the search results layout.",
+      "ja": "月間検索数にクリック率を掛け、さらにコンバージョン率を掛けて成果を見積もります。実績は順位、需要、検索結果の表示形式で変わります。",
+      "es": "Multiplica el volumen de búsqueda mensual por el CTR y luego los clics por la tasa de conversión. Los resultados reales dependen de la posición, la demanda y la página de resultados.",
+      "pt-BR": "Multiplica o volume mensal de buscas pela taxa de cliques e os cliques pela taxa de conversão. Os dados reais dependem da posição, da demanda e do formato dos resultados.",
+      "zh-CN": "用月搜索量乘预计点击率得到点击数，再乘转化率估算转化数。实际数据受排名、需求及搜索结果布局影响。"
+    },
+    "fields": [
+      {
+        "id": "volume",
+        "label": {
+          "ko": "월간 검색량",
+          "en": "Monthly search volume",
+          "ja": "月間検索数",
+          "es": "Volumen de búsqueda mensual",
+          "pt-BR": "Volume mensal de buscas",
+          "zh-CN": "月搜索量"
+        },
+        "value": 20000,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000,
+        "step": 1
+      },
+      {
+        "id": "ctr",
+        "label": {
+          "ko": "예상 클릭률 (%)",
+          "en": "Expected CTR (%)",
+          "ja": "予想クリック率（%）",
+          "es": "CTR previsto (%)",
+          "pt-BR": "CTR estimada (%)",
+          "zh-CN": "预计点击率（%）"
+        },
+        "value": 3,
+        "type": "number",
+        "min": 0,
+        "max": 100,
+        "step": "any"
+      },
+      {
+        "id": "conversion",
+        "label": {
+          "ko": "예상 전환율 (%)",
+          "en": "Expected conversion rate (%)",
+          "ja": "予想コンバージョン率（%）",
+          "es": "Tasa de conversión prevista (%)",
+          "pt-BR": "Taxa de conversão estimada (%)",
+          "zh-CN": "预计转化率（%）"
+        },
+        "value": 2,
+        "type": "number",
+        "min": 0,
+        "max": 100,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "clicks",
+        "label": {
+          "ko": "월 예상 클릭 수",
+          "en": "Estimated monthly clicks",
+          "ja": "月間推定クリック数",
+          "es": "Clics mensuales estimados",
+          "pt-BR": "Cliques mensais estimados",
+          "zh-CN": "预计月点击数"
+        }
+      },
+      {
+        "id": "conversions",
+        "label": {
+          "ko": "월 예상 전환 수",
+          "en": "Estimated monthly conversions",
+          "ja": "月間推定コンバージョン数",
+          "es": "Conversiones mensuales estimadas",
+          "pt-BR": "Conversões mensais estimadas",
+          "zh-CN": "预计月转化数"
+        }
+      }
+    ],
+    "aliases": [
+      "검색량 CTR 방문자 예측",
+      "SEO traffic calculator",
+      "検索流入見積もり",
+      "estimar tráfico orgánico",
+      "previsão de tráfego orgânico",
+      "自然搜索流量预测"
+    ],
+    "sources": []
+  },
+  {
+    "id": 421,
+    "slug": "gacha-probability-calculator",
+    "title": {
+      "ko": "게임 뽑기 확률 계산기",
+      "en": "Gacha probability calculator",
+      "ja": "ガチャ確率計算機",
+      "es": "Calculadora de probabilidad de gacha",
+      "pt-BR": "Calculadora de probabilidade de gacha",
+      "zh-CN": "抽卡概率计算器"
+    },
+    "note": {
+      "ko": "매번 성공 확률이 같고 서로 독립일 때 적어도 한 번 성공할 확률은 1−(1−p)ⁿ입니다. 천장이나 확정 보상은 별도로 적용됩니다.",
+      "en": "For independent draws at a fixed rate p, the chance of at least one success is 1−(1−p)ⁿ. Guarantees and pity systems follow separate rules.",
+      "ja": "毎回の当選率が一定で独立なら、一度以上当たる確率は 1−(1−p)ⁿ です。天井や確定枠はゲームごとのルールを適用してください。",
+      "es": "En tiradas independientes con tasa fija p, la probabilidad de acertar al menos una vez es 1−(1−p)ⁿ. Los sistemas de garantía siguen reglas propias.",
+      "pt-BR": "Em sorteios independentes com taxa fixa p, a chance de obter pelo menos um sucesso é 1−(1−p)ⁿ. Sistemas de garantia seguem regras próprias.",
+      "zh-CN": "各次抽取独立且成功率固定为 p 时，至少一次成功的概率为 1−(1−p)ⁿ。保底和必中机制按游戏规则另算。"
+    },
+    "fields": [
+      {
+        "id": "rate",
+        "label": {
+          "ko": "1회 당첨 확률 (%)",
+          "en": "Chance per draw (%)",
+          "ja": "1回あたりの当選率（%）",
+          "es": "Probabilidad por tirada (%)",
+          "pt-BR": "Chance por sorteio (%)",
+          "zh-CN": "单次抽中概率（%）"
+        },
+        "value": 1.5,
+        "type": "number",
+        "min": 0,
+        "max": 100,
+        "step": "any"
+      },
+      {
+        "id": "attempts",
+        "label": {
+          "ko": "뽑기 횟수",
+          "en": "Draws",
+          "ja": "ガチャ回数",
+          "es": "Tiradas",
+          "pt-BR": "Sorteios",
+          "zh-CN": "抽取次数"
+        },
+        "value": 50,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000,
+        "step": 1
+      }
+    ],
+    "results": [
+      {
+        "id": "success",
+        "label": {
+          "ko": "한 번 이상 당첨 확률",
+          "en": "At least one success",
+          "ja": "一度以上当たる確率",
+          "es": "Al menos un acierto",
+          "pt-BR": "Pelo menos um sucesso",
+          "zh-CN": "至少抽中一次"
+        },
+        "unit": {
+          "ko": "%",
+          "en": "%",
+          "ja": "%",
+          "es": "%",
+          "pt-BR": "%",
+          "zh-CN": "%"
+        }
+      },
+      {
+        "id": "failure",
+        "label": {
+          "ko": "한 번도 안 나올 확률",
+          "en": "No success",
+          "ja": "一度も当たらない確率",
+          "es": "Ningún acierto",
+          "pt-BR": "Nenhum sucesso",
+          "zh-CN": "一次也没抽中"
+        },
+        "unit": {
+          "ko": "%",
+          "en": "%",
+          "ja": "%",
+          "es": "%",
+          "pt-BR": "%",
+          "zh-CN": "%"
+        }
+      },
+      {
+        "id": "expected",
+        "label": {
+          "ko": "평균 당첨 횟수",
+          "en": "Expected successes",
+          "ja": "当選回数の期待値",
+          "es": "Aciertos esperados",
+          "pt-BR": "Sucessos esperados",
+          "zh-CN": "期望抽中次数"
+        }
+      }
+    ],
+    "aliases": [
+      "가챠 확률",
+      "gacha probability calculator",
+      "ガチャ当たり確率",
+      "probabilidad de tiradas",
+      "calculadora de sorteios gacha",
+      "十连抽概率"
+    ],
+    "sources": []
+  },
+  {
+    "id": 422,
+    "slug": "game-upgrade-probability-calculator",
+    "title": {
+      "ko": "게임 강화 확률 계산기",
+      "en": "Game upgrade probability calculator",
+      "ja": "ゲーム強化成功率計算機",
+      "es": "Calculadora de probabilidad de mejora",
+      "pt-BR": "Calculadora de chance de aprimoramento",
+      "zh-CN": "游戏强化概率计算器"
+    },
+    "note": {
+      "ko": "단계별 성공 확률은 줄바꿈이나 세미콜론으로 구분해 최대 200개 입력합니다. 소수점은 점이나 쉼표로 쓸 수 있습니다. 확률을 곱해 각 단계를 한 번씩 시도해 모두 성공할 가능성을 구합니다.",
+      "en": "Enter up to 200 stage success rates separated by new lines or semicolons. Decimals can use a period or comma. The product is the chance that every stage succeeds on one attempt each.",
+      "ja": "成功率を改行かセミコロンで区切り、最大200段階まで入力します。小数点にはピリオドまたはコンマを使えます。各段階を一度ずつ試し、すべて成功する確率は成功率の積です。",
+      "es": "Introduce hasta 200 probabilidades por etapa, separadas por saltos de línea o punto y coma. Los decimales admiten punto o coma. El producto da la probabilidad de superar todas con un intento por etapa.",
+      "pt-BR": "Informe até 200 chances por etapa, separadas por quebras de linha ou ponto e vírgula. Para decimais, use vírgula ou ponto. O produto dá a chance de passar por todas com uma tentativa em cada.",
+      "zh-CN": "用换行或分号分隔各阶段的成功率，最多输入 200 阶段。小数点可用句点或逗号。各阶段尝试一次且全部成功的概率等于各阶段成功率的乘积。"
+    },
+    "fields": [
+      {
+        "id": "rates",
+        "label": {
+          "ko": "단계별 성공 확률 (%) · 한 줄에 하나",
+          "en": "Stage success rates (%) · one per line",
+          "ja": "段階ごとの成功率（%） · 1行に1つ",
+          "es": "Probabilidades de éxito por etapa (%) · una por línea",
+          "pt-BR": "Chances de sucesso por etapa (%) · uma por linha",
+          "zh-CN": "各阶段成功率（%） · 每行一个"
+        },
+        "value": "80\n50\n25",
+        "type": "textarea",
+        "maxlength": 4000,
+        "required": true
+      }
+    ],
+    "results": [
+      {
+        "id": "success",
+        "label": {
+          "ko": "연속 강화 성공 확률",
+          "en": "All stages succeed",
+          "ja": "全段階に成功する確率",
+          "es": "Éxito en todas las etapas",
+          "pt-BR": "Todas as etapas bem-sucedidas",
+          "zh-CN": "所有阶段都成功"
+        },
+        "unit": {
+          "ko": "%",
+          "en": "%",
+          "ja": "%",
+          "es": "%",
+          "pt-BR": "%",
+          "zh-CN": "%"
+        }
+      },
+      {
+        "id": "failure",
+        "label": {
+          "ko": "완주 실패 확률",
+          "en": "At least one stage fails",
+          "ja": "途中で失敗する確率",
+          "es": "Fallo en alguna etapa",
+          "pt-BR": "Falha em alguma etapa",
+          "zh-CN": "至少有一个阶段失败"
+        },
+        "unit": {
+          "ko": "%",
+          "en": "%",
+          "ja": "%",
+          "es": "%",
+          "pt-BR": "%",
+          "zh-CN": "%"
+        }
+      }
+    ],
+    "aliases": [
+      "강화 성공 확률",
+      "연속 강화 확률",
+      "game enhancement odds",
+      "強化成功率",
+      "chance de aprimoramento",
+      "连续强化成功率"
+    ],
+    "sources": []
+  },
+  {
+    "id": 423,
+    "slug": "game-xp-calculator",
+    "title": {
+      "ko": "게임 경험치 계산기",
+      "en": "Game XP calculator",
+      "ja": "ゲーム経験値計算機",
+      "es": "Calculadora de experiencia de juego",
+      "pt-BR": "Calculadora de XP para jogos",
+      "zh-CN": "游戏经验值计算器"
+    },
+    "note": {
+      "ko": "현재 레벨을 올릴 때 필요한 경험치에서 시작해 이후 레벨마다 일정량을 더합니다. 목표까지의 요구치를 더한 뒤 현재 레벨에서 모은 경험치를 뺍니다.",
+      "en": "Starts with the XP needed for the next level, then adds a fixed increase per level. The total to your goal subtracts XP already earned in your current level.",
+      "ja": "現在のレベルを上げるのに必要な経験値を基準とし、以後のレベルごとに一定量を加えます。目標までの合計から現在のレベル内で獲得済みの量を引きます。",
+      "es": "Parte de la XP que requiere el siguiente nivel y aumenta una cantidad fija por nivel. Del total hasta la meta se resta la XP ganada en el nivel actual.",
+      "pt-BR": "Parte da XP exigida para passar do nível atual e soma um aumento fixo por nível. Do total até a meta, desconta a XP já obtida no nível atual.",
+      "zh-CN": "从当前等级升到下一级所需的经验值开始，每升一级增加固定经验值。累加至目标等级，再扣除当前等级已获得的经验值。"
+    },
+    "fields": [
+      {
+        "id": "level",
+        "label": {
+          "ko": "현재 레벨",
+          "en": "Current level",
+          "ja": "現在のレベル",
+          "es": "Nivel actual",
+          "pt-BR": "Nível atual",
+          "zh-CN": "当前等级"
+        },
+        "value": 10,
+        "type": "number",
+        "min": 1,
+        "max": 10000,
+        "step": 1
+      },
+      {
+        "id": "target",
+        "label": {
+          "ko": "목표 레벨",
+          "en": "Target level",
+          "ja": "目標レベル",
+          "es": "Nivel objetivo",
+          "pt-BR": "Nível desejado",
+          "zh-CN": "目标等级"
+        },
+        "value": 13,
+        "type": "number",
+        "min": 1,
+        "max": 10000,
+        "step": 1
+      },
+      {
+        "id": "base",
+        "label": {
+          "ko": "다음 레벨에 필요한 전체 XP",
+          "en": "Full XP requirement for next level",
+          "ja": "次のレベルに必要な全 XP",
+          "es": "XP total que pide el siguiente nivel",
+          "pt-BR": "XP total exigida para o próximo nível",
+          "zh-CN": "升下一级所需的总经验值"
+        },
+        "value": 100,
+        "type": "number",
+        "min": 1,
+        "max": 1000000,
+        "step": 1
+      },
+      {
+        "id": "growth",
+        "label": {
+          "ko": "레벨마다 늘어나는 요구 XP",
+          "en": "XP requirement increase per level",
+          "ja": "レベルごとの必要 XP 増加量",
+          "es": "Aumento de XP requerida por nivel",
+          "pt-BR": "Aumento da XP exigida por nível",
+          "zh-CN": "每级经验值需求增量"
+        },
+        "value": 25,
+        "type": "number",
+        "min": 0,
+        "max": 1000000,
+        "step": 1
+      },
+      {
+        "id": "progress",
+        "label": {
+          "ko": "현재 레벨에서 모은 XP",
+          "en": "XP earned in the current level",
+          "ja": "現在のレベルで獲得済みの XP",
+          "es": "XP ganada en el nivel actual",
+          "pt-BR": "XP já obtida no nível atual",
+          "zh-CN": "当前等级已获得的经验值"
+        },
+        "value": 50,
+        "type": "number",
+        "min": 0,
+        "max": 999999,
+        "step": 1
+      }
+    ],
+    "results": [
+      {
+        "id": "needed",
+        "label": {
+          "ko": "목표까지 남은 경험치",
+          "en": "XP remaining to target",
+          "ja": "目標までの残り XP",
+          "es": "XP que falta para la meta",
+          "pt-BR": "XP restante até a meta",
+          "zh-CN": "距目标还需经验值"
+        },
+        "unit": {
+          "ko": "XP",
+          "en": "XP",
+          "ja": "XP",
+          "es": "XP",
+          "pt-BR": "XP",
+          "zh-CN": "XP"
+        }
+      },
+      {
+        "id": "levels",
+        "label": {
+          "ko": "남은 레벨 수",
+          "en": "Levels to gain",
+          "ja": "残りのレベル数",
+          "es": "Niveles por subir",
+          "pt-BR": "Níveis a subir",
+          "zh-CN": "还需升的级数"
+        }
+      }
+    ],
+    "aliases": [
+      "레벨업 필요 경험치",
+      "XP calculator",
+      "レベルアップ必要経験値",
+      "experiencia para subir de nivel",
+      "XP para subir de nível",
+      "升级经验计算"
+    ],
+    "sources": []
+  },
+  {
+    "id": 424,
+    "slug": "dps-calculator",
+    "title": {
+      "ko": "DPS 계산기",
+      "en": "DPS calculator",
+      "ja": "DPS 計算機",
+      "es": "Calculadora de DPS",
+      "pt-BR": "Calculadora de DPS",
+      "zh-CN": "DPS 计算器"
+    },
+    "note": {
+      "ko": "재장전 전 DPS는 1회 피해량 × 초당 공격 횟수입니다. 지속 DPS는 탄창 전체 피해량을 발사 시간과 재장전 시간의 합으로 나눕니다.",
+      "en": "Burst DPS is damage per hit times hits per second. Sustained DPS divides magazine damage by the time to fire the magazine plus reload time.",
+      "ja": "瞬間 DPS は一発のダメージに毎秒の発射数を掛けます。継続 DPS は一弾倉の総ダメージを、発射とリロードにかかる合計時間で割ります。",
+      "es": "El DPS de ráfaga multiplica el daño por impacto por los disparos por segundo. El DPS sostenido divide el daño del cargador entre el tiempo de disparo y recarga.",
+      "pt-BR": "O DPS de rajada multiplica o dano por acerto pelos disparos por segundo. O DPS sustentado divide o dano do carregador pelo tempo de disparo mais a recarga.",
+      "zh-CN": "爆发 DPS 等于单次伤害乘每秒攻击次数。持续 DPS 等于弹匣总伤害除以射击时间与装填时间之和。"
+    },
+    "fields": [
+      {
+        "id": "damage",
+        "label": {
+          "ko": "1회 피해량",
+          "en": "Damage per hit",
+          "ja": "一発のダメージ",
+          "es": "Daño por impacto",
+          "pt-BR": "Dano por acerto",
+          "zh-CN": "单次伤害"
+        },
+        "value": 50,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000,
+        "step": "any"
+      },
+      {
+        "id": "speed",
+        "label": {
+          "ko": "초당 공격 횟수",
+          "en": "Hits per second",
+          "ja": "毎秒の発射数",
+          "es": "Disparos por segundo",
+          "pt-BR": "Disparos por segundo",
+          "zh-CN": "每秒攻击次数"
+        },
+        "value": 5,
+        "type": "number",
+        "min": 0.001,
+        "max": 1000000,
+        "step": "any"
+      },
+      {
+        "id": "magazine",
+        "label": {
+          "ko": "재장전 전 공격 횟수",
+          "en": "Hits per magazine",
+          "ja": "弾倉あたりの発射数",
+          "es": "Disparos por cargador",
+          "pt-BR": "Disparos por carregador",
+          "zh-CN": "每弹匣攻击次数"
+        },
+        "value": 10,
+        "type": "number",
+        "min": 1,
+        "max": 1000000,
+        "step": 1
+      },
+      {
+        "id": "reload",
+        "label": {
+          "ko": "재장전 시간 (초)",
+          "en": "Reload time (s)",
+          "ja": "リロード時間（秒）",
+          "es": "Tiempo de recarga (s)",
+          "pt-BR": "Tempo de recarga (s)",
+          "zh-CN": "装填时间（秒）"
+        },
+        "value": 3,
+        "type": "number",
+        "min": 0,
+        "max": 3600,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "burst",
+        "label": {
+          "ko": "재장전 전 DPS",
+          "en": "Burst DPS",
+          "ja": "瞬間 DPS",
+          "es": "DPS de ráfaga",
+          "pt-BR": "DPS de rajada",
+          "zh-CN": "爆发 DPS"
+        }
+      },
+      {
+        "id": "sustained",
+        "label": {
+          "ko": "지속 DPS",
+          "en": "Sustained DPS",
+          "ja": "継続 DPS",
+          "es": "DPS sostenido",
+          "pt-BR": "DPS sustentado",
+          "zh-CN": "持续 DPS"
+        }
+      },
+      {
+        "id": "cycle",
+        "label": {
+          "ko": "발사·재장전 주기",
+          "en": "Fire and reload cycle",
+          "ja": "射撃とリロードの周期",
+          "es": "Ciclo de disparo y recarga",
+          "pt-BR": "Ciclo de disparo e recarga",
+          "zh-CN": "射击和装填周期"
+        },
+        "unit": {
+          "ko": "초",
+          "en": "s",
+          "ja": "秒",
+          "es": "s",
+          "pt-BR": "s",
+          "zh-CN": "秒"
+        }
+      }
+    ],
+    "aliases": [
+      "초당 데미지 계산",
+      "DPS calculator",
+      "秒間ダメージ",
+      "daño por segundo",
+      "dano por segundo",
+      "每秒伤害"
+    ],
+    "sources": []
+  },
+  {
+    "id": 425,
+    "slug": "critical-damage-calculator",
+    "title": {
+      "ko": "치명타 기대 피해량 계산기",
+      "en": "Critical damage calculator",
+      "ja": "クリティカル期待ダメージ計算機",
+      "es": "Calculadora de daño crítico esperado",
+      "pt-BR": "Calculadora de dano crítico esperado",
+      "zh-CN": "暴击期望伤害计算器"
+    },
+    "note": {
+      "ko": "일반 피해와 치명타 피해를 각각의 발생 확률로 가중 평균합니다. 치명타 피해는 일반 피해에 배율을 곱한 값입니다.",
+      "en": "Weights normal and critical damage by their chances. Critical damage is normal damage multiplied by the critical multiplier.",
+      "ja": "通常ダメージとクリティカルダメージを、それぞれの確率で加重平均します。クリティカル時は通常ダメージに倍率を掛けます。",
+      "es": "Calcula el promedio de daño normal y crítico ponderado por sus probabilidades. El daño crítico es el normal por el multiplicador crítico.",
+      "pt-BR": "Calcula a média do dano normal e crítico ponderada pelas probabilidades. O dano crítico é o dano normal vezes o multiplicador crítico.",
+      "zh-CN": "按各自概率对普通伤害与暴击伤害加权平均。暴击伤害等于普通伤害乘暴击倍率。"
+    },
+    "fields": [
+      {
+        "id": "damage",
+        "label": {
+          "ko": "일반 피해량",
+          "en": "Normal damage",
+          "ja": "通常ダメージ",
+          "es": "Daño normal",
+          "pt-BR": "Dano normal",
+          "zh-CN": "普通伤害"
+        },
+        "value": 100,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000,
+        "step": "any"
+      },
+      {
+        "id": "rate",
+        "label": {
+          "ko": "치명타 확률 (%)",
+          "en": "Critical chance (%)",
+          "ja": "クリティカル率（%）",
+          "es": "Probabilidad de crítico (%)",
+          "pt-BR": "Chance de crítico (%)",
+          "zh-CN": "暴击率（%）"
+        },
+        "value": 25,
+        "type": "number",
+        "min": 0,
+        "max": 100,
+        "step": "any"
+      },
+      {
+        "id": "multiplier",
+        "label": {
+          "ko": "치명타 피해 배율",
+          "en": "Critical damage multiplier",
+          "ja": "クリティカル倍率",
+          "es": "Multiplicador de daño crítico",
+          "pt-BR": "Multiplicador de dano crítico",
+          "zh-CN": "暴击伤害倍率"
+        },
+        "value": 2,
+        "type": "number",
+        "min": 1,
+        "max": 1000,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "expected",
+        "label": {
+          "ko": "공격 1회당 기대 피해량",
+          "en": "Expected damage per hit",
+          "ja": "一発あたりの期待ダメージ",
+          "es": "Daño esperado por impacto",
+          "pt-BR": "Dano esperado por acerto",
+          "zh-CN": "每次攻击期望伤害"
+        }
+      },
+      {
+        "id": "critical",
+        "label": {
+          "ko": "치명타 발생 시 피해량",
+          "en": "Damage on a critical hit",
+          "ja": "クリティカル時のダメージ",
+          "es": "Daño de un golpe crítico",
+          "pt-BR": "Dano de um acerto crítico",
+          "zh-CN": "单次暴击伤害"
+        }
+      }
+    ],
+    "aliases": [
+      "치명타 확률 데미지",
+      "critical damage calculator",
+      "会心ダメージ",
+      "daño medio con críticos",
+      "calculadora de crítico",
+      "平均暴击伤害"
+    ],
+    "sources": []
+  },
+  {
+    "id": 426,
+    "slug": "game-currency-farming-time-calculator",
+    "title": {
+      "ko": "게임 재화 획득시간 계산기",
+      "en": "Game currency farming time calculator",
+      "ja": "ゲーム内通貨の収集時間計算機",
+      "es": "Calculadora de tiempo para conseguir moneda de juego",
+      "pt-BR": "Calculadora de tempo para farmar moeda de jogo",
+      "zh-CN": "游戏货币获取时间计算器"
+    },
+    "note": {
+      "ko": "목표 재화에서 보유량을 뺀 뒤 시간당 획득량으로 나눕니다. 보유량이 목표 이상이면 남은 시간은 0입니다.",
+      "en": "Subtracts the currency you have from your target, then divides by your hourly earnings. The remaining time is zero if you already have enough.",
+      "ja": "目標量から所持量を引き、1時間あたりの獲得量で割ります。すでに足りていれば残り時間は 0 です。",
+      "es": "Resta tu saldo de la meta y divide lo que falta entre la cantidad ganada por hora. El tiempo restante es cero si ya tienes lo suficiente.",
+      "pt-BR": "Subtrai o saldo da meta e divide o que falta pelo ganho por hora. O tempo restante é zero se você já tem o suficiente.",
+      "zh-CN": "用目标数量减去已有数量，再除以每小时获取量。已有数量达到目标时，剩余时间为零。"
+    },
+    "fields": [
+      {
+        "id": "have",
+        "label": {
+          "ko": "현재 보유량",
+          "en": "Current balance",
+          "ja": "現在の所持量",
+          "es": "Saldo actual",
+          "pt-BR": "Saldo atual",
+          "zh-CN": "当前持有量"
+        },
+        "value": 1000,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000,
+        "step": 1
+      },
+      {
+        "id": "target",
+        "label": {
+          "ko": "목표 재화량",
+          "en": "Currency target",
+          "ja": "目標の通貨量",
+          "es": "Meta de moneda",
+          "pt-BR": "Meta de moeda",
+          "zh-CN": "目标数量"
+        },
+        "value": 4000,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000,
+        "step": 1
+      },
+      {
+        "id": "rate",
+        "label": {
+          "ko": "시간당 획득량",
+          "en": "Earned per hour",
+          "ja": "1時間あたりの獲得量",
+          "es": "Cantidad ganada por hora",
+          "pt-BR": "Ganho por hora",
+          "zh-CN": "每小时获取量"
+        },
+        "value": 600,
+        "type": "number",
+        "min": 0.001,
+        "max": 1000000000,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "hours",
+        "label": {
+          "ko": "남은 획득 시간",
+          "en": "Remaining farming time",
+          "ja": "残りの収集時間",
+          "es": "Tiempo restante",
+          "pt-BR": "Tempo restante",
+          "zh-CN": "剩余获取时间"
+        },
+        "unit": {
+          "ko": "시간",
+          "en": "h",
+          "ja": "時間",
+          "es": "h",
+          "pt-BR": "h",
+          "zh-CN": "小时"
+        }
+      },
+      {
+        "id": "remaining",
+        "label": {
+          "ko": "남은 재화량",
+          "en": "Currency still needed",
+          "ja": "あと必要な通貨量",
+          "es": "Monedas que faltan",
+          "pt-BR": "Moeda que ainda falta",
+          "zh-CN": "还需获取数量"
+        }
+      }
+    ],
+    "aliases": [
+      "시간당 골드",
+      "게임 재화 파밍 시간",
+      "gold farming time",
+      "ゲーム通貨稼ぎ",
+      "tempo de farm",
+      "刷金币时间"
+    ],
+    "sources": []
+  },
+  {
+    "id": 427,
+    "slug": "game-item-drop-chance-calculator",
+    "title": {
+      "ko": "게임 아이템 드롭 확률 계산기",
+      "en": "Game item drop chance calculator",
+      "ja": "アイテムドロップ確率計算機",
+      "es": "Calculadora de probabilidad de obtención de objetos",
+      "pt-BR": "Calculadora de chance de drop de item",
+      "zh-CN": "游戏道具掉落概率计算器"
+    },
+    "note": {
+      "ko": "매번 드롭 확률이 일정하고 독립이라고 가정합니다. 목표 확률에 필요한 총 시도 횟수는 유한한 안전 정수 범위 안에서 표시합니다. 1회 확률이 100% 미만이면 확정 드롭까지 걸리는 횟수는 구할 수 없습니다.",
+      "en": "Assumes a constant, independent drop chance. A required attempts result appears when the target can be reached within the safe integer range. A drop rate below 100% can never guarantee a drop in a finite number of attempts.",
+      "ja": "ドロップ率が一定で試行は独立とします。目標に必要な試行回数は正確に扱える整数の範囲で表示します。ドロップ率が100%未満なら、有限回の試行で確実に入手することはできません。",
+      "es": "Supone una probabilidad de obtención constante e independiente. Muestra los intentos necesarios cuando el objetivo cabe en el rango de enteros seguros. Con una tasa inferior al 100%, ningún número finito de intentos garantiza el objeto.",
+      "pt-BR": "Supõe uma chance de drop constante e independente. Mostra as tentativas necessárias quando a meta cabe no intervalo de inteiros seguros. Com chance abaixo de 100%, nenhuma quantidade finita de tentativas garante o item.",
+      "zh-CN": "假定每次尝试独立且掉落率不变。若达到目标所需次数在安全整数范围内，则显示该次数。单次掉落率低于 100% 时，有限次尝试无法保证获得道具。"
+    },
+    "fields": [
+      {
+        "id": "rate",
+        "label": {
+          "ko": "1회 드롭률 (%)",
+          "en": "Drop chance per attempt (%)",
+          "ja": "1回のドロップ率（%）",
+          "es": "Probabilidad por intento (%)",
+          "pt-BR": "Chance de drop por tentativa (%)",
+          "zh-CN": "单次掉落率（%）"
+        },
+        "value": 10,
+        "type": "number",
+        "min": 0,
+        "max": 100,
+        "step": "any"
+      },
+      {
+        "id": "attempts",
+        "label": {
+          "ko": "시도 횟수",
+          "en": "Attempts",
+          "ja": "試行回数",
+          "es": "Intentos",
+          "pt-BR": "Tentativas",
+          "zh-CN": "尝试次数"
+        },
+        "value": 10,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000,
+        "step": 1
+      },
+      {
+        "id": "target",
+        "label": {
+          "ko": "목표 획득 확률 (%)",
+          "en": "Target drop confidence (%)",
+          "ja": "目標の入手確率（%）",
+          "es": "Probabilidad de obtención deseada (%)",
+          "pt-BR": "Chance de obtenção desejada (%)",
+          "zh-CN": "目标获得概率（%）"
+        },
+        "value": 50,
+        "type": "number",
+        "min": 0,
+        "max": 100,
+        "step": "any"
+      }
+    ],
+    "results": [
+      {
+        "id": "success",
+        "label": {
+          "ko": "한 번 이상 드롭될 확률",
+          "en": "Chance of at least one drop",
+          "ja": "一度以上ドロップする確率",
+          "es": "Probabilidad de obtener al menos un objeto",
+          "pt-BR": "Chance de pelo menos um drop",
+          "zh-CN": "至少掉落一次的概率"
+        },
+        "unit": {
+          "ko": "%",
+          "en": "%",
+          "ja": "%",
+          "es": "%",
+          "pt-BR": "%",
+          "zh-CN": "%"
+        }
+      },
+      {
+        "id": "required",
+        "label": {
+          "ko": "목표 확률까지 필요한 총 시도",
+          "en": "Total attempts for the target chance",
+          "ja": "目標確率に必要な総試行回数",
+          "es": "Intentos totales para la probabilidad deseada",
+          "pt-BR": "Total de tentativas para a chance desejada",
+          "zh-CN": "达到目标概率所需总次数"
+        }
+      }
+    ],
+    "aliases": [
+      "드롭률 계산",
+      "drop chance calculator",
+      "ドロップ率",
+      "probabilidad de loot",
+      "calcular taxa de drop",
+      "物品掉率计算"
+    ],
+    "sources": []
+  },
+  {
+    "id": 428,
+    "slug": "game-win-rate-calculator",
+    "title": {
+      "ko": "게임 승률 계산기",
+      "en": "Game win rate calculator",
+      "ja": "ゲーム勝率計算機",
+      "es": "Calculadora de porcentaje de victorias",
+      "pt-BR": "Calculadora de taxa de vitórias",
+      "zh-CN": "游戏胜率计算器"
+    },
+    "note": {
+      "ko": "승률은 승리 수를 승리와 패배의 합으로 나눕니다. 추가 연패 없이 목표에 필요한 연승을 계산합니다. 패배 기록이 있으면 100%에는 도달할 수 없습니다.",
+      "en": "Win rate is wins divided by wins plus losses. The tool shows how many consecutive wins reach your target. With a loss on record, 100% is unreachable.",
+      "ja": "勝率は勝利数を勝敗の合計で割ります。目標までに何連勝が必要かを計算します。一敗でも記録にあれば100%には届きません。",
+      "es": "La tasa es la cantidad de victorias dividida entre victorias y derrotas. Calcula cuántas victorias seguidas hacen falta. Con alguna derrota registrada, no se alcanza el 100%.",
+      "pt-BR": "A taxa é o número de vitórias dividido pelo total de vitórias e derrotas. Calcula quantas vitórias seguidas faltam. Com uma derrota registrada, a taxa não chega a 100%.",
+      "zh-CN": "胜率等于胜场数除以胜负场数之和。计算达到目标所需的连胜场数。已有败场时，胜率无法达到 100%。"
+    },
+    "fields": [
+      {
+        "id": "wins",
+        "label": {
+          "ko": "승리 수",
+          "en": "Wins",
+          "ja": "勝利数",
+          "es": "Victorias",
+          "pt-BR": "Vitórias",
+          "zh-CN": "胜场数"
+        },
+        "value": 3,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000,
+        "step": 1
+      },
+      {
+        "id": "losses",
+        "label": {
+          "ko": "패배 수",
+          "en": "Losses",
+          "ja": "敗北数",
+          "es": "Derrotas",
+          "pt-BR": "Derrotas",
+          "zh-CN": "负场数"
+        },
+        "value": 2,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000,
+        "step": 1
+      },
+      {
+        "id": "target",
+        "label": {
+          "ko": "목표 승률 (%)",
+          "en": "Target win rate (%)",
+          "ja": "目標勝率（%）",
+          "es": "Porcentaje de victorias objetivo (%)",
+          "pt-BR": "Taxa de vitórias desejada (%)",
+          "zh-CN": "目标胜率（%）"
+        },
+        "value": 75,
+        "type": "number",
+        "min": 0,
+        "max": 100,
+        "step": 0.0001
+      }
+    ],
+    "results": [
+      {
+        "id": "rate",
+        "label": {
+          "ko": "현재 승률",
+          "en": "Current win rate",
+          "ja": "現在の勝率",
+          "es": "Porcentaje actual de victorias",
+          "pt-BR": "Taxa atual de vitórias",
+          "zh-CN": "当前胜率"
+        },
+        "unit": {
+          "ko": "%",
+          "en": "%",
+          "ja": "%",
+          "es": "%",
+          "pt-BR": "%",
+          "zh-CN": "%"
+        }
+      },
+      {
+        "id": "required",
+        "label": {
+          "ko": "목표까지 필요한 연승",
+          "en": "Consecutive wins needed",
+          "ja": "目標までに必要な連勝数",
+          "es": "Victorias consecutivas necesarias",
+          "pt-BR": "Vitórias seguidas necessárias",
+          "zh-CN": "达标所需连胜场数"
+        }
+      }
+    ],
+    "aliases": [
+      "승률 계산",
+      "목표 승률까지 필요한 승리",
+      "win percentage calculator",
+      "勝率 連勝",
+      "taxa de vitória",
+      "胜率和连胜计算"
+    ],
+    "sources": []
+  },
+  {
+    "id": 429,
+    "slug": "kda-calculator",
+    "title": {
+      "ko": "KDA 계산기",
+      "en": "KDA calculator",
+      "ja": "KDA 計算機",
+      "es": "Calculadora de KDA",
+      "pt-BR": "Calculadora de KDA",
+      "zh-CN": "KDA 计算器"
+    },
+    "note": {
+      "ko": "KDA는 (킬+어시스트) ÷ 데스, K/D는 킬 ÷ 데스입니다. 데스가 0이면 두 계산 모두 분모에 1을 사용합니다.",
+      "en": "KDA is (kills + assists) ÷ deaths. K/D is kills ÷ deaths. Both ratios use 1 in the denominator when deaths are zero.",
+      "ja": "KDA は（キル＋アシスト）÷デス、K/D はキル÷デスです。デスが 0 のときはどちらも分母を 1 とします。",
+      "es": "El KDA divide bajas y asistencias entre muertes. El K/D divide bajas entre muertes. Si hay cero muertes, ambos usan 1 como divisor.",
+      "pt-BR": "KDA é (abates + assistências) ÷ mortes. K/D é abates ÷ mortes. Se não houve mortes, ambos usam 1 no denominador.",
+      "zh-CN": "KDA 等于（击杀数＋助攻数）÷死亡数，K/D 等于击杀数÷死亡数。死亡数为零时，两者都用 1 作分母。"
+    },
+    "fields": [
+      {
+        "id": "kills",
+        "label": {
+          "ko": "킬",
+          "en": "Kills",
+          "ja": "キル数",
+          "es": "Bajas",
+          "pt-BR": "Abates",
+          "zh-CN": "击杀数"
+        },
+        "value": 9,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000,
+        "step": 1
+      },
+      {
+        "id": "deaths",
+        "label": {
+          "ko": "데스",
+          "en": "Deaths",
+          "ja": "デス数",
+          "es": "Muertes",
+          "pt-BR": "Mortes",
+          "zh-CN": "死亡数"
+        },
+        "value": 3,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000,
+        "step": 1
+      },
+      {
+        "id": "assists",
+        "label": {
+          "ko": "어시스트",
+          "en": "Assists",
+          "ja": "アシスト数",
+          "es": "Asistencias",
+          "pt-BR": "Assistências",
+          "zh-CN": "助攻数"
+        },
+        "value": 3,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000,
+        "step": 1
+      }
+    ],
+    "results": [
+      {
+        "id": "kda",
+        "label": {
+          "ko": "킬·데스·어시스트 비율",
+          "en": "Kill, death, and assist ratio",
+          "ja": "キル・デス・アシスト比",
+          "es": "Relación de bajas, muertes y asistencias",
+          "pt-BR": "Proporção de abates, mortes e assistências",
+          "zh-CN": "击杀死亡助攻比"
+        }
+      },
+      {
+        "id": "kd",
+        "label": {
+          "ko": "킬/데스 비율",
+          "en": "Kill/death ratio",
+          "ja": "キル／デス比",
+          "es": "Relación de bajas y muertes",
+          "pt-BR": "Proporção de abates e mortes",
+          "zh-CN": "击杀死亡比"
+        }
+      }
+    ],
+    "aliases": [
+      "게임 KDA 계산",
+      "kill death assist ratio",
+      "キルレ計算",
+      "calcular KD",
+      "calculadora de KD",
+      "计算战绩 KDA"
+    ],
+    "sources": []
+  },
+  {
+    "id": 430,
+    "slug": "elo-rating-calculator",
+    "title": {
+      "ko": "Elo 레이팅 계산기",
+      "en": "Elo rating calculator",
+      "ja": "Elo レーティング計算機",
+      "es": "Calculadora de puntuación Elo",
+      "pt-BR": "Calculadora de classificação Elo",
+      "zh-CN": "Elo 等级分计算器"
+    },
+    "note": {
+      "ko": "한 경기의 예상 점수는 1 ÷ (1+10^((상대−내 점수)/400))입니다. 두 선수에게 같은 K를 적용하고 반올림 전 새 레이팅을 표시합니다.",
+      "en": "For one match, expected score is 1 ÷ (1+10^((opponent−player)/400)). Both players use the same K-factor. Updated ratings are shown before rounding.",
+      "ja": "1試合の期待スコアは 1 ÷ (1+10^((相手−自分)/400)) です。両者に同じ K 値を使い、丸める前の新しいレーティングを表示します。",
+      "es": "Para una partida, el resultado esperado es 1 ÷ (1+10^((rival−jugador)/400)). Ambos jugadores usan el mismo factor K. Las puntuaciones actualizadas se muestran antes del redondeo.",
+      "pt-BR": "Para uma partida, o resultado esperado é 1 ÷ (1+10^((adversário−jogador)/400)). Os dois jogadores usam o mesmo fator K. As novas pontuações são exibidas antes do arredondamento.",
+      "zh-CN": "一局的期望得分为 1 ÷ (1+10^((对手−自己)/400))。双方使用相同的 K 系数，更新后的等级分不取整。"
+    },
+    "fields": [
+      {
+        "id": "rating",
+        "label": {
+          "ko": "내 레이팅",
+          "en": "Your rating",
+          "ja": "自分のレーティング",
+          "es": "Tu puntuación",
+          "pt-BR": "Sua pontuação",
+          "zh-CN": "我的等级分"
+        },
+        "value": 1500,
+        "type": "number",
+        "min": 0,
+        "max": 10000,
+        "step": "any"
+      },
+      {
+        "id": "opponent",
+        "label": {
+          "ko": "상대 레이팅",
+          "en": "Opponent rating",
+          "ja": "相手のレーティング",
+          "es": "Puntuación del rival",
+          "pt-BR": "Pontuação do adversário",
+          "zh-CN": "对手等级分"
+        },
+        "value": 1500,
+        "type": "number",
+        "min": 0,
+        "max": 10000,
+        "step": "any"
+      },
+      {
+        "id": "k",
+        "label": {
+          "ko": "K 계수",
+          "en": "K-factor",
+          "ja": "K 値",
+          "es": "Factor K",
+          "pt-BR": "Fator K",
+          "zh-CN": "K 系数"
+        },
+        "value": 32,
+        "type": "number",
+        "min": 1,
+        "max": 1000,
+        "step": "any"
+      },
+      {
+        "id": "score",
+        "label": {
+          "ko": "경기 결과",
+          "en": "Match result",
+          "ja": "試合結果",
+          "es": "Resultado de la partida",
+          "pt-BR": "Resultado da partida",
+          "zh-CN": "对局结果"
+        },
+        "value": "1",
+        "type": "select",
+        "options": [
+          {
+            "value": "1",
+            "label": {
+              "ko": "승리",
+              "en": "Win",
+              "ja": "勝ち",
+              "es": "Victoria",
+              "pt-BR": "Vitória",
+              "zh-CN": "胜"
+            }
+          },
+          {
+            "value": "0.5",
+            "label": {
+              "ko": "무승부",
+              "en": "Draw",
+              "ja": "引き分け",
+              "es": "Empate",
+              "pt-BR": "Empate",
+              "zh-CN": "和"
+            }
+          },
+          {
+            "value": "0",
+            "label": {
+              "ko": "패배",
+              "en": "Loss",
+              "ja": "負け",
+              "es": "Derrota",
+              "pt-BR": "Derrota",
+              "zh-CN": "负"
+            }
+          }
+        ]
+      }
+    ],
+    "results": [
+      {
+        "id": "change",
+        "label": {
+          "ko": "내 레이팅 변화",
+          "en": "Your rating change",
+          "ja": "自分のレーティング変動",
+          "es": "Cambio de tu puntuación",
+          "pt-BR": "Variação da sua pontuação",
+          "zh-CN": "我的等级分变化"
+        }
+      },
+      {
+        "id": "rating",
+        "label": {
+          "ko": "새 내 레이팅",
+          "en": "Your new rating",
+          "ja": "自分の新しいレーティング",
+          "es": "Tu nueva puntuación",
+          "pt-BR": "Sua nova pontuação",
+          "zh-CN": "我的新等级分"
+        }
+      },
+      {
+        "id": "opponent",
+        "label": {
+          "ko": "새 상대 레이팅",
+          "en": "Opponent’s new rating",
+          "ja": "相手の新しいレーティング",
+          "es": "Nueva puntuación del rival",
+          "pt-BR": "Nova pontuação do adversário",
+          "zh-CN": "对手新等级分"
+        }
+      },
+      {
+        "id": "expected",
+        "label": {
+          "ko": "내 기대 점수율",
+          "en": "Your expected score",
+          "ja": "自分の期待スコア",
+          "es": "Tu resultado esperado",
+          "pt-BR": "Seu resultado esperado",
+          "zh-CN": "我的期望得分率"
+        },
+        "unit": {
+          "ko": "%",
+          "en": "%",
+          "ja": "%",
+          "es": "%",
+          "pt-BR": "%",
+          "zh-CN": "%"
+        }
+      }
+    ],
+    "aliases": [
+      "체스 레이팅 변화",
+      "Elo rating calculator",
+      "チェスレーティング変動",
+      "calculadora Elo ajedrez",
+      "rating Elo xadrez",
+      "国际象棋 Elo 分数"
+    ],
+    "sources": []
+  }
+]

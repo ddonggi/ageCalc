@@ -54,3 +54,18 @@
     font-weight: 650;
     font-variant-numeric: tabular-nums;
 }
+
+[data-catalog-graphic] canvas {
+    display: block;
+    max-inline-size: 100%;
+    block-size: auto;
+    margin-block-start: 16px;
+    image-rendering: pixelated;
+}
+[data-catalog-timer] time {
+    display: block;
+    margin-block: 12px;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+}

@@ -3689,10 +3689,10 @@ assert.doesNotMatch(html, /birth_date=|year=|month=|day=/);
         with app.test_request_context("/"):
             html = render_template("partials/header.html", blog_public_indexable=False)
 
-        self.assertEqual(29, html.count('class="mobile-hub-group"'))
+        self.assertEqual(35, html.count('class="mobile-hub-group"'))
         self.assertNotIn("mobile-nav-group-toggle", html)
         self.assertNotIn("mobile-nav-home", html)
-        self.assertIn("카테고리 29개", html)
+        self.assertIn("카테고리 35개", html)
         for hub in NAVIGATION_HUBS:
             key = str(hub["key"])
             block = html.split(f'id="mobile-hub-{key}"', 1)[1].split("</section>", 1)[0]
@@ -4357,8 +4357,8 @@ assert.doesNotMatch(html, /birth_date=|year=|month=|day=/);
 
         self.assertEqual(response.status_code, 200)
         html = response.get_data(as_text=True)
-        self.assertIn("29개의 계산기 카테고리", html)
-        self.assertEqual(29, html.count('class="home-life-hub-card'))
+        self.assertIn("35개의 계산기 카테고리", html)
+        self.assertEqual(35, html.count('class="home-life-hub-card'))
         for hub in NAVIGATION_HUBS:
             self.assertIn(f'href="{hub["path"]}"', html)
         self.assertNotIn("표·비교 모음", html)

@@ -1,0 +1,2600 @@
+[
+  {
+    "id": 461,
+    "slug": "npv-calculator",
+    "title": {
+      "ko": "NPV 순현재가치 계산기",
+      "en": "NPV calculator",
+      "ja": "正味現在価値 (NPV) 計算機",
+      "es": "Calculadora de valor actual neto (VAN)",
+      "pt-BR": "Calculadora de valor presente líquido (VPL)",
+      "zh-CN": "净现值（NPV）计算器"
+    },
+    "note": {
+      "ko": "첫 금액은 현재 시점, 이후 금액은 같은 길이의 각 기간 말에 발생하는 것으로 봅니다. 같은 통화로 세미콜론이나 줄바꿈을 써서 최대 61개 금액을 입력하세요. 자릿수 구분 기호는 생략합니다.",
+      "en": "The first amount occurs now and subsequent amounts are due at the end of equally spaced periods. Separate up to 61 amounts in one currency with semicolons or line breaks and omit digit grouping.",
+      "ja": "最初の金額は現在、以降は等間隔の各期末の金額です。同じ通貨で最大61件を、桁区切りなしでセミコロンまたは改行で入力します。",
+      "es": "El primer importe corresponde al momento actual y los siguientes, al cierre de períodos de igual duración. Usa una moneda, separa hasta 61 importes con punto y coma o saltos de línea y omite los separadores de miles.",
+      "pt-BR": "O primeiro valor ocorre agora e os demais no fim de períodos de mesma duração. Use a mesma moeda, separe até 61 valores com ponto e vírgula ou quebras de linha e omita separadores de milhar.",
+      "zh-CN": "首笔金额在当前时点发生，后续金额在等长期间的期末发生。请使用同一货币，最多输入 61 笔，以分号或换行分隔，省略千位分隔符。"
+    },
+    "fields": [
+      {
+        "id": "flows",
+        "label": {
+          "ko": "현금흐름 목록",
+          "en": "Cash flows",
+          "ja": "キャッシュフロー",
+          "es": "Flujos de efectivo",
+          "pt-BR": "Fluxos de caixa",
+          "zh-CN": "现金流"
+        },
+        "value": "-10000; 3600; 4200; 4600",
+        "type": "textarea",
+        "maxlength": 2000
+      },
+      {
+        "id": "rate",
+        "label": {
+          "ko": "기간당 할인율 (%)",
+          "en": "Discount rate per period (%)",
+          "ja": "1期当たりの割引率 (%)",
+          "es": "Tasa de descuento por período (%)",
+          "pt-BR": "Taxa de desconto por período (%)",
+          "zh-CN": "每期折现率（%）"
+        },
+        "value": 8,
+        "type": "number",
+        "min": -99.99,
+        "max": 10000
+      }
+    ],
+    "results": [
+      {
+        "id": "npv",
+        "label": {
+          "ko": "순현재가치",
+          "en": "Net present value",
+          "ja": "正味現在価値",
+          "es": "Valor actual neto",
+          "pt-BR": "Valor presente líquido",
+          "zh-CN": "净现值"
+        },
+        "unit": {
+          "ko": "금액 단위",
+          "en": "currency units",
+          "ja": "通貨単位",
+          "es": "unidades monetarias",
+          "pt-BR": "unidades monetárias",
+          "zh-CN": "货币单位"
+        }
+      },
+      {
+        "id": "presentValue",
+        "label": {
+          "ko": "미래 현금흐름의 현재가치",
+          "en": "Present value of future cash flows",
+          "ja": "将来キャッシュフローの現在価値",
+          "es": "Valor actual de los flujos futuros",
+          "pt-BR": "Valor presente dos fluxos futuros",
+          "zh-CN": "未来现金流现值"
+        },
+        "unit": {
+          "ko": "금액 단위",
+          "en": "currency units",
+          "ja": "通貨単位",
+          "es": "unidades monetarias",
+          "pt-BR": "unidades monetárias",
+          "zh-CN": "货币单位"
+        }
+      }
+    ],
+    "aliases": [
+      "NPV 계산",
+      "순현재가치 공식",
+      "net present value calculator",
+      "valor actual neto"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "Microsoft의 NPV·IRR 설명",
+          "en": "Microsoft on NPV and IRR",
+          "ja": "Microsoft の NPV・IRR 解説",
+          "es": "Microsoft sobre VAN y TIR",
+          "pt-BR": "Microsoft sobre VPL e TIR",
+          "zh-CN": "Microsoft 的 NPV 与 IRR 说明"
+        },
+        "url": "https://support.microsoft.com/en-gb/excel/go-with-the-cash-flow-calculate-npv-and-irr-in-excel"
+      }
+    ]
+  },
+  {
+    "id": 462,
+    "slug": "irr-calculator",
+    "title": {
+      "ko": "IRR 내부수익률 계산기",
+      "en": "IRR calculator",
+      "ja": "内部収益率 (IRR) 計算機",
+      "es": "Calculadora de tasa interna de retorno (TIR)",
+      "pt-BR": "Calculadora de taxa interna de retorno (TIR)",
+      "zh-CN": "内部收益率（IRR）计算器"
+    },
+    "note": {
+      "ko": "첫 지출과 같은 간격으로 들어오고 나가는 이후의 기말 금액을 세미콜론이나 줄바꿈으로 최대 61개 입력하세요. 자릿수 구분 기호는 생략합니다. 부호가 한 번 바뀌면 −99.99%~10,000% 범위에서 순현재가치가 0인 기간당 수익률을 찾습니다.",
+      "en": "Enter an initial outflow followed by equally spaced end-of-period amounts. Separate up to 61 entries with semicolons or line breaks and omit digit grouping. With one sign change, the calculator looks for the periodic rate that brings NPV to zero between −99.99% and 10,000%.",
+      "ja": "初期支出と等間隔の各期末金額を、桁区切りなしでセミコロンか改行で最大61件入力します。符号が1回変わる場合、−99.99%〜10,000%の範囲で正味現在価値が0になる1期当たりの利率を求めます。",
+      "es": "Introduce una salida inicial seguida de importes al cierre de períodos iguales. Separa hasta 61 importes con punto y coma o saltos de línea, sin separadores de miles. Con un cambio de signo, se busca entre −99,99% y 10 000% la tasa por período que hace que el VAN sea cero.",
+      "pt-BR": "Informe uma saída inicial seguida de valores no fim de períodos iguais. Separe até 61 valores com ponto e vírgula ou quebras de linha e omita separadores de milhar. Com uma troca de sinal, a taxa por período que zera o VPL é buscada entre −99,99% e 10.000%.",
+      "zh-CN": "输入首笔流出及之后等长期间的期末金额，最多 61 笔，以分号或换行分隔，省略千位分隔符。现金流只变号一次时，在 −99.99% 至 10,000% 之间寻找使净现值为零的每期收益率。"
+    },
+    "fields": [
+      {
+        "id": "flows",
+        "label": {
+          "ko": "현금흐름 목록",
+          "en": "Cash flows",
+          "ja": "キャッシュフロー",
+          "es": "Flujos de efectivo",
+          "pt-BR": "Fluxos de caixa",
+          "zh-CN": "现金流"
+        },
+        "value": "-10000; 3600; 4200; 4600",
+        "type": "textarea",
+        "maxlength": 2000
+      }
+    ],
+    "results": [
+      {
+        "id": "irr",
+        "label": {
+          "ko": "기간당 내부수익률",
+          "en": "Internal rate of return per period",
+          "ja": "1期当たり内部収益率",
+          "es": "Tasa interna de retorno por período",
+          "pt-BR": "Taxa interna de retorno por período",
+          "zh-CN": "每期内部收益率"
+        },
+        "unit": "%"
+      },
+      {
+        "id": "status",
+        "label": {
+          "ko": "계산 상태",
+          "en": "Calculation status",
+          "ja": "計算状況",
+          "es": "Estado del cálculo",
+          "pt-BR": "Estado do cálculo",
+          "zh-CN": "计算状态"
+        }
+      }
+    ],
+    "aliases": [
+      "IRR 계산",
+      "내부수익률 공식",
+      "internal rate of return calculator",
+      "tasa interna de retorno"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "Microsoft의 NPV·IRR 설명",
+          "en": "Microsoft on NPV and IRR",
+          "ja": "Microsoft の NPV・IRR 解説",
+          "es": "Microsoft sobre VAN y TIR",
+          "pt-BR": "Microsoft sobre VPL e TIR",
+          "zh-CN": "Microsoft 的 NPV 与 IRR 说明"
+        },
+        "url": "https://support.microsoft.com/en-gb/excel/go-with-the-cash-flow-calculate-npv-and-irr-in-excel"
+      }
+    ]
+  },
+  {
+    "id": 463,
+    "slug": "roi-calculator",
+    "title": {
+      "ko": "ROI 투자수익률 계산기",
+      "en": "Return on investment (ROI) calculator",
+      "ja": "投資利益率 (ROI) 計算機",
+      "es": "Calculadora de retorno de la inversión (ROI)",
+      "pt-BR": "Calculadora de retorno sobre o investimento (ROI)",
+      "zh-CN": "投资回报率（ROI）计算器"
+    },
+    "note": {
+      "ko": "총 회수금액에서 총투자비용을 빼고, 그 차이를 투자비용으로 나눕니다. 세금과 수수료는 입력 금액에 직접 반영하세요. 결과는 전체 투자기간의 단순 수익률입니다.",
+      "en": "Subtract total investment cost from total proceeds and divide by cost. Include any taxes and fees in the inputs. The result is a simple return over the entire investment period.",
+      "ja": "総回収額から総投資費用を引き、その差を投資費用で割ります。税金や手数料は入力額に反映します。結果は投資期間全体の単純な収益率です。",
+      "es": "Resta el costo total a los importes recuperados y divide la diferencia por el costo. Incluye impuestos y comisiones en los importes. El resultado es el rendimiento simple de todo el período.",
+      "pt-BR": "Subtraia o custo total do valor recuperado e divida a diferença pelo custo. Inclua taxas e impostos nos valores informados. O resultado é o retorno simples do período inteiro.",
+      "zh-CN": "用总回收金额减去总投入成本，再把差额除以投入成本。请把税费计入输入金额，结果为整个投资期间的简单回报率。"
+    },
+    "fields": [
+      {
+        "id": "cost",
+        "label": {
+          "ko": "총투자비용",
+          "en": "Total investment cost",
+          "ja": "総投資費用",
+          "es": "Costo total de la inversión",
+          "pt-BR": "Custo total do investimento",
+          "zh-CN": "总投入成本"
+        },
+        "value": 10000,
+        "type": "number",
+        "min": 1e-06,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "proceeds",
+        "label": {
+          "ko": "총 회수금액",
+          "en": "Total proceeds",
+          "ja": "総回収額",
+          "es": "Importe total recuperado",
+          "pt-BR": "Valor total recuperado",
+          "zh-CN": "总回收金额"
+        },
+        "value": 12500,
+        "type": "number",
+        "min": -1000000000000.0,
+        "max": 1000000000000.0
+      }
+    ],
+    "results": [
+      {
+        "id": "profit",
+        "label": {
+          "ko": "투자 손익",
+          "en": "Investment gain or loss",
+          "ja": "投資損益",
+          "es": "Ganancia o pérdida de la inversión",
+          "pt-BR": "Ganho ou perda do investimento",
+          "zh-CN": "投资盈亏"
+        },
+        "unit": {
+          "ko": "금액 단위",
+          "en": "currency units",
+          "ja": "通貨単位",
+          "es": "unidades monetarias",
+          "pt-BR": "unidades monetárias",
+          "zh-CN": "货币单位"
+        }
+      },
+      {
+        "id": "roi",
+        "label": {
+          "ko": "단순 투자수익률",
+          "en": "Simple return on investment",
+          "ja": "単純投資利益率",
+          "es": "Retorno simple de la inversión",
+          "pt-BR": "Retorno simples sobre o investimento",
+          "zh-CN": "简单投资回报率"
+        },
+        "unit": "%"
+      }
+    ],
+    "aliases": [
+      "ROI 계산",
+      "투자수익률 공식",
+      "return on investment calculator",
+      "retorno sobre investimento"
+    ],
+    "sources": []
+  },
+  {
+    "id": 464,
+    "slug": "investment-payback-period-calculator",
+    "title": {
+      "ko": "투자 회수기간 계산기",
+      "en": "Investment payback period calculator",
+      "ja": "投資回収期間計算機",
+      "es": "Calculadora del período de recuperación de la inversión",
+      "pt-BR": "Calculadora do prazo de retorno do investimento",
+      "zh-CN": "投资回收期计算器"
+    },
+    "note": {
+      "ko": "같은 길이의 각 기간 순현금흐름을 세미콜론이나 줄바꿈으로 최대 61개 입력하세요. 자릿수 구분 기호는 생략합니다. 할인 없이 누적해 최초 회수 시점을 찾으며, 회수되는 기간 안에서는 현금흐름이 고르게 발생한다고 가정합니다.",
+      "en": "Separate up to 61 net cash flows for equally long periods with semicolons or line breaks and omit digit grouping. The first payback is based on undiscounted flows, assuming that cash arrives evenly within the recovery period.",
+      "ja": "同じ長さの各期の純キャッシュフローを、桁区切りなしでセミコロンか改行で最大61件入力します。割引前の累計で初回の回収時点を求め、回収期の中では均等に入金されると仮定します。",
+      "es": "Separa hasta 61 flujos netos de períodos iguales con punto y coma o saltos de línea y omite los separadores de miles. Se usa el primer momento de recuperación con flujos sin descontar y se supone que el flujo del período de recuperación se reparte uniformemente.",
+      "pt-BR": "Separe até 61 fluxos líquidos de períodos iguais com ponto e vírgula ou quebras de linha e omita separadores de milhar. Usa-se o primeiro momento de recuperação, sem desconto e com fluxo uniforme dentro do período de recuperação.",
+      "zh-CN": "输入等长期间的净现金流，最多 61 笔，以分号或换行分隔，省略千位分隔符。累计未折现现金流以找出首次回收时点，并假设回收所在期内的现金流均匀发生。"
+    },
+    "fields": [
+      {
+        "id": "cost",
+        "label": {
+          "ko": "초기 투자비용",
+          "en": "Initial investment cost",
+          "ja": "初期投資額",
+          "es": "Costo inicial de la inversión",
+          "pt-BR": "Custo inicial do investimento",
+          "zh-CN": "初始投入成本"
+        },
+        "value": 10000,
+        "type": "number",
+        "min": 1e-06,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "flows",
+        "label": {
+          "ko": "기말 순현금흐름 목록",
+          "en": "End-of-period net cash flows",
+          "ja": "各期末の純キャッシュフロー",
+          "es": "Flujos netos al cierre de cada período",
+          "pt-BR": "Fluxos líquidos no fim de cada período",
+          "zh-CN": "各期期末净现金流"
+        },
+        "value": "3000; 3700; 4600; 5200",
+        "type": "textarea",
+        "maxlength": 2000
+      }
+    ],
+    "results": [
+      {
+        "id": "payback",
+        "label": {
+          "ko": "최초 투자 회수기간",
+          "en": "Time to first payback",
+          "ja": "初回投資回収期間",
+          "es": "Tiempo hasta la primera recuperación",
+          "pt-BR": "Prazo até a primeira recuperação",
+          "zh-CN": "首次投资回收期"
+        },
+        "unit": {
+          "ko": "기간",
+          "en": "periods",
+          "ja": "期",
+          "es": "períodos",
+          "pt-BR": "períodos",
+          "zh-CN": "期"
+        }
+      },
+      {
+        "id": "shortfall",
+        "label": {
+          "ko": "미회수 투자금",
+          "en": "Unrecovered investment",
+          "ja": "未回収投資額",
+          "es": "Inversión pendiente de recuperar",
+          "pt-BR": "Investimento ainda não recuperado",
+          "zh-CN": "尚未回收金额"
+        },
+        "unit": {
+          "ko": "금액 단위",
+          "en": "currency units",
+          "ja": "通貨単位",
+          "es": "unidades monetarias",
+          "pt-BR": "unidades monetárias",
+          "zh-CN": "货币单位"
+        }
+      },
+      {
+        "id": "status",
+        "label": {
+          "ko": "계산 상태",
+          "en": "Calculation status",
+          "ja": "計算状況",
+          "es": "Estado del cálculo",
+          "pt-BR": "Estado do cálculo",
+          "zh-CN": "计算状态"
+        }
+      }
+    ],
+    "aliases": [
+      "투자금 회수기간",
+      "투자 원금 회수",
+      "payback period calculator",
+      "plazo de recuperación"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "OpenStax의 회수기간 설명",
+          "en": "OpenStax on payback period",
+          "ja": "OpenStax の回収期間解説",
+          "es": "OpenStax sobre el período de recuperación",
+          "pt-BR": "OpenStax sobre o prazo de retorno",
+          "zh-CN": "OpenStax 的回收期说明"
+        },
+        "url": "https://openstax.org/books/principles-finance/pages/16-1-payback-period-method"
+      }
+    ]
+  },
+  {
+    "id": 465,
+    "slug": "roe-calculator",
+    "title": {
+      "ko": "ROE 자기자본이익률 계산기",
+      "en": "Return on equity (ROE) calculator",
+      "ja": "自己資本利益率 (ROE) 計算機",
+      "es": "Calculadora de rentabilidad sobre el patrimonio (ROE)",
+      "pt-BR": "Calculadora de retorno sobre o patrimônio líquido (ROE)",
+      "zh-CN": "净资产收益率（ROE）计算器"
+    },
+    "note": {
+      "ko": "보통주주 귀속 순이익을 같은 기간의 기초·기말 보통주 자기자본 평균으로 나눕니다. 평균 자기자본은 양수여야 합니다.",
+      "en": "Divide net income attributable to common shareholders by the average of opening and closing common equity for the same period. Average equity must be positive.",
+      "ja": "普通株主に帰属する純利益を、同じ期間の期首・期末の普通株主資本の平均で割ります。平均自己資本は正の値にします。",
+      "es": "Divide el beneficio neto atribuible a los accionistas ordinarios por la media del patrimonio ordinario inicial y final del mismo período. El patrimonio medio debe ser positivo.",
+      "pt-BR": "Divida o lucro líquido atribuível aos acionistas ordinários pela média do patrimônio ordinário inicial e final do mesmo período. O patrimônio médio deve ser positivo.",
+      "zh-CN": "用归属于普通股股东的净利润除以同期期初和期末普通股股东权益的平均值，平均权益须为正。"
+    },
+    "fields": [
+      {
+        "id": "income",
+        "label": {
+          "ko": "보통주주 귀속 순이익",
+          "en": "Net income attributable to common shareholders",
+          "ja": "普通株主に帰属する純利益",
+          "es": "Beneficio neto atribuible a accionistas ordinarios",
+          "pt-BR": "Lucro líquido atribuível aos acionistas ordinários",
+          "zh-CN": "归属于普通股股东的净利润"
+        },
+        "value": 120000,
+        "type": "number",
+        "min": -1000000000000.0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "opening",
+        "label": {
+          "ko": "기초 보통주 자기자본",
+          "en": "Opening common equity",
+          "ja": "期首普通株主資本",
+          "es": "Patrimonio ordinario inicial",
+          "pt-BR": "Patrimônio ordinário inicial",
+          "zh-CN": "期初普通股股东权益"
+        },
+        "value": 800000,
+        "type": "number",
+        "min": -1000000000000.0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "closing",
+        "label": {
+          "ko": "기말 보통주 자기자본",
+          "en": "Closing common equity",
+          "ja": "期末普通株主資本",
+          "es": "Patrimonio ordinario final",
+          "pt-BR": "Patrimônio ordinário final",
+          "zh-CN": "期末普通股股东权益"
+        },
+        "value": 1000000,
+        "type": "number",
+        "min": -1000000000000.0,
+        "max": 1000000000000.0
+      }
+    ],
+    "results": [
+      {
+        "id": "average",
+        "label": {
+          "ko": "평균 자기자본",
+          "en": "Average equity",
+          "ja": "平均自己資本",
+          "es": "Patrimonio medio",
+          "pt-BR": "Patrimônio líquido médio",
+          "zh-CN": "平均净资产"
+        },
+        "unit": {
+          "ko": "금액 단위",
+          "en": "currency units",
+          "ja": "通貨単位",
+          "es": "unidades monetarias",
+          "pt-BR": "unidades monetárias",
+          "zh-CN": "货币单位"
+        }
+      },
+      {
+        "id": "roe",
+        "label": {
+          "ko": "자기자본이익률",
+          "en": "Return on equity",
+          "ja": "自己資本利益率",
+          "es": "Rentabilidad sobre el patrimonio",
+          "pt-BR": "Retorno sobre o patrimônio líquido",
+          "zh-CN": "净资产收益率"
+        },
+        "unit": "%"
+      }
+    ],
+    "aliases": [
+      "ROE 계산",
+      "자기자본이익률 공식",
+      "return on equity calculator"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "OpenStax의 수익성 비율 설명",
+          "en": "OpenStax on profitability ratios",
+          "ja": "OpenStax の収益性比率の解説",
+          "es": "OpenStax sobre ratios de rentabilidad",
+          "pt-BR": "OpenStax sobre índices de rentabilidade",
+          "zh-CN": "OpenStax 的盈利能力比率说明"
+        },
+        "url": "https://openstax.org/books/principles-finance-2e/pages/6-6-profitability-ratios-and-the-dupont-method"
+      }
+    ]
+  },
+  {
+    "id": 466,
+    "slug": "roa-calculator",
+    "title": {
+      "ko": "ROA 총자산이익률 계산기",
+      "en": "Return on assets (ROA) calculator",
+      "ja": "総資産利益率 (ROA) 計算機",
+      "es": "Calculadora de rentabilidad sobre activos (ROA)",
+      "pt-BR": "Calculadora de retorno sobre ativos (ROA)",
+      "zh-CN": "总资产收益率（ROA）计算器"
+    },
+    "note": {
+      "ko": "당기순이익을 같은 기간 기초·기말 총자산의 평균으로 나눕니다. 순손실은 음수로 입력하고 평균 총자산은 양수여야 합니다.",
+      "en": "Divide net income by the average of opening and closing total assets for the same period. Enter a net loss as negative and use positive average total assets.",
+      "ja": "当期純利益を同じ期間の期首・期末総資産の平均で割ります。純損失は負の値で入力し、平均総資産は正の値にします。",
+      "es": "Divide el beneficio neto por la media de activos totales al inicio y al cierre del mismo período. Introduce las pérdidas con signo negativo y usa activos medios positivos.",
+      "pt-BR": "Divida o lucro líquido pela média do ativo total no início e no fim do mesmo período. Informe prejuízos com sinal negativo e use ativo total médio positivo.",
+      "zh-CN": "用净利润除以同期期初和期末总资产的平均值。净亏损填负数，平均总资产须为正。"
+    },
+    "fields": [
+      {
+        "id": "income",
+        "label": {
+          "ko": "당기순이익",
+          "en": "Net income",
+          "ja": "当期純利益",
+          "es": "Beneficio neto",
+          "pt-BR": "Lucro líquido",
+          "zh-CN": "净利润"
+        },
+        "value": 120000,
+        "type": "number",
+        "min": -1000000000000.0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "opening",
+        "label": {
+          "ko": "기초 총자산",
+          "en": "Opening total assets",
+          "ja": "期首総資産",
+          "es": "Activos totales iniciales",
+          "pt-BR": "Ativo total inicial",
+          "zh-CN": "期初总资产"
+        },
+        "value": 1800000,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "closing",
+        "label": {
+          "ko": "기말 총자산",
+          "en": "Closing total assets",
+          "ja": "期末総資産",
+          "es": "Activos totales finales",
+          "pt-BR": "Ativo total final",
+          "zh-CN": "期末总资产"
+        },
+        "value": 2200000,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000000.0
+      }
+    ],
+    "results": [
+      {
+        "id": "average",
+        "label": {
+          "ko": "평균 총자산",
+          "en": "Average total assets",
+          "ja": "平均総資産",
+          "es": "Activos totales medios",
+          "pt-BR": "Ativo total médio",
+          "zh-CN": "平均总资产"
+        },
+        "unit": {
+          "ko": "금액 단위",
+          "en": "currency units",
+          "ja": "通貨単位",
+          "es": "unidades monetarias",
+          "pt-BR": "unidades monetárias",
+          "zh-CN": "货币单位"
+        }
+      },
+      {
+        "id": "roa",
+        "label": {
+          "ko": "총자산이익률",
+          "en": "Return on assets",
+          "ja": "総資産利益率",
+          "es": "Rentabilidad sobre activos",
+          "pt-BR": "Retorno sobre ativos",
+          "zh-CN": "总资产收益率"
+        },
+        "unit": "%"
+      }
+    ],
+    "aliases": [
+      "ROA 계산",
+      "총자산수익률 공식",
+      "return on assets calculator"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "OpenStax의 수익성 비율 설명",
+          "en": "OpenStax on profitability ratios",
+          "ja": "OpenStax の収益性比率の解説",
+          "es": "OpenStax sobre ratios de rentabilidad",
+          "pt-BR": "OpenStax sobre índices de rentabilidade",
+          "zh-CN": "OpenStax 的盈利能力比率说明"
+        },
+        "url": "https://openstax.org/books/principles-finance-2e/pages/6-6-profitability-ratios-and-the-dupont-method"
+      }
+    ]
+  },
+  {
+    "id": 467,
+    "slug": "price-to-earnings-ratio-calculator",
+    "title": {
+      "ko": "PER 주가수익비율 계산기",
+      "en": "Price-to-earnings (P/E) ratio calculator",
+      "ja": "株価収益率 (PER) 計算機",
+      "es": "Calculadora de relación precio-beneficio (PER)",
+      "pt-BR": "Calculadora do índice preço/lucro (P/L)",
+      "zh-CN": "市盈率（P/E）计算器"
+    },
+    "note": {
+      "ko": "보통주 한 주의 가격을 같은 통화의 양수 주당순이익으로 나눕니다. 기간을 비교할 때는 같은 기간 기준의 EPS를 사용하세요.",
+      "en": "Divide the common share price by positive earnings per share in the same currency. Use the same EPS period when comparing results.",
+      "ja": "普通株1株の価格を同じ通貨の正の1株当たり利益で割ります。比較には同じ期間を対象とした EPS を使います。",
+      "es": "Divide el precio de una acción ordinaria por su beneficio por acción si es positivo, en la misma moneda. Para comparar, usa el BPA del mismo período.",
+      "pt-BR": "Divida o preço da ação ordinária pelo lucro positivo por ação, na mesma moeda. Ao comparar resultados, use o LPA do mesmo período.",
+      "zh-CN": "用普通股每股价格除以同一货币计价的正每股收益。比较结果时使用相同期间口径的每股收益。"
+    },
+    "fields": [
+      {
+        "id": "price",
+        "label": {
+          "ko": "주당 주가",
+          "en": "Price per share",
+          "ja": "1株当たり株価",
+          "es": "Precio por acción",
+          "pt-BR": "Preço por ação",
+          "zh-CN": "每股股价"
+        },
+        "value": 50000,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "eps",
+        "label": {
+          "ko": "주당순이익 (EPS)",
+          "en": "Earnings per share (EPS)",
+          "ja": "1株当たり利益 (EPS)",
+          "es": "Beneficio por acción (BPA)",
+          "pt-BR": "Lucro por ação (LPA)",
+          "zh-CN": "每股收益（EPS）"
+        },
+        "value": 4200,
+        "type": "number",
+        "min": 1e-06,
+        "max": 1000000000000.0
+      }
+    ],
+    "results": [
+      {
+        "id": "per",
+        "label": {
+          "ko": "주가수익비율",
+          "en": "Price-to-earnings ratio",
+          "ja": "株価収益率",
+          "es": "Relación precio-beneficio",
+          "pt-BR": "Índice preço/lucro",
+          "zh-CN": "市盈率"
+        },
+        "unit": {
+          "ko": "배",
+          "en": "×",
+          "ja": "倍",
+          "es": "×",
+          "pt-BR": "×",
+          "zh-CN": "倍"
+        }
+      }
+    ],
+    "aliases": [
+      "PER 계산",
+      "주가수익비율 공식",
+      "P E ratio calculator",
+      "price earnings ratio"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "미국 SEC의 재무제표 안내",
+          "en": "U.S. SEC financial statements guide",
+          "ja": "米国 SEC の財務諸表ガイド",
+          "es": "Guía de estados financieros de la SEC de EE. UU.",
+          "pt-BR": "Guia de demonstrações financeiras da SEC dos EUA",
+          "zh-CN": "美国证券交易委员会财务报表指南"
+        },
+        "url": "https://www.sec.gov/about/reports-publications/investorpubsbegfinstmtguide"
+      }
+    ]
+  },
+  {
+    "id": 468,
+    "slug": "price-to-book-ratio-calculator",
+    "title": {
+      "ko": "PBR 주가순자산비율 계산기",
+      "en": "Price-to-book (P/B) ratio calculator",
+      "ja": "株価純資産倍率 (PBR) 計算機",
+      "es": "Calculadora de precio sobre valor en libros (P/VL)",
+      "pt-BR": "Calculadora do preço sobre valor patrimonial (P/VP)",
+      "zh-CN": "市净率（P/B）计算器"
+    },
+    "note": {
+      "ko": "보통주 한 주의 가격을 양수인 주당 장부가치로 나눕니다. 두 금액은 같은 통화로 입력하세요.",
+      "en": "Divide the common share price by positive book value per share. Use the same currency for both amounts.",
+      "ja": "普通株1株の価格を正の1株当たり純資産で割ります。両方を同じ通貨で入力します。",
+      "es": "Divide el precio de una acción ordinaria por el valor contable positivo por acción. Usa la misma moneda para ambos importes.",
+      "pt-BR": "Divida o preço da ação ordinária pelo valor patrimonial positivo por ação. Use a mesma moeda nos dois valores.",
+      "zh-CN": "用普通股每股价格除以正的每股账面价值，两项使用同一货币。"
+    },
+    "fields": [
+      {
+        "id": "price",
+        "label": {
+          "ko": "주당 주가",
+          "en": "Price per share",
+          "ja": "1株当たり株価",
+          "es": "Precio por acción",
+          "pt-BR": "Preço por ação",
+          "zh-CN": "每股股价"
+        },
+        "value": 50000,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "book",
+        "label": {
+          "ko": "주당 장부가치",
+          "en": "Book value per share",
+          "ja": "1株当たり純資産",
+          "es": "Valor contable por acción",
+          "pt-BR": "Valor patrimonial por ação",
+          "zh-CN": "每股账面价值"
+        },
+        "value": 35000,
+        "type": "number",
+        "min": 1e-06,
+        "max": 1000000000000.0
+      }
+    ],
+    "results": [
+      {
+        "id": "pbr",
+        "label": {
+          "ko": "주가순자산비율",
+          "en": "Price-to-book ratio",
+          "ja": "株価純資産倍率",
+          "es": "Relación precio-valor contable",
+          "pt-BR": "Índice preço/valor patrimonial",
+          "zh-CN": "市净率"
+        },
+        "unit": {
+          "ko": "배",
+          "en": "×",
+          "ja": "倍",
+          "es": "×",
+          "pt-BR": "×",
+          "zh-CN": "倍"
+        }
+      }
+    ],
+    "aliases": [
+      "PBR 계산",
+      "주가순자산비율 공식",
+      "price to book value calculator",
+      "índice P VP"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "OpenStax의 주가순자산비율 설명",
+          "en": "OpenStax on the price-to-book ratio",
+          "ja": "OpenStax の株価純資産倍率の解説",
+          "es": "OpenStax sobre la relación precio-valor contable",
+          "pt-BR": "OpenStax sobre preço e valor patrimonial",
+          "zh-CN": "OpenStax 的市净率说明"
+        },
+        "url": "https://openstax.org/books/principles-finance-2e/pages/11-1-multiple-approaches-to-stock-valuation"
+      }
+    ]
+  },
+  {
+    "id": 469,
+    "slug": "earnings-per-share-calculator",
+    "title": {
+      "ko": "EPS 주당순이익 계산기",
+      "en": "Basic earnings per share (EPS) calculator",
+      "ja": "基本的1株当たり利益 (EPS) 計算機",
+      "es": "Calculadora de beneficio básico por acción (BPA)",
+      "pt-BR": "Calculadora de lucro básico por ação (LPA)",
+      "zh-CN": "基本每股收益（EPS）计算器"
+    },
+    "note": {
+      "ko": "우선주 배당 반영 전 지배기업 소유주 귀속 순이익에서 해당 기간 우선주 배당액을 뺀 후, 같은 기간의 가중평균 유통 보통주식 수로 나눕니다. 기본 EPS의 단순 계산입니다.",
+      "en": "Subtract the period’s preferred dividends from net income attributable to owners of the parent before those dividends. Divide by the weighted-average common shares outstanding for the same period. This is a simplified basic EPS calculation.",
+      "ja": "親会社所有者に帰属する優先配当前の純利益から当期の優先配当を引き、同じ期間の期中平均普通株式数で割ります。基本的1株当たり利益の簡便計算です。",
+      "es": "Resta los dividendos preferentes del período al resultado atribuible a los propietarios de la dominante antes de esos dividendos. Divide por el promedio ponderado de acciones ordinarias en circulación del mismo período. Es un cálculo simplificado del BPA básico.",
+      "pt-BR": "Subtraia os dividendos preferenciais do período do lucro atribuível aos proprietários da controladora antes desses dividendos. Divida pela média ponderada de ações ordinárias em circulação no mesmo período. Este é um cálculo simplificado do LPA básico.",
+      "zh-CN": "从扣除优先股股利前归属于母公司所有者的净利润中减去当期优先股股利，再除以同期发行在外普通股的加权平均股数。这是基本每股收益的简化计算。"
+    },
+    "fields": [
+      {
+        "id": "income",
+        "label": {
+          "ko": "우선주 배당 전 지배기업 소유주 귀속 순이익",
+          "en": "Net income attributable to owners of the parent before preferred dividends",
+          "ja": "優先配当前の親会社所有者帰属純利益",
+          "es": "Resultado de la dominante antes de dividendos preferentes",
+          "pt-BR": "Lucro atribuível aos proprietários da controladora antes dos dividendos preferenciais",
+          "zh-CN": "扣除优先股股利前归属于母公司所有者的净利润"
+        },
+        "value": 120000,
+        "type": "number",
+        "min": -1000000000000.0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "preference",
+        "label": {
+          "ko": "우선주 배당액",
+          "en": "Preferred dividends",
+          "ja": "優先配当",
+          "es": "Dividendos preferentes",
+          "pt-BR": "Dividendos preferenciais",
+          "zh-CN": "优先股股利"
+        },
+        "value": 10000,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "shares",
+        "label": {
+          "ko": "가중평균 유통 보통주식 수",
+          "en": "Weighted-average common shares outstanding",
+          "ja": "期中平均普通株式数",
+          "es": "Promedio ponderado de acciones ordinarias en circulación",
+          "pt-BR": "Média ponderada de ações ordinárias em circulação",
+          "zh-CN": "发行在外普通股加权平均股数"
+        },
+        "value": 20000,
+        "type": "number",
+        "min": 1e-06,
+        "max": 1000000000000.0
+      }
+    ],
+    "results": [
+      {
+        "id": "ordinary",
+        "label": {
+          "ko": "보통주주 귀속 순이익",
+          "en": "Net income available to common shareholders",
+          "ja": "普通株主に帰属する純利益",
+          "es": "Beneficio disponible para accionistas ordinarios",
+          "pt-BR": "Lucro disponível aos acionistas ordinários",
+          "zh-CN": "归属于普通股股东的净利润"
+        },
+        "unit": {
+          "ko": "금액 단위",
+          "en": "currency units",
+          "ja": "通貨単位",
+          "es": "unidades monetarias",
+          "pt-BR": "unidades monetárias",
+          "zh-CN": "货币单位"
+        }
+      },
+      {
+        "id": "eps",
+        "label": {
+          "ko": "주당순이익 (EPS)",
+          "en": "Earnings per share (EPS)",
+          "ja": "1株当たり利益 (EPS)",
+          "es": "Beneficio por acción (BPA)",
+          "pt-BR": "Lucro por ação (LPA)",
+          "zh-CN": "每股收益（EPS）"
+        },
+        "unit": {
+          "ko": "금액/주",
+          "en": "currency units/share",
+          "ja": "通貨単位/株",
+          "es": "unidades monetarias/acción",
+          "pt-BR": "unidades monetárias/ação",
+          "zh-CN": "货币单位/股"
+        }
+      }
+    ],
+    "aliases": [
+      "EPS 계산",
+      "기본 주당순이익 공식",
+      "earnings per share calculator",
+      "lucro por ação"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "IFRS 재단의 IAS 33 주당이익 설명",
+          "en": "IFRS Foundation on IAS 33 Earnings per Share",
+          "ja": "IFRS 財団の IAS 第33号「1株当たり利益」",
+          "es": "Fundación IFRS sobre la NIC 33, Ganancias por acción",
+          "pt-BR": "Fundação IFRS sobre a IAS 33, Resultado por ação",
+          "zh-CN": "IFRS 基金会 IAS 33 每股收益说明"
+        },
+        "url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-33-earnings-per-share.html/"
+      }
+    ]
+  },
+  {
+    "id": 470,
+    "slug": "ebitda-calculator",
+    "title": {
+      "ko": "EBITDA 계산기",
+      "en": "EBITDA calculator",
+      "ja": "EBITDA 計算機",
+      "es": "Calculadora de EBITDA",
+      "pt-BR": "Calculadora de EBITDA",
+      "zh-CN": "EBITDA 计算器"
+    },
+    "note": {
+      "ko": "당기순이익에 순이자비용, 법인세비용, 유형자산 감가상각비, 무형자산 상각비를 더합니다. 순이자수익과 법인세 혜택은 음수로 입력하세요. 같은 기간 매출이 양수이면 EBITDA 마진도 계산합니다.",
+      "en": "Add net interest expense, income tax expense, depreciation and amortization to net income. Enter net interest income and tax benefits as negative. Positive revenue for the same period also gives the EBITDA margin.",
+      "ja": "当期純利益に純支払利息、法人税費用、有形固定資産の減価償却費、無形資産の償却費を足します。純受取利息と税効果による利益は負の値で入力します。同じ期間の売上高が正なら EBITDA マージンも求めます。",
+      "es": "Suma al beneficio neto los gastos netos por intereses, el impuesto sobre beneficios, la depreciación y la amortización. Introduce los ingresos netos por intereses y los beneficios fiscales con signo negativo. Con ventas positivas del mismo período se calcula también el margen EBITDA.",
+      "pt-BR": "Some ao lucro líquido as despesas líquidas com juros, o imposto sobre o lucro, a depreciação e a amortização. Informe receitas líquidas de juros e benefícios fiscais com sinal negativo. A receita positiva do mesmo período também permite calcular a margem EBITDA.",
+      "zh-CN": "在净利润上加回净利息费用、所得税费用、折旧和摊销。净利息收入和所得税收益填负数。同期营业收入为正时，同时计算 EBITDA 利润率。"
+    },
+    "fields": [
+      {
+        "id": "income",
+        "label": {
+          "ko": "당기순이익",
+          "en": "Net income",
+          "ja": "当期純利益",
+          "es": "Beneficio neto",
+          "pt-BR": "Lucro líquido",
+          "zh-CN": "净利润"
+        },
+        "value": 120000,
+        "type": "number",
+        "min": -1000000000000.0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "interest",
+        "label": {
+          "ko": "순이자비용",
+          "en": "Net interest expense",
+          "ja": "純支払利息",
+          "es": "Gasto neto por intereses",
+          "pt-BR": "Despesa líquida com juros",
+          "zh-CN": "净利息费用"
+        },
+        "value": 12000,
+        "type": "number",
+        "min": -1000000000000.0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "taxes",
+        "label": {
+          "ko": "법인세비용",
+          "en": "Income tax expense",
+          "ja": "法人税費用",
+          "es": "Gasto por impuesto sobre beneficios",
+          "pt-BR": "Despesa de imposto sobre o lucro",
+          "zh-CN": "所得税费用"
+        },
+        "value": 18000,
+        "type": "number",
+        "min": -1000000000000.0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "depreciation",
+        "label": {
+          "ko": "유형자산 감가상각비",
+          "en": "Depreciation",
+          "ja": "有形固定資産の減価償却費",
+          "es": "Depreciación de activos materiales",
+          "pt-BR": "Depreciação de ativos tangíveis",
+          "zh-CN": "折旧费用"
+        },
+        "value": 30000,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "amortization",
+        "label": {
+          "ko": "무형자산 상각비",
+          "en": "Amortization",
+          "ja": "無形資産の償却費",
+          "es": "Amortización de intangibles",
+          "pt-BR": "Amortização de intangíveis",
+          "zh-CN": "摊销费用"
+        },
+        "value": 10000,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000000.0
+      },
+      {
+        "id": "revenue",
+        "label": {
+          "ko": "매출액 (마진을 생략하려면 0)",
+          "en": "Revenue (0 to omit margin)",
+          "ja": "売上高（マージンを省く場合は0）",
+          "es": "Ingresos (0 para omitir el margen)",
+          "pt-BR": "Receita (0 para omitir a margem)",
+          "zh-CN": "营业收入（填 0 则省略利润率）"
+        },
+        "value": 800000,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000000.0
+      }
+    ],
+    "results": [
+      {
+        "id": "ebitda",
+        "label": {
+          "ko": "EBITDA",
+          "en": "EBITDA",
+          "ja": "EBITDA",
+          "es": "EBITDA",
+          "pt-BR": "EBITDA",
+          "zh-CN": "EBITDA"
+        },
+        "unit": {
+          "ko": "금액 단위",
+          "en": "currency units",
+          "ja": "通貨単位",
+          "es": "unidades monetarias",
+          "pt-BR": "unidades monetárias",
+          "zh-CN": "货币单位"
+        }
+      },
+      {
+        "id": "margin",
+        "label": {
+          "ko": "EBITDA 마진",
+          "en": "EBITDA margin",
+          "ja": "EBITDA マージン",
+          "es": "Margen EBITDA",
+          "pt-BR": "Margem EBITDA",
+          "zh-CN": "EBITDA 利润率"
+        },
+        "unit": "%"
+      }
+    ],
+    "aliases": [
+      "EBITDA 계산",
+      "감가상각 전 이익",
+      "EBITDA margin calculator"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "미국 SEC의 EBITDA 설명",
+          "en": "U.S. SEC guidance on EBITDA",
+          "ja": "米国 SEC の EBITDA 解説",
+          "es": "Orientación de la SEC de EE. UU. sobre EBITDA",
+          "pt-BR": "Orientação da SEC dos EUA sobre EBITDA",
+          "zh-CN": "美国证券交易委员会 EBITDA 说明"
+        },
+        "url": "https://www.sec.gov/rules-regulations/staff-guidance/corporation-finance-interpretations/non-gaap-financial-measures"
+      }
+    ]
+  },
+  {
+    "id": 471,
+    "slug": "gravel-calculator",
+    "title": {
+      "ko": "자갈 소요량 계산기",
+      "en": "Gravel calculator",
+      "ja": "砂利の必要量計算機",
+      "es": "Calculadora de grava",
+      "pt-BR": "Calculadora de brita",
+      "zh-CN": "碎石用量计算器"
+    },
+    "note": {
+      "ko": "시공 면적에 고르게 채울 깊이와 여유분을 적용해 부피를 구합니다. 납품업체가 안내하는 자갈의 벌크 밀도를 쓰면 질량도 추정할 수 있습니다. 기본 밀도는 예시입니다.",
+      "en": "Estimate volume for a uniform gravel layer from its area and depth with an allowance. Use the supplier’s bulk density for a mass estimate. The default density is an example.",
+      "ja": "施工面積と均一な敷き厚から体積を求め、予備分を加えます。質量は販売元が示す砂利のかさ密度で推定します。初期値の密度は一例です。",
+      "es": "Calcula el volumen de una capa uniforme de grava a partir de la superficie y la profundidad, con margen adicional. Usa la densidad aparente del proveedor para estimar la masa. La densidad inicial es un ejemplo.",
+      "pt-BR": "Estime o volume de uma camada uniforme de brita pela área e profundidade, com margem. Use a densidade aparente informada pelo fornecedor para estimar a massa. A densidade inicial é apenas um exemplo.",
+      "zh-CN": "按均匀铺设的面积和厚度计算碎石体积，并计入预留量。可用供应商提供的堆积密度估算质量，默认密度仅作示例。"
+    },
+    "fields": [
+      {
+        "id": "area",
+        "label": {
+          "ko": "작업 면적 (m²)",
+          "en": "Project area (m²)",
+          "ja": "施工面積 (m²)",
+          "es": "Superficie del proyecto (m²)",
+          "pt-BR": "Área do projeto (m²)",
+          "zh-CN": "施工面积（m²）"
+        },
+        "value": 12,
+        "type": "number",
+        "min": 0.0001,
+        "max": 1000000
+      },
+      {
+        "id": "depth",
+        "label": {
+          "ko": "채울 깊이 (cm)",
+          "en": "Fill depth (cm)",
+          "ja": "敷き厚 (cm)",
+          "es": "Profundidad de relleno (cm)",
+          "pt-BR": "Profundidade do preenchimento (cm)",
+          "zh-CN": "填充深度（cm）"
+        },
+        "value": 8,
+        "type": "number",
+        "min": 0.01,
+        "max": 10000
+      },
+      {
+        "id": "density",
+        "label": {
+          "ko": "벌크 밀도 (kg/m³)",
+          "en": "Bulk density (kg/m³)",
+          "ja": "かさ密度 (kg/m³)",
+          "es": "Densidad aparente (kg/m³)",
+          "pt-BR": "Densidade aparente (kg/m³)",
+          "zh-CN": "堆积密度（kg/m³）"
+        },
+        "value": 1500,
+        "type": "number",
+        "min": 0.01,
+        "max": 10000
+      },
+      {
+        "id": "extra",
+        "label": {
+          "ko": "여유분 (%)",
+          "en": "Extra allowance (%)",
+          "ja": "予備分 (%)",
+          "es": "Margen adicional (%)",
+          "pt-BR": "Margem adicional (%)",
+          "zh-CN": "预留量（%）"
+        },
+        "value": 10,
+        "type": "number",
+        "min": 0,
+        "max": 100
+      }
+    ],
+    "results": [
+      {
+        "id": "volume",
+        "label": {
+          "ko": "여유분 포함 부피",
+          "en": "Volume with allowance",
+          "ja": "予備分込みの体積",
+          "es": "Volumen con margen",
+          "pt-BR": "Volume com margem",
+          "zh-CN": "含预留量的体积"
+        },
+        "unit": "m³"
+      },
+      {
+        "id": "mass",
+        "label": {
+          "ko": "예상 질량",
+          "en": "Estimated mass",
+          "ja": "推定質量",
+          "es": "Masa estimada",
+          "pt-BR": "Massa estimada",
+          "zh-CN": "估算质量"
+        },
+        "unit": "kg"
+      },
+      {
+        "id": "tonnes",
+        "label": {
+          "ko": "예상 질량",
+          "en": "Estimated mass",
+          "ja": "推定質量",
+          "es": "Masa estimada",
+          "pt-BR": "Massa estimada",
+          "zh-CN": "估算质量"
+        },
+        "unit": "t"
+      }
+    ],
+    "aliases": [
+      "자갈 몇 톤",
+      "쇄석 물량 계산",
+      "gravel tons calculator",
+      "gravel quantity estimate"
+    ],
+    "sources": []
+  },
+  {
+    "id": 472,
+    "slug": "sand-calculator",
+    "title": {
+      "ko": "모래 소요량 계산기",
+      "en": "Sand calculator",
+      "ja": "砂の必要量計算機",
+      "es": "Calculadora de arena",
+      "pt-BR": "Calculadora de areia",
+      "zh-CN": "砂用量计算器"
+    },
+    "note": {
+      "ko": "면적과 모래층의 깊이로 부피를 구하고 여유분을 더합니다. 젖은 모래와 마른 모래는 벌크 밀도가 다를 수 있으므로 구입할 모래의 밀도를 입력하세요. 기본 밀도는 예시입니다.",
+      "en": "Calculate volume from area and sand depth, then add an allowance. Wet and dry sand can have different bulk densities, so enter the density of the sand you plan to buy. The default is an example.",
+      "ja": "面積と砂の厚さから体積を求め、予備分を加えます。砂は含水状態によってかさ密度が変わるため、購入する砂の値を入力します。初期値は一例です。",
+      "es": "Calcula el volumen con la superficie y la profundidad de la capa de arena y añade un margen. La humedad puede cambiar la densidad aparente. Introduce la densidad de la arena que vas a comprar. El valor inicial es un ejemplo.",
+      "pt-BR": "Calcule o volume pela área e profundidade da camada de areia e acrescente uma margem. A umidade pode alterar a densidade aparente. Informe a densidade da areia que pretende comprar. O valor inicial é um exemplo.",
+      "zh-CN": "按面积与砂层厚度计算体积，再加预留量。干砂和湿砂的堆积密度可能不同，请输入拟购买砂料的密度。默认值仅作示例。"
+    },
+    "fields": [
+      {
+        "id": "area",
+        "label": {
+          "ko": "작업 면적 (m²)",
+          "en": "Project area (m²)",
+          "ja": "施工面積 (m²)",
+          "es": "Superficie del proyecto (m²)",
+          "pt-BR": "Área do projeto (m²)",
+          "zh-CN": "施工面积（m²）"
+        },
+        "value": 10,
+        "type": "number",
+        "min": 0.0001,
+        "max": 1000000
+      },
+      {
+        "id": "depth",
+        "label": {
+          "ko": "채울 깊이 (cm)",
+          "en": "Fill depth (cm)",
+          "ja": "敷き厚 (cm)",
+          "es": "Profundidad de relleno (cm)",
+          "pt-BR": "Profundidade do preenchimento (cm)",
+          "zh-CN": "填充深度（cm）"
+        },
+        "value": 5,
+        "type": "number",
+        "min": 0.01,
+        "max": 10000
+      },
+      {
+        "id": "density",
+        "label": {
+          "ko": "벌크 밀도 (kg/m³)",
+          "en": "Bulk density (kg/m³)",
+          "ja": "かさ密度 (kg/m³)",
+          "es": "Densidad aparente (kg/m³)",
+          "pt-BR": "Densidade aparente (kg/m³)",
+          "zh-CN": "堆积密度（kg/m³）"
+        },
+        "value": 1600,
+        "type": "number",
+        "min": 0.01,
+        "max": 10000
+      },
+      {
+        "id": "extra",
+        "label": {
+          "ko": "여유분 (%)",
+          "en": "Extra allowance (%)",
+          "ja": "予備分 (%)",
+          "es": "Margen adicional (%)",
+          "pt-BR": "Margem adicional (%)",
+          "zh-CN": "预留量（%）"
+        },
+        "value": 10,
+        "type": "number",
+        "min": 0,
+        "max": 100
+      }
+    ],
+    "results": [
+      {
+        "id": "volume",
+        "label": {
+          "ko": "여유분 포함 부피",
+          "en": "Volume with allowance",
+          "ja": "予備分込みの体積",
+          "es": "Volumen con margen",
+          "pt-BR": "Volume com margem",
+          "zh-CN": "含预留量的体积"
+        },
+        "unit": "m³"
+      },
+      {
+        "id": "mass",
+        "label": {
+          "ko": "예상 질량",
+          "en": "Estimated mass",
+          "ja": "推定質量",
+          "es": "Masa estimada",
+          "pt-BR": "Massa estimada",
+          "zh-CN": "估算质量"
+        },
+        "unit": "kg"
+      },
+      {
+        "id": "tonnes",
+        "label": {
+          "ko": "예상 질량",
+          "en": "Estimated mass",
+          "ja": "推定質量",
+          "es": "Masa estimada",
+          "pt-BR": "Massa estimada",
+          "zh-CN": "估算质量"
+        },
+        "unit": "t"
+      }
+    ],
+    "aliases": [
+      "모래 필요량",
+      "모래 몇 톤",
+      "sand volume calculator",
+      "sand weight estimate"
+    ],
+    "sources": []
+  },
+  {
+    "id": 473,
+    "slug": "lumber-volume-calculator",
+    "title": {
+      "ko": "목재 부피 계산기",
+      "en": "Lumber volume calculator",
+      "ja": "木材体積計算機",
+      "es": "Calculadora de volumen de madera aserrada",
+      "pt-BR": "Calculadora de volume de madeira serrada",
+      "zh-CN": "锯材体积计算器"
+    },
+    "note": {
+      "ko": "같은 규격의 직사각형 목재에 대해 실제 길이·폭·두께를 곱하고 개수를 반영합니다. 1 보드피트는 144 in³입니다.",
+      "en": "For identical rectangular pieces, multiply their actual length, width and thickness, then multiply by the count. One board foot equals 144 cubic inches.",
+      "ja": "同じ寸法の角材の実際の長さ・幅・厚さを掛け、本数を反映します。1ボードフィートは144立方インチです。",
+      "es": "Para piezas rectangulares iguales, multiplica el largo, el ancho y el grosor reales por la cantidad de piezas. Un pie tablar equivale a 144 pulgadas cúbicas.",
+      "pt-BR": "Para peças retangulares iguais, multiplique o comprimento, a largura e a espessura reais pela quantidade. Um pé-tábua equivale a 144 polegadas cúbicas.",
+      "zh-CN": "适用于同规格长方体木料，将实际长、宽、厚与件数相乘。1 板英尺等于 144 立方英寸。"
+    },
+    "fields": [
+      {
+        "id": "length",
+        "label": {
+          "ko": "목재 길이 (m)",
+          "en": "Actual piece length (m)",
+          "ja": "木材の実長 (m)",
+          "es": "Largo real de la pieza (m)",
+          "pt-BR": "Comprimento real da peça (m)",
+          "zh-CN": "木料实际长度（m）"
+        },
+        "value": 3,
+        "type": "number",
+        "min": 0.001,
+        "max": 1000
+      },
+      {
+        "id": "width",
+        "label": {
+          "ko": "목재 폭 (mm)",
+          "en": "Actual piece width (mm)",
+          "ja": "木材の実幅 (mm)",
+          "es": "Ancho real de la pieza (mm)",
+          "pt-BR": "Largura real da peça (mm)",
+          "zh-CN": "木料实际宽度（mm）"
+        },
+        "value": 100,
+        "type": "number",
+        "min": 0.01,
+        "max": 10000
+      },
+      {
+        "id": "thickness",
+        "label": {
+          "ko": "목재 두께 (mm)",
+          "en": "Actual piece thickness (mm)",
+          "ja": "木材の実厚 (mm)",
+          "es": "Grosor real de la pieza (mm)",
+          "pt-BR": "Espessura real da peça (mm)",
+          "zh-CN": "木料实际厚度（mm）"
+        },
+        "value": 50,
+        "type": "number",
+        "min": 0.01,
+        "max": 10000
+      },
+      {
+        "id": "count",
+        "label": {
+          "ko": "같은 규격의 목재 개수",
+          "en": "Number of identical pieces",
+          "ja": "同寸法の木材本数",
+          "es": "Cantidad de piezas iguales",
+          "pt-BR": "Número de peças iguais",
+          "zh-CN": "同规格木料件数"
+        },
+        "value": 10,
+        "type": "number",
+        "min": 1,
+        "max": 1000000,
+        "step": 1
+      }
+    ],
+    "results": [
+      {
+        "id": "volume",
+        "label": {
+          "ko": "전체 목재 부피",
+          "en": "Total lumber volume",
+          "ja": "木材の総体積",
+          "es": "Volumen total de madera",
+          "pt-BR": "Volume total da madeira",
+          "zh-CN": "木料总体积"
+        },
+        "unit": "m³"
+      },
+      {
+        "id": "liters",
+        "label": {
+          "ko": "리터 환산",
+          "en": "Volume in liters",
+          "ja": "リットル換算",
+          "es": "Volumen en litros",
+          "pt-BR": "Volume em litros",
+          "zh-CN": "折合升数"
+        },
+        "unit": "L"
+      },
+      {
+        "id": "boardFeet",
+        "label": {
+          "ko": "보드피트 환산",
+          "en": "Volume in board feet",
+          "ja": "ボードフィート換算",
+          "es": "Volumen en pies tablares",
+          "pt-BR": "Volume em pés-tábua",
+          "zh-CN": "折合板英尺"
+        },
+        "unit": "bd ft"
+      }
+    ],
+    "aliases": [
+      "목재 사이재 계산",
+      "목재 재적 계산",
+      "lumber volume calculator",
+      "board feet calculator"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "Penn State Extension의 보드피트 설명",
+          "en": "Penn State Extension on board feet",
+          "ja": "Penn State Extension のボードフィート解説",
+          "es": "Penn State Extension sobre el pie tablar",
+          "pt-BR": "Penn State Extension sobre o pé-tábua",
+          "zh-CN": "宾州州立大学推广部的板英尺说明"
+        },
+        "url": "https://extension.psu.edu/valuing-standing-timber"
+      }
+    ]
+  },
+  {
+    "id": 474,
+    "slug": "decking-calculator",
+    "title": {
+      "ko": "데크 자재 계산기",
+      "en": "Decking material calculator",
+      "ja": "デッキ材の必要枚数計算機",
+      "es": "Calculadora de tablas para terrazas",
+      "pt-BR": "Calculadora de tábuas para deque",
+      "zh-CN": "露台铺板用量计算器"
+    },
+    "note": {
+      "ko": "직사각형 데크에 판재를 한 방향으로 놓고, 줄 사이에 가로 간격을 둡니다. 각 줄의 끝재단 조각을 따로 계산하며 남은 조각의 재사용은 제외합니다. 수량은 표면 판재 기준입니다.",
+      "en": "Estimate surface boards for a rectangular deck with boards laid in one direction and gaps between rows. Each row is counted separately, without credit for reused offcuts.",
+      "ja": "長方形のデッキに板を一方向に並べ、列の間に隙間を設けます。列ごとに板を数え、端材の再利用は計算に含めません。表面の板材の見積もりです。",
+      "es": "Estima las tablas de superficie de una terraza rectangular, colocadas en una dirección y con separación entre filas. Cuenta cada fila por separado y omite la reutilización de recortes.",
+      "pt-BR": "Estime as tábuas da superfície de um deque retangular, em uma única direção e com vãos entre fileiras. Cada fileira é contada separadamente, sem aproveitar sobras de corte.",
+      "zh-CN": "按矩形露台、单向铺板和排间留缝估算面板用量。逐排计算，边角余料不计入复用。"
+    },
+    "fields": [
+      {
+        "id": "length",
+        "label": {
+          "ko": "판재 방향의 데크 길이 (m)",
+          "en": "Deck length along the boards (m)",
+          "ja": "板の向きに沿ったデッキの長さ (m)",
+          "es": "Largo de la terraza en el sentido de las tablas (m)",
+          "pt-BR": "Comprimento do deque no sentido das tábuas (m)",
+          "zh-CN": "沿铺板方向的露台长度（m）"
+        },
+        "value": 4,
+        "type": "number",
+        "min": 0.01,
+        "max": 10000
+      },
+      {
+        "id": "width",
+        "label": {
+          "ko": "판재를 가로지르는 데크 폭 (m)",
+          "en": "Deck width across the boards (m)",
+          "ja": "板を横切る方向のデッキ幅 (m)",
+          "es": "Ancho de la terraza transversal a las tablas (m)",
+          "pt-BR": "Largura do deque transversal às tábuas (m)",
+          "zh-CN": "垂直铺板方向的露台宽度（m）"
+        },
+        "value": 3,
+        "type": "number",
+        "min": 0.01,
+        "max": 10000
+      },
+      {
+        "id": "boardLength",
+        "label": {
+          "ko": "판재 한 장의 길이 (m)",
+          "en": "Board length (m)",
+          "ja": "板1枚の長さ (m)",
+          "es": "Largo de una tabla (m)",
+          "pt-BR": "Comprimento de uma tábua (m)",
+          "zh-CN": "单块板长（m）"
+        },
+        "value": 4,
+        "type": "number",
+        "min": 0.01,
+        "max": 1000
+      },
+      {
+        "id": "boardWidth",
+        "label": {
+          "ko": "판재 한 장의 폭 (mm)",
+          "en": "Board width (mm)",
+          "ja": "板1枚の幅 (mm)",
+          "es": "Ancho de una tabla (mm)",
+          "pt-BR": "Largura de uma tábua (mm)",
+          "zh-CN": "单块板宽（mm）"
+        },
+        "value": 140,
+        "type": "number",
+        "min": 1,
+        "max": 10000
+      },
+      {
+        "id": "gap",
+        "label": {
+          "ko": "판재 줄 사이 간격 (mm)",
+          "en": "Gap between board rows (mm)",
+          "ja": "板の列間の隙間 (mm)",
+          "es": "Separación entre filas (mm)",
+          "pt-BR": "Vão entre fileiras (mm)",
+          "zh-CN": "板排间隙（mm）"
+        },
+        "value": 5,
+        "type": "number",
+        "min": 0,
+        "max": 1000
+      },
+      {
+        "id": "extra",
+        "label": {
+          "ko": "여유분 (%)",
+          "en": "Extra allowance (%)",
+          "ja": "予備分 (%)",
+          "es": "Margen adicional (%)",
+          "pt-BR": "Margem adicional (%)",
+          "zh-CN": "预留量（%）"
+        },
+        "value": 10,
+        "type": "number",
+        "min": 0,
+        "max": 100
+      }
+    ],
+    "results": [
+      {
+        "id": "rows",
+        "label": {
+          "ko": "판재 줄 수",
+          "en": "Board rows",
+          "ja": "板の列数",
+          "es": "Filas de tablas",
+          "pt-BR": "Fileiras de tábuas",
+          "zh-CN": "板排数"
+        }
+      },
+      {
+        "id": "base",
+        "label": {
+          "ko": "여유분 전 판재 수",
+          "en": "Boards before allowance",
+          "ja": "予備分を加える前の板数",
+          "es": "Tablas antes del margen",
+          "pt-BR": "Tábuas antes da margem",
+          "zh-CN": "预留前板数"
+        }
+      },
+      {
+        "id": "boards",
+        "label": {
+          "ko": "구매할 판재 수",
+          "en": "Boards to buy",
+          "ja": "必要な購入枚数",
+          "es": "Tablas para comprar",
+          "pt-BR": "Tábuas a comprar",
+          "zh-CN": "购买板数"
+        }
+      }
+    ],
+    "aliases": [
+      "데크 목재 수량",
+      "데크 판재 몇 장",
+      "deck board calculator",
+      "decking calculator"
+    ],
+    "sources": []
+  },
+  {
+    "id": 475,
+    "slug": "fence-material-calculator",
+    "title": {
+      "ko": "펜스 자재 계산기",
+      "en": "Fence material calculator",
+      "ja": "フェンス部材の数量計算機",
+      "es": "Calculadora de materiales para cercas",
+      "pt-BR": "Calculadora de materiais para cerca",
+      "zh-CN": "围栏用料计算器"
+    },
+    "note": {
+      "ko": "문이나 모서리 없는 한 개의 직선 구간을 최대 기둥 간격 이하로 균등 분할합니다. 양 끝의 기둥을 포함하며 가로대 수는 기둥 사이 구간당 입력값을 적용합니다.",
+      "en": "Split one straight run without gates or corners into equal bays at or below the chosen post spacing. Count both end posts and apply the selected number of rails per bay.",
+      "ja": "門や角のない直線1区間を、指定した最大支柱間隔以下で等分します。両端の支柱を含め、横桟は支柱間1区画当たりの本数を使います。",
+      "es": "Divide un tramo recto sin puertas ni esquinas en vanos iguales que respeten la separación máxima. Cuenta ambos postes de extremo y aplica el número indicado de travesaños por vano.",
+      "pt-BR": "Divida um trecho reto, sem portões nem curvas, em vãos iguais que respeitem o espaçamento máximo. Conte os dois postes das extremidades e use a quantidade informada de travessas por vão.",
+      "zh-CN": "将一段无门、无转角的直线围栏等分，每跨不超过所填最大立柱间距。计入两端立柱，按每跨横杆数统计横杆。"
+    },
+    "fields": [
+      {
+        "id": "length",
+        "label": {
+          "ko": "직선 구간 길이 (m)",
+          "en": "Straight run length (m)",
+          "ja": "直線区間の長さ (m)",
+          "es": "Largo del tramo recto (m)",
+          "pt-BR": "Comprimento do trecho reto (m)",
+          "zh-CN": "直线段长度（m）"
+        },
+        "value": 18,
+        "type": "number",
+        "min": 0.01,
+        "max": 10000
+      },
+      {
+        "id": "spacing",
+        "label": {
+          "ko": "최대 기둥 중심 간격 (m)",
+          "en": "Maximum post center spacing (m)",
+          "ja": "支柱の最大芯々間隔 (m)",
+          "es": "Separación máxima entre ejes de postes (m)",
+          "pt-BR": "Distância máxima entre eixos de postes (m)",
+          "zh-CN": "立柱中心最大间距（m）"
+        },
+        "value": 2.4,
+        "type": "number",
+        "min": 0.01,
+        "max": 1000
+      },
+      {
+        "id": "railsPerBay",
+        "label": {
+          "ko": "구간당 가로대 수",
+          "en": "Rails per bay",
+          "ja": "1区画当たりの横桟数",
+          "es": "Travesaños por vano",
+          "pt-BR": "Travessas por vão",
+          "zh-CN": "每跨横杆数"
+        },
+        "value": 2,
+        "type": "number",
+        "min": 0,
+        "max": 100,
+        "step": 1
+      }
+    ],
+    "results": [
+      {
+        "id": "bays",
+        "label": {
+          "ko": "기둥 사이 구간 수",
+          "en": "Number of bays",
+          "ja": "支柱間の区画数",
+          "es": "Número de vanos",
+          "pt-BR": "Número de vãos",
+          "zh-CN": "跨数"
+        }
+      },
+      {
+        "id": "posts",
+        "label": {
+          "ko": "기둥 수",
+          "en": "Posts",
+          "ja": "支柱数",
+          "es": "Postes",
+          "pt-BR": "Postes",
+          "zh-CN": "立柱数"
+        }
+      },
+      {
+        "id": "railPieces",
+        "label": {
+          "ko": "가로대 조각 수",
+          "en": "Rail pieces",
+          "ja": "横桟数",
+          "es": "Piezas de travesaño",
+          "pt-BR": "Peças de travessa",
+          "zh-CN": "横杆件数"
+        }
+      },
+      {
+        "id": "actualSpacing",
+        "label": {
+          "ko": "균등 분할 시 기둥 간격",
+          "en": "Post spacing after even division",
+          "ja": "等分した支柱間隔",
+          "es": "Separación al dividir en tramos iguales",
+          "pt-BR": "Espaçamento após divisão uniforme",
+          "zh-CN": "等分后的立柱间距"
+        },
+        "unit": "m"
+      }
+    ],
+    "aliases": [
+      "울타리 기둥 수량",
+      "펜스 가로대 계산",
+      "fence post quantity",
+      "fence calculator"
+    ],
+    "sources": []
+  },
+  {
+    "id": 476,
+    "slug": "drywall-calculator",
+    "title": {
+      "ko": "석고보드 수량 계산기",
+      "en": "Drywall sheet calculator",
+      "ja": "石膏ボードの枚数計算機",
+      "es": "Calculadora de placas de yeso laminado",
+      "pt-BR": "Calculadora de chapas de drywall",
+      "zh-CN": "石膏板张数计算器"
+    },
+    "note": {
+      "ko": "전체 면적에서 개구부를 뺀 뒤 겹수와 여유분을 적용합니다. 보드 한 장의 면적으로 나눠 올림한 값이며 절단 배치에 따라 실제 수량은 달라질 수 있습니다.",
+      "en": "Subtract openings, then apply the layer count and allowance. Divide by the area of one sheet and round up. The cutting layout can change the actual quantity.",
+      "ja": "全面積から開口部を引き、層数と予備分を加味します。ボード1枚の面積で割って切り上げます。切り出し方によって実際の枚数は変わります。",
+      "es": "Descuenta los huecos y aplica el número de capas y el margen. Divide por el área de una placa y redondea hacia arriba. El patrón de corte puede cambiar la cantidad real.",
+      "pt-BR": "Desconte a área dos vãos e aplique o número de camadas e a margem. Divida pela área de uma chapa e arredonde para cima. O plano de corte pode mudar a quantidade real.",
+      "zh-CN": "扣除洞口面积后计入层数与预留量，再除以单张板面积并向上取整。实际张数会随裁切排版而变。"
+    },
+    "fields": [
+      {
+        "id": "area",
+        "label": {
+          "ko": "작업 면적 (m²)",
+          "en": "Project area (m²)",
+          "ja": "施工面積 (m²)",
+          "es": "Superficie del proyecto (m²)",
+          "pt-BR": "Área do projeto (m²)",
+          "zh-CN": "施工面积（m²）"
+        },
+        "value": 32,
+        "type": "number",
+        "min": 0.0001,
+        "max": 1000000
+      },
+      {
+        "id": "openings",
+        "label": {
+          "ko": "제외할 개구부 면적 (m²)",
+          "en": "Opening area to deduct (m²)",
+          "ja": "差し引く開口部面積 (m²)",
+          "es": "Superficie de huecos a descontar (m²)",
+          "pt-BR": "Área de vãos a descontar (m²)",
+          "zh-CN": "需扣除的洞口面积（m²）"
+        },
+        "value": 3,
+        "type": "number",
+        "min": 0,
+        "max": 1000000
+      },
+      {
+        "id": "layers",
+        "label": {
+          "ko": "시공 겹수",
+          "en": "Number of layers",
+          "ja": "施工する層数",
+          "es": "Número de capas",
+          "pt-BR": "Número de camadas",
+          "zh-CN": "施工层数"
+        },
+        "value": 1,
+        "type": "number",
+        "min": 1,
+        "max": 20,
+        "step": 1
+      },
+      {
+        "id": "boardLength",
+        "label": {
+          "ko": "보드 한 장의 길이 (m)",
+          "en": "Sheet length (m)",
+          "ja": "ボード1枚の長さ (m)",
+          "es": "Largo de una placa (m)",
+          "pt-BR": "Comprimento de uma chapa (m)",
+          "zh-CN": "单张板长度（m）"
+        },
+        "value": 2.4,
+        "type": "number",
+        "min": 0.01,
+        "max": 100
+      },
+      {
+        "id": "boardWidth",
+        "label": {
+          "ko": "보드 한 장의 폭 (m)",
+          "en": "Sheet width (m)",
+          "ja": "ボード1枚の幅 (m)",
+          "es": "Ancho de una placa (m)",
+          "pt-BR": "Largura de uma chapa (m)",
+          "zh-CN": "单张板宽度（m）"
+        },
+        "value": 1.2,
+        "type": "number",
+        "min": 0.01,
+        "max": 100
+      },
+      {
+        "id": "extra",
+        "label": {
+          "ko": "여유분 (%)",
+          "en": "Extra allowance (%)",
+          "ja": "予備分 (%)",
+          "es": "Margen adicional (%)",
+          "pt-BR": "Margem adicional (%)",
+          "zh-CN": "预留量（%）"
+        },
+        "value": 10,
+        "type": "number",
+        "min": 0,
+        "max": 100
+      }
+    ],
+    "results": [
+      {
+        "id": "net",
+        "label": {
+          "ko": "겹수를 반영한 순면적",
+          "en": "Net area across all layers",
+          "ja": "全層の正味面積",
+          "es": "Superficie neta de todas las capas",
+          "pt-BR": "Área líquida de todas as camadas",
+          "zh-CN": "所有层的净面积"
+        },
+        "unit": "m²"
+      },
+      {
+        "id": "order",
+        "label": {
+          "ko": "여유분 포함 면적",
+          "en": "Area with allowance",
+          "ja": "予備分込みの面積",
+          "es": "Superficie con margen",
+          "pt-BR": "Área com margem",
+          "zh-CN": "含预留量的面积"
+        },
+        "unit": "m²"
+      },
+      {
+        "id": "boards",
+        "label": {
+          "ko": "구매할 석고보드 장수",
+          "en": "Drywall sheets to buy",
+          "ja": "購入するボード枚数",
+          "es": "Placas de yeso para comprar",
+          "pt-BR": "Chapas a comprar",
+          "zh-CN": "购买石膏板张数"
+        }
+      }
+    ],
+    "aliases": [
+      "석고보드 몇 장",
+      "석고보드 면적 계산",
+      "drywall sheet estimator",
+      "plasterboard calculator"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "USG의 석고보드 자재 산정 도구",
+          "en": "USG wallboard estimator",
+          "ja": "USG の石膏ボード見積もり",
+          "es": "Estimador de placas de yeso de USG",
+          "pt-BR": "Estimador de placas de gesso da USG",
+          "zh-CN": "USG 石膏板用量估算"
+        },
+        "url": "https://assemblies-tools.usg.com/content/usgcom/en/resource-center/tools/sheetrockestimator.html"
+      }
+    ]
+  },
+  {
+    "id": 477,
+    "slug": "insulation-calculator",
+    "title": {
+      "ko": "단열재 소요량 계산기",
+      "en": "Insulation quantity calculator",
+      "ja": "断熱材の必要量計算機",
+      "es": "Calculadora de cantidad de aislamiento",
+      "pt-BR": "Calculadora de quantidade de isolamento",
+      "zh-CN": "保温材料用量计算器"
+    },
+    "note": {
+      "ko": "개구부를 제외한 면적에 겹수와 여유분을 반영한 뒤, 포장 한 개의 표시 시공면적으로 나누어 올림합니다. 시공 두께가 제품 표시 면적의 기준과 맞는지 확인하세요.",
+      "en": "Subtract opening area, then apply layers and allowance. Divide by the coverage marked on one package and round up. Use coverage for your intended installation thickness.",
+      "ja": "開口部を除いた面積に層数と予備分を反映し、1梱包の表示施工面積で割って切り上げます。施工する厚みに対応した表示面積を使います。",
+      "es": "Descuenta los huecos y aplica las capas y el margen. Divide por la cobertura indicada de un paquete y redondea hacia arriba. Usa la cobertura correspondiente al espesor que vas a instalar.",
+      "pt-BR": "Desconte os vãos e aplique as camadas e a margem. Divida pelo rendimento indicado por embalagem e arredonde para cima. Use o rendimento correspondente à espessura de instalação.",
+      "zh-CN": "扣除洞口面积后计入层数和预留量，再除以单包装标注的覆盖面积并向上取整。请使用与施工厚度相符的标注面积。"
+    },
+    "fields": [
+      {
+        "id": "area",
+        "label": {
+          "ko": "작업 면적 (m²)",
+          "en": "Project area (m²)",
+          "ja": "施工面積 (m²)",
+          "es": "Superficie del proyecto (m²)",
+          "pt-BR": "Área do projeto (m²)",
+          "zh-CN": "施工面积（m²）"
+        },
+        "value": 45,
+        "type": "number",
+        "min": 0.0001,
+        "max": 1000000
+      },
+      {
+        "id": "openings",
+        "label": {
+          "ko": "제외할 개구부 면적 (m²)",
+          "en": "Opening area to deduct (m²)",
+          "ja": "差し引く開口部面積 (m²)",
+          "es": "Superficie de huecos a descontar (m²)",
+          "pt-BR": "Área de vãos a descontar (m²)",
+          "zh-CN": "需扣除的洞口面积（m²）"
+        },
+        "value": 5,
+        "type": "number",
+        "min": 0,
+        "max": 1000000
+      },
+      {
+        "id": "layers",
+        "label": {
+          "ko": "시공 겹수",
+          "en": "Number of layers",
+          "ja": "施工する層数",
+          "es": "Número de capas",
+          "pt-BR": "Número de camadas",
+          "zh-CN": "施工层数"
+        },
+        "value": 1,
+        "type": "number",
+        "min": 1,
+        "max": 20,
+        "step": 1
+      },
+      {
+        "id": "packArea",
+        "label": {
+          "ko": "포장당 표시 시공면적 (m²)",
+          "en": "Coverage per package (m²)",
+          "ja": "1梱包当たりの表示施工面積 (m²)",
+          "es": "Cobertura por paquete (m²)",
+          "pt-BR": "Cobertura por embalagem (m²)",
+          "zh-CN": "单包装标注覆盖面积（m²）"
+        },
+        "value": 8,
+        "type": "number",
+        "min": 0.01,
+        "max": 10000
+      },
+      {
+        "id": "extra",
+        "label": {
+          "ko": "여유분 (%)",
+          "en": "Extra allowance (%)",
+          "ja": "予備分 (%)",
+          "es": "Margen adicional (%)",
+          "pt-BR": "Margem adicional (%)",
+          "zh-CN": "预留量（%）"
+        },
+        "value": 10,
+        "type": "number",
+        "min": 0,
+        "max": 100
+      }
+    ],
+    "results": [
+      {
+        "id": "net",
+        "label": {
+          "ko": "겹수를 반영한 순면적",
+          "en": "Net area across all layers",
+          "ja": "全層の正味面積",
+          "es": "Superficie neta de todas las capas",
+          "pt-BR": "Área líquida de todas as camadas",
+          "zh-CN": "所有层的净面积"
+        },
+        "unit": "m²"
+      },
+      {
+        "id": "order",
+        "label": {
+          "ko": "여유분 포함 면적",
+          "en": "Area with allowance",
+          "ja": "予備分込みの面積",
+          "es": "Superficie con margen",
+          "pt-BR": "Área com margem",
+          "zh-CN": "含预留量的面积"
+        },
+        "unit": "m²"
+      },
+      {
+        "id": "packs",
+        "label": {
+          "ko": "구매할 포장 수",
+          "en": "Packages to buy",
+          "ja": "購入する梱包数",
+          "es": "Paquetes para comprar",
+          "pt-BR": "Embalagens a comprar",
+          "zh-CN": "购买包装数"
+        }
+      }
+    ],
+    "aliases": [
+      "단열재 면적 수량",
+      "단열재 몇 묶음",
+      "insulation coverage calculator",
+      "insulation pack estimate"
+    ],
+    "sources": []
+  },
+  {
+    "id": 478,
+    "slug": "grout-calculator",
+    "title": {
+      "ko": "줄눈제 소요량 계산기",
+      "en": "Tile grout calculator",
+      "ja": "タイル目地材の必要量計算機",
+      "es": "Calculadora de material de rejuntado",
+      "pt-BR": "Calculadora de rejunte para azulejos",
+      "zh-CN": "瓷砖填缝剂用量计算器"
+    },
+    "note": {
+      "ko": "직사각형 타일이 반복되는 표면에서 타일 사이 줄눈 부피를 구합니다. 제품의 사용량 환산 밀도와 여유분을 반영한 뒤 필요한 포장 수를 올림합니다. 기본 밀도는 예시입니다.",
+      "en": "Estimate joint volume for repeated rectangular tiles. Apply the product’s density for yield conversion and an allowance, then round up to whole packages. The default density is an example.",
+      "ja": "長方形タイルを繰り返し敷いたときの目地の体積を求めます。製品の使用量換算密度と予備分を反映して、必要な梱包数を切り上げます。初期値の密度は一例です。",
+      "es": "Estima el volumen de junta en un patrón de baldosas rectangulares. Aplica la densidad de rendimiento del producto y el margen, y redondea a envases enteros. La densidad inicial es un ejemplo.",
+      "pt-BR": "Estime o volume das juntas em um padrão de placas retangulares. Use a densidade de rendimento do produto e a margem e arredonde para embalagens inteiras. A densidade inicial é um exemplo.",
+      "zh-CN": "按矩形瓷砖的重复铺设单元估算缝隙体积，计入产品用量换算密度和预留量，再将所需包装数向上取整。默认密度仅作示例。"
+    },
+    "fields": [
+      {
+        "id": "area",
+        "label": {
+          "ko": "작업 면적 (m²)",
+          "en": "Project area (m²)",
+          "ja": "施工面積 (m²)",
+          "es": "Superficie del proyecto (m²)",
+          "pt-BR": "Área do projeto (m²)",
+          "zh-CN": "施工面积（m²）"
+        },
+        "value": 12,
+        "type": "number",
+        "min": 0.0001,
+        "max": 1000000
+      },
+      {
+        "id": "tileLength",
+        "label": {
+          "ko": "타일 길이 (mm)",
+          "en": "Tile length (mm)",
+          "ja": "タイルの長さ (mm)",
+          "es": "Largo de baldosa (mm)",
+          "pt-BR": "Comprimento da placa (mm)",
+          "zh-CN": "瓷砖长（mm）"
+        },
+        "value": 300,
+        "type": "number",
+        "min": 1,
+        "max": 10000
+      },
+      {
+        "id": "tileWidth",
+        "label": {
+          "ko": "타일 폭 (mm)",
+          "en": "Tile width (mm)",
+          "ja": "タイルの幅 (mm)",
+          "es": "Ancho de baldosa (mm)",
+          "pt-BR": "Largura da placa (mm)",
+          "zh-CN": "瓷砖宽（mm）"
+        },
+        "value": 300,
+        "type": "number",
+        "min": 1,
+        "max": 10000
+      },
+      {
+        "id": "jointWidth",
+        "label": {
+          "ko": "줄눈 폭 (mm)",
+          "en": "Joint width (mm)",
+          "ja": "目地幅 (mm)",
+          "es": "Ancho de junta (mm)",
+          "pt-BR": "Largura da junta (mm)",
+          "zh-CN": "缝宽（mm）"
+        },
+        "value": 3,
+        "type": "number",
+        "min": 0.1,
+        "max": 1000
+      },
+      {
+        "id": "jointDepth",
+        "label": {
+          "ko": "줄눈 깊이 (mm)",
+          "en": "Joint depth (mm)",
+          "ja": "目地の深さ (mm)",
+          "es": "Profundidad de junta (mm)",
+          "pt-BR": "Profundidade da junta (mm)",
+          "zh-CN": "缝深（mm）"
+        },
+        "value": 6,
+        "type": "number",
+        "min": 0.1,
+        "max": 1000
+      },
+      {
+        "id": "density",
+        "label": {
+          "ko": "제품의 사용량 환산 밀도 (kg/L)",
+          "en": "Product yield density (kg/L)",
+          "ja": "製品の使用量換算密度 (kg/L)",
+          "es": "Densidad de rendimiento del producto (kg/L)",
+          "pt-BR": "Densidade de rendimento do produto (kg/L)",
+          "zh-CN": "产品用量换算密度（kg/L）"
+        },
+        "value": 1.6,
+        "type": "number",
+        "min": 0.01,
+        "max": 100
+      },
+      {
+        "id": "packWeight",
+        "label": {
+          "ko": "한 포장 질량 (kg)",
+          "en": "Mass per package (kg)",
+          "ja": "1梱包の質量 (kg)",
+          "es": "Masa por envase (kg)",
+          "pt-BR": "Massa por embalagem (kg)",
+          "zh-CN": "单包装质量（kg）"
+        },
+        "value": 2,
+        "type": "number",
+        "min": 0.01,
+        "max": 1000
+      },
+      {
+        "id": "extra",
+        "label": {
+          "ko": "여유분 (%)",
+          "en": "Extra allowance (%)",
+          "ja": "予備分 (%)",
+          "es": "Margen adicional (%)",
+          "pt-BR": "Margem adicional (%)",
+          "zh-CN": "预留量（%）"
+        },
+        "value": 10,
+        "type": "number",
+        "min": 0,
+        "max": 100
+      }
+    ],
+    "results": [
+      {
+        "id": "volume",
+        "label": {
+          "ko": "여유분 포함 부피",
+          "en": "Volume with allowance",
+          "ja": "予備分込みの体積",
+          "es": "Volumen con margen",
+          "pt-BR": "Volume com margem",
+          "zh-CN": "含预留量的体积"
+        },
+        "unit": "L"
+      },
+      {
+        "id": "mass",
+        "label": {
+          "ko": "필요 줄눈제 질량",
+          "en": "Grout needed by mass",
+          "ja": "必要な目地材の質量",
+          "es": "Masa de material de rejuntado",
+          "pt-BR": "Massa de rejunte necessária",
+          "zh-CN": "所需填缝剂质量"
+        },
+        "unit": "kg"
+      },
+      {
+        "id": "packs",
+        "label": {
+          "ko": "구매할 포장 수",
+          "en": "Packages to buy",
+          "ja": "購入する梱包数",
+          "es": "Envases para comprar",
+          "pt-BR": "Embalagens a comprar",
+          "zh-CN": "购买包装数"
+        }
+      }
+    ],
+    "aliases": [
+      "타일 줄눈 양",
+      "줄눈제 필요량",
+      "grout coverage estimate",
+      "tile joint volume"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "MAPEI의 줄눈제·실란트 용량 안내",
+          "en": "MAPEI grout and sealant quantities",
+          "ja": "MAPEI の目地材・シーラント使用量",
+          "es": "Consumo de rejuntado y selladores de MAPEI",
+          "pt-BR": "Consumo de rejunte e selantes da MAPEI",
+          "zh-CN": "MAPEI 填缝剂和密封胶用量说明"
+        },
+        "url": "https://www.mapei.com/it/en/tools-and-downloads/tools/product-calculator"
+      }
+    ]
+  },
+  {
+    "id": 479,
+    "slug": "silicone-sealant-calculator",
+    "title": {
+      "ko": "실리콘 소요량 계산기",
+      "en": "Silicone sealant quantity calculator",
+      "ja": "シリコーンシーラントの必要量計算機",
+      "es": "Calculadora de sellador de silicona",
+      "pt-BR": "Calculadora de selante de silicone",
+      "zh-CN": "硅酮密封胶用量计算器"
+    },
+    "note": {
+      "ko": "일정한 직사각형 단면의 줄눈을 가정해 폭·깊이·전체 길이를 곱하고 여유분을 더합니다. 카트리지당 시공 길이는 여유분을 더하기 전의 이론값입니다.",
+      "en": "Assume a constant rectangular joint cross-section. Multiply width, depth and overall length, then add an allowance. Coverage per cartridge is the theoretical length before allowance.",
+      "ja": "目地が一定の長方形断面だと仮定し、幅・深さ・全長を掛けて予備分を加えます。カートリッジ1本当たりの長さは予備分を含める前の理論値です。",
+      "es": "Supone una junta de sección rectangular constante. Multiplica ancho, profundidad y longitud total y añade un margen. La cobertura por cartucho es la longitud teórica antes del margen.",
+      "pt-BR": "Adote uma junta com seção retangular constante. Multiplique largura, profundidade e comprimento total e acrescente uma margem. A cobertura por cartucho é o comprimento teórico antes da margem.",
+      "zh-CN": "假设缝隙截面为均匀矩形，将宽、深与总长相乘，再加预留量。单支理论施工长度按预留前用量计算。"
+    },
+    "fields": [
+      {
+        "id": "length",
+        "label": {
+          "ko": "줄눈 전체 길이 (m)",
+          "en": "Total joint length (m)",
+          "ja": "目地の全長 (m)",
+          "es": "Longitud total de juntas (m)",
+          "pt-BR": "Comprimento total das juntas (m)",
+          "zh-CN": "缝隙总长（m）"
+        },
+        "value": 12,
+        "type": "number",
+        "min": 0.001,
+        "max": 1000000
+      },
+      {
+        "id": "jointWidth",
+        "label": {
+          "ko": "줄눈 폭 (mm)",
+          "en": "Joint width (mm)",
+          "ja": "目地幅 (mm)",
+          "es": "Ancho de junta (mm)",
+          "pt-BR": "Largura da junta (mm)",
+          "zh-CN": "缝宽（mm）"
+        },
+        "value": 5,
+        "type": "number",
+        "min": 0.1,
+        "max": 1000
+      },
+      {
+        "id": "jointDepth",
+        "label": {
+          "ko": "줄눈 깊이 (mm)",
+          "en": "Joint depth (mm)",
+          "ja": "目地の深さ (mm)",
+          "es": "Profundidad de junta (mm)",
+          "pt-BR": "Profundidade da junta (mm)",
+          "zh-CN": "缝深（mm）"
+        },
+        "value": 5,
+        "type": "number",
+        "min": 0.1,
+        "max": 1000
+      },
+      {
+        "id": "cartridge",
+        "label": {
+          "ko": "카트리지 한 개의 용량 (mL)",
+          "en": "Volume per cartridge (mL)",
+          "ja": "1本当たりの容量 (mL)",
+          "es": "Volumen por cartucho (mL)",
+          "pt-BR": "Volume por cartucho (mL)",
+          "zh-CN": "单支胶容量（mL）"
+        },
+        "value": 300,
+        "type": "number",
+        "min": 0.01,
+        "max": 100000
+      },
+      {
+        "id": "extra",
+        "label": {
+          "ko": "여유분 (%)",
+          "en": "Extra allowance (%)",
+          "ja": "予備分 (%)",
+          "es": "Margen adicional (%)",
+          "pt-BR": "Margem adicional (%)",
+          "zh-CN": "预留量（%）"
+        },
+        "value": 10,
+        "type": "number",
+        "min": 0,
+        "max": 100
+      }
+    ],
+    "results": [
+      {
+        "id": "volume",
+        "label": {
+          "ko": "여유분 포함 부피",
+          "en": "Volume with allowance",
+          "ja": "予備分込みの体積",
+          "es": "Volumen con margen",
+          "pt-BR": "Volume com margem",
+          "zh-CN": "含预留量的体积"
+        },
+        "unit": "mL"
+      },
+      {
+        "id": "cartridges",
+        "label": {
+          "ko": "구매할 카트리지 수",
+          "en": "Cartridges to buy",
+          "ja": "必要な購入本数",
+          "es": "Cartuchos para comprar",
+          "pt-BR": "Cartuchos a comprar",
+          "zh-CN": "购买胶支数"
+        }
+      },
+      {
+        "id": "coverage",
+        "label": {
+          "ko": "카트리지당 이론 시공 길이",
+          "en": "Theoretical coverage per cartridge",
+          "ja": "1本で施工できる理論上の長さ",
+          "es": "Cobertura teórica por cartucho",
+          "pt-BR": "Cobertura teórica por cartucho",
+          "zh-CN": "单支理论施工长度"
+        },
+        "unit": "m"
+      }
+    ],
+    "aliases": [
+      "실리콘 사용량",
+      "실리콘 카트리지 몇 개",
+      "sealant calculator",
+      "caulk quantity estimate"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "MAPEI의 줄눈제·실란트 용량 안내",
+          "en": "MAPEI grout and sealant quantities",
+          "ja": "MAPEI の目地材・シーラント使用量",
+          "es": "Consumo de rejuntado y selladores de MAPEI",
+          "pt-BR": "Consumo de rejunte e selantes da MAPEI",
+          "zh-CN": "MAPEI 填缝剂和密封胶用量说明"
+        },
+        "url": "https://www.mapei.com/it/en/tools-and-downloads/tools/product-calculator"
+      }
+    ]
+  },
+  {
+    "id": 480,
+    "slug": "epoxy-resin-calculator",
+    "title": {
+      "ko": "에폭시 수지 소요량 계산기",
+      "en": "Epoxy resin quantity calculator",
+      "ja": "エポキシ樹脂の必要量計算機",
+      "es": "Calculadora de cantidad de resina epoxi",
+      "pt-BR": "Calculadora de quantidade de resina epóxi",
+      "zh-CN": "环氧树脂用量计算器"
+    },
+    "note": {
+      "ko": "평평한 면에 일정 두께로 채울 부피를 구하고 여유분을 더합니다. 수지와 경화제는 제품에 표시된 부피비로 나눕니다. 기본 비율은 계산용 예시입니다.",
+      "en": "Estimate the volume for a uniform thickness on a flat area and add an allowance. Split it using the resin-to-hardener ratio by volume specified for your product. The default ratio is an example.",
+      "ja": "平らな面を一定の厚さで覆う体積を求め、予備分を加えます。製品表示の体積比で樹脂と硬化剤の量に分けます。初期比率は計算例です。",
+      "es": "Calcula el volumen para un espesor uniforme sobre una superficie plana y añade un margen. Reparte el volumen según la proporción de resina y endurecedor indicada en el producto. La proporción inicial es un ejemplo.",
+      "pt-BR": "Estime o volume de uma camada uniforme sobre uma área plana e some a margem. Divida o volume conforme a proporção volumétrica de resina e endurecedor informada pelo fabricante. A proporção inicial é um exemplo.",
+      "zh-CN": "按平面上均匀铺设的厚度估算体积，并加入预留量。按产品标注的树脂与固化剂体积比分配用量。默认比例仅作计算示例。"
+    },
+    "fields": [
+      {
+        "id": "area",
+        "label": {
+          "ko": "작업 면적 (m²)",
+          "en": "Project area (m²)",
+          "ja": "施工面積 (m²)",
+          "es": "Superficie del proyecto (m²)",
+          "pt-BR": "Área do projeto (m²)",
+          "zh-CN": "施工面积（m²）"
+        },
+        "value": 2,
+        "type": "number",
+        "min": 0.0001,
+        "max": 1000000
+      },
+      {
+        "id": "thickness",
+        "label": {
+          "ko": "채울 두께 (mm)",
+          "en": "Fill thickness (mm)",
+          "ja": "充填する厚さ (mm)",
+          "es": "Espesor de relleno (mm)",
+          "pt-BR": "Espessura do preenchimento (mm)",
+          "zh-CN": "填充厚度（mm）"
+        },
+        "value": 3,
+        "type": "number",
+        "min": 0.01,
+        "max": 10000
+      },
+      {
+        "id": "resinParts",
+        "label": {
+          "ko": "부피비의 수지 쪽 숫자",
+          "en": "Resin parts by volume",
+          "ja": "体積比の樹脂側の値",
+          "es": "Partes de resina por volumen",
+          "pt-BR": "Partes de resina por volume",
+          "zh-CN": "体积比中的树脂份数"
+        },
+        "value": 2,
+        "type": "number",
+        "min": 0.001,
+        "max": 10000
+      },
+      {
+        "id": "hardenerParts",
+        "label": {
+          "ko": "부피비의 경화제 쪽 숫자",
+          "en": "Hardener parts by volume",
+          "ja": "体積比の硬化剤側の値",
+          "es": "Partes de endurecedor por volumen",
+          "pt-BR": "Partes de endurecedor por volume",
+          "zh-CN": "体积比中的固化剂份数"
+        },
+        "value": 1,
+        "type": "number",
+        "min": 0.001,
+        "max": 10000
+      },
+      {
+        "id": "extra",
+        "label": {
+          "ko": "여유분 (%)",
+          "en": "Extra allowance (%)",
+          "ja": "予備分 (%)",
+          "es": "Margen adicional (%)",
+          "pt-BR": "Margem adicional (%)",
+          "zh-CN": "预留量（%）"
+        },
+        "value": 10,
+        "type": "number",
+        "min": 0,
+        "max": 100
+      }
+    ],
+    "results": [
+      {
+        "id": "mixed",
+        "label": {
+          "ko": "필요한 전체 혼합 부피",
+          "en": "Total mixed volume needed",
+          "ja": "必要な混合後の総体積",
+          "es": "Volumen total de mezcla necesario",
+          "pt-BR": "Volume total de mistura necessário",
+          "zh-CN": "所需混合料总体积"
+        },
+        "unit": "L"
+      },
+      {
+        "id": "resin",
+        "label": {
+          "ko": "수지 부피",
+          "en": "Resin volume",
+          "ja": "樹脂の体積",
+          "es": "Volumen de resina",
+          "pt-BR": "Volume de resina",
+          "zh-CN": "树脂体积"
+        },
+        "unit": "L"
+      },
+      {
+        "id": "hardener",
+        "label": {
+          "ko": "경화제 부피",
+          "en": "Hardener volume",
+          "ja": "硬化剤の体積",
+          "es": "Volumen de endurecedor",
+          "pt-BR": "Volume de endurecedor",
+          "zh-CN": "固化剂体积"
+        },
+        "unit": "L"
+      }
+    ],
+    "aliases": [
+      "에폭시 레진 양",
+      "레진 경화제 부피비",
+      "epoxy resin volume calculator",
+      "epoxy resin estimate"
+    ],
+    "sources": [
+      {
+        "label": {
+          "ko": "WEST SYSTEM의 에폭시 도포량 안내",
+          "en": "WEST SYSTEM epoxy coating quantities",
+          "ja": "WEST SYSTEM のエポキシ塗布量ガイド",
+          "es": "Consumo de epoxi de WEST SYSTEM",
+          "pt-BR": "Rendimento de epóxi da WEST SYSTEM",
+          "zh-CN": "WEST SYSTEM 环氧树脂涂布用量说明"
+        },
+        "url": "https://www.westsystem.com/instruction/epoxy-basics/coating-quantity/"
+      }
+    ]
+  }
+]

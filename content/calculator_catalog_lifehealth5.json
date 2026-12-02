@@ -1,0 +1,1865 @@
+[
+  {
+    "id": 481,
+    "slug": "random-integer-generator",
+    "title": {
+      "ko": "랜덤 숫자 생성기",
+      "en": "Random integer generator",
+      "ja": "ランダム整数生成",
+      "es": "Generador de enteros aleatorios",
+      "pt-BR": "Gerador de números inteiros aleatórios",
+      "zh-CN": "随机整数生成器"
+    },
+    "note": {
+      "ko": "최솟값과 최댓값을 모두 포함해 정수를 뽑습니다. 중복 없는 모드에서는 범위 안의 숫자보다 많이 뽑을 수 없습니다.",
+      "en": "Draw integers with both endpoints included. A draw without replacement cannot exceed the number in range.",
+      "ja": "両端を含む整数を抽選します。重複なしでは範囲内の整数の個数まで選べます。",
+      "es": "Sortea enteros incluidos ambos extremos. Sin reemplazo, la cantidad no puede superar el tamaño del intervalo.",
+      "pt-BR": "Sorteia inteiros incluindo os dois extremos. Sem repetição, o sorteio fica limitado ao tamanho do intervalo.",
+      "zh-CN": "整数随机抽取包含两端，不重复时抽取数量不能超过区间内的整数总数。"
+    },
+    "fields": [
+      {
+        "id": "minimum",
+        "label": {
+          "ko": "최솟값",
+          "en": "Minimum",
+          "ja": "最小値",
+          "es": "Mínimo",
+          "pt-BR": "Mínimo",
+          "zh-CN": "最小值"
+        },
+        "type": "number",
+        "value": 1,
+        "min": -10000000,
+        "max": 10000000,
+        "step": 1
+      },
+      {
+        "id": "maximum",
+        "label": {
+          "ko": "최댓값",
+          "en": "Maximum",
+          "ja": "最大値",
+          "es": "Máximo",
+          "pt-BR": "Máximo",
+          "zh-CN": "最大值"
+        },
+        "type": "number",
+        "value": 45,
+        "min": -10000000,
+        "max": 10000000,
+        "step": 1
+      },
+      {
+        "id": "count",
+        "label": {
+          "ko": "개수",
+          "en": "Count",
+          "ja": "件数",
+          "es": "Cantidad",
+          "pt-BR": "Quantidade",
+          "zh-CN": "数量"
+        },
+        "type": "number",
+        "value": 6,
+        "min": 1,
+        "max": 100,
+        "step": 1
+      },
+      {
+        "id": "mode",
+        "label": {
+          "ko": "중복 허용",
+          "en": "Replacement",
+          "ja": "重複",
+          "es": "Reemplazo",
+          "pt-BR": "Repetição",
+          "zh-CN": "重复方式"
+        },
+        "type": "select",
+        "value": "unique",
+        "options": [
+          {
+            "value": "unique",
+            "label": {
+              "ko": "중복 없이",
+              "en": "Without replacement",
+              "ja": "重複なし",
+              "es": "Sin reemplazo",
+              "pt-BR": "Sem repetição",
+              "zh-CN": "不重复"
+            }
+          },
+          {
+            "value": "any",
+            "label": {
+              "ko": "중복 가능",
+              "en": "With replacement",
+              "ja": "重複あり",
+              "es": "Con reemplazo",
+              "pt-BR": "Com repetição",
+              "zh-CN": "允许重复"
+            }
+          }
+        ]
+      }
+    ],
+    "results": [
+      {
+        "id": "draw",
+        "label": {
+          "ko": "추첨 결과",
+          "en": "Draw result",
+          "ja": "抽選結果",
+          "es": "Resultado",
+          "pt-BR": "Resultado",
+          "zh-CN": "抽取结果"
+        },
+        "unit": ""
+      },
+      {
+        "id": "count",
+        "label": {
+          "ko": "개수",
+          "en": "Count",
+          "ja": "件数",
+          "es": "Cantidad",
+          "pt-BR": "Quantidade",
+          "zh-CN": "数量"
+        },
+        "unit": ""
+      }
+    ],
+    "aliases": [
+      "랜덤 숫자 뽑기",
+      "random number generator"
+    ]
+  },
+  {
+    "id": 482,
+    "slug": "random-name-draw",
+    "title": {
+      "ko": "랜덤 이름 추첨기",
+      "en": "Random name picker",
+      "ja": "名前ランダム抽選",
+      "es": "Sorteo aleatorio de nombres",
+      "pt-BR": "Sorteador de nomes",
+      "zh-CN": "随机姓名抽取工具"
+    },
+    "note": {
+      "ko": "이름을 줄 단위로 뽑으며 같은 이름이 여러 줄에 있으면 줄마다 응모 한 건으로 처리합니다.",
+      "en": "Each non-empty line is one entry, so repeated names count as separate entries in the draw.",
+      "ja": "空行を除き1行を1口とします。同名が複数行にあれば別々の応募として抽選します。",
+      "es": "Cada línea no vacía es una entrada. Un nombre repetido participa una vez por cada línea.",
+      "pt-BR": "Cada linha não vazia é uma inscrição. Nomes repetidos em linhas distintas têm entradas separadas.",
+      "zh-CN": "每个非空行作为一个抽签条目，重复姓名在不同行时分别计入。"
+    },
+    "fields": [
+      {
+        "id": "names",
+        "label": {
+          "ko": "이름을 한 줄에 하나씩 입력",
+          "en": "One name per line",
+          "ja": "1行に1名",
+          "es": "Un nombre por línea",
+          "pt-BR": "Um nome por linha",
+          "zh-CN": "每行一个姓名"
+        },
+        "type": "textarea",
+        "value": {
+          "ko": "하나\n두리\n세나\n네모",
+          "en": "Alex\nBea\nCasey\nDevon",
+          "ja": "はる\nあおい\nなぎ\nりん",
+          "es": "Ana\nDiego\nEva\nLuis",
+          "pt-BR": "Ana\nBia\nCaio\nDani",
+          "zh-CN": "小林\n小周\n小陈\n小吴"
+        }
+      },
+      {
+        "id": "count",
+        "label": {
+          "ko": "개수",
+          "en": "Count",
+          "ja": "件数",
+          "es": "Cantidad",
+          "pt-BR": "Quantidade",
+          "zh-CN": "数量"
+        },
+        "type": "number",
+        "value": 2,
+        "min": 1,
+        "max": 200,
+        "step": 1
+      }
+    ],
+    "results": [
+      {
+        "id": "draw",
+        "label": {
+          "ko": "추첨 결과",
+          "en": "Draw result",
+          "ja": "抽選結果",
+          "es": "Resultado",
+          "pt-BR": "Resultado",
+          "zh-CN": "抽取结果"
+        },
+        "unit": ""
+      },
+      {
+        "id": "count",
+        "label": {
+          "ko": "개수",
+          "en": "Count",
+          "ja": "件数",
+          "es": "Cantidad",
+          "pt-BR": "Quantidade",
+          "zh-CN": "数量"
+        },
+        "unit": ""
+      }
+    ],
+    "aliases": [
+      "이름 랜덤 추첨",
+      "random name picker"
+    ]
+  },
+  {
+    "id": 483,
+    "slug": "random-team-divider",
+    "title": {
+      "ko": "랜덤 팀 나누기 도구",
+      "en": "Random team generator",
+      "ja": "ランダムチーム分け",
+      "es": "Generador aleatorio de equipos",
+      "pt-BR": "Gerador aleatório de equipes",
+      "zh-CN": "随机分组工具"
+    },
+    "note": {
+      "ko": "이름을 섞어 지정한 팀에 분배합니다. 인원수가 나누어떨어지지 않으면 팀간 차이는 한 명 이내입니다.",
+      "en": "Shuffle the roster into a chosen number of teams. Team sizes differ by at most one person.",
+      "ja": "名簿を並べ替えて指定数の班に分けます。割り切れない場合も人数差は1人までです。",
+      "es": "Mezcla la lista y repártela en equipos. La diferencia de tamaño entre equipos es como máximo de una persona.",
+      "pt-BR": "Embaralha a lista e reparte entre as equipes. Os tamanhos diferem em no máximo uma pessoa.",
+      "zh-CN": "随机打乱名单并分配到指定组数，各组人数最多相差一人。"
+    },
+    "fields": [
+      {
+        "id": "names",
+        "label": {
+          "ko": "이름을 한 줄에 하나씩 입력",
+          "en": "One name per line",
+          "ja": "1行に1名",
+          "es": "Un nombre por línea",
+          "pt-BR": "Um nome por linha",
+          "zh-CN": "每行一个姓名"
+        },
+        "type": "textarea",
+        "value": {
+          "ko": "하나\n두리\n세나\n네모",
+          "en": "Alex\nBea\nCasey\nDevon",
+          "ja": "はる\nあおい\nなぎ\nりん",
+          "es": "Ana\nDiego\nEva\nLuis",
+          "pt-BR": "Ana\nBia\nCaio\nDani",
+          "zh-CN": "小林\n小周\n小陈\n小吴"
+        }
+      },
+      {
+        "id": "count",
+        "label": {
+          "ko": "팀 수",
+          "en": "Number of teams",
+          "ja": "チーム数",
+          "es": "Número de equipos",
+          "pt-BR": "Número de equipes",
+          "zh-CN": "组数"
+        },
+        "type": "number",
+        "value": 2,
+        "min": 2,
+        "max": 200,
+        "step": 1
+      }
+    ],
+    "results": [
+      {
+        "id": "draw",
+        "label": {
+          "ko": "팀 배정",
+          "en": "Team assignments",
+          "ja": "チーム分け",
+          "es": "Equipos asignados",
+          "pt-BR": "Divisão das equipes",
+          "zh-CN": "分组结果"
+        },
+        "unit": ""
+      },
+      {
+        "id": "count",
+        "label": {
+          "ko": "개수",
+          "en": "Count",
+          "ja": "件数",
+          "es": "Cantidad",
+          "pt-BR": "Quantidade",
+          "zh-CN": "数量"
+        },
+        "unit": ""
+      }
+    ],
+    "aliases": [
+      "랜덤 조 편성",
+      "random team generator"
+    ]
+  },
+  {
+    "id": 484,
+    "slug": "random-password-generator",
+    "title": {
+      "ko": "비밀번호 생성기",
+      "en": "Random password generator",
+      "ja": "ランダムパスワード生成",
+      "es": "Generador de contraseñas aleatorias",
+      "pt-BR": "Gerador de senhas aleatórias",
+      "zh-CN": "随机密码生成器"
+    },
+    "note": {
+      "ko": "브라우저의 암호학적 난수로 비밀번호를 생성합니다. 대문자·소문자·숫자를 모두 넣고, 특수문자는 선택할 수 있습니다.",
+      "en": "Uses the browser’s cryptographic randomness. Each password includes upper and lower case letters and digits, with symbols optional.",
+      "ja": "ブラウザーの暗号学的乱数を使います。大文字・小文字・数字を必ず含め、記号は選択できます。",
+      "es": "Utiliza el generador criptográfico del navegador. Incluye mayúsculas, minúsculas y dígitos, con símbolos opcionales.",
+      "pt-BR": "Usa a aleatoriedade criptográfica do navegador. Inclui letras maiúsculas, minúsculas, números e símbolos opcionais.",
+      "zh-CN": "使用浏览器的加密级随机数，包含大小写字母与数字，可选加入特殊字符。"
+    },
+    "fields": [
+      {
+        "id": "length",
+        "label": {
+          "ko": "길이",
+          "en": "Length",
+          "ja": "長さ",
+          "es": "Longitud",
+          "pt-BR": "Comprimento",
+          "zh-CN": "长度"
+        },
+        "type": "number",
+        "value": 20,
+        "min": 12,
+        "max": 128,
+        "step": 1
+      },
+      {
+        "id": "symbols",
+        "label": {
+          "ko": "특수문자",
+          "en": "Symbols",
+          "ja": "記号",
+          "es": "Símbolos",
+          "pt-BR": "Símbolos",
+          "zh-CN": "特殊字符"
+        },
+        "type": "select",
+        "value": "yes",
+        "options": [
+          {
+            "value": "yes",
+            "label": {
+              "ko": "포함",
+              "en": "Include",
+              "ja": "含める",
+              "es": "Incluir",
+              "pt-BR": "Incluir",
+              "zh-CN": "包含"
+            }
+          },
+          {
+            "value": "no",
+            "label": {
+              "ko": "제외",
+              "en": "Omit",
+              "ja": "除く",
+              "es": "Omitir",
+              "pt-BR": "Omitir",
+              "zh-CN": "省略"
+            }
+          }
+        ]
+      }
+    ],
+    "results": [
+      {
+        "id": "password",
+        "label": {
+          "ko": "비밀번호",
+          "en": "Password",
+          "ja": "パスワード",
+          "es": "Contraseña",
+          "pt-BR": "Senha",
+          "zh-CN": "密码"
+        },
+        "unit": ""
+      },
+      {
+        "id": "length",
+        "label": {
+          "ko": "길이",
+          "en": "Length",
+          "ja": "長さ",
+          "es": "Longitud",
+          "pt-BR": "Comprimento",
+          "zh-CN": "长度"
+        },
+        "unit": ""
+      }
+    ],
+    "aliases": [
+      "랜덤 비밀번호",
+      "password generator"
+    ]
+  },
+  {
+    "id": 485,
+    "slug": "qr-code-image-generator",
+    "title": {
+      "ko": "QR코드 생성기",
+      "en": "QR code generator",
+      "ja": "QRコード生成",
+      "es": "Generador de códigos QR",
+      "pt-BR": "Gerador de códigos QR",
+      "zh-CN": "二维码生成器"
+    },
+    "note": {
+      "ko": "텍스트나 링크를 UTF-8 QR 코드 이미지로 만듭니다. 입력은 최대 900바이트이며 오류 정정 수준에 따라 코드 크기가 바뀝니다.",
+      "en": "Encode text or a link as a UTF-8 QR image. The input limit is 900 bytes and the error correction setting affects symbol size.",
+      "ja": "テキストやリンクをUTF-8のQR画像にします。入力は最大900バイトで、誤り訂正レベルでサイズが変わります。",
+      "es": "Codifica texto o enlaces en una imagen QR UTF-8. El límite es de 900 bytes y la corrección de errores modifica el tamaño.",
+      "pt-BR": "Codifica texto ou links numa imagem QR UTF-8. O limite é de 900 bytes e a correção de erros altera o tamanho.",
+      "zh-CN": "把文本或链接编码成 UTF-8 二维码。输入最多 900 字节，纠错等级会影响码图大小。"
+    },
+    "fields": [
+      {
+        "id": "text",
+        "label": {
+          "ko": "텍스트 또는 링크",
+          "en": "Text or link",
+          "ja": "テキストまたはリンク",
+          "es": "Texto o enlace",
+          "pt-BR": "Texto ou link",
+          "zh-CN": "文本或链接"
+        },
+        "type": "textarea",
+        "value": "https://agecalc.cloud/",
+        "maxlength": 900
+      },
+      {
+        "id": "correction",
+        "label": {
+          "ko": "오류 정정 수준",
+          "en": "Error correction",
+          "ja": "誤り訂正",
+          "es": "Corrección de errores",
+          "pt-BR": "Correção de erros",
+          "zh-CN": "纠错等级"
+        },
+        "type": "select",
+        "value": "M",
+        "options": [
+          {
+            "value": "L",
+            "label": {
+              "ko": "L",
+              "en": "L",
+              "ja": "L",
+              "es": "L",
+              "pt-BR": "L",
+              "zh-CN": "L"
+            }
+          },
+          {
+            "value": "M",
+            "label": {
+              "ko": "M",
+              "en": "M",
+              "ja": "M",
+              "es": "M",
+              "pt-BR": "M",
+              "zh-CN": "M"
+            }
+          },
+          {
+            "value": "Q",
+            "label": {
+              "ko": "Q",
+              "en": "Q",
+              "ja": "Q",
+              "es": "Q",
+              "pt-BR": "Q",
+              "zh-CN": "Q"
+            }
+          },
+          {
+            "value": "H",
+            "label": {
+              "ko": "H",
+              "en": "H",
+              "ja": "H",
+              "es": "H",
+              "pt-BR": "H",
+              "zh-CN": "H"
+            }
+          }
+        ]
+      }
+    ],
+    "results": [
+      {
+        "id": "bytes",
+        "label": {
+          "ko": "UTF-8 바이트",
+          "en": "UTF-8 bytes",
+          "ja": "UTF-8バイト",
+          "es": "Bytes UTF-8",
+          "pt-BR": "Bytes UTF-8",
+          "zh-CN": "UTF-8 字节"
+        },
+        "unit": ""
+      },
+      {
+        "id": "modules",
+        "label": {
+          "ko": "한 변의 모듈 수",
+          "en": "Modules per side",
+          "ja": "一辺のモジュール数",
+          "es": "Módulos por lado",
+          "pt-BR": "Módulos por lado",
+          "zh-CN": "每边模块数"
+        },
+        "unit": ""
+      }
+    ],
+    "aliases": [
+      "QR코드 만들기",
+      "QR code generator"
+    ],
+    "sources": [
+      {
+        "url": "https://www.nayuki.io/page/qr-code-generator-library",
+        "label": "Project Nayuki QR Code library"
+      }
+    ]
+  },
+  {
+    "id": 486,
+    "slug": "ean13-barcode-generator",
+    "title": {
+      "ko": "바코드 생성기",
+      "en": "EAN-13 barcode generator",
+      "ja": "EAN-13バーコード生成",
+      "es": "Generador de códigos EAN-13",
+      "pt-BR": "Gerador de códigos EAN-13",
+      "zh-CN": "EAN-13 条码生成器"
+    },
+    "note": {
+      "ko": "12자리 숫자에는 체크 숫자를 붙이고, 13자리 숫자는 마지막 숫자를 검증합니다. 생성 이미지에는 정식 상품번호 배정 기능이 없습니다.",
+      "en": "Supply 12 digits to append the check digit or 13 digits to validate it. Rendering a symbol does not allocate a product number.",
+      "ja": "12桁にはチェック数字を付け、13桁は末尾を検証します。画像を生成しても商品番号は割り当てられません。",
+      "es": "Introduce 12 dígitos para añadir el control o 13 para validarlo. Crear la imagen no asigna un código de producto.",
+      "pt-BR": "Digite 12 algarismos para acrescentar o dígito verificador ou 13 para validá-lo. A imagem não atribui numeração comercial.",
+      "zh-CN": "输入 12 位生成校验位，输入 13 位则验证最后一位。生成图像不会分配商品编号。"
+    },
+    "fields": [
+      {
+        "id": "code",
+        "label": {
+          "ko": "EAN 숫자",
+          "en": "EAN digits",
+          "ja": "EANの数字",
+          "es": "Dígitos EAN",
+          "pt-BR": "Dígitos EAN",
+          "zh-CN": "EAN 数字"
+        },
+        "type": "text",
+        "value": "400638133393",
+        "maxlength": 13
+      }
+    ],
+    "results": [
+      {
+        "id": "code",
+        "label": {
+          "ko": "바코드 번호",
+          "en": "Barcode number",
+          "ja": "バーコード番号",
+          "es": "Número de código",
+          "pt-BR": "Número do código",
+          "zh-CN": "条码编号"
+        },
+        "unit": ""
+      },
+      {
+        "id": "check",
+        "label": {
+          "ko": "체크 숫자",
+          "en": "Check digit",
+          "ja": "チェック数字",
+          "es": "Dígito de control",
+          "pt-BR": "Dígito verificador",
+          "zh-CN": "校验位"
+        },
+        "unit": ""
+      }
+    ],
+    "aliases": [
+      "EAN-13 바코드 만들기",
+      "barcode generator"
+    ],
+    "sources": [
+      {
+        "url": "https://ref.gs1.org/standards/genspecs/24.0.0/",
+        "label": "GS1 General Specifications"
+      }
+    ]
+  },
+  {
+    "id": 487,
+    "slug": "browser-stopwatch",
+    "title": {
+      "ko": "온라인 스톱워치",
+      "en": "Online stopwatch",
+      "ja": "オンラインストップウォッチ",
+      "es": "Cronómetro en línea",
+      "pt-BR": "Cronômetro online",
+      "zh-CN": "在线秒表"
+    },
+    "note": {
+      "ko": "스톱워치를 시작한 뒤 일시정지와 재개를 이용할 수 있습니다. 새로고침하면 기록이 초기화됩니다.",
+      "en": "Start the stopwatch, then pause or resume. Reloading the page clears the elapsed time.",
+      "ja": "開始後に一時停止と再開ができます。ページを再読み込みすると経過時間は初期化されます。",
+      "es": "Inicia el cronómetro, ponlo en pausa o reanúdalo. Recargar la página borra el tiempo transcurrido.",
+      "pt-BR": "Inicie o cronômetro, pause ou retome a medição. Recarregar a página limpa o tempo decorrido.",
+      "zh-CN": "启动后可以暂停和继续计时，重新加载页面会清除已计时间。"
+    },
+    "fields": [],
+    "results": [
+      {
+        "id": "duration",
+        "label": {
+          "ko": "시작 시점",
+          "en": "Start offset",
+          "ja": "開始時点",
+          "es": "Punto de inicio",
+          "pt-BR": "Ponto inicial",
+          "zh-CN": "起始时间"
+        },
+        "unit": "s"
+      }
+    ],
+    "aliases": [
+      "인터넷 스톱워치",
+      "online stopwatch"
+    ]
+  },
+  {
+    "id": 488,
+    "slug": "browser-countdown-timer",
+    "title": {
+      "ko": "온라인 카운트다운 타이머",
+      "en": "Online countdown timer",
+      "ja": "オンラインカウントダウン",
+      "es": "Temporizador de cuenta regresiva",
+      "pt-BR": "Temporizador regressivo online",
+      "zh-CN": "在线倒计时"
+    },
+    "note": {
+      "ko": "분과 초를 정해 시작하면 남은 시간이 표시됩니다. 일시정지나 재개 후에도 설정한 시간은 유지됩니다.",
+      "en": "Set minutes and seconds to start counting down. Pausing and resuming preserve the remaining time.",
+      "ja": "分と秒を設定すると残り時間を表示します。一時停止と再開をしても残り時間を保持します。",
+      "es": "Indica minutos y segundos para iniciar la cuenta regresiva. La pausa conserva el tiempo restante.",
+      "pt-BR": "Defina minutos e segundos para a contagem regressiva. A pausa preserva o tempo restante.",
+      "zh-CN": "设置分和秒后开始倒计时，暂停后可从剩余时间继续。"
+    },
+    "fields": [
+      {
+        "id": "minutes",
+        "label": {
+          "ko": "분",
+          "en": "Minutes",
+          "ja": "分",
+          "es": "Minutos",
+          "pt-BR": "Minutos",
+          "zh-CN": "分钟"
+        },
+        "type": "number",
+        "value": 5,
+        "min": 0,
+        "max": 1440,
+        "step": 1
+      },
+      {
+        "id": "seconds",
+        "label": {
+          "ko": "초",
+          "en": "Seconds",
+          "ja": "秒",
+          "es": "Segundos",
+          "pt-BR": "Segundos",
+          "zh-CN": "秒"
+        },
+        "type": "number",
+        "value": 0,
+        "min": 0,
+        "max": 59,
+        "step": 1
+      }
+    ],
+    "results": [
+      {
+        "id": "duration",
+        "label": {
+          "ko": "설정 시간",
+          "en": "Configured duration",
+          "ja": "設定時間",
+          "es": "Duración configurada",
+          "pt-BR": "Tempo configurado",
+          "zh-CN": "设定时长"
+        },
+        "unit": "s"
+      }
+    ],
+    "aliases": [
+      "5분 타이머",
+      "online countdown timer"
+    ]
+  },
+  {
+    "id": 489,
+    "slug": "pomodoro-focus-timer",
+    "title": {
+      "ko": "포모도로 타이머",
+      "en": "Pomodoro timer",
+      "ja": "ポモドーロタイマー",
+      "es": "Temporizador Pomodoro",
+      "pt-BR": "Temporizador Pomodoro",
+      "zh-CN": "番茄钟计时器"
+    },
+    "note": {
+      "ko": "집중 시간과 휴식 시간을 번갈아 진행합니다. 지정한 집중 횟수가 끝나면 마지막 휴식 없이 종료합니다.",
+      "en": "Alternate focus and break intervals. The timer ends at the end of the last focus session, with no trailing break.",
+      "ja": "集中と休憩を交互に進めます。指定した最後の集中時間が終わると、休憩を加えず終了します。",
+      "es": "Alterna intervalos de concentración y descanso. Termina al acabar la última sesión, sin descanso final.",
+      "pt-BR": "Alterna períodos de foco e pausa. Encerra após a última sessão de foco, sem acrescentar uma pausa final.",
+      "zh-CN": "交替进行专注和休息，达到指定专注轮数后停止，最后一轮不再附加休息。"
+    },
+    "fields": [
+      {
+        "id": "work",
+        "label": {
+          "ko": "집중 시간(분)",
+          "en": "Focus minutes",
+          "ja": "集中（分）",
+          "es": "Minutos de concentración",
+          "pt-BR": "Minutos de foco",
+          "zh-CN": "专注（分钟）"
+        },
+        "type": "number",
+        "value": 25,
+        "min": 1,
+        "max": 180,
+        "step": 1
+      },
+      {
+        "id": "rest",
+        "label": {
+          "ko": "휴식 시간(분)",
+          "en": "Break minutes",
+          "ja": "休憩（分）",
+          "es": "Minutos de descanso",
+          "pt-BR": "Minutos de pausa",
+          "zh-CN": "休息（分钟）"
+        },
+        "type": "number",
+        "value": 5,
+        "min": 1,
+        "max": 90,
+        "step": 1
+      },
+      {
+        "id": "cycles",
+        "label": {
+          "ko": "집중 횟수",
+          "en": "Focus sessions",
+          "ja": "集中回数",
+          "es": "Sesiones",
+          "pt-BR": "Sessões de foco",
+          "zh-CN": "专注轮数"
+        },
+        "type": "number",
+        "value": 4,
+        "min": 1,
+        "max": 20,
+        "step": 1
+      }
+    ],
+    "results": [
+      {
+        "id": "duration",
+        "label": {
+          "ko": "설정 시간",
+          "en": "Configured duration",
+          "ja": "設定時間",
+          "es": "Duración configurada",
+          "pt-BR": "Tempo configurado",
+          "zh-CN": "设定时长"
+        },
+        "unit": "s"
+      }
+    ],
+    "aliases": [
+      "25분 집중 타이머",
+      "Pomodoro timer"
+    ]
+  },
+  {
+    "id": 490,
+    "slug": "random-list-order-shuffler",
+    "title": {
+      "ko": "랜덤 순서 정하기 도구",
+      "en": "Random list shuffler",
+      "ja": "リスト順番シャッフル",
+      "es": "Mezclador aleatorio de listas",
+      "pt-BR": "Embaralhador de listas",
+      "zh-CN": "列表随机排序工具"
+    },
+    "note": {
+      "ko": "빈 줄을 빼고 모든 항목을 한 번씩 새 순서에 배치합니다. 같은 문장이 여러 줄에 있으면 별개 항목으로 남습니다.",
+      "en": "Shuffle all non-empty lines so each appears once. Identical lines retain their individual places.",
+      "ja": "空行を除いたすべての項目を1回ずつ並べ替えます。同じ内容の行もそれぞれ残ります。",
+      "es": "Reordena las líneas no vacías sin perder ninguna. Las líneas idénticas se conservan como elementos separados.",
+      "pt-BR": "Reordena todas as linhas não vazias. Linhas idênticas são mantidas como entradas distintas.",
+      "zh-CN": "打乱所有非空行并让每个条目出现一次，相同文字的多行分别保留。"
+    },
+    "fields": [
+      {
+        "id": "items",
+        "label": {
+          "ko": "항목을 한 줄에 하나씩 입력",
+          "en": "One item per line",
+          "ja": "1行に1項目",
+          "es": "Un elemento por línea",
+          "pt-BR": "Um item por linha",
+          "zh-CN": "每行一个条目"
+        },
+        "type": "textarea",
+        "value": {
+          "ko": "발표\n자료 정리\n회의",
+          "en": "Presentation\nOrganize files\nMeeting",
+          "ja": "発表\n資料整理\n会議",
+          "es": "Presentación\nOrganizar archivos\nReunión",
+          "pt-BR": "Apresentação\nOrganizar arquivos\nReunião",
+          "zh-CN": "演示\n整理资料\n开会"
+        }
+      }
+    ],
+    "results": [
+      {
+        "id": "draw",
+        "label": {
+          "ko": "무작위 순서",
+          "en": "Shuffled order",
+          "ja": "並べ替え結果",
+          "es": "Orden aleatorio",
+          "pt-BR": "Ordem aleatória",
+          "zh-CN": "随机顺序"
+        },
+        "unit": ""
+      },
+      {
+        "id": "count",
+        "label": {
+          "ko": "개수",
+          "en": "Count",
+          "ja": "件数",
+          "es": "Cantidad",
+          "pt-BR": "Quantidade",
+          "zh-CN": "数量"
+        },
+        "unit": ""
+      }
+    ],
+    "aliases": [
+      "발표 순서 랜덤",
+      "random list shuffler"
+    ]
+  },
+  {
+    "id": 491,
+    "slug": "sleep-efficiency-ratio-calculator",
+    "title": {
+      "ko": "수면 효율 계산기",
+      "en": "Sleep efficiency calculator",
+      "ja": "睡眠効率計算",
+      "es": "Calculadora de eficiencia del sueño",
+      "pt-BR": "Calculadora de eficiência do sono",
+      "zh-CN": "睡眠效率计算器"
+    },
+    "note": {
+      "ko": "침대에 있던 시간 중 실제 잠든 시간의 비율입니다. 두 시간 모두 분으로 입력하며 결과는 수면질 진단에 사용하지 않습니다.",
+      "en": "Divide time asleep by time in bed. Enter both in minutes and use the result as a diary metric rather than a diagnosis.",
+      "ja": "床にいた時間に対する実睡眠時間の比率です。分で入力する記録用の値です。",
+      "es": "Compara el tiempo dormido con el tiempo en cama. Registra ambas cifras en minutos como dato de diario de sueño.",
+      "pt-BR": "Divide o tempo dormido pelo tempo na cama. Informe minutos para acompanhar o diário de sono.",
+      "zh-CN": "用实际睡眠时间除以卧床时间，均以分钟录入。此比例用于记录睡眠日记。"
+    },
+    "fields": [
+      {
+        "id": "bed",
+        "label": {
+          "ko": "침대에 있던 시간(분)",
+          "en": "Time in bed (min)",
+          "ja": "在床時間（分）",
+          "es": "Tiempo en cama (min)",
+          "pt-BR": "Tempo na cama (min)",
+          "zh-CN": "卧床时间（分）"
+        },
+        "type": "number",
+        "value": 480,
+        "min": 1,
+        "max": 1440
+      },
+      {
+        "id": "sleep",
+        "label": {
+          "ko": "수면 시간(분)",
+          "en": "Time asleep (min)",
+          "ja": "睡眠時間（分）",
+          "es": "Tiempo dormido (min)",
+          "pt-BR": "Tempo dormido (min)",
+          "zh-CN": "睡眠时间（分）"
+        },
+        "type": "number",
+        "value": 420,
+        "min": 0,
+        "max": 1440
+      }
+    ],
+    "results": [
+      {
+        "id": "efficiency",
+        "label": {
+          "ko": "수면 효율",
+          "en": "Sleep efficiency",
+          "ja": "睡眠効率",
+          "es": "Eficiencia",
+          "pt-BR": "Eficiência",
+          "zh-CN": "睡眠效率"
+        },
+        "unit": "%"
+      },
+      {
+        "id": "awake",
+        "label": {
+          "ko": "침대에서 깨어 있던 시간",
+          "en": "Time awake in bed",
+          "ja": "床で起きていた時間",
+          "es": "Tiempo despierto en cama",
+          "pt-BR": "Tempo acordado na cama",
+          "zh-CN": "卧床清醒时间"
+        },
+        "unit": "min"
+      }
+    ],
+    "aliases": [
+      "수면시간 침대 체류시간 비율",
+      "sleep efficiency"
+    ]
+  },
+  {
+    "id": 492,
+    "slug": "steps-walked-distance-converter",
+    "title": {
+      "ko": "걸음 수 거리 환산 계산기",
+      "en": "Steps to distance calculator",
+      "ja": "歩数・距離換算",
+      "es": "Conversor de pasos a distancia",
+      "pt-BR": "Conversor de passos em distância",
+      "zh-CN": "步数距离换算器"
+    },
+    "note": {
+      "ko": "걸음 수에 한 걸음의 평균 길이를 곱해 거리로 바꿉니다. 보폭은 직접 측정한 값을 넣으면 지형과 걷기 속도의 차이를 반영할 수 있습니다.",
+      "en": "Multiply steps by average step length. Use a measured step length to reflect your terrain and pace.",
+      "ja": "歩数に平均歩幅を掛けて距離を換算します。実測の歩幅なら地形や速さを反映できます。",
+      "es": "Multiplica pasos por longitud media del paso. Una medición propia permite reflejar terreno y ritmo.",
+      "pt-BR": "Multiplica os passos pelo comprimento médio do passo. A medição pessoal considera terreno e ritmo.",
+      "zh-CN": "步数乘以单步平均长度得到距离，实测步长可以反映地形和步速差异。"
+    },
+    "fields": [
+      {
+        "id": "steps",
+        "label": {
+          "ko": "걸음 수",
+          "en": "Steps",
+          "ja": "歩数",
+          "es": "Pasos",
+          "pt-BR": "Passos",
+          "zh-CN": "步数"
+        },
+        "type": "number",
+        "value": 10000,
+        "min": 0,
+        "max": 10000000,
+        "step": 1
+      },
+      {
+        "id": "stride",
+        "label": {
+          "ko": "한 걸음 길이(cm)",
+          "en": "Step length (cm)",
+          "ja": "一歩の長さ（cm）",
+          "es": "Longitud de paso (cm)",
+          "pt-BR": "Comprimento do passo (cm)",
+          "zh-CN": "单步长度（cm）"
+        },
+        "type": "number",
+        "value": 70,
+        "min": 1,
+        "max": 300
+      }
+    ],
+    "results": [
+      {
+        "id": "km",
+        "label": {
+          "ko": "거리",
+          "en": "Distance",
+          "ja": "距離",
+          "es": "Distancia",
+          "pt-BR": "Distância",
+          "zh-CN": "距离"
+        },
+        "unit": "km"
+      },
+      {
+        "id": "miles",
+        "label": {
+          "ko": "거리",
+          "en": "Distance",
+          "ja": "距離",
+          "es": "Distancia",
+          "pt-BR": "Distância",
+          "zh-CN": "距离"
+        },
+        "unit": "mi"
+      }
+    ],
+    "aliases": [
+      "만보 몇 km",
+      "steps to distance calculator"
+    ]
+  },
+  {
+    "id": 493,
+    "slug": "average-step-length-calculator",
+    "title": {
+      "ko": "평균 보폭 계산기",
+      "en": "Average step length calculator",
+      "ja": "平均歩幅計算",
+      "es": "Calculadora de longitud del paso",
+      "pt-BR": "Calculadora de comprimento do passo",
+      "zh-CN": "平均步长计算器"
+    },
+    "note": {
+      "ko": "거리와 걸음 수를 알면 두 값을 입력합니다. 둘 다 0이면 키에 직접 입력한 계수를 곱해 한 걸음 길이를 추정합니다.",
+      "en": "Use distance and counted steps for a measured average. If both are zero, height times the supplied factor gives an estimate.",
+      "ja": "実測距離と歩数を使うか、両方を0にして身長と入力係数から一歩の長さを推定します。",
+      "es": "Usa distancia y pasos medidos. Si ambos son cero, estima la longitud mediante la altura y el factor indicado.",
+      "pt-BR": "Use distância e passos medidos. Se ambos forem zero, estime pelo produto da altura com o fator informado.",
+      "zh-CN": "输入实测距离和步数。两项均为零时，用身高乘以填写的估算系数。"
+    },
+    "fields": [
+      {
+        "id": "height",
+        "label": {
+          "ko": "키(cm)",
+          "en": "Height (cm)",
+          "ja": "身長（cm）",
+          "es": "Altura (cm)",
+          "pt-BR": "Altura (cm)",
+          "zh-CN": "身高（cm）"
+        },
+        "type": "number",
+        "value": 170,
+        "min": 40,
+        "max": 260
+      },
+      {
+        "id": "distance",
+        "label": {
+          "ko": "측정 거리(m)",
+          "en": "Measured distance (m)",
+          "ja": "測定距離（m）",
+          "es": "Distancia medida (m)",
+          "pt-BR": "Distância medida (m)",
+          "zh-CN": "实测距离（m）"
+        },
+        "type": "number",
+        "value": 0,
+        "min": 0,
+        "max": 100000
+      },
+      {
+        "id": "steps",
+        "label": {
+          "ko": "측정한 걸음 수",
+          "en": "Steps counted",
+          "ja": "測定歩数",
+          "es": "Pasos contados",
+          "pt-BR": "Passos contados",
+          "zh-CN": "实测步数"
+        },
+        "type": "number",
+        "value": 0,
+        "min": 0,
+        "max": 1000000,
+        "step": 1
+      },
+      {
+        "id": "factor",
+        "label": {
+          "ko": "키 대비 추정 비율",
+          "en": "Step-to-height factor",
+          "ja": "身長に対する歩幅の係数",
+          "es": "Factor paso-altura",
+          "pt-BR": "Fator passo-altura",
+          "zh-CN": "步长身高系数"
+        },
+        "type": "number",
+        "value": 0.42,
+        "min": 0.1,
+        "max": 1
+      }
+    ],
+    "results": [
+      {
+        "id": "stride",
+        "label": {
+          "ko": "한 걸음",
+          "en": "One step",
+          "ja": "一歩",
+          "es": "Un paso",
+          "pt-BR": "Um passo",
+          "zh-CN": "一步"
+        },
+        "unit": "cm"
+      },
+      {
+        "id": "full",
+        "label": {
+          "ko": "두 걸음",
+          "en": "Two steps",
+          "ja": "二歩",
+          "es": "Dos pasos",
+          "pt-BR": "Dois passos",
+          "zh-CN": "两步"
+        },
+        "unit": "cm"
+      }
+    ],
+    "aliases": [
+      "키별 보폭 추정",
+      "stride length calculator"
+    ]
+  },
+  {
+    "id": 494,
+    "slug": "beverage-sugar-intake-calculator",
+    "title": {
+      "ko": "음료 당류 섭취량 계산기",
+      "en": "Drink sugar calculator",
+      "ja": "飲料の糖分計算",
+      "es": "Calculadora de azúcar en bebidas",
+      "pt-BR": "Calculadora de açúcar em bebidas",
+      "zh-CN": "饮料糖量计算器"
+    },
+    "note": {
+      "ko": "음료 라벨의 100mL당 당류에 마신 양을 적용합니다. 표시 열량은 음료 전체가 아니라 당류에서 오는 추정 열량입니다.",
+      "en": "Use the label’s sugar per 100 mL and the amount consumed. The energy figure estimates sugar calories alone.",
+      "ja": "100mL当たり糖類と飲んだ量から計算します。表示の熱量は糖類由来のみの概算です。",
+      "es": "Calcula con el azúcar por 100 mL de la etiqueta y el volumen bebido. La energía estima solo la del azúcar.",
+      "pt-BR": "Use o açúcar por 100 mL no rótulo e o volume ingerido. A energia estimada é apenas a do açúcar.",
+      "zh-CN": "用标签上每 100 毫升的糖量乘以饮用量，热量只计算糖提供的估算值。"
+    },
+    "fields": [
+      {
+        "id": "sugar",
+        "label": {
+          "ko": "100mL당 당류(g)",
+          "en": "Sugar per 100 mL (g)",
+          "ja": "100mL当たり糖類（g）",
+          "es": "Azúcar por 100 mL (g)",
+          "pt-BR": "Açúcar por 100 mL (g)",
+          "zh-CN": "每 100 mL 糖量（g）"
+        },
+        "type": "number",
+        "value": 10,
+        "min": 0,
+        "max": 100
+      },
+      {
+        "id": "volume",
+        "label": {
+          "ko": "마신 양(mL)",
+          "en": "Volume drunk (mL)",
+          "ja": "飲んだ量（mL）",
+          "es": "Volumen bebido (mL)",
+          "pt-BR": "Volume bebido (mL)",
+          "zh-CN": "饮用量（mL）"
+        },
+        "type": "number",
+        "value": 355,
+        "min": 0,
+        "max": 20000
+      }
+    ],
+    "results": [
+      {
+        "id": "sugar",
+        "label": {
+          "ko": "당류",
+          "en": "Sugar",
+          "ja": "糖類",
+          "es": "Azúcar",
+          "pt-BR": "Açúcar",
+          "zh-CN": "糖"
+        },
+        "unit": "g"
+      },
+      {
+        "id": "energy",
+        "label": {
+          "ko": "당류 열량 추정",
+          "en": "Estimated energy from sugar",
+          "ja": "糖類の熱量目安",
+          "es": "Energía estimada del azúcar",
+          "pt-BR": "Energia estimada do açúcar",
+          "zh-CN": "糖提供的估算热量"
+        },
+        "unit": "kcal"
+      }
+    ],
+    "aliases": [
+      "음료 당류 g",
+      "sugar intake calculator"
+    ]
+  },
+  {
+    "id": 495,
+    "slug": "sodium-salt-unit-converter",
+    "title": {
+      "ko": "나트륨·소금 환산 계산기",
+      "en": "Sodium to salt converter",
+      "ja": "ナトリウム・食塩相当量換算",
+      "es": "Conversor de sodio y sal",
+      "pt-BR": "Conversor de sódio e sal",
+      "zh-CN": "钠与食盐换算器"
+    },
+    "note": {
+      "ko": "WHO의 간단한 환산 기준인 소금 1g당 나트륨 400mg을 사용합니다. 계산값은 식품 표시 단위를 맞추는 데 사용합니다.",
+      "en": "Uses the WHO approximation of 400 mg sodium per gram of salt to compare nutrition label units.",
+      "ja": "食塩1gにナトリウム400mgというWHOの簡易換算で、食品表示の単位をそろえます。",
+      "es": "Usa la equivalencia aproximada de la OMS de 400 mg de sodio por gramo de sal para comparar etiquetas.",
+      "pt-BR": "Usa a aproximação da OMS de 400 mg de sódio por grama de sal para comparar rótulos.",
+      "zh-CN": "按 WHO 的近似关系换算，每克食盐对应 400 毫克钠，可用于比较营养标签。"
+    },
+    "fields": [
+      {
+        "id": "value",
+        "label": {
+          "ko": "입력값",
+          "en": "Amount",
+          "ja": "入力値",
+          "es": "Cantidad",
+          "pt-BR": "Quantidade",
+          "zh-CN": "输入量"
+        },
+        "type": "number",
+        "value": 400,
+        "min": 0,
+        "max": 1000000
+      },
+      {
+        "id": "unit",
+        "label": {
+          "ko": "입력 단위",
+          "en": "Input unit",
+          "ja": "入力単位",
+          "es": "Unidad de entrada",
+          "pt-BR": "Unidade de entrada",
+          "zh-CN": "输入单位"
+        },
+        "type": "select",
+        "value": "sodium",
+        "options": [
+          {
+            "value": "sodium",
+            "label": {
+              "ko": "나트륨(mg)",
+              "en": "Sodium (mg)",
+              "ja": "ナトリウム（mg）",
+              "es": "Sodio (mg)",
+              "pt-BR": "Sódio (mg)",
+              "zh-CN": "钠（mg）"
+            }
+          },
+          {
+            "value": "salt",
+            "label": {
+              "ko": "소금(g)",
+              "en": "Salt (g)",
+              "ja": "食塩（g）",
+              "es": "Sal (g)",
+              "pt-BR": "Sal (g)",
+              "zh-CN": "食盐（g）"
+            }
+          }
+        ]
+      }
+    ],
+    "results": [
+      {
+        "id": "sodium",
+        "label": {
+          "ko": "나트륨",
+          "en": "Sodium",
+          "ja": "ナトリウム",
+          "es": "Sodio",
+          "pt-BR": "Sódio",
+          "zh-CN": "钠"
+        },
+        "unit": "mg"
+      },
+      {
+        "id": "salt",
+        "label": {
+          "ko": "소금",
+          "en": "Salt",
+          "ja": "食塩",
+          "es": "Sal",
+          "pt-BR": "Sal",
+          "zh-CN": "食盐"
+        },
+        "unit": "g"
+      }
+    ],
+    "aliases": [
+      "나트륨 소금 환산",
+      "sodium to salt calculator"
+    ],
+    "sources": [
+      {
+        "url": "https://www.who.int/news-room/fact-sheets/detail/sodium-reduction",
+        "label": "WHO sodium reduction"
+      }
+    ]
+  },
+  {
+    "id": 496,
+    "slug": "blood-glucose-unit-converter",
+    "title": {
+      "ko": "혈당 단위 변환기",
+      "en": "Blood glucose unit converter",
+      "ja": "血糖値単位換算",
+      "es": "Conversor de glucemia",
+      "pt-BR": "Conversor de glicemia",
+      "zh-CN": "血糖单位换算器"
+    },
+    "note": {
+      "ko": "포도당 mg/dL와 mmol/L 사이에는 반올림 계수 18을 사용합니다. 표시 단위만 바뀌며 혈당 상태를 진단하거나 약물 용량을 결정하는 기능은 없습니다.",
+      "en": "Convert glucose between mg/dL and mmol/L with the rounded factor 18. This is a unit conversion without diagnosis or dosing.",
+      "ja": "血糖値のmg/dLとmmol/Lを係数18で換算します。診断や薬剤量の決定には用いません。",
+      "es": "Convierte la glucosa entre mg/dL y mmol/L con el factor redondeado 18. La conversión no determina diagnóstico ni dosis.",
+      "pt-BR": "Converte glicose entre mg/dL e mmol/L com o fator arredondado 18. A conversão não determina diagnóstico nem dose.",
+      "zh-CN": "按近似系数 18 在 mg/dL 和 mmol/L 之间转换血糖数值。结果仅换算单位，不用于诊断或决定用药剂量。"
+    },
+    "fields": [
+      {
+        "id": "value",
+        "label": {
+          "ko": "혈당값",
+          "en": "Glucose reading",
+          "ja": "血糖値",
+          "es": "Valor de glucosa",
+          "pt-BR": "Valor de glicose",
+          "zh-CN": "血糖数值"
+        },
+        "type": "number",
+        "value": 90,
+        "min": 0,
+        "max": 10000
+      },
+      {
+        "id": "unit",
+        "label": {
+          "ko": "입력 단위",
+          "en": "Input unit",
+          "ja": "入力単位",
+          "es": "Unidad de entrada",
+          "pt-BR": "Unidade de entrada",
+          "zh-CN": "输入单位"
+        },
+        "type": "select",
+        "value": "mg",
+        "options": [
+          {
+            "value": "mg",
+            "label": {
+              "ko": "mg/dL",
+              "en": "mg/dL",
+              "ja": "mg/dL",
+              "es": "mg/dL",
+              "pt-BR": "mg/dL",
+              "zh-CN": "mg/dL"
+            }
+          },
+          {
+            "value": "mmol",
+            "label": {
+              "ko": "mmol/L",
+              "en": "mmol/L",
+              "ja": "mmol/L",
+              "es": "mmol/L",
+              "pt-BR": "mmol/L",
+              "zh-CN": "mmol/L"
+            }
+          }
+        ]
+      }
+    ],
+    "results": [
+      {
+        "id": "mg",
+        "label": {
+          "ko": "혈당",
+          "en": "Glucose",
+          "ja": "血糖値",
+          "es": "Glucosa",
+          "pt-BR": "Glicemia",
+          "zh-CN": "血糖"
+        },
+        "unit": "mg/dL"
+      },
+      {
+        "id": "mmol",
+        "label": {
+          "ko": "혈당",
+          "en": "Glucose",
+          "ja": "血糖値",
+          "es": "Glucosa",
+          "pt-BR": "Glicemia",
+          "zh-CN": "血糖"
+        },
+        "unit": "mmol/L"
+      }
+    ],
+    "aliases": [
+      "mg/dL mmol/L 변환",
+      "blood glucose converter"
+    ],
+    "sources": [
+      {
+        "url": "https://diabetesjournals.org/care/article/46/10/e151/153425/",
+        "label": "ADA and AACC glucose guidance"
+      }
+    ]
+  },
+  {
+    "id": 497,
+    "slug": "mean-arterial-pressure-estimator",
+    "title": {
+      "ko": "평균동맥압 계산기",
+      "en": "Mean arterial pressure calculator",
+      "ja": "平均動脈圧計算",
+      "es": "Calculadora de presión arterial media",
+      "pt-BR": "Calculadora de pressão arterial média",
+      "zh-CN": "平均动脉压计算器"
+    },
+    "note": {
+      "ko": "수축기압과 이완기압으로 평균동맥압을 근사합니다. 불규칙한 심박이나 특수한 측정 조건에는 다를 수 있으며 치료 결정을 위한 값이 아닙니다.",
+      "en": "Estimate mean arterial pressure from systolic and diastolic readings. Irregular rhythms and unusual measurement conditions can affect accuracy. Do not use it to make treatment decisions.",
+      "ja": "収縮期と拡張期血圧から平均動脈圧を近似します。不整脈や測定条件により誤差があり、治療判断には使いません。",
+      "es": "Estima la presión arterial media con las lecturas sistólica y diastólica. El ritmo irregular o las condiciones de medida afectan la estimación. No la uses para decidir tratamientos.",
+      "pt-BR": "Estima a pressão arterial média com as medidas sistólica e diastólica. Ritmo irregular e condições de medida afetam a estimativa. Não use para decidir tratamentos.",
+      "zh-CN": "用收缩压与舒张压估算平均动脉压。不规则心律与特殊测量条件可能影响结果，不作为治疗依据。"
+    },
+    "fields": [
+      {
+        "id": "systolic",
+        "label": {
+          "ko": "수축기 혈압(mmHg)",
+          "en": "Systolic pressure (mmHg)",
+          "ja": "収縮期血圧（mmHg）",
+          "es": "Presión sistólica (mmHg)",
+          "pt-BR": "Pressão sistólica (mmHg)",
+          "zh-CN": "收缩压（mmHg）"
+        },
+        "type": "number",
+        "value": 120,
+        "min": 1,
+        "max": 350
+      },
+      {
+        "id": "diastolic",
+        "label": {
+          "ko": "이완기 혈압(mmHg)",
+          "en": "Diastolic pressure (mmHg)",
+          "ja": "拡張期血圧（mmHg）",
+          "es": "Presión diastólica (mmHg)",
+          "pt-BR": "Pressão diastólica (mmHg)",
+          "zh-CN": "舒张压（mmHg）"
+        },
+        "type": "number",
+        "value": 80,
+        "min": 1,
+        "max": 350
+      }
+    ],
+    "results": [
+      {
+        "id": "map",
+        "label": {
+          "ko": "평균동맥압 추정",
+          "en": "Estimated MAP",
+          "ja": "推定平均動脈圧",
+          "es": "PAM estimada",
+          "pt-BR": "PAM estimada",
+          "zh-CN": "估算平均动脉压"
+        },
+        "unit": "mmHg"
+      },
+      {
+        "id": "pulse",
+        "label": {
+          "ko": "맥압",
+          "en": "Pulse pressure",
+          "ja": "脈圧",
+          "es": "Presión de pulso",
+          "pt-BR": "Pressão de pulso",
+          "zh-CN": "脉压"
+        },
+        "unit": "mmHg"
+      }
+    ],
+    "aliases": [
+      "MAP 계산",
+      "mean arterial pressure calculator"
+    ],
+    "sources": [
+      {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12431019/",
+        "label": "Arterial blood pressure measurement study"
+      }
+    ]
+  },
+  {
+    "id": 498,
+    "slug": "mosteller-body-surface-area-calculator",
+    "title": {
+      "ko": "체표면적 계산기",
+      "en": "Body surface area calculator",
+      "ja": "体表面積計算",
+      "es": "Calculadora de superficie corporal",
+      "pt-BR": "Calculadora de superfície corporal",
+      "zh-CN": "体表面积计算器"
+    },
+    "note": {
+      "ko": "키와 체중을 Mosteller 공식에 넣어 체표면적을 추정합니다. 특정 환자의 약물 용량을 결정하는 데 사용하지 마세요.",
+      "en": "Estimate body surface area from height and weight using the Mosteller formula. It does not determine an individual medication dose.",
+      "ja": "身長と体重をMosteller式に入れて体表面積を推定します。薬剤の個別投与量には使いません。",
+      "es": "Estima la superficie corporal con estatura y peso mediante Mosteller. No determina la dosis individual de un medicamento.",
+      "pt-BR": "Estima a superfície corporal pela estatura e pelo peso com a fórmula de Mosteller. Não determina doses individuais.",
+      "zh-CN": "用身高和体重按 Mosteller 公式估算体表面积。结果不用于确定个体用药剂量。"
+    },
+    "fields": [
+      {
+        "id": "height",
+        "label": {
+          "ko": "키(cm)",
+          "en": "Height (cm)",
+          "ja": "身長（cm）",
+          "es": "Altura (cm)",
+          "pt-BR": "Altura (cm)",
+          "zh-CN": "身高（cm）"
+        },
+        "type": "number",
+        "value": 170,
+        "min": 30,
+        "max": 275
+      },
+      {
+        "id": "weight",
+        "label": {
+          "ko": "몸무게(kg)",
+          "en": "Body weight (kg)",
+          "ja": "体重（kg）",
+          "es": "Peso corporal (kg)",
+          "pt-BR": "Peso corporal (kg)",
+          "zh-CN": "体重（kg）"
+        },
+        "type": "number",
+        "value": 70,
+        "min": 1,
+        "max": 500
+      }
+    ],
+    "results": [
+      {
+        "id": "area",
+        "label": {
+          "ko": "체표면적 추정",
+          "en": "Estimated surface area",
+          "ja": "推定体表面積",
+          "es": "Superficie estimada",
+          "pt-BR": "Superfície estimada",
+          "zh-CN": "估算体表面积"
+        },
+        "unit": "m²"
+      }
+    ],
+    "aliases": [
+      "BSA 계산",
+      "body surface area calculator"
+    ],
+    "sources": [
+      {
+        "url": "https://pubmed.ncbi.nlm.nih.gov/3657876/",
+        "label": "Mosteller simplified body surface area calculation"
+      }
+    ]
+  },
+  {
+    "id": 499,
+    "slug": "met-activity-conversion-calculator",
+    "title": {
+      "ko": "MET 운동강도 환산 계산기",
+      "en": "MET activity calculator",
+      "ja": "MET運動強度換算",
+      "es": "Calculadora de actividad en MET",
+      "pt-BR": "Calculadora de atividade em MET",
+      "zh-CN": "MET 运动强度换算器"
+    },
+    "note": {
+      "ko": "입력한 운동 강도와 시간을 MET·분으로 환산합니다. 열량은 안정시 산소소비량 3.5mL/kg/min을 기준으로 한 활동 중 총열량 추정치입니다.",
+      "en": "Convert the entered activity to MET-minutes. Gross energy uses the standard reference oxygen uptake of 3.5 mL/kg/min at rest.",
+      "ja": "入力した強度と時間をMET・分に換算します。総消費熱量は安静時酸素摂取3.5mL/kg/分を基準とする目安です。",
+      "es": "Convierte la actividad a MET-minutos. La energía bruta se estima con el consumo de oxígeno de referencia de 3,5 mL/kg/min en reposo.",
+      "pt-BR": "Converte a atividade em MET-minutos. A energia bruta é estimada com o consumo de oxigênio em repouso de 3,5 mL/kg/min.",
+      "zh-CN": "把活动强度与时长换算为 MET·分钟。总热量按静息摄氧量 3.5 mL/kg/min 的标准参考值估算。"
+    },
+    "fields": [
+      {
+        "id": "met",
+        "label": {
+          "ko": "운동 강도(MET)",
+          "en": "Activity intensity (MET)",
+          "ja": "運動強度（MET）",
+          "es": "Intensidad (MET)",
+          "pt-BR": "Intensidade (MET)",
+          "zh-CN": "运动强度（MET）"
+        },
+        "type": "number",
+        "value": 4,
+        "min": 1,
+        "max": 30
+      },
+      {
+        "id": "minutes",
+        "label": {
+          "ko": "시간(분)",
+          "en": "Minutes",
+          "ja": "分",
+          "es": "Minutos",
+          "pt-BR": "Minutos",
+          "zh-CN": "分钟"
+        },
+        "type": "number",
+        "value": 30,
+        "min": 0,
+        "max": 1440
+      },
+      {
+        "id": "weight",
+        "label": {
+          "ko": "몸무게(kg)",
+          "en": "Body weight (kg)",
+          "ja": "体重（kg）",
+          "es": "Peso corporal (kg)",
+          "pt-BR": "Peso corporal (kg)",
+          "zh-CN": "体重（kg）"
+        },
+        "type": "number",
+        "value": 70,
+        "min": 1,
+        "max": 500
+      }
+    ],
+    "results": [
+      {
+        "id": "intensity",
+        "label": {
+          "ko": "운동량",
+          "en": "Activity volume",
+          "ja": "運動量",
+          "es": "Volumen de actividad",
+          "pt-BR": "Volume de atividade",
+          "zh-CN": "运动量"
+        },
+        "unit": "MET·min"
+      },
+      {
+        "id": "energy",
+        "label": {
+          "ko": "총열량 추정",
+          "en": "Estimated gross energy",
+          "ja": "総熱量目安",
+          "es": "Energía bruta estimada",
+          "pt-BR": "Energia bruta estimada",
+          "zh-CN": "估算总热量"
+        },
+        "unit": "kcal"
+      }
+    ],
+    "aliases": [
+      "METs 운동강도 계산",
+      "MET calculator"
+    ],
+    "sources": [
+      {
+        "url": "https://pacompendium.com/",
+        "label": "Adult Compendium of Physical Activities"
+      }
+    ]
+  },
+  {
+    "id": 500,
+    "slug": "daily-sedentary-time-calculator",
+    "title": {
+      "ko": "좌식 생활시간 계산기",
+      "en": "Sedentary time calculator",
+      "ja": "座位生活時間計算",
+      "es": "Calculadora de tiempo sedentario",
+      "pt-BR": "Calculadora de tempo sedentário",
+      "zh-CN": "日常久坐时间计算器"
+    },
+    "note": {
+      "ko": "일·여가·이동에서 앉아 있던 시간을 합쳐 깨어 있던 하루 중 비율을 구합니다. 같은 시간대를 여러 항목에 겹쳐 넣지 마세요.",
+      "en": "Add seated time at work, in leisure and in transit to find its share of waking hours. Count each interval only once.",
+      "ja": "仕事・余暇・移動の座位時間を足し、起きていた時間に占める割合を求めます。同じ時間帯は重ねて入力しません。",
+      "es": "Suma el tiempo sentado en trabajo, ocio y transporte para calcular su proporción de las horas despierto. Cuenta cada tramo una sola vez.",
+      "pt-BR": "Soma o tempo sentado em trabalho, lazer e transporte e calcula a parcela das horas acordadas. Conte cada intervalo uma vez.",
+      "zh-CN": "将工作、休闲和交通中的坐姿时间相加，计算占清醒时间的比重。重复的时段只计算一次。"
+    },
+    "fields": [
+      {
+        "id": "work",
+        "label": {
+          "ko": "업무·학습 좌식(h)",
+          "en": "Work or study seated (h)",
+          "ja": "仕事・学習中の座位（h）",
+          "es": "Trabajo o estudio sentado (h)",
+          "pt-BR": "Trabalho ou estudo sentado (h)",
+          "zh-CN": "工作学习坐姿（h）"
+        },
+        "type": "number",
+        "value": 6,
+        "min": 0,
+        "max": 24
+      },
+      {
+        "id": "leisure",
+        "label": {
+          "ko": "여가 좌식(h)",
+          "en": "Leisure seated (h)",
+          "ja": "余暇の座位（h）",
+          "es": "Ocio sentado (h)",
+          "pt-BR": "Lazer sentado (h)",
+          "zh-CN": "休闲坐姿（h）"
+        },
+        "type": "number",
+        "value": 2,
+        "min": 0,
+        "max": 24
+      },
+      {
+        "id": "travel",
+        "label": {
+          "ko": "이동 좌식(h)",
+          "en": "Travel seated (h)",
+          "ja": "移動中の座位（h）",
+          "es": "Viaje sentado (h)",
+          "pt-BR": "Transporte sentado (h)",
+          "zh-CN": "交通坐姿（h）"
+        },
+        "type": "number",
+        "value": 1,
+        "min": 0,
+        "max": 24
+      },
+      {
+        "id": "sleep",
+        "label": {
+          "ko": "수면 시간(h)",
+          "en": "Sleep (h)",
+          "ja": "睡眠（h）",
+          "es": "Sueño (h)",
+          "pt-BR": "Sono (h)",
+          "zh-CN": "睡眠（h）"
+        },
+        "type": "number",
+        "value": 8,
+        "min": 0,
+        "max": 23.99
+      }
+    ],
+    "results": [
+      {
+        "id": "seated",
+        "label": {
+          "ko": "좌식 시간",
+          "en": "Seated time",
+          "ja": "座位時間",
+          "es": "Tiempo sentado",
+          "pt-BR": "Tempo sentado",
+          "zh-CN": "坐姿时间"
+        },
+        "unit": "h"
+      },
+      {
+        "id": "waking",
+        "label": {
+          "ko": "깨어 있는 시간",
+          "en": "Waking time",
+          "ja": "覚醒時間",
+          "es": "Tiempo despierto",
+          "pt-BR": "Tempo acordado",
+          "zh-CN": "清醒时间"
+        },
+        "unit": "h"
+      },
+      {
+        "id": "share",
+        "label": {
+          "ko": "깨어 있는 시간 중 비율",
+          "en": "Share of waking time",
+          "ja": "覚醒時間に占める割合",
+          "es": "Fracción del tiempo despierto",
+          "pt-BR": "Fração do tempo acordado",
+          "zh-CN": "占清醒时间比例"
+        },
+        "unit": "%"
+      }
+    ],
+    "aliases": [
+      "하루 앉아 있는 시간",
+      "sedentary time calculator"
+    ]
+  }
+]

@@ -6,8 +6,10 @@
     {% endif %}
     {% if catalog_form.id == 12 %}<script src="{{ versioned_static('js/tenure-calculations.js') }}" defer></script>{% endif %}
     {% if catalog_form.id == 89 %}<script src="{{ versioned_static('js/finance-math.js') }}" defer></script>{% endif %}
+    {% if catalog_form.id == 485 %}<script src="{{ versioned_static('js/vendor/nayuki-qrcodegen.js') }}" defer></script>{% endif %}
     <script src="{{ versioned_static(catalog_form.engine_script) }}" defer></script>
     <script src="{{ versioned_static('js/calculator-100-form.js') }}" defer></script>
+    {% if 485 <= catalog_form.id <= 489 %}<script src="{{ versioned_static('js/calculator-500-visual-tools.js') }}" defer></script>{% endif %}
 {% endblock %}
 {% block tool_hero %}
 <section class="global-hero">
@@ -49,7 +51,7 @@
             {% endfor %}
         </div>
         <div class="global-actions planner-actions">
-            <button type="submit" disabled>{{ ui.calculate }}</button>
+            <button type="submit" disabled>{{ catalog_form.ui.start if 487 <= catalog_form.id <= 489 else ui.calculate }}</button>
             <button type="reset" class="secondary">{{ ui.reset }}</button>
         </div>
         <aside class="small">{{ catalog_form.ui.privacy }}</aside>
@@ -69,6 +71,19 @@
             {% endfor %}
         </dl>
     </div>
+    {% if catalog_form.id in (485, 486) %}
+    <div data-catalog-graphic hidden>
+        <canvas role="img" aria-label="{{ copy.h1 }}"></canvas>
+        <p><a download="{{ 'qr-code.png' if catalog_form.id == 485 else 'ean13.png' }}">{{ catalog_form.ui.download_image }}</a></p>
+    </div>
+    {% elif 487 <= catalog_form.id <= 489 %}
+    <div data-catalog-timer hidden data-focus="{{ catalog_form.ui.clock_focus }}" data-break="{{ catalog_form.ui.clock_break }}"
+         data-pause="{{ catalog_form.ui.clock_pause }}" data-resume="{{ catalog_form.ui.clock_resume }}" data-finished="{{ catalog_form.ui.clock_finished }}">
+        <time role="timer" aria-live="off">00:00:00</time>
+        <p data-clock-phase role="status"></p>
+        <div class="global-actions planner-actions"><button type="button" class="secondary">{{ catalog_form.ui.clock_pause }}</button></div>
+    </div>
+    {% endif %}
     {% if catalog_form.schedule %}
     <details data-schedule="{{ catalog_form.schedule.id }}" hidden>
         <summary>{{ catalog_form.schedule.heading }}</summary>

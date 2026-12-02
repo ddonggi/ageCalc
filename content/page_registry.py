@@ -15,7 +15,7 @@ FINANCE_CALCULATOR_KEYS = (
 # These are functional equivalents; Korean paths remain the established paths.
 LOCALIZED_PAGE_SETTINGS = {
     **{item['key']: {'slug': item['slug'], 'template': 'partials/catalog-calculator.html',
-                    'lastmod': CATALOG_LASTMOD, 'register_ko': True}
+                    'lastmod': item['lastmod'], 'register_ko': True}
        for item in CALCULATORS},
     **{key: {'slug': key.replace('_', '-'), 'template': f'partials/{template}.html',
              'lastmod': '2026-12-01', 'register_ko': True}
@@ -153,12 +153,18 @@ def _page(
     }
 
 
+def _catalog_related_endpoints(item):
+    siblings = [other for other in CALCULATORS if other['hub'] == item['hub'] and other['id'] != item['id']]
+    if item['id'] >= 401:
+        siblings.sort(key=lambda other: abs(other['id'] - item['id']))
+    return tuple(other['key'] for other in siblings[:5])
+
+
 STATIC_PAGE_REGISTRY = (
     *(_page(item['key'], '/' + item['slug'], item['hub'], item['title']['ko'],
             item.get('description', item['note'])['ko'],
-            related_endpoints=tuple(other['key'] for other in CALCULATORS
-                                    if other['hub'] == item['hub'] and other['id'] != item['id'])[:5],
-            lastmod=CATALOG_LASTMOD, locales=item['locales'],
+            related_endpoints=_catalog_related_endpoints(item),
+            lastmod=item['lastmod'], locales=item['locales'],
             culture='korean' if len(item['locales']) == 1 else 'global')
       for item in CALCULATORS),
     *(_page(key, '/' + key.replace('_', '-'), 'pay-work' if hub == 'finance' else hub, title, summary,
@@ -643,6 +649,10 @@ def _guide_page(page: dict[str, object]) -> dict[str, object]:
 
 
 GUIDE_PAGE_REGISTRY = tuple(_guide_page(page) for page in GUIDE_PAGES)
+CATALOG_HUB_LASTMOD = {}
+CATALOG_500_HUBS = {entry["hub"] for entry in CALCULATORS if entry["id"] >= 401}
+for item in CALCULATORS:
+    CATALOG_HUB_LASTMOD[item["hub"]] = max(item["lastmod"], CATALOG_HUB_LASTMOD.get(item["hub"], CATALOG_LASTMOD))
 HUB_PAGE_REGISTRY = tuple(
     {
         "key": f"hub:{hub['key']}",
@@ -656,9 +666,9 @@ HUB_PAGE_REGISTRY = tuple(
         "indexable": hub["key"] != "new-calculators",
         "release_batch": "foundation",
         **({"supported_locales": ("ko", *LOCALIZED_HUB_LOCALES[hub["key"]]), "localization": {
-            "slug": hub["slug"] + "/", "template": "partials/new-calculators.html", "lastmod": "2026-12-01" if hub["key"] in {"finance", "health-family", "daily-tools"} else "2026-11-30",
+            "slug": hub["slug"] + "/", "template": "partials/new-calculators.html", "lastmod": CATALOG_HUB_LASTMOD[hub["key"]] if hub["key"] in CATALOG_500_HUBS else "2026-12-01" if hub["key"] in {"finance", "health-family", "daily-tools"} else "2026-11-30",
         }} if hub["key"] in LOCALIZED_HUB_LOCALES else {}),
-        "lastmod": CATALOG_LASTMOD if hub["key"] in NEW_HUB_TITLES or any(item["hub"] == hub["key"] for item in CALCULATORS) else "2026-12-01" if hub["key"] in {"finance", "tax", "health-family", "daily-tools"} else "2026-11-30" if hub["key"] in {"finance", "math", "new-calculators", "work-time", "sports"} else "2026-06-22",
+        "lastmod": CATALOG_HUB_LASTMOD.get(hub["key"]) or ("2026-12-01" if hub["key"] in {"finance", "tax", "health-family", "daily-tools"} else "2026-11-30" if hub["key"] in {"finance", "math", "new-calculators", "work-time", "sports"} else "2026-06-22"),
         "priority": "core",
         "related_endpoints": tuple(link["endpoint"] for link in hub["primary_links"]),
         "related_link_groups": _related_link_groups(

@@ -1,0 +1,3993 @@
+[
+  {
+    "id": 431,
+    "slug": "shoe-size-converter",
+    "title": {
+      "ko": "신발 사이즈 변환기",
+      "en": "Shoe Size Converter",
+      "ja": "靴のサイズ換算",
+      "es": "Conversor de tallas de calzado",
+      "pt-BR": "Conversor de tamanhos de calçados",
+      "zh-CN": "鞋码转换器"
+    },
+    "note": {
+      "ko": "나이키 남성 신발 표에 함께 표시된 성인 US 남성·US 여성·UK·EU·KR·JP 라벨을 대조합니다. KR과 JP는 신발 라벨 표기이며, 발 실측 길이는 제품별 핏 가이드에서 확인하세요.",
+      "en": "Match adult US men’s, US women’s, UK, EU, KR and JP labels on Nike’s men’s footwear chart. KR and JP are label sizes. Check the model’s guide for measured foot length and fit.",
+      "ja": "ナイキのメンズシューズ表にある成人向けUS男女・UK・EU・KR・JPの表示を照合します。KR・JPはラベル表記です。足の実寸とフィットは各モデルの案内を確認してください。",
+      "es": "Compara las etiquetas US de hombre y mujer, UK, EU, KR y JP de la tabla Nike de calzado masculino adulto. KR y JP son tallas de etiqueta. Consulta la guía del modelo para medir el pie.",
+      "pt-BR": "Compare a numeração US masculina e feminina, UK, EU, KR e JP da tabela Nike de calçados masculinos adultos. KR e JP são números da etiqueta. Para medir o pé e conferir o ajuste, use o guia do modelo.",
+      "zh-CN": "按耐克成人男鞋尺码表对照美国男码和女码、英国码、欧洲码、韩国码及日本码。韩国码和日本码是鞋标尺码，实测脚长和穿着建议以具体鞋款为准。"
+    },
+    "fields": [
+      {
+        "id": "system",
+        "label": {
+          "ko": "입력 사이즈 기준",
+          "en": "Source sizing system",
+          "ja": "入力するサイズの規格",
+          "es": "Sistema de tallas de origen",
+          "pt-BR": "Sistema da numeração informada",
+          "zh-CN": "输入尺码体系"
+        },
+        "value": "kr",
+        "type": "select",
+        "options": [
+          {
+            "value": "usMen",
+            "label": {
+              "ko": "미국 남성 (US)",
+              "en": "US men",
+              "ja": "米国メンズ (US)",
+              "es": "US hombre",
+              "pt-BR": "US masculino",
+              "zh-CN": "美国男码 (US)"
+            }
+          },
+          {
+            "value": "usWomen",
+            "label": {
+              "ko": "미국 여성 (US)",
+              "en": "US women",
+              "ja": "米国ウィメンズ (US)",
+              "es": "US mujer",
+              "pt-BR": "US feminino",
+              "zh-CN": "美国女码 (US)"
+            }
+          },
+          {
+            "value": "uk",
+            "label": {
+              "ko": "영국 (UK)",
+              "en": "UK",
+              "ja": "英国 (UK)",
+              "es": "Reino Unido (UK)",
+              "pt-BR": "Reino Unido (UK)",
+              "zh-CN": "英国码 (UK)"
+            }
+          },
+          {
+            "value": "eu",
+            "label": {
+              "ko": "유럽 (EU)",
+              "en": "EU",
+              "ja": "欧州 (EU)",
+              "es": "Europa (EU)",
+              "pt-BR": "Europa (EU)",
+              "zh-CN": "欧洲码 (EU)"
+            }
+          },
+          {
+            "value": "kr",
+            "label": {
+              "ko": "한국 (KR) (mm)",
+              "en": "Korea (KR) (mm)",
+              "ja": "韓国 (KR) (mm)",
+              "es": "Corea (KR) (mm)",
+              "pt-BR": "Coreia (KR) (mm)",
+              "zh-CN": "韩国码 (KR) (mm)"
+            }
+          },
+          {
+            "value": "jp",
+            "label": {
+              "ko": "일본 (JP) (cm)",
+              "en": "Japan (JP) (cm)",
+              "ja": "日本 (JP) (cm)",
+              "es": "Japón (JP) (cm)",
+              "pt-BR": "Japão (JP) (cm)",
+              "zh-CN": "日本码 (JP) (cm)"
+            }
+          }
+        ]
+      },
+      {
+        "id": "size",
+        "label": {
+          "ko": "제품에 적힌 사이즈",
+          "en": "Size on the label",
+          "ja": "ラベルのサイズ",
+          "es": "Talla en la etiqueta",
+          "pt-BR": "Tamanho na etiqueta",
+          "zh-CN": "标签上的尺码"
+        },
+        "value": 270,
+        "type": "number",
+        "min": 1,
+        "max": 500
+      }
+    ],
+    "results": [
+      {
+        "id": "usMen",
+        "label": {
+          "ko": "미국 남성 (US)",
+          "en": "US men",
+          "ja": "米国メンズ (US)",
+          "es": "US hombre",
+          "pt-BR": "US masculino",
+          "zh-CN": "美国男码 (US)"
+        }
+      },
+      {
+        "id": "usWomen",
+        "label": {
+          "ko": "미국 여성 (US)",
+          "en": "US women",
+          "ja": "米国ウィメンズ (US)",
+          "es": "US mujer",
+          "pt-BR": "US feminino",
+          "zh-CN": "美国女码 (US)"
+        }
+      },
+      {
+        "id": "uk",
+        "label": {
+          "ko": "영국 (UK)",
+          "en": "UK",
+          "ja": "英国 (UK)",
+          "es": "Reino Unido (UK)",
+          "pt-BR": "Reino Unido (UK)",
+          "zh-CN": "英国码 (UK)"
+        }
+      },
+      {
+        "id": "eu",
+        "label": {
+          "ko": "유럽 (EU)",
+          "en": "EU",
+          "ja": "欧州 (EU)",
+          "es": "Europa (EU)",
+          "pt-BR": "Europa (EU)",
+          "zh-CN": "欧洲码 (EU)"
+        }
+      },
+      {
+        "id": "kr",
+        "label": {
+          "ko": "한국 (KR)",
+          "en": "Korea (KR)",
+          "ja": "韓国 (KR)",
+          "es": "Corea (KR)",
+          "pt-BR": "Coreia (KR)",
+          "zh-CN": "韩国码 (KR)"
+        },
+        "unit": "mm"
+      },
+      {
+        "id": "jp",
+        "label": {
+          "ko": "일본 (JP)",
+          "en": "Japan (JP)",
+          "ja": "日本 (JP)",
+          "es": "Japón (JP)",
+          "pt-BR": "Japão (JP)",
+          "zh-CN": "日本码 (JP)"
+        },
+        "unit": "cm"
+      }
+    ],
+    "aliases": [
+      "US UK EU 신발 사이즈",
+      "미국 신발 사이즈 270",
+      "shoe size conversion US UK EU KR JP",
+      "靴サイズ換算",
+      "equivalencia de calzado",
+      "tabela de numeração de calçados",
+      "美英欧鞋码换算"
+    ],
+    "sources": [
+      {
+        "label": "Nike · Men’s footwear",
+        "url": "https://www.nike.com/kr/size-fit/mens-footwear"
+      }
+    ]
+  },
+  {
+    "id": 432,
+    "slug": "clothing-size-converter",
+    "title": {
+      "ko": "의류 사이즈 변환기",
+      "en": "Clothing Size Converter",
+      "ja": "洋服のサイズ換算",
+      "es": "Conversor de tallas de ropa",
+      "pt-BR": "Conversor de tamanhos de roupa",
+      "zh-CN": "服装尺码转换器"
+    },
+    "note": {
+      "ko": "나이키 여성 상의·티셔츠 표에서 M, US 8, EU 40, KR 75처럼 표시된 사이즈를 비교합니다. 표에 겹치는 구간은 해당 후보를 함께 표시하며, 다른 의류는 제품 실측표를 확인하세요.",
+      "en": "Compare Nike women’s tops and tees labels such as M, US 8, EU 40 and KR 75. Overlapping labels show all matching rows. For other clothing, use the garment’s measurement chart.",
+      "ja": "ナイキのウィメンズトップス・Tシャツ表で、M、US 8、EU 40、KR 75などの表記を比較します。複数行に該当する場合は候補を併記します。他の服は製品別の実寸表を確認してください。",
+      "es": "Compara tallas como M, US 8, EU 40 y KR 75 de la tabla de camisetas y prendas superiores Nike para mujer. Si una talla coincide con varias filas, aparecen todas. Para otras prendas, consulta sus medidas.",
+      "pt-BR": "Compare tamanhos como M, US 8, EU 40 e KR 75 na tabela de camisetas e blusas femininas da Nike. Quando houver sobreposição, o resultado inclui todas as opções. Consulte as medidas específicas de outras peças.",
+      "zh-CN": "对照耐克女式上衣和 T 恤尺码表中的 M、US 8、EU 40 和 KR 75 等尺码。遇到重叠尺码会列出所有匹配项。其他服装请查看商品的实测尺码表。"
+    },
+    "fields": [
+      {
+        "id": "system",
+        "label": {
+          "ko": "입력 사이즈 기준",
+          "en": "Source sizing system",
+          "ja": "入力するサイズの規格",
+          "es": "Sistema de tallas de origen",
+          "pt-BR": "Sistema da numeração informada",
+          "zh-CN": "输入尺码体系"
+        },
+        "value": "alpha",
+        "type": "select",
+        "options": [
+          {
+            "value": "alpha",
+            "label": {
+              "ko": "알파벳 사이즈",
+              "en": "Letter size",
+              "ja": "英字サイズ",
+              "es": "Talla por letras",
+              "pt-BR": "Tamanho por letras",
+              "zh-CN": "字母码"
+            }
+          },
+          {
+            "value": "us",
+            "label": {
+              "ko": "미국 (US)",
+              "en": "US",
+              "ja": "米国 (US)",
+              "es": "Estados Unidos (US)",
+              "pt-BR": "Estados Unidos (US)",
+              "zh-CN": "美国码 (US)"
+            }
+          },
+          {
+            "value": "uk",
+            "label": {
+              "ko": "영국 (UK)",
+              "en": "UK",
+              "ja": "英国 (UK)",
+              "es": "Reino Unido (UK)",
+              "pt-BR": "Reino Unido (UK)",
+              "zh-CN": "英国码 (UK)"
+            }
+          },
+          {
+            "value": "eu",
+            "label": {
+              "ko": "유럽 (EU)",
+              "en": "EU",
+              "ja": "欧州 (EU)",
+              "es": "Europa (EU)",
+              "pt-BR": "Europa (EU)",
+              "zh-CN": "欧洲码 (EU)"
+            }
+          },
+          {
+            "value": "kr",
+            "label": {
+              "ko": "한국 (KR)",
+              "en": "Korea (KR)",
+              "ja": "韓国 (KR)",
+              "es": "Corea (KR)",
+              "pt-BR": "Coreia (KR)",
+              "zh-CN": "韩国码 (KR)"
+            }
+          }
+        ]
+      },
+      {
+        "id": "size",
+        "label": {
+          "ko": "제품에 적힌 사이즈",
+          "en": "Size on the label",
+          "ja": "ラベルのサイズ",
+          "es": "Talla en la etiqueta",
+          "pt-BR": "Tamanho na etiqueta",
+          "zh-CN": "标签上的尺码"
+        },
+        "value": "M",
+        "type": "text",
+        "maxlength": 16
+      }
+    ],
+    "results": [
+      {
+        "id": "alpha",
+        "label": {
+          "ko": "알파벳 사이즈",
+          "en": "Letter size",
+          "ja": "英字サイズ",
+          "es": "Talla por letras",
+          "pt-BR": "Tamanho por letras",
+          "zh-CN": "字母码"
+        }
+      },
+      {
+        "id": "us",
+        "label": {
+          "ko": "미국 (US)",
+          "en": "US",
+          "ja": "米国 (US)",
+          "es": "Estados Unidos (US)",
+          "pt-BR": "Estados Unidos (US)",
+          "zh-CN": "美国码 (US)"
+        }
+      },
+      {
+        "id": "uk",
+        "label": {
+          "ko": "영국 (UK)",
+          "en": "UK",
+          "ja": "英国 (UK)",
+          "es": "Reino Unido (UK)",
+          "pt-BR": "Reino Unido (UK)",
+          "zh-CN": "英国码 (UK)"
+        }
+      },
+      {
+        "id": "eu",
+        "label": {
+          "ko": "유럽 (EU)",
+          "en": "EU",
+          "ja": "欧州 (EU)",
+          "es": "Europa (EU)",
+          "pt-BR": "Europa (EU)",
+          "zh-CN": "欧洲码 (EU)"
+        }
+      },
+      {
+        "id": "kr",
+        "label": {
+          "ko": "한국 (KR)",
+          "en": "Korea (KR)",
+          "ja": "韓国 (KR)",
+          "es": "Corea (KR)",
+          "pt-BR": "Coreia (KR)",
+          "zh-CN": "韩国码 (KR)"
+        }
+      }
+    ],
+    "aliases": [
+      "미국 유럽 한국 옷 사이즈",
+      "나이키 여성 상의 사이즈",
+      "women’s clothing size conversion",
+      "服のサイズ表",
+      "equivalencia de tallas de ropa",
+      "numeração internacional de roupas",
+      "衣服尺码对照"
+    ],
+    "sources": [
+      {
+        "label": "Nike · Women’s tops and tees",
+        "url": "https://www.nike.com/jp/en/size-fit/womens-tops-alpha"
+      }
+    ]
+  },
+  {
+    "id": 433,
+    "slug": "pants-waist-size-converter",
+    "title": {
+      "ko": "바지 허리 사이즈 변환기",
+      "en": "Pants Waist Size Converter",
+      "ja": "パンツのウエストサイズ換算",
+      "es": "Conversor de cintura de pantalón",
+      "pt-BR": "Conversor de cintura de calça",
+      "zh-CN": "裤腰尺寸换算器"
+    },
+    "note": {
+      "ko": "허리둘레를 1인치 = 2.54cm로 환산합니다. 청바지 라벨의 W 숫자와 실제 허리둘레는 브랜드나 핏에 따라 다르므로 상품 표와 비교하세요.",
+      "en": "Convert a waist measurement with 1 inch = 2.54 cm. The W label on jeans can differ from body measurements across brands and fits, so compare the result with the garment chart.",
+      "ja": "1インチ＝2.54cmでウエスト周囲を換算します。ジーンズのW表記はブランドやシルエットによって身体寸法と異なる場合があります。商品サイズ表と照合してください。",
+      "es": "Convierte el contorno de cintura con 1 pulgada = 2,54 cm. La etiqueta W de un vaquero puede diferir de la medida corporal según la marca y el corte. Compárala con la tabla de la prenda.",
+      "pt-BR": "Converta a medida da cintura com 1 polegada = 2,54 cm. O número W do jeans pode diferir da medida do corpo conforme a marca e a modelagem. Compare com a tabela da peça.",
+      "zh-CN": "按 1 英寸等于 2.54 厘米换算腰围。牛仔裤标签上的 W 尺码可能因品牌和版型而与实测腰围不同，请对照商品尺码表。"
+    },
+    "fields": [
+      {
+        "id": "waist",
+        "label": {
+          "ko": "허리둘레",
+          "en": "Waist circumference",
+          "ja": "ウエスト周囲",
+          "es": "Contorno de cintura",
+          "pt-BR": "Circunferência da cintura",
+          "zh-CN": "腰围"
+        },
+        "value": 32,
+        "type": "number",
+        "min": 0.1,
+        "max": 500
+      },
+      {
+        "id": "unit",
+        "label": {
+          "ko": "측정 단위",
+          "en": "Measurement unit",
+          "ja": "計測単位",
+          "es": "Unidad de medida",
+          "pt-BR": "Unidade de medida",
+          "zh-CN": "测量单位"
+        },
+        "value": "in",
+        "type": "select",
+        "options": [
+          {
+            "value": "cm",
+            "label": {
+              "ko": "cm",
+              "en": "cm",
+              "ja": "cm",
+              "es": "cm",
+              "pt-BR": "cm",
+              "zh-CN": "cm"
+            }
+          },
+          {
+            "value": "in",
+            "label": {
+              "ko": "in",
+              "en": "in",
+              "ja": "in",
+              "es": "in",
+              "pt-BR": "in",
+              "zh-CN": "in"
+            }
+          }
+        ]
+      }
+    ],
+    "results": [
+      {
+        "id": "centimeters",
+        "label": {
+          "ko": "센티미터",
+          "en": "Centimeters",
+          "ja": "センチメートル",
+          "es": "Centímetros",
+          "pt-BR": "Centímetros",
+          "zh-CN": "厘米"
+        },
+        "unit": "cm"
+      },
+      {
+        "id": "inches",
+        "label": {
+          "ko": "인치",
+          "en": "Inches",
+          "ja": "インチ",
+          "es": "Pulgadas",
+          "pt-BR": "Polegadas",
+          "zh-CN": "英寸"
+        },
+        "unit": "in"
+      }
+    ],
+    "aliases": [
+      "허리 32인치 cm",
+      "바지 허리 인치 센티미터",
+      "jeans waist inches to cm",
+      "ウエストインチ換算",
+      "cintura en pulgadas a cm",
+      "cintura de calça em polegadas",
+      "裤腰英寸转厘米"
+    ],
+    "sources": [
+      {
+        "label": "Levi’s · Size guide",
+        "url": "https://www.levi.com/US/en_US/info/sizeguide"
+      }
+    ]
+  },
+  {
+    "id": 434,
+    "slug": "ring-size-calculator",
+    "title": {
+      "ko": "반지 사이즈 계산기",
+      "en": "Ring Size Calculator",
+      "ja": "指輪サイズ計算機",
+      "es": "Calculadora de talla de anillo",
+      "pt-BR": "Calculadora de tamanho de anel",
+      "zh-CN": "戒指尺寸计算器"
+    },
+    "note": {
+      "ko": "손가락 둘레나 맞는 반지의 안지름을 mm로 입력하세요. 한국 호수는 국내 가이드, US·EU는 Pandora 표에서 가장 가까운 값을 표시합니다. 반지 폭과 손가락 관절은 착용감에 영향을 줍니다.",
+      "en": "Enter your finger circumference or the inside diameter of a well-fitting ring in mm. The closest available sizes come from Korean guides for KR and Pandora for US and EU. Band width and knuckle size affect fit.",
+      "ja": "指周りか、合う指輪の内径をmmで入力します。韓国号数は韓国の資料、US・EUはPandoraの表で近いサイズを表示します。リング幅や関節の大きさでフィットは変わります。",
+      "es": "Introduce en mm el contorno del dedo o el diámetro interior de un anillo que te quede bien. Busca la talla más cercana en guías coreanas para KR y en Pandora para US y EU. El ancho del aro y el nudillo influyen en el ajuste.",
+      "pt-BR": "Informe em mm a volta do dedo ou o diâmetro interno de um anel que sirva. O resultado busca o tamanho mais próximo nos guias coreanos para KR e na Pandora para US e EU. A largura do aro e a junta do dedo podem alterar o ajuste.",
+      "zh-CN": "输入手指周长或合适戒指的内径，单位为毫米。韩国号数参考韩国尺码指南，美码和欧码参考 Pandora 尺码表。戒圈宽度和指关节大小也会影响佩戴感。"
+    },
+    "fields": [
+      {
+        "id": "measure",
+        "label": {
+          "ko": "측정 방법",
+          "en": "Measurement type",
+          "ja": "測り方",
+          "es": "Tipo de medida",
+          "pt-BR": "Tipo de medida",
+          "zh-CN": "测量方式"
+        },
+        "value": "circumference",
+        "type": "select",
+        "options": [
+          {
+            "value": "circumference",
+            "label": {
+              "ko": "손가락 둘레",
+              "en": "Finger circumference",
+              "ja": "指周り",
+              "es": "Contorno del dedo",
+              "pt-BR": "Circunferência do dedo",
+              "zh-CN": "手指周长"
+            }
+          },
+          {
+            "value": "diameter",
+            "label": {
+              "ko": "반지 안지름",
+              "en": "Ring inside diameter",
+              "ja": "リング内径",
+              "es": "Diámetro interior",
+              "pt-BR": "Diâmetro interno",
+              "zh-CN": "戒指内径"
+            }
+          }
+        ]
+      },
+      {
+        "id": "value",
+        "label": {
+          "ko": "실측값 (mm)",
+          "en": "Measured size (mm)",
+          "ja": "実測値 (mm)",
+          "es": "Medida (mm)",
+          "pt-BR": "Medida (mm)",
+          "zh-CN": "实测值（mm）"
+        },
+        "value": 54,
+        "type": "number",
+        "min": 5,
+        "max": 120
+      }
+    ],
+    "results": [
+      {
+        "id": "kr",
+        "label": {
+          "ko": "한국 반지 호수",
+          "en": "Korean ring size",
+          "ja": "韓国の号数",
+          "es": "Talla coreana de anillo",
+          "pt-BR": "Aro coreano",
+          "zh-CN": "韩国戒指号数"
+        }
+      },
+      {
+        "id": "us",
+        "label": {
+          "ko": "Pandora US",
+          "en": "Pandora US",
+          "ja": "Pandora US",
+          "es": "Pandora US",
+          "pt-BR": "Pandora US",
+          "zh-CN": "Pandora US"
+        }
+      },
+      {
+        "id": "eu",
+        "label": {
+          "ko": "Pandora EU",
+          "en": "Pandora EU",
+          "ja": "Pandora EU",
+          "es": "Pandora EU",
+          "pt-BR": "Pandora EU",
+          "zh-CN": "Pandora EU"
+        }
+      },
+      {
+        "id": "circumference",
+        "label": {
+          "ko": "둘레",
+          "en": "Circumference",
+          "ja": "周囲",
+          "es": "Circunferencia",
+          "pt-BR": "Circunferência",
+          "zh-CN": "周长"
+        },
+        "unit": "mm"
+      }
+    ],
+    "aliases": [
+      "반지 호수 계산",
+      "반지 지름 손가락 둘레",
+      "ring size chart circumference diameter",
+      "指輪号数",
+      "talla de anillo por diámetro",
+      "aro de anel pela circunferência",
+      "戒指号数手指周长"
+    ],
+    "sources": [
+      {
+        "label": "Pandora · Ring size guide",
+        "url": "https://us.pandora.net/en/guide-size-rings/guide-size-rings.html"
+      },
+      {
+        "label": {
+          "ko": "서울주얼리지원센터 · 반지호수 검사차트",
+          "en": "Seoul Jewelry Support Center · Ring diameter chart",
+          "ja": "ソウルジュエリー支援センター · リング内径表",
+          "es": "Centro de Joyería de Seúl · Diámetros de anillos",
+          "pt-BR": "Centro de Joalheria de Seul · Diâmetros de anéis",
+          "zh-CN": "首尔珠宝支援中心 · 戒指内径表"
+        },
+        "url": "https://12pearl.co.kr/file_data/w12pearl/2024/04/15/0836a978e3ec70d2fce1fbafd28f7d64.pdf"
+      },
+      {
+        "label": {
+          "ko": "포카라 · 손가락 둘레표",
+          "en": "Pocara · Finger circumference chart",
+          "ja": "Pocara · 指周り表",
+          "es": "Pocara · Contornos de dedo",
+          "pt-BR": "Pocara · Circunferência do dedo",
+          "zh-CN": "Pocara · 手指周长表"
+        },
+        "url": "https://www.pocara.co.kr/shopinfo/sizing-view.html?product_no=740"
+      }
+    ]
+  },
+  {
+    "id": 435,
+    "slug": "bra-size-calculator",
+    "title": {
+      "ko": "브래지어 사이즈 계산기",
+      "en": "Bra Size Calculator",
+      "ja": "ブラジャーサイズ計算機",
+      "es": "Calculadora de talla de sujetador",
+      "pt-BR": "Calculadora de tamanho de sutiã",
+      "zh-CN": "文胸尺码计算器"
+    },
+    "note": {
+      "ko": "밑가슴과 가슴의 가장 넓은 부분을 재세요. Bare Necessities 자체 브랜드의 미국식 표(밴드 28–48, 컵 A–K)를 참고합니다. 같은 표기라도 밴드의 신축성과 컵 모양은 제품마다 다릅니다.",
+      "en": "Measure your snug underbust and fullest bust. This uses the Bare Necessities private-label US chart for bands 28–48 and cups A–K. Band stretch and cup shape vary by style.",
+      "ja": "アンダーバストと胸の最も高い位置を測ります。Bare Necessitiesの自社ブランドの米国表記（バンド28–48、カップA–K）を基準とします。同じ表記でも伸びやカップ形状は商品ごとに異なります。",
+      "es": "Mide el contorno bajo el busto y en su parte más amplia. El cálculo sigue la tabla estadounidense de la marca propia Bare Necessities, con bandas 28–48 y copas A–K. La elasticidad y la forma varían según el modelo.",
+      "pt-BR": "Meça abaixo do busto e na parte mais cheia do busto. O cálculo usa a tabela americana da marca própria Bare Necessities, com faixas 28–48 e bojos A–K. A elasticidade e o formato variam conforme o modelo.",
+      "zh-CN": "测量下胸围和胸部最丰满处的上胸围。结果参考 Bare Necessities 自有品牌的美国尺码表，涵盖 28–48 底围和 A–K 罩杯。不同款式的弹性和杯型会影响实际穿着。"
+    },
+    "fields": [
+      {
+        "id": "underbust",
+        "label": {
+          "ko": "밑가슴둘레",
+          "en": "Underbust",
+          "ja": "アンダーバスト",
+          "es": "Contorno bajo el busto",
+          "pt-BR": "Medida abaixo do busto",
+          "zh-CN": "下胸围"
+        },
+        "value": 86.36,
+        "type": "number",
+        "min": 0.1,
+        "max": 500
+      },
+      {
+        "id": "bust",
+        "label": {
+          "ko": "가슴둘레 (가장 넓은 부분)",
+          "en": "Fullest bust circumference",
+          "ja": "トップバスト",
+          "es": "Contorno en la parte más amplia del busto",
+          "pt-BR": "Circunferência na parte mais cheia do busto",
+          "zh-CN": "上胸围（最丰满处）"
+        },
+        "value": 93.98,
+        "type": "number",
+        "min": 0.1,
+        "max": 500
+      },
+      {
+        "id": "unit",
+        "label": {
+          "ko": "측정 단위",
+          "en": "Measurement unit",
+          "ja": "計測単位",
+          "es": "Unidad de medida",
+          "pt-BR": "Unidade de medida",
+          "zh-CN": "测量单位"
+        },
+        "value": "cm",
+        "type": "select",
+        "options": [
+          {
+            "value": "cm",
+            "label": {
+              "ko": "cm",
+              "en": "cm",
+              "ja": "cm",
+              "es": "cm",
+              "pt-BR": "cm",
+              "zh-CN": "cm"
+            }
+          },
+          {
+            "value": "in",
+            "label": {
+              "ko": "in",
+              "en": "in",
+              "ja": "in",
+              "es": "in",
+              "pt-BR": "in",
+              "zh-CN": "in"
+            }
+          }
+        ]
+      }
+    ],
+    "results": [
+      {
+        "id": "band",
+        "label": {
+          "ko": "밴드 (US)",
+          "en": "US band",
+          "ja": "USバンド",
+          "es": "Banda US",
+          "pt-BR": "Faixa US",
+          "zh-CN": "美国底围码"
+        }
+      },
+      {
+        "id": "cup",
+        "label": {
+          "ko": "컵 (US)",
+          "en": "US cup",
+          "ja": "USカップ",
+          "es": "Copa US",
+          "pt-BR": "Bojo US",
+          "zh-CN": "美国罩杯"
+        }
+      },
+      {
+        "id": "size",
+        "label": {
+          "ko": "미국식 참고 사이즈",
+          "en": "Reference US size",
+          "ja": "米国表記の目安",
+          "es": "Talla US orientativa",
+          "pt-BR": "Tamanho US de referência",
+          "zh-CN": "参考美国尺码"
+        }
+      }
+    ],
+    "aliases": [
+      "브라 사이즈 계산",
+      "밑가슴 윗가슴 컵 사이즈",
+      "bra band and cup size calculator",
+      "ブラカップ計算",
+      "talla de sostén y copa",
+      "tamanho de sutiã e taça",
+      "胸罩罩杯尺寸"
+    ],
+    "sources": [
+      {
+        "label": "Bare Necessities · Private label measurement chart",
+        "url": "https://www.barenecessities.com/pages/private-label-how-to-measure"
+      }
+    ]
+  },
+  {
+    "id": 436,
+    "slug": "hat-size-calculator",
+    "title": {
+      "ko": "모자 사이즈 계산기",
+      "en": "Hat Size Calculator",
+      "ja": "帽子サイズ計算機",
+      "es": "Calculadora de talla de gorra",
+      "pt-BR": "Calculadora de tamanho de boné",
+      "zh-CN": "帽子尺码计算器"
+    },
+    "note": {
+      "ko": "눈썹과 귀 위로 줄자를 둘러 머리둘레를 재세요. New Era 59FIFTY 표의 55.8–63.5cm 구간을 쓰며, 중간 치수는 표의 다음 큰 사이즈를 표시합니다.",
+      "en": "Measure around your head just above your eyebrows and ears. This uses the New Era 59FIFTY chart from 55.8 to 63.5 cm and goes up a size when a measurement falls between rows.",
+      "ja": "眉と耳の少し上にメジャーを回して頭囲を測ります。New Era 59FIFTYの55.8〜63.5cmを対象とし、中間の寸法は表の一つ上を表示します。",
+      "es": "Mide el contorno por encima de las cejas y las orejas. La tabla New Era 59FIFTY cubre de 55,8 a 63,5 cm y la calculadora elige la talla superior entre dos medidas.",
+      "pt-BR": "Meça a cabeça logo acima das sobrancelhas e das orelhas. A tabela New Era 59FIFTY cobre de 55,8 a 63,5 cm. Entre dois tamanhos, o resultado mostra o maior.",
+      "zh-CN": "从眉毛和耳朵上方绕一圈测量头围。采用 New Era 59FIFTY 的 55.8–63.5 厘米尺码表，介于相邻两码时显示较大的一码。"
+    },
+    "fields": [
+      {
+        "id": "head",
+        "label": {
+          "ko": "머리둘레",
+          "en": "Head circumference",
+          "ja": "頭囲",
+          "es": "Contorno de cabeza",
+          "pt-BR": "Circunferência da cabeça",
+          "zh-CN": "头围"
+        },
+        "value": 58,
+        "type": "number",
+        "min": 0.1,
+        "max": 500
+      },
+      {
+        "id": "unit",
+        "label": {
+          "ko": "측정 단위",
+          "en": "Measurement unit",
+          "ja": "計測単位",
+          "es": "Unidad de medida",
+          "pt-BR": "Unidade de medida",
+          "zh-CN": "测量单位"
+        },
+        "value": "cm",
+        "type": "select",
+        "options": [
+          {
+            "value": "cm",
+            "label": {
+              "ko": "cm",
+              "en": "cm",
+              "ja": "cm",
+              "es": "cm",
+              "pt-BR": "cm",
+              "zh-CN": "cm"
+            }
+          },
+          {
+            "value": "in",
+            "label": {
+              "ko": "in",
+              "en": "in",
+              "ja": "in",
+              "es": "in",
+              "pt-BR": "in",
+              "zh-CN": "in"
+            }
+          }
+        ]
+      }
+    ],
+    "results": [
+      {
+        "id": "hat",
+        "label": {
+          "ko": "59FIFTY 참고 사이즈",
+          "en": "59FIFTY reference size",
+          "ja": "59FIFTYの目安サイズ",
+          "es": "Talla 59FIFTY orientativa",
+          "pt-BR": "Tamanho 59FIFTY de referência",
+          "zh-CN": "59FIFTY 参考尺码"
+        }
+      },
+      {
+        "id": "centimeters",
+        "label": {
+          "ko": "센티미터",
+          "en": "Centimeters",
+          "ja": "センチメートル",
+          "es": "Centímetros",
+          "pt-BR": "Centímetros",
+          "zh-CN": "厘米"
+        },
+        "unit": "cm"
+      },
+      {
+        "id": "inches",
+        "label": {
+          "ko": "인치",
+          "en": "Inches",
+          "ja": "インチ",
+          "es": "Pulgadas",
+          "pt-BR": "Polegadas",
+          "zh-CN": "英寸"
+        },
+        "unit": "in"
+      }
+    ],
+    "aliases": [
+      "머리둘레 모자 호수",
+      "뉴에라 피티드 사이즈",
+      "fitted cap size converter",
+      "帽子頭囲サイズ",
+      "gorra talla perímetro",
+      "tamanho boné New Era",
+      "头围帽码"
+    ],
+    "sources": [
+      {
+        "label": "New Era · Fitted caps sizing chart",
+        "url": "https://www.neweracap.com/pages/sizing-chart"
+      }
+    ]
+  },
+  {
+    "id": 437,
+    "slug": "belt-size-calculator",
+    "title": {
+      "ko": "벨트 사이즈 계산기",
+      "en": "Belt Size Calculator",
+      "ja": "ベルトサイズ計算機",
+      "es": "Calculadora de talla de cinturón",
+      "pt-BR": "Calculadora de tamanho de cinto",
+      "zh-CN": "腰带尺寸计算器"
+    },
+    "note": {
+      "ko": "즐겨 쓰는 벨트는 버클의 핀 기준점부터 평소 쓰는 구멍까지 재세요. 허리둘레로 계산할 때만 옷 두께 등에 필요한 여유를 더하며, 구매할 때는 제조사의 구멍 기준을 확인하세요.",
+      "en": "Measure a favorite belt from the buckle pin to the hole you use. Add any extra room for clothing only when measuring around your waist. Confirm the maker’s hole-based sizing before ordering.",
+      "ja": "使い慣れたベルトはバックルのピンの付け根から普段使う穴までを測ります。ウエスト周囲で測る場合だけ衣類などの余裕を加えます。購入前にメーカーの採寸基準を確認してください。",
+      "es": "Mide un cinturón que te quede bien desde el pasador de la hebilla hasta el agujero que usas. Si mides tu cintura, añade la holgura que necesites por la ropa. Comprueba dónde mide el fabricante.",
+      "pt-BR": "Use a distância do pino da fivela ao furo que você usa no cinto. Se estiver medindo o corpo, acrescente a folga que a roupa pede. Veja como a marca mede até o furo antes de comprar.",
+      "zh-CN": "可测量常用腰带从扣针基准点到常用孔的距离。用腰围计算时可另加衣物所需余量。购买前请核对品牌采用的孔位测量方法。"
+    },
+    "fields": [
+      {
+        "id": "method",
+        "label": {
+          "ko": "측정 방법",
+          "en": "Measurement method",
+          "ja": "採寸方法",
+          "es": "Método de medición",
+          "pt-BR": "Como você mediu",
+          "zh-CN": "测量方式"
+        },
+        "value": "waist",
+        "type": "select",
+        "options": [
+          {
+            "value": "waist",
+            "label": {
+              "ko": "벨트 위치의 허리둘레",
+              "en": "Circumference where the belt sits",
+              "ja": "ベルトを通す位置の胴囲",
+              "es": "Contorno donde llevas el cinturón",
+              "pt-BR": "Circunferência onde o cinto fica",
+              "zh-CN": "佩戴位置的腰围"
+            }
+          },
+          {
+            "value": "belt",
+            "label": {
+              "ko": "기존 벨트의 버클부터 사용 구멍까지",
+              "en": "Buckle to current belt hole",
+              "ja": "バックルから使用穴まで",
+              "es": "De la hebilla al agujero que usas",
+              "pt-BR": "Da fivela ao furo usado",
+              "zh-CN": "现用腰带的扣针到常用孔"
+            }
+          }
+        ]
+      },
+      {
+        "id": "value",
+        "label": {
+          "ko": "실측 길이 (cm)",
+          "en": "Measured length (cm)",
+          "ja": "実測値 (cm)",
+          "es": "Longitud medida (cm)",
+          "pt-BR": "Comprimento medido (cm)",
+          "zh-CN": "实测长度（cm）"
+        },
+        "value": 82,
+        "type": "number",
+        "min": 20,
+        "max": 300
+      },
+      {
+        "id": "allowance",
+        "label": {
+          "ko": "허리둘레로 잴 때 추가 여유 (cm)",
+          "en": "Extra room for waist measurements (cm)",
+          "ja": "胴囲測定時のゆとり (cm)",
+          "es": "Holgura si mediste la cintura (cm)",
+          "pt-BR": "Folga se você mediu a cintura (cm)",
+          "zh-CN": "按腰围测量时的额外余量（cm）"
+        },
+        "value": 0,
+        "type": "number",
+        "min": 0,
+        "max": 20
+      }
+    ],
+    "results": [
+      {
+        "id": "target",
+        "label": {
+          "ko": "버클에서 쓸 구멍까지",
+          "en": "Target buckle-to-hole length",
+          "ja": "バックルから穴までの目安",
+          "es": "Longitud de hebilla a agujero",
+          "pt-BR": "Distância da fivela ao furo",
+          "zh-CN": "扣针到目标孔的长度"
+        },
+        "unit": "cm"
+      },
+      {
+        "id": "inches",
+        "label": {
+          "ko": "인치",
+          "en": "Inches",
+          "ja": "インチ",
+          "es": "Pulgadas",
+          "pt-BR": "Polegadas",
+          "zh-CN": "英寸"
+        },
+        "unit": "in"
+      }
+    ],
+    "aliases": [
+      "허리 사이즈 벨트 길이",
+      "벨트 중간 구멍 길이",
+      "belt sizing buckle to hole",
+      "ベルト穴の長さ",
+      "medida cinturón hebilla a agujero",
+      "tamanho do cinto até o furo",
+      "腰带中孔长度"
+    ],
+    "sources": [
+      {
+        "label": "Hermès · Belt size guide",
+        "url": "https://www.hermes.com/dk/en/faq/products/size-guide/"
+      }
+    ]
+  },
+  {
+    "id": 438,
+    "slug": "watch-size-guide",
+    "title": {
+      "ko": "손목둘레 시계 사이즈 가이드",
+      "en": "Watch Size Guide by Wrist Circumference",
+      "ja": "手首周りと腕時計サイズの目安",
+      "es": "Guía de tamaño de reloj por muñeca",
+      "pt-BR": "Guia de tamanho de relógio pelo pulso",
+      "zh-CN": "按手腕尺寸选表指南"
+    },
+    "note": {
+      "ko": "손목둘레는 스트랩 표와 비교하고, 손목 위쪽의 평평한 폭은 시계의 위아래 러그 끝 사이 길이와 대조하세요. 남는 폭이 음수면 러그가 손목 양끝을 넘을 수 있습니다.",
+      "en": "Use wrist circumference with the strap chart and compare the flat top width of your wrist with the watch’s lug-to-lug length. Negative clearance means the lugs may extend past your wrist.",
+      "ja": "手首周りはベルトの適合範囲と照らし、手首上面の幅は時計のラグ先端間の長さと比べます。余裕がマイナスならラグが手首から出る可能性があります。",
+      "es": "Compara el contorno de tu muñeca con la tabla de la correa y el ancho de su parte superior con la distancia entre los extremos de las asas del reloj. Un margen negativo indica que las asas podrían sobresalir.",
+      "pt-BR": "Compare a volta do pulso com a tabela da pulseira e a largura da parte de cima com a medida de uma ponta à outra das asas da caixa. Uma folga negativa indica que as asas podem passar das bordas do pulso.",
+      "zh-CN": "腕围用于核对表带尺寸，手腕上侧的平直宽度用于对照表耳两端之间的长度。余量为负时，表耳可能超出手腕边缘。"
+    },
+    "fields": [
+      {
+        "id": "wrist",
+        "label": {
+          "ko": "손목둘레 (mm)",
+          "en": "Wrist circumference (mm)",
+          "ja": "手首周り (mm)",
+          "es": "Contorno de muñeca (mm)",
+          "pt-BR": "Circunferência do pulso (mm)",
+          "zh-CN": "腕围（mm）"
+        },
+        "value": 170,
+        "type": "number",
+        "min": 60,
+        "max": 350
+      },
+      {
+        "id": "width",
+        "label": {
+          "ko": "손목 위쪽의 평평한 폭 (mm)",
+          "en": "Flat width across top of wrist (mm)",
+          "ja": "手首上面の幅 (mm)",
+          "es": "Ancho de la parte superior de la muñeca (mm)",
+          "pt-BR": "Largura da parte superior do pulso (mm)",
+          "zh-CN": "手腕上侧平直宽度（mm）"
+        },
+        "value": 55,
+        "type": "number",
+        "min": 15,
+        "max": 175
+      },
+      {
+        "id": "watch",
+        "label": {
+          "ko": "시계 러그 끝 사이 길이 (mm)",
+          "en": "Watch lug-to-lug length (mm)",
+          "ja": "ラグ先端間の長さ (mm)",
+          "es": "Distancia entre los extremos de las asas (mm)",
+          "pt-BR": "Distância entre as pontas das asas (mm)",
+          "zh-CN": "表耳两端间距（mm）"
+        },
+        "value": 47,
+        "type": "number",
+        "min": 10,
+        "max": 120
+      }
+    ],
+    "results": [
+      {
+        "id": "wristInches",
+        "label": {
+          "ko": "손목둘레",
+          "en": "Wrist circumference",
+          "ja": "手首周り",
+          "es": "Contorno de muñeca",
+          "pt-BR": "Circunferência do pulso",
+          "zh-CN": "腕围"
+        },
+        "unit": "in"
+      },
+      {
+        "id": "faceRatio",
+        "label": {
+          "ko": "손목 폭 대비 러그 길이",
+          "en": "Lug-to-lug as share of wrist width",
+          "ja": "手首幅に占めるラグ間の割合",
+          "es": "Longitud entre asas respecto al ancho de muñeca",
+          "pt-BR": "Medida entre asas em relação à largura do pulso",
+          "zh-CN": "表耳间距占腕宽的比例"
+        },
+        "unit": "%"
+      },
+      {
+        "id": "clearance",
+        "label": {
+          "ko": "손목 위에 남는 폭",
+          "en": "Width remaining across wrist",
+          "ja": "手首幅の余裕",
+          "es": "Margen de ancho en la muñeca",
+          "pt-BR": "Folga na largura do pulso",
+          "zh-CN": "腕宽余量"
+        },
+        "unit": "mm"
+      }
+    ],
+    "aliases": [
+      "손목둘레 시계 크기",
+      "러그 투 러그 손목 폭",
+      "watch lug-to-lug wrist fit",
+      "腕時計ラグ幅",
+      "reloj tamaño de muñeca",
+      "relógio lug to lug pulso",
+      "手表表耳手腕宽度"
+    ],
+    "sources": [
+      {
+        "label": "Apple · Band fit and model compatibility",
+        "url": "https://support.apple.com/en-euro/guide/watch/apd3cc13d48f/watchos"
+      }
+    ]
+  },
+  {
+    "id": 439,
+    "slug": "necklace-length-guide",
+    "title": {
+      "ko": "목걸이 길이 가이드",
+      "en": "Necklace Length Guide",
+      "ja": "ネックレスの長さガイド",
+      "es": "Guía de longitud de collar",
+      "pt-BR": "Guia de comprimento de colar",
+      "zh-CN": "项链长度指南"
+    },
+    "note": {
+      "ko": "목둘레와 체인 길이의 차이를 비교하세요. 차이는 길이 여유이고 목걸이가 내려오는 높이와는 다릅니다. 같은 길이의 끈을 목에 둘러 펜던트 위치를 가늠해 보세요.",
+      "en": "Compare neck circumference with chain length. The difference is extra length around the neck. Use a string of the same length to see where the necklace and pendant may sit.",
+      "ja": "首周りとチェーンの長さを比べます。差は首周りに対する長さの余裕です。同じ長さのひもを当てて、チェーンやペンダントの位置を見てください。",
+      "es": "Compara el contorno del cuello con la longitud de la cadena. La diferencia indica la holgura. Rodea el cuello con un cordón de la misma longitud para ver dónde quedaría el colgante.",
+      "pt-BR": "Compare a volta do pescoço com o comprimento da corrente. A diferença indica a folga. Use um barbante do mesmo tamanho para descobrir onde a corrente e o pingente vão ficar.",
+      "zh-CN": "比较颈围和项链长度，两者相差的数值是长度余量。用同样长度的细绳围在颈部，可大致判断链条和吊坠的位置。"
+    },
+    "fields": [
+      {
+        "id": "neck",
+        "label": {
+          "ko": "목둘레",
+          "en": "Neck circumference",
+          "ja": "首周り",
+          "es": "Contorno del cuello",
+          "pt-BR": "Circunferência do pescoço",
+          "zh-CN": "颈围"
+        },
+        "value": 36,
+        "type": "number",
+        "min": 0.1,
+        "max": 500
+      },
+      {
+        "id": "chain",
+        "label": {
+          "ko": "체인 길이",
+          "en": "Chain length",
+          "ja": "チェーンの長さ",
+          "es": "Longitud de la cadena",
+          "pt-BR": "Comprimento da corrente",
+          "zh-CN": "链条长度"
+        },
+        "value": 45,
+        "type": "number",
+        "min": 0.1,
+        "max": 500
+      },
+      {
+        "id": "unit",
+        "label": {
+          "ko": "측정 단위",
+          "en": "Measurement unit",
+          "ja": "計測単位",
+          "es": "Unidad de medida",
+          "pt-BR": "Unidade de medida",
+          "zh-CN": "测量单位"
+        },
+        "value": "cm",
+        "type": "select",
+        "options": [
+          {
+            "value": "cm",
+            "label": {
+              "ko": "cm",
+              "en": "cm",
+              "ja": "cm",
+              "es": "cm",
+              "pt-BR": "cm",
+              "zh-CN": "cm"
+            }
+          },
+          {
+            "value": "in",
+            "label": {
+              "ko": "in",
+              "en": "in",
+              "ja": "in",
+              "es": "in",
+              "pt-BR": "in",
+              "zh-CN": "in"
+            }
+          }
+        ]
+      }
+    ],
+    "results": [
+      {
+        "id": "centimeters",
+        "label": {
+          "ko": "센티미터",
+          "en": "Centimeters",
+          "ja": "センチメートル",
+          "es": "Centímetros",
+          "pt-BR": "Centímetros",
+          "zh-CN": "厘米"
+        },
+        "unit": "cm"
+      },
+      {
+        "id": "inches",
+        "label": {
+          "ko": "인치",
+          "en": "Inches",
+          "ja": "インチ",
+          "es": "Pulgadas",
+          "pt-BR": "Polegadas",
+          "zh-CN": "英寸"
+        },
+        "unit": "in"
+      },
+      {
+        "id": "clearance",
+        "label": {
+          "ko": "목둘레보다 긴 길이",
+          "en": "Length over neck circumference",
+          "ja": "首周りに対する長さの余裕",
+          "es": "Longitud por encima del contorno del cuello",
+          "pt-BR": "Comprimento além da volta do pescoço",
+          "zh-CN": "相对颈围的长度余量"
+        },
+        "unit": "cm"
+      }
+    ],
+    "aliases": [
+      "목걸이 길이 비교",
+      "목둘레 체인 길이",
+      "necklace chain length comparison",
+      "ネックレスチェーンの長さ",
+      "largo del collar",
+      "comprimento de corrente",
+      "项链长短对比"
+    ],
+    "sources": [
+      {
+        "label": "Tiffany & Co. · Necklace and pendant size guide",
+        "url": "https://www.tiffany.com/client-services/size-guide/necklaces-pendants-size.html"
+      }
+    ]
+  },
+  {
+    "id": 440,
+    "slug": "cost-per-wear-calculator",
+    "title": {
+      "ko": "옷 착용당 비용 계산기",
+      "en": "Cost per Wear Calculator",
+      "ja": "服の1回あたり着用コスト計算機",
+      "es": "Calculadora del costo por uso de ropa",
+      "pt-BR": "Calculadora de custo por uso de roupa",
+      "zh-CN": "衣物单次穿着成本计算器"
+    },
+    "note": {
+      "ko": "구매가에 관리비를 더하고 재판매 수입을 빼서 착용 횟수로 나눕니다. 모든 금액에 같은 통화를 사용하고, 추정치끼리 비교한다면 같은 기간을 기준으로 잡으세요.",
+      "en": "Add care costs to the purchase price, subtract resale proceeds, then divide by wears. Use one currency and compare estimates over the same period.",
+      "ja": "購入価格に手入れ代を足し、売却収入を引いて着用回数で割ります。通貨をそろえ、推定値を比較する場合は期間も合わせてください。",
+      "es": "Suma el mantenimiento al precio de compra, resta el ingreso por reventa y divide entre las veces que la usas. Introduce todos los importes en una moneda y compara plazos iguales.",
+      "pt-BR": "Some o gasto com cuidados ao preço, desconte o valor de revenda e divida pelo número de usos. Use a mesma moeda em todos os valores e o mesmo período ao comparar estimativas.",
+      "zh-CN": "将买价加上护理支出，扣除转卖收入，再除以穿着次数。统一金额的币种，比较不同衣物时也要统一估算周期。"
+    },
+    "fields": [
+      {
+        "id": "price",
+        "label": {
+          "ko": "구매 가격",
+          "en": "Purchase price",
+          "ja": "購入価格",
+          "es": "Precio de compra",
+          "pt-BR": "Preço de compra",
+          "zh-CN": "购买价格"
+        },
+        "value": 100,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000.0
+      },
+      {
+        "id": "care",
+        "label": {
+          "ko": "관리비 합계",
+          "en": "Total care cost",
+          "ja": "手入れ代の合計",
+          "es": "Costo total de cuidado",
+          "pt-BR": "Gasto total com cuidados",
+          "zh-CN": "护理总成本"
+        },
+        "value": 10,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000.0
+      },
+      {
+        "id": "resale",
+        "label": {
+          "ko": "재판매 수입",
+          "en": "Resale proceeds",
+          "ja": "売却収入",
+          "es": "Ingreso por reventa",
+          "pt-BR": "Valor recebido na revenda",
+          "zh-CN": "转卖收入"
+        },
+        "value": 0,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000.0
+      },
+      {
+        "id": "wears",
+        "label": {
+          "ko": "착용 횟수",
+          "en": "Number of wears",
+          "ja": "着用回数",
+          "es": "Número de usos",
+          "pt-BR": "Número de usos",
+          "zh-CN": "穿着次数"
+        },
+        "value": 20,
+        "type": "number",
+        "min": 1,
+        "max": 1000000000.0,
+        "step": 1
+      }
+    ],
+    "results": [
+      {
+        "id": "total",
+        "label": {
+          "ko": "순비용",
+          "en": "Net cost",
+          "ja": "正味費用",
+          "es": "Costo neto",
+          "pt-BR": "Custo líquido",
+          "zh-CN": "净成本"
+        }
+      },
+      {
+        "id": "perWear",
+        "label": {
+          "ko": "한 번 착용당 비용",
+          "en": "Cost per wear",
+          "ja": "1回あたりの着用コスト",
+          "es": "Costo por uso",
+          "pt-BR": "Custo por uso",
+          "zh-CN": "单次穿着成本"
+        }
+      }
+    ],
+    "aliases": [
+      "옷 구매가 착용 횟수",
+      "착용당 가격",
+      "cost per wear clothing",
+      "着用1回の費用",
+      "precio por uso de ropa",
+      "custo de roupa por uso",
+      "买衣服穿一次成本"
+    ]
+  },
+  {
+    "id": 441,
+    "slug": "carbon-footprint-calculator",
+    "title": {
+      "ko": "생활 탄소발자국 계산기",
+      "en": "Household Carbon Footprint Calculator",
+      "ja": "家庭のカーボンフットプリント計算機",
+      "es": "Calculadora de huella de carbono del hogar",
+      "pt-BR": "Calculadora de pegada de carbono doméstica",
+      "zh-CN": "家庭碳足迹计算器"
+    },
+    "note": {
+      "ko": "같은 기간의 전력·운전·도시가스 사용에 각각 적용할 배출계수를 넣으세요. 사용량이 0인 항목은 계수를 비워도 됩니다. 결과는 세 항목만 합산하며 식단이나 항공은 포함하지 않습니다.",
+      "en": "Apply your own emissions factors to electricity, driving and natural gas for the same period. A zero-use category can have a blank factor. The total covers these three activities only.",
+      "ja": "同じ期間の電力・車の走行・都市ガスに、それぞれ該当する排出係数を入力します。使用量ゼロの項目では係数を省けます。合計の対象はこの3項目です。",
+      "es": "Aplica tus propios factores a la electricidad, la conducción y el gas natural del mismo período. Si el consumo es cero, puedes dejar su factor en blanco. El total cubre solo estas tres actividades.",
+      "pt-BR": "Informe os fatores aplicáveis ao consumo de eletricidade, à distância percorrida e ao gás natural no mesmo período. Com consumo zero, pode deixar o fator em branco. O total abrange essas três atividades.",
+      "zh-CN": "按同一时段填写用电、驾车、天然气使用量和相应排放因子。用量为零的项目可留空其因子。总量仅包括这三类活动。"
+    },
+    "fields": [
+      {
+        "id": "electricity",
+        "label": {
+          "ko": "전력 사용량 (kWh)",
+          "en": "Electricity used (kWh)",
+          "ja": "電力使用量 (kWh)",
+          "es": "Consumo eléctrico (kWh)",
+          "pt-BR": "Consumo de energia (kWh)",
+          "zh-CN": "用电量（kWh）"
+        },
+        "value": 250,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000.0
+      },
+      {
+        "id": "electricityFactor",
+        "label": {
+          "ko": "지역 전력 배출계수 (kg CO₂e/kWh)",
+          "en": "Applicable electricity factor (kg CO₂e/kWh)",
+          "ja": "該当する電力排出係数 (kg CO₂e/kWh)",
+          "es": "Factor eléctrico aplicable (kg CO₂e/kWh)",
+          "pt-BR": "Fator de emissão elétrico aplicável (kg CO₂e/kWh)",
+          "zh-CN": "适用的用电排放因子（kg CO₂e/kWh）"
+        },
+        "value": "",
+        "type": "number",
+        "min": 0,
+        "max": 1000000000.0,
+        "required": false
+      },
+      {
+        "id": "driving",
+        "label": {
+          "ko": "운전 거리 (km)",
+          "en": "Distance driven (km)",
+          "ja": "自動車走行距離 (km)",
+          "es": "Distancia recorrida en coche (km)",
+          "pt-BR": "Distância percorrida de carro (km)",
+          "zh-CN": "行驶距离（km）"
+        },
+        "value": 200,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000.0
+      },
+      {
+        "id": "drivingFactor",
+        "label": {
+          "ko": "운전 배출계수 (kg CO₂e/km)",
+          "en": "Driving emissions factor (kg CO₂e/km)",
+          "ja": "走行の排出係数 (kg CO₂e/km)",
+          "es": "Factor de conducción (kg CO₂e/km)",
+          "pt-BR": "Fator de emissão da condução (kg CO₂e/km)",
+          "zh-CN": "驾车排放因子（kg CO₂e/km）"
+        },
+        "value": "",
+        "type": "number",
+        "min": 0,
+        "max": 1000000000.0,
+        "required": false
+      },
+      {
+        "id": "gas",
+        "label": {
+          "ko": "도시가스 사용량 (m³)",
+          "en": "Natural gas used (m³)",
+          "ja": "都市ガス使用量 (m³)",
+          "es": "Gas natural consumido (m³)",
+          "pt-BR": "Gás natural consumido (m³)",
+          "zh-CN": "天然气用量（m³）"
+        },
+        "value": 15,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000.0
+      },
+      {
+        "id": "gasFactor",
+        "label": {
+          "ko": "가스 배출계수 (kg CO₂e/m³)",
+          "en": "Gas emissions factor (kg CO₂e/m³)",
+          "ja": "ガスの排出係数 (kg CO₂e/m³)",
+          "es": "Factor del gas (kg CO₂e/m³)",
+          "pt-BR": "Fator de emissão do gás (kg CO₂e/m³)",
+          "zh-CN": "天然气排放因子（kg CO₂e/m³）"
+        },
+        "value": "",
+        "type": "number",
+        "min": 0,
+        "max": 1000000000.0,
+        "required": false
+      }
+    ],
+    "results": [
+      {
+        "id": "electricityCO2",
+        "label": {
+          "ko": "전력에서 발생",
+          "en": "From electricity",
+          "ja": "電力由来",
+          "es": "De la electricidad",
+          "pt-BR": "Da eletricidade",
+          "zh-CN": "用电排放"
+        },
+        "unit": "kg CO₂e"
+      },
+      {
+        "id": "drivingCO2",
+        "label": {
+          "ko": "운전에서 발생",
+          "en": "From driving",
+          "ja": "自動車走行由来",
+          "es": "De la conducción",
+          "pt-BR": "Da condução",
+          "zh-CN": "驾车排放"
+        },
+        "unit": "kg CO₂e"
+      },
+      {
+        "id": "gasCO2",
+        "label": {
+          "ko": "가스에서 발생",
+          "en": "From natural gas",
+          "ja": "都市ガス由来",
+          "es": "Del gas natural",
+          "pt-BR": "Do gás natural",
+          "zh-CN": "天然气排放"
+        },
+        "unit": "kg CO₂e"
+      },
+      {
+        "id": "total",
+        "label": {
+          "ko": "세 항목 배출 합계",
+          "en": "Total for the three activities",
+          "ja": "3項目の排出量合計",
+          "es": "Emisiones totales de las tres actividades",
+          "pt-BR": "Total das três atividades",
+          "zh-CN": "三项活动排放总量"
+        },
+        "unit": "kg CO₂e"
+      },
+      {
+        "id": "tonnes",
+        "label": {
+          "ko": "미터톤 환산",
+          "en": "Metric tonnes",
+          "ja": "トン換算",
+          "es": "Toneladas métricas",
+          "pt-BR": "Toneladas métricas",
+          "zh-CN": "换算为公吨"
+        },
+        "unit": "t CO₂e"
+      }
+    ],
+    "aliases": [
+      "개인 탄소배출량 추정",
+      "생활 온실가스 합계",
+      "personal carbon footprint",
+      "家庭のCO2換算",
+      "huella de carbono personal",
+      "pegada de carbono pessoal",
+      "个人碳足迹"
+    ],
+    "sources": [
+      {
+        "label": "US EPA · Scope 1 and 2 inventory methods",
+        "url": "https://www.epa.gov/climateleadership/scopes-1-and-2-emissions-inventorying-and-guidance"
+      },
+      {
+        "label": "US EPA · GHG Emission Factors Hub",
+        "url": "https://www.epa.gov/climateleadership/ghg-emission-factors-hub"
+      }
+    ]
+  },
+  {
+    "id": 442,
+    "slug": "car-emissions-calculator",
+    "title": {
+      "ko": "자동차 탄소배출량 계산기",
+      "en": "Car CO₂ Emissions Calculator",
+      "ja": "自動車のCO₂排出量計算機",
+      "es": "Calculadora de emisiones de CO₂ del coche",
+      "pt-BR": "Calculadora de emissões de CO₂ do carro",
+      "zh-CN": "汽车二氧化碳排放计算器"
+    },
+    "note": {
+      "ko": "주행거리와 L/100km 연료소비율로 연료량을 구한 뒤, 해당 연료의 배기관 CO₂ 배출계수를 곱합니다. 연료 생산이나 차량 제조의 배출은 포함하지 않습니다.",
+      "en": "Use distance and fuel consumption in L/100 km to estimate liters burned, then apply the fuel’s tailpipe CO₂ factor. Fuel production and vehicle manufacturing are outside this estimate.",
+      "ja": "走行距離とL/100kmの燃料消費率から使用量を求め、その燃料の排気CO₂係数を掛けます。燃料の生産や車両製造の排出は対象外です。",
+      "es": "Estima los litros consumidos con la distancia y el consumo en L/100 km y aplica el factor de CO₂ del escape para tu combustible. La producción del combustible y del vehículo queda fuera.",
+      "pt-BR": "Estime os litros gastos pela distância e pelo consumo em L/100 km e aplique o fator de CO₂ no escapamento para seu combustível. A fabricação do carro e a produção do combustível ficam fora.",
+      "zh-CN": "用里程和每百公里油耗估算耗油量，再乘以相应燃料的尾气二氧化碳排放因子。结果不计燃料生产和车辆制造的排放。"
+    },
+    "fields": [
+      {
+        "id": "distance",
+        "label": {
+          "ko": "주행거리 (km)",
+          "en": "Trip distance (km)",
+          "ja": "走行距離 (km)",
+          "es": "Distancia del viaje (km)",
+          "pt-BR": "Distância percorrida (km)",
+          "zh-CN": "行驶距离（km）"
+        },
+        "value": 100,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000.0
+      },
+      {
+        "id": "consumption",
+        "label": {
+          "ko": "연료 소비율 (L/100km)",
+          "en": "Fuel consumption (L/100 km)",
+          "ja": "燃料消費率 (L/100 km)",
+          "es": "Consumo de combustible (L/100 km)",
+          "pt-BR": "Consumo de combustível (L/100 km)",
+          "zh-CN": "每百公里油耗（L/100 km）"
+        },
+        "value": 8,
+        "type": "number",
+        "min": 0,
+        "max": 500
+      },
+      {
+        "id": "factor",
+        "label": {
+          "ko": "연료별 배기관 배출계수 (kg CO₂/L)",
+          "en": "Fuel-specific tailpipe factor (kg CO₂/L)",
+          "ja": "燃料別の排気係数 (kg CO₂/L)",
+          "es": "Factor de escape del combustible (kg CO₂/L)",
+          "pt-BR": "Fator de escapamento do combustível (kg CO₂/L)",
+          "zh-CN": "对应燃料尾气排放因子（kg CO₂/L）"
+        },
+        "value": "",
+        "type": "number",
+        "min": 0,
+        "max": 1000000000.0
+      }
+    ],
+    "results": [
+      {
+        "id": "fuel",
+        "label": {
+          "ko": "연료 사용량",
+          "en": "Fuel used",
+          "ja": "燃料使用量",
+          "es": "Combustible consumido",
+          "pt-BR": "Combustível usado",
+          "zh-CN": "耗油量"
+        },
+        "unit": "L"
+      },
+      {
+        "id": "emissions",
+        "label": {
+          "ko": "주행 CO₂ 배출량",
+          "en": "Tailpipe CO₂ for the trip",
+          "ja": "走行時の排気CO₂",
+          "es": "CO₂ del escape durante el viaje",
+          "pt-BR": "CO₂ emitido no trajeto",
+          "zh-CN": "本次行驶尾气排放"
+        },
+        "unit": "kg CO₂"
+      },
+      {
+        "id": "gramsPerKm",
+        "label": {
+          "ko": "킬로미터당 배출량",
+          "en": "Emissions per kilometer",
+          "ja": "1kmあたりの排出量",
+          "es": "Emisiones por kilómetro",
+          "pt-BR": "Emissões por quilômetro",
+          "zh-CN": "每公里排放量"
+        },
+        "unit": "g CO₂/km"
+      }
+    ],
+    "aliases": [
+      "자동차 CO2 배출량",
+      "연비로 차량 배출량",
+      "car tailpipe emissions per km",
+      "自動車CO2走行",
+      "CO2 coche por km",
+      "emissão veicular por km",
+      "汽车每公里二氧化碳"
+    ],
+    "sources": [
+      {
+        "label": "US EPA · GHG Emission Factors Hub",
+        "url": "https://www.epa.gov/climateleadership/ghg-emission-factors-hub"
+      }
+    ]
+  },
+  {
+    "id": 443,
+    "slug": "electricity-carbon-emissions-calculator",
+    "title": {
+      "ko": "전력 사용 탄소배출량 계산기",
+      "en": "Electricity Carbon Emissions Calculator",
+      "ja": "電力使用の炭素排出量計算機",
+      "es": "Calculadora de emisiones por consumo eléctrico",
+      "pt-BR": "Calculadora de emissões do consumo de eletricidade",
+      "zh-CN": "用电碳排放计算器"
+    },
+    "note": {
+      "ko": "전기 사용량에 해당 전력의 배출계수를 곱합니다. 전기를 사용한 지역과 청구 기간에 맞는 계수를 선택하고, 계수 단위가 kg CO₂e/kWh인지 확인하세요.",
+      "en": "Multiply electricity use by an applicable emissions factor. Use a factor that matches the region and billing period and check that it is in kg CO₂e/kWh.",
+      "ja": "電力使用量に該当する排出係数を掛けます。使用地域と請求期間に合う係数を選び、単位がkg CO₂e/kWhであることを確認してください。",
+      "es": "Multiplica el consumo eléctrico por su factor de emisión. Usa el de la región y el período de facturación correspondientes, expresado en kg CO₂e/kWh.",
+      "pt-BR": "Multiplique o consumo de energia pelo fator de emissão aplicável. Use um fator compatível com a região e o período da conta, em kg CO₂e/kWh.",
+      "zh-CN": "用电量乘以适用的排放因子。请选择与用电地区和账单周期相符的因子，并核对单位是否为 kg CO₂e/kWh。"
+    },
+    "fields": [
+      {
+        "id": "energy",
+        "label": {
+          "ko": "전력 사용량 (kWh)",
+          "en": "Electricity used (kWh)",
+          "ja": "電力使用量 (kWh)",
+          "es": "Consumo eléctrico (kWh)",
+          "pt-BR": "Consumo de energia (kWh)",
+          "zh-CN": "用电量（kWh）"
+        },
+        "value": 300,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000.0
+      },
+      {
+        "id": "factor",
+        "label": {
+          "ko": "지역 전력 배출계수 (kg CO₂e/kWh)",
+          "en": "Applicable electricity factor (kg CO₂e/kWh)",
+          "ja": "該当する電力排出係数 (kg CO₂e/kWh)",
+          "es": "Factor eléctrico aplicable (kg CO₂e/kWh)",
+          "pt-BR": "Fator de emissão elétrico aplicável (kg CO₂e/kWh)",
+          "zh-CN": "适用的用电排放因子（kg CO₂e/kWh）"
+        },
+        "value": "",
+        "type": "number",
+        "min": 0,
+        "max": 1000000000.0
+      }
+    ],
+    "results": [
+      {
+        "id": "emissions",
+        "label": {
+          "ko": "온실가스 배출량",
+          "en": "Greenhouse gas emissions",
+          "ja": "温室効果ガス排出量",
+          "es": "Emisiones de gases de efecto invernadero",
+          "pt-BR": "Emissões de gases de efeito estufa",
+          "zh-CN": "温室气体排放量"
+        },
+        "unit": "kg CO₂e"
+      },
+      {
+        "id": "tonnes",
+        "label": {
+          "ko": "온실가스 배출량",
+          "en": "Greenhouse gas emissions",
+          "ja": "温室効果ガス排出量",
+          "es": "Emisiones de gases de efecto invernadero",
+          "pt-BR": "Emissões de gases de efeito estufa",
+          "zh-CN": "温室气体排放量"
+        },
+        "unit": "t CO₂e"
+      }
+    ],
+    "aliases": [
+      "전기 사용량 CO2 환산",
+      "전력 탄소 배출계수",
+      "electricity carbon calculator kWh to CO2",
+      "電力CO2換算",
+      "emisiones por kWh",
+      "eletricidade kWh para CO2",
+      "用电量转二氧化碳当量"
+    ],
+    "sources": [
+      {
+        "label": "US EPA · Scope 1 and 2 inventory methods",
+        "url": "https://www.epa.gov/climateleadership/scopes-1-and-2-emissions-inventorying-and-guidance"
+      },
+      {
+        "label": "US EPA · GHG Emission Factors Hub",
+        "url": "https://www.epa.gov/climateleadership/ghg-emission-factors-hub"
+      }
+    ]
+  },
+  {
+    "id": 444,
+    "slug": "shower-water-use-calculator",
+    "title": {
+      "ko": "샤워 물 사용량 계산기",
+      "en": "Shower Water Use Calculator",
+      "ja": "シャワーの使用水量計算機",
+      "es": "Calculadora de agua de la ducha",
+      "pt-BR": "Calculadora de consumo de água no banho",
+      "zh-CN": "淋浴用水量计算器"
+    },
+    "note": {
+      "ko": "샤워기 유량에 실제로 물을 틀어 둔 시간을 곱합니다. 한 번 사용할 때의 물량과 입력한 샤워 횟수 전체의 사용량을 확인할 수 있습니다.",
+      "en": "Multiply the flow rate by the time the water is running. See the water used for one shower and the total for the number of showers entered.",
+      "ja": "シャワーの流量に水を出していた時間を掛けます。1回あたりの水量と、入力した回数分の合計を確認できます。",
+      "es": "Multiplica el caudal por el tiempo que el agua está abierta. El resultado muestra el agua de una ducha y el total para el número de duchas indicado.",
+      "pt-BR": "Multiplique a vazão pelo tempo em que a água fica aberta. Veja o volume de um banho e o total para a quantidade de banhos informada.",
+      "zh-CN": "用喷头流量乘以实际开水时间。结果包括单次淋浴水量和输入次数对应的总用水量。"
+    },
+    "fields": [
+      {
+        "id": "flow",
+        "label": {
+          "ko": "샤워기 유량 (L/min)",
+          "en": "Shower flow rate (L/min)",
+          "ja": "シャワーの流量 (L/min)",
+          "es": "Caudal de la ducha (L/min)",
+          "pt-BR": "Vazão do chuveiro (L/min)",
+          "zh-CN": "淋浴喷头流量（L/min）"
+        },
+        "value": 8,
+        "type": "number",
+        "min": 0,
+        "max": 500
+      },
+      {
+        "id": "minutes",
+        "label": {
+          "ko": "한 번에 물을 틀어 둔 시간 (분)",
+          "en": "Water running per shower (min)",
+          "ja": "1回で水を出す時間 (分)",
+          "es": "Tiempo con agua abierta por ducha (min)",
+          "pt-BR": "Tempo com água aberta por banho (min)",
+          "zh-CN": "单次开水时间（分钟）"
+        },
+        "value": 10,
+        "type": "number",
+        "min": 0,
+        "max": 1440
+      },
+      {
+        "id": "showers",
+        "label": {
+          "ko": "샤워 횟수",
+          "en": "Number of showers",
+          "ja": "シャワーの回数",
+          "es": "Número de duchas",
+          "pt-BR": "Quantidade de banhos",
+          "zh-CN": "淋浴次数"
+        },
+        "value": 1,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000.0,
+        "step": 1
+      }
+    ],
+    "results": [
+      {
+        "id": "perShower",
+        "label": {
+          "ko": "샤워 한 번의 물 사용량",
+          "en": "Water per shower",
+          "ja": "1回あたりの水量",
+          "es": "Agua por ducha",
+          "pt-BR": "Água por banho",
+          "zh-CN": "单次用水量"
+        },
+        "unit": "L"
+      },
+      {
+        "id": "total",
+        "label": {
+          "ko": "총 사용량",
+          "en": "Total water",
+          "ja": "合計水量",
+          "es": "Agua total",
+          "pt-BR": "Água total",
+          "zh-CN": "总用水量"
+        },
+        "unit": "L"
+      },
+      {
+        "id": "cubicMeters",
+        "label": {
+          "ko": "총 사용량",
+          "en": "Total water",
+          "ja": "合計水量",
+          "es": "Agua total",
+          "pt-BR": "Água total",
+          "zh-CN": "总用水量"
+        },
+        "unit": "m³"
+      }
+    ],
+    "aliases": [
+      "샤워 10분 물 사용량",
+      "샤워 유량 리터",
+      "shower liters per minute",
+      "シャワー水量リットル",
+      "litros de agua por ducha",
+      "litros por banho",
+      "十分钟淋浴用水"
+    ],
+    "sources": [
+      {
+        "label": "US EPA · WaterSense showerheads",
+        "url": "https://www.epa.gov/watersense/showerheads"
+      }
+    ]
+  },
+  {
+    "id": 445,
+    "slug": "led-lighting-savings-calculator",
+    "title": {
+      "ko": "LED 조명 교체 절약 계산기",
+      "en": "LED Lighting Savings Calculator",
+      "ja": "LED照明への交換節約計算機",
+      "es": "Calculadora de ahorro al cambiar a LED",
+      "pt-BR": "Calculadora de economia ao trocar por LED",
+      "zh-CN": "更换 LED 照明节省计算器"
+    },
+    "note": {
+      "ko": "전구 개수와 점등 시간이 같을 때 교체 전후 전력 사용량을 비교합니다. 전력 단가는 직접 입력하고, 밝기 비교는 소비전력 대신 제품의 루멘 표기를 보세요.",
+      "en": "Compare electricity use before and after replacement with the same bulb count and hours on. Enter your electricity rate and use lumens to compare brightness.",
+      "ja": "電球の個数と点灯時間が同じ場合の交換前後の電力使用量を比べます。電気の単価を入力し、明るさの比較にはルーメンを使ってください。",
+      "es": "Compara el consumo antes y después con el mismo número de bombillas y horas de uso. Introduce tu tarifa eléctrica y usa los lúmenes para comparar el brillo.",
+      "pt-BR": "Compare o consumo antes e depois com o mesmo número de lâmpadas e horas ligadas. Informe sua tarifa de energia e use lúmens para comparar o brilho.",
+      "zh-CN": "在灯泡数量和点亮时间相同的情况下比较更换前后的用电量。请自行填写电价，比较亮度时查看灯泡标注的流明值。"
+    },
+    "fields": [
+      {
+        "id": "oldWatts",
+        "label": {
+          "ko": "기존 전구 한 개의 소비전력 (W)",
+          "en": "Watts per old bulb",
+          "ja": "交換前の電球1個の消費電力 (W)",
+          "es": "Potencia por bombilla anterior (W)",
+          "pt-BR": "Potência por lâmpada antiga (W)",
+          "zh-CN": "旧灯泡单只功率（W）"
+        },
+        "value": 60,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000.0
+      },
+      {
+        "id": "newWatts",
+        "label": {
+          "ko": "새 전구 한 개의 소비전력 (W)",
+          "en": "Watts per replacement bulb",
+          "ja": "交換後の電球1個の消費電力 (W)",
+          "es": "Potencia por bombilla nueva (W)",
+          "pt-BR": "Potência por lâmpada nova (W)",
+          "zh-CN": "新灯泡单只功率（W）"
+        },
+        "value": 9,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000.0
+      },
+      {
+        "id": "count",
+        "label": {
+          "ko": "교체 전구 수",
+          "en": "Bulbs replaced",
+          "ja": "交換する電球数",
+          "es": "Bombillas cambiadas",
+          "pt-BR": "Lâmpadas substituídas",
+          "zh-CN": "更换灯泡数"
+        },
+        "value": 4,
+        "type": "number",
+        "min": 1,
+        "max": 1000000000.0,
+        "step": 1
+      },
+      {
+        "id": "hours",
+        "label": {
+          "ko": "하루 사용 시간 (h)",
+          "en": "Daily usage (h)",
+          "ja": "1日の使用時間 (h)",
+          "es": "Uso diario (h)",
+          "pt-BR": "Uso diário (h)",
+          "zh-CN": "每日使用时间（h）"
+        },
+        "value": 4,
+        "type": "number",
+        "min": 0,
+        "max": 24
+      },
+      {
+        "id": "days",
+        "label": {
+          "ko": "계산 기간의 일수",
+          "en": "Days in the period",
+          "ja": "計算対象の日数",
+          "es": "Días del período",
+          "pt-BR": "Dias no período",
+          "zh-CN": "计算期天数"
+        },
+        "value": 365,
+        "type": "number",
+        "min": 0,
+        "max": 366,
+        "step": 1
+      },
+      {
+        "id": "rate",
+        "label": {
+          "ko": "직접 입력하는 전력 단가 (통화/kWh)",
+          "en": "Your electricity rate (currency/kWh)",
+          "ja": "電気の従量単価 (通貨/kWh)",
+          "es": "Tu tarifa eléctrica (moneda/kWh)",
+          "pt-BR": "Sua tarifa de energia (moeda/kWh)",
+          "zh-CN": "自行填写电价（货币/kWh）"
+        },
+        "value": "",
+        "type": "number",
+        "min": 0,
+        "max": 1000000000.0
+      }
+    ],
+    "results": [
+      {
+        "id": "before",
+        "label": {
+          "ko": "교체·절약 전 사용량",
+          "en": "Electricity before changes",
+          "ja": "対策前の電力使用量",
+          "es": "Consumo eléctrico antes",
+          "pt-BR": "Consumo de energia antes",
+          "zh-CN": "调整前用电量"
+        },
+        "unit": "kWh"
+      },
+      {
+        "id": "after",
+        "label": {
+          "ko": "교체·절약 후 사용량",
+          "en": "Electricity after changes",
+          "ja": "対策後の電力使用量",
+          "es": "Consumo eléctrico después",
+          "pt-BR": "Consumo de energia depois",
+          "zh-CN": "调整后用电量"
+        },
+        "unit": "kWh"
+      },
+      {
+        "id": "savedEnergy",
+        "label": {
+          "ko": "전력 절감량",
+          "en": "Electricity saved",
+          "ja": "節電量",
+          "es": "Electricidad ahorrada",
+          "pt-BR": "Energia economizada",
+          "zh-CN": "节电量"
+        },
+        "unit": "kWh"
+      },
+      {
+        "id": "savedCost",
+        "label": {
+          "ko": "절약 비용",
+          "en": "Cost savings",
+          "ja": "費用削減額",
+          "es": "Ahorro en dinero",
+          "pt-BR": "Economia em dinheiro",
+          "zh-CN": "节省费用"
+        }
+      }
+    ],
+    "aliases": [
+      "LED 전기 절약",
+      "전구 전력 교체 비용",
+      "LED light electricity savings",
+      "LED照明節電",
+      "ahorro electricidad luces LED",
+      "economia lâmpada LED",
+      "LED灯换装省电"
+    ],
+    "sources": [
+      {
+        "label": "US Department of Energy · Electricity 101",
+        "url": "https://www.energy.gov/oe/electricity-101"
+      }
+    ]
+  },
+  {
+    "id": 446,
+    "slug": "home-energy-savings-calculator",
+    "title": {
+      "ko": "가정 에너지 절약액 계산기",
+      "en": "Home Energy Savings Calculator",
+      "ja": "家庭の電気代節約計算機",
+      "es": "Calculadora de ahorro energético en casa",
+      "pt-BR": "Calculadora de economia de energia em casa",
+      "zh-CN": "家庭用电节省计算器"
+    },
+    "note": {
+      "ko": "기간 길이가 비슷한 전기 사용량 두 개를 비교합니다. 사용량 차이에 입력한 단가를 적용하므로 요금제의 기본료, 계절별 단가나 누진 구간은 따로 확인하세요.",
+      "en": "Compare electricity consumption over two periods of similar length. Savings use the single rate you enter. Check fixed charges, seasonal pricing and tariff tiers separately.",
+      "ja": "日数が近い2期間の電力使用量を比べます。使用量の差に入力した単価を適用します。基本料金、季節別料金や段階料金は別に確認してください。",
+      "es": "Compara el consumo de dos períodos de duración similar. El ahorro usa la tarifa única que indiques. Consulta por separado los cargos fijos, las tarifas estacionales y los tramos.",
+      "pt-BR": "Compare dois períodos de duração parecida. A estimativa aplica a tarifa informada à diferença de consumo. Confira separadamente as cobranças fixas, sazonais e por faixa.",
+      "zh-CN": "比较两个长度相近的时段的用电量。费用差额按输入的单一电价计算，基本费、季节电价和阶梯电价需另行核对。"
+    },
+    "fields": [
+      {
+        "id": "before",
+        "label": {
+          "ko": "교체·절약 전 사용량 (kWh)",
+          "en": "Electricity before changes (kWh)",
+          "ja": "対策前の電力使用量 (kWh)",
+          "es": "Consumo eléctrico antes (kWh)",
+          "pt-BR": "Consumo de energia antes (kWh)",
+          "zh-CN": "调整前用电量 (kWh)"
+        },
+        "value": 350,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000.0
+      },
+      {
+        "id": "after",
+        "label": {
+          "ko": "교체·절약 후 사용량 (kWh)",
+          "en": "Electricity after changes (kWh)",
+          "ja": "対策後の電力使用量 (kWh)",
+          "es": "Consumo eléctrico después (kWh)",
+          "pt-BR": "Consumo de energia depois (kWh)",
+          "zh-CN": "调整后用电量 (kWh)"
+        },
+        "value": 280,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000.0
+      },
+      {
+        "id": "rate",
+        "label": {
+          "ko": "직접 입력하는 전력 단가 (통화/kWh)",
+          "en": "Your electricity rate (currency/kWh)",
+          "ja": "電気の従量単価 (通貨/kWh)",
+          "es": "Tu tarifa eléctrica (moneda/kWh)",
+          "pt-BR": "Sua tarifa de energia (moeda/kWh)",
+          "zh-CN": "自行填写电价（货币/kWh）"
+        },
+        "value": "",
+        "type": "number",
+        "min": 0,
+        "max": 1000000000.0
+      }
+    ],
+    "results": [
+      {
+        "id": "savedEnergy",
+        "label": {
+          "ko": "전력 절감량",
+          "en": "Electricity saved",
+          "ja": "節電量",
+          "es": "Electricidad ahorrada",
+          "pt-BR": "Energia economizada",
+          "zh-CN": "节电量"
+        },
+        "unit": "kWh"
+      },
+      {
+        "id": "savedCost",
+        "label": {
+          "ko": "절약 비용",
+          "en": "Cost savings",
+          "ja": "費用削減額",
+          "es": "Ahorro en dinero",
+          "pt-BR": "Economia em dinheiro",
+          "zh-CN": "节省费用"
+        }
+      },
+      {
+        "id": "reduction",
+        "label": {
+          "ko": "사용량 감소율",
+          "en": "Reduction in use",
+          "ja": "使用量の削減率",
+          "es": "Reducción del consumo",
+          "pt-BR": "Redução de consumo",
+          "zh-CN": "用电量降幅"
+        },
+        "unit": "%"
+      }
+    ],
+    "aliases": [
+      "에너지 절감 비용",
+      "전기 사용량 전후 비교",
+      "home energy savings kWh cost",
+      "家庭節電効果",
+      "ahorro energético vivienda",
+      "economia de energia residencial",
+      "家庭用电差额"
+    ],
+    "sources": [
+      {
+        "label": "US Department of Energy · Electricity 101",
+        "url": "https://www.energy.gov/oe/electricity-101"
+      }
+    ]
+  },
+  {
+    "id": 447,
+    "slug": "solar-payback-calculator",
+    "title": {
+      "ko": "태양광 투자 회수기간 계산기",
+      "en": "Solar Payback Calculator",
+      "ja": "太陽光発電の投資回収期間計算機",
+      "es": "Calculadora de amortización solar",
+      "pt-BR": "Calculadora de retorno do investimento solar",
+      "zh-CN": "太阳能投资回收期计算器"
+    },
+    "note": {
+      "ko": "설치비에서 일회성 지원금을 빼고, 연간 절약·판매 수입에서 유지비를 뺀 순혜택으로 나눕니다. 순혜택이 없으면 회수기간을 표시하지 않으며, 이자·할인율·발전량 변화는 별도입니다.",
+      "en": "Subtract upfront incentives from installed cost and divide by annual savings and export income after operating costs. A positive investment needs a positive annual benefit to show a payback. Financing, discounting and output changes are outside this estimate.",
+      "ja": "設置費から一時補助を引き、年ごとの節約・売電収入から維持費を引いた額で割ります。初期負担があり、年間の純便益がゼロ以下なら回収期間は表示しません。資金調達費、割引率、発電量の変化は別計算です。",
+      "es": "Resta las ayudas iniciales al coste de instalación y divide entre el ahorro y los ingresos de venta anuales tras los gastos de operación. Una inversión positiva necesita un beneficio neto positivo para calcular el plazo. El cálculo excluye financiación, descuento y cambios de generación.",
+      "pt-BR": "Subtraia os incentivos iniciais do custo de instalação e divida pelo benefício anual de economia e venda, já descontada a manutenção. Investimento positivo requer benefício líquido anual positivo para ter prazo de retorno. Juros, desconto e variações de geração ficam fora.",
+      "zh-CN": "从安装总额扣除一次性补贴，再除以每年的电费节省和售电收入扣除运维费用后的净收益。仍需投入且年净收益不为正时不显示回收期。计算不计融资、折现和发电量变化。"
+    },
+    "fields": [
+      {
+        "id": "cost",
+        "label": {
+          "ko": "설치비 총액",
+          "en": "Total installed cost",
+          "ja": "設置費の総額",
+          "es": "Coste total instalado",
+          "pt-BR": "Custo total da instalação",
+          "zh-CN": "安装总费用"
+        },
+        "value": 10000,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000.0
+      },
+      {
+        "id": "incentive",
+        "label": {
+          "ko": "일회성 지원금",
+          "en": "Upfront incentives",
+          "ja": "一時補助金",
+          "es": "Ayudas iniciales",
+          "pt-BR": "Incentivos iniciais",
+          "zh-CN": "一次性补贴"
+        },
+        "value": 0,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000.0
+      },
+      {
+        "id": "benefit",
+        "label": {
+          "ko": "연간 전기료 절약액과 판매 수입",
+          "en": "Annual bill savings and export income",
+          "ja": "年間の電気代節約・売電収入",
+          "es": "Ahorro anual en la factura e ingreso por venta",
+          "pt-BR": "Economia anual na conta e receita de venda",
+          "zh-CN": "年度电费节省与售电收入"
+        },
+        "value": 1200,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000.0
+      },
+      {
+        "id": "operating",
+        "label": {
+          "ko": "연간 유지·운영비",
+          "en": "Annual operating and maintenance costs",
+          "ja": "年間の維持・運転費",
+          "es": "Operación y mantenimiento anuales",
+          "pt-BR": "Operação e manutenção anuais",
+          "zh-CN": "年度运营维护费用"
+        },
+        "value": 100,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000.0
+      }
+    ],
+    "results": [
+      {
+        "id": "netCost",
+        "label": {
+          "ko": "순설치비",
+          "en": "Net installed cost",
+          "ja": "設置費の純負担",
+          "es": "Coste neto instalado",
+          "pt-BR": "Custo líquido da instalação",
+          "zh-CN": "净安装成本"
+        }
+      },
+      {
+        "id": "annualNet",
+        "label": {
+          "ko": "연간 순혜택",
+          "en": "Annual net benefit",
+          "ja": "年間の純便益",
+          "es": "Beneficio neto anual",
+          "pt-BR": "Benefício líquido anual",
+          "zh-CN": "年度净收益"
+        }
+      },
+      {
+        "id": "years",
+        "label": {
+          "ko": "단순 회수기간",
+          "en": "Simple payback in years",
+          "ja": "単純回収年数",
+          "es": "Plazo simple en años",
+          "pt-BR": "Prazo de retorno simples em anos",
+          "zh-CN": "静态回收期（年）"
+        }
+      }
+    ],
+    "aliases": [
+      "태양광 설치비 회수기간",
+      "태양광 손익분기",
+      "solar panel simple payback",
+      "太陽光回収年数",
+      "amortización de paneles solares",
+      "payback solar fotovoltaico",
+      "光伏回本年限"
+    ],
+    "sources": [
+      {
+        "label": "US Department of Energy · Solar payback method",
+        "url": "https://www.energy.gov/articles/will-i-save-money-solar-energy"
+      }
+    ]
+  },
+  {
+    "id": 448,
+    "slug": "rainwater-harvesting-calculator",
+    "title": {
+      "ko": "빗물 수집량 계산기",
+      "en": "Rainwater Harvesting Calculator",
+      "ja": "雨水の集水量計算機",
+      "es": "Calculadora de captación de agua de lluvia",
+      "pt-BR": "Calculadora de captação de água da chuva",
+      "zh-CN": "雨水收集量计算器"
+    },
+    "note": {
+      "ko": "강수량 1mm가 집수면 1m²에 내리면 이론상 1L입니다. 경사진 표면의 실제 넓이 대신 수평 투영 면적을 사용하고, 수집 효율과 물탱크의 빈 용량을 입력하세요.",
+      "en": "One millimeter of rain on one square meter gives one liter before losses. Use the horizontal footprint of the catchment, your collection efficiency and the tank space available before the rain.",
+      "ja": "屋根の水平投影面積1m²に1mm降ると、損失前の雨水は1Lです。水平投影面積、集水効率、降雨前のタンクの空き容量を入力します。",
+      "es": "Un milímetro de lluvia sobre un metro cuadrado equivale a un litro antes de pérdidas. Usa la proyección horizontal del tejado, tu eficiencia de captación y el espacio libre del depósito.",
+      "pt-BR": "Um milímetro de chuva sobre um metro quadrado gera um litro antes das perdas. Use a projeção horizontal da cobertura, a eficiência do sistema e o espaço livre no reservatório.",
+      "zh-CN": "每平方米接水面降雨 1 毫米，损耗前对应 1 升。请输入屋顶的水平投影面积、实际收集效率，以及降雨前水箱的空余容量。"
+    },
+    "fields": [
+      {
+        "id": "rain",
+        "label": {
+          "ko": "강수량 (mm)",
+          "en": "Rainfall (mm)",
+          "ja": "降雨量 (mm)",
+          "es": "Precipitación (mm)",
+          "pt-BR": "Precipitação (mm)",
+          "zh-CN": "降雨量（mm）"
+        },
+        "value": 20,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000.0
+      },
+      {
+        "id": "area",
+        "label": {
+          "ko": "수평 집수면적 (m²)",
+          "en": "Horizontal catchment area (m²)",
+          "ja": "水平投影集水面積 (m²)",
+          "es": "Área horizontal de captación (m²)",
+          "pt-BR": "Área horizontal de captação (m²)",
+          "zh-CN": "水平集水面积（m²）"
+        },
+        "value": 50,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000.0
+      },
+      {
+        "id": "capture",
+        "label": {
+          "ko": "수집 효율 (%)",
+          "en": "Collection efficiency (%)",
+          "ja": "集水効率 (%)",
+          "es": "Eficiencia de captación (%)",
+          "pt-BR": "Eficiência de captação (%)",
+          "zh-CN": "收集效率（%）"
+        },
+        "value": "",
+        "type": "number",
+        "min": 0,
+        "max": 100
+      },
+      {
+        "id": "storage",
+        "label": {
+          "ko": "탱크에 남은 용량 (L, 선택)",
+          "en": "Available tank space (L, optional)",
+          "ja": "タンクの空き容量 (L、任意)",
+          "es": "Espacio libre del depósito (L, opcional)",
+          "pt-BR": "Espaço livre no reservatório (L, opcional)",
+          "zh-CN": "水箱剩余容量（L，选填）"
+        },
+        "value": "",
+        "type": "number",
+        "min": 0,
+        "max": 1000000000.0,
+        "required": false
+      }
+    ],
+    "results": [
+      {
+        "id": "theoretical",
+        "label": {
+          "ko": "손실 전 빗물량",
+          "en": "Rainwater before losses",
+          "ja": "損失前の雨水量",
+          "es": "Agua antes de pérdidas",
+          "pt-BR": "Água antes das perdas",
+          "zh-CN": "损耗前雨水量"
+        },
+        "unit": "L"
+      },
+      {
+        "id": "collected",
+        "label": {
+          "ko": "수집 가능한 양",
+          "en": "Collectible water",
+          "ja": "集水可能量",
+          "es": "Agua que puede captarse",
+          "pt-BR": "Água captável",
+          "zh-CN": "可收集量"
+        },
+        "unit": "L"
+      },
+      {
+        "id": "stored",
+        "label": {
+          "ko": "탱크에 들어가는 양",
+          "en": "Water stored",
+          "ja": "タンクに貯まる量",
+          "es": "Agua almacenada",
+          "pt-BR": "Água armazenada",
+          "zh-CN": "入箱水量"
+        },
+        "unit": "L"
+      },
+      {
+        "id": "overflow",
+        "label": {
+          "ko": "탱크에서 넘치는 양",
+          "en": "Tank overflow",
+          "ja": "タンクからあふれる量",
+          "es": "Excedente del depósito",
+          "pt-BR": "Excesso no reservatório",
+          "zh-CN": "水箱溢出量"
+        },
+        "unit": "L"
+      }
+    ],
+    "aliases": [
+      "지붕 빗물 수집",
+      "강수량 면적 물탱크",
+      "roof rainwater catchment",
+      "屋根面積雨水貯留",
+      "recogida lluvia del tejado",
+      "captação de chuva no telhado",
+      "屋顶雨水储存量"
+    ],
+    "sources": [
+      {
+        "label": "Texas Water Development Board · Rainwater harvesting manual",
+        "url": "https://www.twdb.texas.gov/publications/brochures/conservation/doc/rainwaterharvestingmanual_3rdedition.pdf#page=34"
+      }
+    ]
+  },
+  {
+    "id": 449,
+    "slug": "heating-cooling-energy-calculator",
+    "title": {
+      "ko": "냉난방 에너지 사용량 계산기",
+      "en": "Heating and Cooling Energy Use Calculator",
+      "ja": "冷暖房の電力使用量計算機",
+      "es": "Calculadora de consumo de calefacción y refrigeración",
+      "pt-BR": "Calculadora de consumo de climatização",
+      "zh-CN": "供暖与制冷用电量计算器"
+    },
+    "note": {
+      "ko": "냉난방기가 실제로 작동할 때의 전기 입력 전력에 사용 시간과 가동률을 곱합니다. 냉난방 출력이나 최대 정격 대신 실측한 가동 중 평균 입력 전력을 쓰면 추정 오차를 줄일 수 있습니다.",
+      "en": "Multiply the equipment’s operating electric input by enabled hours and duty cycle. Measured average input while running is preferable to rated peak power or heating and cooling output.",
+      "ja": "運転中の電気入力に、設定した使用時間と実運転の割合を掛けます。冷暖房能力や定格の最大値より、運転中に測った平均入力を使うと推定の精度が上がります。",
+      "es": "Multiplica la potencia eléctrica de entrada mientras funciona por las horas habilitadas y la fracción de funcionamiento. Para estimar mejor, usa la potencia media medida en marcha, distinta de la capacidad térmica o la potencia máxima.",
+      "pt-BR": "Multiplique a potência elétrica de entrada em funcionamento pelo tempo permitido e pela fração em que o equipamento opera. Para estimar melhor, prefira a potência média medida em operação à capacidade térmica ou ao pico nominal.",
+      "zh-CN": "用设备实际运行时的电输入功率乘以每天启用时长和实际运行比例。建议使用运行中测得的平均输入功率，供暖或制冷输出和额定峰值是不同的参数。"
+    },
+    "fields": [
+      {
+        "id": "power",
+        "label": {
+          "ko": "가동 중 전기 입력 전력 (kW)",
+          "en": "Electric input while running (kW)",
+          "ja": "運転中の電気入力 (kW)",
+          "es": "Potencia eléctrica al funcionar (kW)",
+          "pt-BR": "Potência elétrica em funcionamento (kW)",
+          "zh-CN": "运行时输入电功率（kW）"
+        },
+        "value": 2,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000.0
+      },
+      {
+        "id": "hours",
+        "label": {
+          "ko": "하루 냉난방을 켜 둔 시간 (h)",
+          "en": "Hours enabled per day",
+          "ja": "1日の冷暖房設定時間 (h)",
+          "es": "Horas habilitadas al día",
+          "pt-BR": "Horas habilitadas por dia",
+          "zh-CN": "每日启用时长（h）"
+        },
+        "value": 8,
+        "type": "number",
+        "min": 0,
+        "max": 24
+      },
+      {
+        "id": "duty",
+        "label": {
+          "ko": "켜 둔 시간 중 실제 가동 비율 (%)",
+          "en": "Share of enabled time actively running (%)",
+          "ja": "設定時間に占める実運転割合 (%)",
+          "es": "Porcentaje del tiempo habilitado en marcha (%)",
+          "pt-BR": "Fração do tempo habilitado em operação (%)",
+          "zh-CN": "启用期间的实际运行比例（%）"
+        },
+        "value": "",
+        "type": "number",
+        "min": 0,
+        "max": 100
+      },
+      {
+        "id": "days",
+        "label": {
+          "ko": "계산 기간의 일수",
+          "en": "Days in the period",
+          "ja": "計算対象の日数",
+          "es": "Días del período",
+          "pt-BR": "Dias no período",
+          "zh-CN": "计算期天数"
+        },
+        "value": 30,
+        "type": "number",
+        "min": 0,
+        "max": 366,
+        "step": 1
+      },
+      {
+        "id": "rate",
+        "label": {
+          "ko": "직접 입력하는 전력 단가 (통화/kWh)",
+          "en": "Your electricity rate (currency/kWh)",
+          "ja": "電気の従量単価 (通貨/kWh)",
+          "es": "Tu tarifa eléctrica (moneda/kWh)",
+          "pt-BR": "Sua tarifa de energia (moeda/kWh)",
+          "zh-CN": "自行填写电价（货币/kWh）"
+        },
+        "value": "",
+        "type": "number",
+        "min": 0,
+        "max": 1000000000.0,
+        "required": false
+      }
+    ],
+    "results": [
+      {
+        "id": "activeHours",
+        "label": {
+          "ko": "실제 가동 추정 시간",
+          "en": "Estimated active runtime",
+          "ja": "実運転時間の推定",
+          "es": "Horas estimadas en marcha",
+          "pt-BR": "Horas estimadas em operação",
+          "zh-CN": "预计实际运行时间"
+        },
+        "unit": "h"
+      },
+      {
+        "id": "energy",
+        "label": {
+          "ko": "전력 소비량",
+          "en": "Electricity used",
+          "ja": "電力使用量",
+          "es": "Consumo eléctrico",
+          "pt-BR": "Energia consumida",
+          "zh-CN": "用电量"
+        },
+        "unit": "kWh"
+      },
+      {
+        "id": "cost",
+        "label": {
+          "ko": "추정 전기료",
+          "en": "Estimated electricity cost",
+          "ja": "電気代の目安",
+          "es": "Coste eléctrico estimado",
+          "pt-BR": "Custo estimado de energia",
+          "zh-CN": "预计电费"
+        }
+      }
+    ],
+    "aliases": [
+      "냉방 난방 에너지 추정",
+      "에어컨 운전시간 전기 사용량",
+      "HVAC energy duty cycle kWh",
+      "冷暖房消費電力",
+      "consumo del aire acondicionado",
+      "consumo de ar condicionado kWh",
+      "空调运行耗电"
+    ],
+    "sources": [
+      {
+        "label": "US Department of Energy · Electricity 101",
+        "url": "https://www.energy.gov/oe/electricity-101"
+      }
+    ]
+  },
+  {
+    "id": 450,
+    "slug": "food-waste-cost-calculator",
+    "title": {
+      "ko": "음식물 쓰레기 비용 계산기",
+      "en": "Food Waste Cost Calculator",
+      "ja": "食品ロス費用計算機",
+      "es": "Calculadora del costo del desperdicio de alimentos",
+      "pt-BR": "Calculadora de custo do desperdício de alimentos",
+      "zh-CN": "食物浪费成本计算器"
+    },
+    "note": {
+      "ko": "한 주에 버린 식품의 무게와 실제 구매 단가로 해당 기간의 낭비 비용을 계산합니다. 먹을 수 있었던 부분만 평가하려면 그 부분의 무게를 넣으세요. 수거비는 포함하지 않습니다.",
+      "en": "Estimate the purchase value of food discarded from its weekly weight and the price paid per kilogram. For avoidable waste, weigh only the edible portion. Collection fees are outside this estimate.",
+      "ja": "週ごとに捨てた食品の重さと購入時の単価から、期間内の食品ロス費用を求めます。避けられた廃棄を見たい場合は可食部分だけを量ってください。回収費は対象外です。",
+      "es": "Estima el valor de compra de la comida tirada con su peso semanal y el precio pagado por kilo. Para evaluar desperdicio evitable, pesa solo la parte comestible. La recogida queda fuera.",
+      "pt-BR": "Estime o valor de compra da comida descartada a partir do peso semanal e do preço pago por quilo. Para medir o desperdício evitável, pese apenas a parte comestível. A coleta fica fora.",
+      "zh-CN": "根据每周丢弃的食物重量和购买单价估算浪费金额。若只想估算可避免的浪费，请只称量原本可食用的部分。结果不含垃圾清运费。"
+    },
+    "fields": [
+      {
+        "id": "weight",
+        "label": {
+          "ko": "주간 폐기 무게 (kg)",
+          "en": "Weight discarded per week (kg)",
+          "ja": "週あたりの廃棄重量 (kg)",
+          "es": "Peso desechado por semana (kg)",
+          "pt-BR": "Peso descartado por semana (kg)",
+          "zh-CN": "每周丢弃重量（kg）"
+        },
+        "value": 2,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000.0
+      },
+      {
+        "id": "price",
+        "label": {
+          "ko": "구매 단가 (통화/kg)",
+          "en": "Purchase price (currency/kg)",
+          "ja": "購入単価 (通貨/kg)",
+          "es": "Precio de compra (moneda/kg)",
+          "pt-BR": "Preço de compra (moeda/kg)",
+          "zh-CN": "购买单价（货币/kg）"
+        },
+        "value": "",
+        "type": "number",
+        "min": 0,
+        "max": 1000000000.0
+      },
+      {
+        "id": "weeks",
+        "label": {
+          "ko": "계산할 주 수",
+          "en": "Weeks to estimate",
+          "ja": "計算対象の週数",
+          "es": "Semanas para la estimación",
+          "pt-BR": "Semanas da estimativa",
+          "zh-CN": "估算周数"
+        },
+        "value": 52,
+        "type": "number",
+        "min": 0,
+        "max": 53
+      }
+    ],
+    "results": [
+      {
+        "id": "weeklyCost",
+        "label": {
+          "ko": "주간 낭비 비용",
+          "en": "Weekly value wasted",
+          "ja": "週あたりの廃棄金額",
+          "es": "Valor desperdiciado por semana",
+          "pt-BR": "Valor desperdiçado por semana",
+          "zh-CN": "每周浪费金额"
+        }
+      },
+      {
+        "id": "cost",
+        "label": {
+          "ko": "기간 전체 낭비 비용",
+          "en": "Value wasted over the period",
+          "ja": "期間全体の廃棄金額",
+          "es": "Valor desperdiciado en el período",
+          "pt-BR": "Valor desperdiçado no período",
+          "zh-CN": "整个周期浪费金额"
+        }
+      }
+    ],
+    "aliases": [
+      "음식물 낭비 비용",
+      "버리는 식재료 가격",
+      "food waste purchase cost",
+      "食品ロス金額",
+      "coste de tirar comida",
+      "custo de comida desperdiçada",
+      "厨余食物浪费成本"
+    ],
+    "sources": [
+      {
+        "label": "US EPA · Estimating the cost of food waste",
+        "url": "https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P101EUZ8.txt"
+      }
+    ]
+  },
+  {
+    "id": 451,
+    "slug": "oee-calculator",
+    "title": {
+      "ko": "OEE 설비종합효율 계산기",
+      "en": "Overall Equipment Effectiveness (OEE) Calculator",
+      "ja": "設備総合効率（OEE）計算機",
+      "es": "Calculadora de eficiencia global de los equipos (OEE)",
+      "pt-BR": "Calculadora de eficiência global do equipamento (OEE)",
+      "zh-CN": "设备综合效率（OEE）计算器"
+    },
+    "note": {
+      "ko": "같은 설비와 품목의 계획 생산시간, 그 안의 정지시간, 이론상 최단 사이클, 총생산·양품 수를 넣으세요. 양품은 재작업 없이 처음부터 통과한 제품으로 셉니다.",
+      "en": "Use planned production time, stops within it, ideal cycle time, total output and good output for the same machine and product. Count as good only units that pass without rework.",
+      "ja": "同じ設備・品目の計画生産時間、その中の停止時間、理想サイクルタイム、総生産数、良品数を入力します。良品は手直しなしで最初に合格したものです。",
+      "es": "Usa el tiempo de producción previsto, sus paradas, el ciclo ideal, la producción total y las unidades buenas de un mismo equipo y producto. Cuenta como buenas las que pasan sin retrabajo.",
+      "pt-BR": "Use o tempo programado de produção, as paradas dentro desse tempo, o ciclo ideal e as quantidades total e boa da mesma máquina e produto. Considere boas as peças aprovadas sem retrabalho.",
+      "zh-CN": "填写同一设备和产品的计划生产时间、其中停机时间、理想周期、总产量和合格产量。合格品以无需返工且首次通过检验为准。"
+    },
+    "fields": [
+      {
+        "id": "planned",
+        "label": {
+          "ko": "계획 생산시간 (분)",
+          "en": "Planned production time (min)",
+          "ja": "計画生産時間 (分)",
+          "es": "Tiempo de producción previsto (min)",
+          "pt-BR": "Tempo programado de produção (min)",
+          "zh-CN": "计划生产时间（分钟）"
+        },
+        "value": 480,
+        "type": "number",
+        "min": 0.001,
+        "max": 1000000000.0
+      },
+      {
+        "id": "stopped",
+        "label": {
+          "ko": "계획 생산시간 내 정지시간 (분)",
+          "en": "Stops within planned production (min)",
+          "ja": "計画生産内の停止時間 (分)",
+          "es": "Paradas dentro del tiempo previsto (min)",
+          "pt-BR": "Paradas no tempo programado (min)",
+          "zh-CN": "计划生产期间停机时间（分钟）"
+        },
+        "value": 60,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000.0
+      },
+      {
+        "id": "ideal",
+        "label": {
+          "ko": "이론상 최단 생산시간 (초/개)",
+          "en": "Ideal cycle time (seconds/unit)",
+          "ja": "理想サイクルタイム (秒/個)",
+          "es": "Ciclo ideal (s/unidad)",
+          "pt-BR": "Tempo de ciclo ideal (s/unidade)",
+          "zh-CN": "理想周期（秒/件）"
+        },
+        "value": 1,
+        "type": "number",
+        "min": 0.001,
+        "max": 1000000000.0
+      },
+      {
+        "id": "total",
+        "label": {
+          "ko": "생산 수량",
+          "en": "Units produced",
+          "ja": "生産数",
+          "es": "Unidades producidas",
+          "pt-BR": "Unidades produzidas",
+          "zh-CN": "产量"
+        },
+        "value": 20000,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000.0,
+        "step": 1
+      },
+      {
+        "id": "good",
+        "label": {
+          "ko": "양품 수",
+          "en": "Good units",
+          "ja": "良品数",
+          "es": "Unidades conformes",
+          "pt-BR": "Unidades conformes",
+          "zh-CN": "合格品数"
+        },
+        "value": 19800,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000.0,
+        "step": 1
+      }
+    ],
+    "results": [
+      {
+        "id": "availability",
+        "label": {
+          "ko": "시간 가동률",
+          "en": "Availability",
+          "ja": "時間稼働率",
+          "es": "Disponibilidad",
+          "pt-BR": "Disponibilidade",
+          "zh-CN": "时间开动率"
+        },
+        "unit": "%"
+      },
+      {
+        "id": "performance",
+        "label": {
+          "ko": "성능 가동률",
+          "en": "Performance",
+          "ja": "性能稼働率",
+          "es": "Rendimiento",
+          "pt-BR": "Desempenho",
+          "zh-CN": "性能开动率"
+        },
+        "unit": "%"
+      },
+      {
+        "id": "quality",
+        "label": {
+          "ko": "양품률",
+          "en": "Quality rate",
+          "ja": "良品率",
+          "es": "Calidad",
+          "pt-BR": "Qualidade",
+          "zh-CN": "合格率"
+        },
+        "unit": "%"
+      },
+      {
+        "id": "oee",
+        "label": {
+          "ko": "OEE",
+          "en": "OEE",
+          "ja": "OEE",
+          "es": "OEE",
+          "pt-BR": "OEE",
+          "zh-CN": "OEE"
+        },
+        "unit": "%"
+      }
+    ],
+    "aliases": [
+      "설비종합효율 계산",
+      "가동률 성능률 양품률",
+      "OEE calculator availability performance quality",
+      "設備総合効率",
+      "eficacia global de equipos",
+      "cálculo OEE industrial",
+      "设备综合效率计算"
+    ],
+    "sources": [
+      {
+        "label": "Vorne · OEE calculation",
+        "url": "https://www.oee.com/calculating-oee/"
+      }
+    ]
+  },
+  {
+    "id": 452,
+    "slug": "defect-rate-calculator",
+    "title": {
+      "ko": "불량률 계산기",
+      "en": "Defect Rate Calculator",
+      "ja": "不良率計算機",
+      "es": "Calculadora de tasa de defectuosos",
+      "pt-BR": "Calculadora de taxa de itens defeituosos",
+      "zh-CN": "不合格率计算器"
+    },
+    "note": {
+      "ko": "검사한 제품 중 기준을 충족하지 못한 제품의 비율을 계산합니다. 한 제품에 결함이 여러 개 있더라도 불량 제품 수에는 한 번만 포함하세요.",
+      "en": "Find the share of inspected items that failed the acceptance criteria. Count each failed item once, even if it has multiple defects.",
+      "ja": "検査した製品のうち、基準に満たない製品の割合を求めます。1個に複数の欠陥があっても、不良品数には1個として数えます。",
+      "es": "Calcula qué proporción de las unidades inspeccionadas no cumple los criterios de aceptación. Si una unidad tiene varios defectos, cuéntala una sola vez.",
+      "pt-BR": "Calcule a proporção de itens inspecionados que reprovam nos critérios de aceitação. Conte cada item reprovado uma só vez, mesmo que tenha vários defeitos.",
+      "zh-CN": "计算检验品中未达到验收标准的比例。一件产品即使有多处缺陷，也只计为一件不合格品。"
+    },
+    "fields": [
+      {
+        "id": "inspected",
+        "label": {
+          "ko": "검사한 제품 수",
+          "en": "Units inspected",
+          "ja": "検査した製品数",
+          "es": "Unidades inspeccionadas",
+          "pt-BR": "Unidades inspecionadas",
+          "zh-CN": "抽检件数"
+        },
+        "value": 1200,
+        "type": "number",
+        "min": 1,
+        "max": 1000000000.0,
+        "step": 1
+      },
+      {
+        "id": "defective",
+        "label": {
+          "ko": "불량 제품 수",
+          "en": "Defective units",
+          "ja": "不良品数",
+          "es": "Unidades defectuosas",
+          "pt-BR": "Unidades defeituosas",
+          "zh-CN": "不合格品数"
+        },
+        "value": 18,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000.0,
+        "step": 1
+      }
+    ],
+    "results": [
+      {
+        "id": "defectRate",
+        "label": {
+          "ko": "불량률",
+          "en": "Defective rate",
+          "ja": "不良率",
+          "es": "Porcentaje defectuoso",
+          "pt-BR": "Percentual de defeituosos",
+          "zh-CN": "不合格率"
+        },
+        "unit": "%"
+      },
+      {
+        "id": "conforming",
+        "label": {
+          "ko": "기준 충족 제품 수",
+          "en": "Conforming units",
+          "ja": "適合品数",
+          "es": "Unidades conformes",
+          "pt-BR": "Unidades conformes",
+          "zh-CN": "合格件数"
+        }
+      }
+    ],
+    "aliases": [
+      "생산 불량률",
+      "불량 제품 비율",
+      "percent defective manufacturing",
+      "製造不良率",
+      "porcentaje de unidades defectuosas",
+      "percentual de peças defeituosas",
+      "生产不合格品率"
+    ],
+    "sources": [
+      {
+        "label": "ASQ · Attribute and variable data",
+        "url": "https://asq.org/quality-resources/attribute-variable-tutorial"
+      }
+    ]
+  },
+  {
+    "id": 453,
+    "slug": "ppm-defect-rate-calculator",
+    "title": {
+      "ko": "PPM 불량률 계산기",
+      "en": "Defective Parts per Million (PPM) Calculator",
+      "ja": "不良率PPM計算機",
+      "es": "Calculadora de piezas defectuosas por millón (PPM)",
+      "pt-BR": "Calculadora de peças defeituosas por milhão (PPM)",
+      "zh-CN": "百万件不合格率（PPM）计算器"
+    },
+    "note": {
+      "ko": "검사한 제품 중 불량 제품 비율을 백만 개당 수로 환산합니다. 불량 제품을 한 번씩 세는 지표이며, 결함 발생 기회로 나누는 DPMO와는 분모가 다릅니다.",
+      "en": "Scale the share of defective inspected parts to one million parts. Count each defective part once. DPMO uses defect opportunities as its denominator.",
+      "ja": "検査品のうち不良品が占める割合を100万個あたりに換算します。不良品は1個ずつ数えます。DPMOでは分母に欠陥の発生機会数を使います。",
+      "es": "Expresa la proporción de piezas defectuosas por cada millón de piezas inspeccionadas. Cuenta cada pieza defectuosa una vez. El DPMO usa las oportunidades de defecto como denominador.",
+      "pt-BR": "Converta a proporção de itens defeituosos para uma base de um milhão de itens inspecionados. Conte cada peça defeituosa uma só vez. O DPMO usa as oportunidades de defeito no denominador.",
+      "zh-CN": "把抽检件中的不合格品比例换算为每百万件的不合格品数。每件不合格品只计一次；DPMO 则以缺陷机会数为分母。"
+    },
+    "fields": [
+      {
+        "id": "inspected",
+        "label": {
+          "ko": "검사한 제품 수",
+          "en": "Units inspected",
+          "ja": "検査した製品数",
+          "es": "Unidades inspeccionadas",
+          "pt-BR": "Unidades inspecionadas",
+          "zh-CN": "抽检件数"
+        },
+        "value": 20000,
+        "type": "number",
+        "min": 1,
+        "max": 1000000000.0,
+        "step": 1
+      },
+      {
+        "id": "defective",
+        "label": {
+          "ko": "불량 제품 수",
+          "en": "Defective units",
+          "ja": "不良品数",
+          "es": "Unidades defectuosas",
+          "pt-BR": "Unidades defeituosas",
+          "zh-CN": "不合格品数"
+        },
+        "value": 25,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000.0,
+        "step": 1
+      }
+    ],
+    "results": [
+      {
+        "id": "ppm",
+        "label": {
+          "ko": "백만 개당 불량품",
+          "en": "Defective parts per million",
+          "ja": "100万個あたりの不良品数",
+          "es": "Piezas defectuosas por millón",
+          "pt-BR": "Peças defeituosas por milhão",
+          "zh-CN": "每百万件中不合格件数"
+        },
+        "unit": "ppm"
+      },
+      {
+        "id": "defectRate",
+        "label": {
+          "ko": "불량률",
+          "en": "Defective rate",
+          "ja": "不良率",
+          "es": "Porcentaje defectuoso",
+          "pt-BR": "Percentual de defeituosos",
+          "zh-CN": "不合格率"
+        },
+        "unit": "%"
+      }
+    ],
+    "aliases": [
+      "불량 PPM 계산",
+      "백만 개당 불량",
+      "defective units per million",
+      "不良品百万分率",
+      "defectuosos por millón",
+      "PPM de peças com defeito",
+      "不合格件数百万分率"
+    ],
+    "sources": [
+      {
+        "label": "ASQ · Attribute and variable data",
+        "url": "https://asq.org/quality-resources/attribute-variable-tutorial"
+      }
+    ]
+  },
+  {
+    "id": 454,
+    "slug": "takt-time-calculator",
+    "title": {
+      "ko": "택트타임 계산기",
+      "en": "Takt Time Calculator",
+      "ja": "タクトタイム計算機",
+      "es": "Calculadora de tiempo takt",
+      "pt-BR": "Calculadora de tempo takt",
+      "zh-CN": "生产节拍计算器"
+    },
+    "note": {
+      "ko": "휴게시간 등을 뺀 가용 생산시간을 같은 기간의 고객 수요량으로 나눕니다. 실제 소요시간과 비교하면 목표 생산 간격을 지키고 있는지 확인할 수 있습니다.",
+      "en": "Divide net production time after planned breaks by customer demand in the same period. Compare the result with observed cycle time to see whether production is keeping pace.",
+      "ja": "休憩などを除いた生産可能時間を、同じ期間の顧客需要数で割ります。実測サイクルタイムと比べると、必要な生産間隔を守れているか確認できます。",
+      "es": "Divide el tiempo disponible después de las pausas previstas entre la demanda del mismo período. Compáralo con el tiempo de ciclo observado para comprobar si la producción sigue el ritmo.",
+      "pt-BR": "Divida o tempo disponível após descontar as pausas pela demanda do mesmo período. Compare com o tempo de ciclo observado para ver se a produção acompanha o ritmo.",
+      "zh-CN": "用扣除休息等计划停歇后的可用生产时间除以同一时期的客户需求量。将结果与实测周期比较，即可判断生产速度是否跟得上需求。"
+    },
+    "fields": [
+      {
+        "id": "minutes",
+        "label": {
+          "ko": "가용 생산시간 (분)",
+          "en": "Available production time (min)",
+          "ja": "生産可能時間 (分)",
+          "es": "Tiempo de producción disponible (min)",
+          "pt-BR": "Tempo disponível para produção (min)",
+          "zh-CN": "可用生产时间（分钟）"
+        },
+        "value": 420,
+        "type": "number",
+        "min": 0.001,
+        "max": 1000000000.0
+      },
+      {
+        "id": "demand",
+        "label": {
+          "ko": "같은 기간의 고객 수요량",
+          "en": "Customer demand in the period",
+          "ja": "同期間の顧客需要数",
+          "es": "Demanda del período",
+          "pt-BR": "Demanda do período",
+          "zh-CN": "同一时期的客户需求量"
+        },
+        "value": 420,
+        "type": "number",
+        "min": 1,
+        "max": 1000000000.0,
+        "step": 1
+      }
+    ],
+    "results": [
+      {
+        "id": "seconds",
+        "label": {
+          "ko": "한 개당 목표 간격 (초)",
+          "en": "Target seconds per unit",
+          "ja": "1個あたりの目標秒数",
+          "es": "Segundos objetivo por unidad",
+          "pt-BR": "Segundos-alvo por unidade",
+          "zh-CN": "目标秒数/件"
+        }
+      },
+      {
+        "id": "minutes",
+        "label": {
+          "ko": "한 개당 목표 간격 (분)",
+          "en": "Target minutes per unit",
+          "ja": "1個あたりの目標分数",
+          "es": "Minutos objetivo por unidad",
+          "pt-BR": "Minutos-alvo por unidade",
+          "zh-CN": "目标分钟数/件"
+        }
+      }
+    ],
+    "aliases": [
+      "Takt time 계산",
+      "생산 목표 시간",
+      "takt time customer demand",
+      "タクトタイム生産",
+      "ritmo de demanda takt",
+      "tempo de produção takt",
+      "客户需求生产节拍"
+    ],
+    "sources": [
+      {
+        "label": "Lean Enterprise Institute · Takt time",
+        "url": "https://www.lean.org/lexicon-terms/takt-time/"
+      }
+    ]
+  },
+  {
+    "id": 455,
+    "slug": "cycle-time-calculator",
+    "title": {
+      "ko": "사이클타임 계산기",
+      "en": "Cycle Time Calculator",
+      "ja": "サイクルタイム計算機",
+      "es": "Calculadora de tiempo de ciclo",
+      "pt-BR": "Calculadora de tempo de ciclo",
+      "zh-CN": "生产周期时间计算器"
+    },
+    "note": {
+      "ko": "실측한 구간의 경과시간을 그동안 완료된 제품 수로 나눕니다. 여럿이 병렬로 만드는 공정은 이 결과가 라인의 평균 완료 간격을 나타냅니다.",
+      "en": "Divide measured elapsed time by completed units in that window. In a parallel process the result is the average interval between completions at the line level.",
+      "ja": "測定区間の経過時間を、その間に完成した製品数で割ります。並列生産の工程では、ライン全体で製品が完成する平均間隔を表します。",
+      "es": "Divide el tiempo transcurrido medido entre las unidades terminadas en ese intervalo. En un proceso paralelo, el resultado es el intervalo medio de finalización de la línea.",
+      "pt-BR": "Divida o tempo medido pelo número de unidades concluídas no intervalo. Com operações paralelas, o resultado é o intervalo médio entre conclusões na linha.",
+      "zh-CN": "用实际观测时长除以该时段完成的件数。若多台设备并行生产，结果代表整条产线的平均出件间隔。"
+    },
+    "fields": [
+      {
+        "id": "minutes",
+        "label": {
+          "ko": "실측 경과시간 (분)",
+          "en": "Measured elapsed time (min)",
+          "ja": "実測した経過時間 (分)",
+          "es": "Tiempo transcurrido medido (min)",
+          "pt-BR": "Tempo decorrido medido (min)",
+          "zh-CN": "实测时长（分钟）"
+        },
+        "value": 15,
+        "type": "number",
+        "min": 0.001,
+        "max": 1000000000.0
+      },
+      {
+        "id": "units",
+        "label": {
+          "ko": "구간 내 완료 수량",
+          "en": "Units completed in the window",
+          "ja": "測定区間内の完成数",
+          "es": "Unidades completadas durante el intervalo",
+          "pt-BR": "Unidades concluídas no intervalo",
+          "zh-CN": "该时段完成件数"
+        },
+        "value": 30,
+        "type": "number",
+        "min": 1,
+        "max": 1000000000.0,
+        "step": 1
+      }
+    ],
+    "results": [
+      {
+        "id": "seconds",
+        "label": {
+          "ko": "한 개당 초",
+          "en": "Seconds per unit",
+          "ja": "1個あたりの秒数",
+          "es": "Segundos por unidad",
+          "pt-BR": "Segundos por unidade",
+          "zh-CN": "每件秒数"
+        }
+      },
+      {
+        "id": "hourly",
+        "label": {
+          "ko": "시간당 생산 속도",
+          "en": "Units per hour",
+          "ja": "1時間あたりの生産数",
+          "es": "Unidades por hora",
+          "pt-BR": "Unidades por hora",
+          "zh-CN": "每小时件数"
+        }
+      }
+    ],
+    "aliases": [
+      "Cycle time 계산",
+      "제품당 생산시간",
+      "cycle time per unit",
+      "サイクルタイム製造",
+      "tiempo de fabricación por unidad",
+      "tempo de ciclo por unidade",
+      "单件生产用时"
+    ],
+    "sources": [
+      {
+        "label": "Lean Enterprise Institute · Cycle time",
+        "url": "https://www.lean.org/lexicon-terms/cycle-time/"
+      }
+    ]
+  },
+  {
+    "id": 456,
+    "slug": "production-capacity-calculator",
+    "title": {
+      "ko": "생산능력 계산기",
+      "en": "Production Capacity Calculator",
+      "ja": "生産能力計算機",
+      "es": "Calculadora de capacidad de producción",
+      "pt-BR": "Calculadora de capacidade de produção",
+      "zh-CN": "生产能力计算器"
+    },
+    "note": {
+      "ko": "같은 설비를 병렬로 운전한다고 가정합니다. 설비마다 예상 가동시간에 끝낼 수 있는 사이클만 세고, 총 생산량에 예상 양품률을 적용합니다.",
+      "en": "Assume identical machines running in parallel. Count the full cycles each machine can finish in its expected runtime, then apply the expected yield to gross output.",
+      "ja": "同じ設備を並列で運転する前提です。設備ごとの想定稼働時間に完了できるサイクルだけを数え、総生産数に予想良品率を掛けます。",
+      "es": "Supone máquinas iguales en paralelo. Cuenta los ciclos completos que cada máquina puede terminar en su tiempo operativo previsto y aplica el rendimiento esperado a la producción bruta.",
+      "pt-BR": "Considere máquinas iguais operando em paralelo. Conte os ciclos completos que cada uma pode terminar no tempo disponível e aplique o rendimento esperado à produção bruta.",
+      "zh-CN": "假设相同设备并行工作。只计每台设备在预计运行时间内能完成的完整周期，再用总产量乘以预计合格率。"
+    },
+    "fields": [
+      {
+        "id": "minutes",
+        "label": {
+          "ko": "기간당 설비 한 대의 계획시간 (분)",
+          "en": "Scheduled minutes per machine and period",
+          "ja": "期間あたりの設備1台の計画時間 (分)",
+          "es": "Minutos previstos por máquina y período",
+          "pt-BR": "Minutos programados por máquina e período",
+          "zh-CN": "每台设备在本期间的计划分钟数"
+        },
+        "value": 480,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000.0
+      },
+      {
+        "id": "uptime",
+        "label": {
+          "ko": "계획시간 중 예상 가동률 (%)",
+          "en": "Expected uptime of scheduled time (%)",
+          "ja": "計画時間の予想稼働率 (%)",
+          "es": "Disponibilidad prevista del tiempo programado (%)",
+          "pt-BR": "Disponibilidade prevista do tempo programado (%)",
+          "zh-CN": "计划时间内预计开机率（%）"
+        },
+        "value": 90,
+        "type": "number",
+        "min": 0,
+        "max": 100
+      },
+      {
+        "id": "cycle",
+        "label": {
+          "ko": "사이클 한 번의 시간 (초)",
+          "en": "Duration of one cycle (seconds)",
+          "ja": "1サイクルの時間 (秒)",
+          "es": "Duración de un ciclo (s)",
+          "pt-BR": "Duração de um ciclo (s)",
+          "zh-CN": "单个周期用时（秒）"
+        },
+        "value": 45,
+        "type": "number",
+        "min": 0.001,
+        "max": 1000000000.0
+      },
+      {
+        "id": "machines",
+        "label": {
+          "ko": "병렬 가동 설비 수",
+          "en": "Machines working in parallel",
+          "ja": "並列設備数",
+          "es": "Máquinas en paralelo",
+          "pt-BR": "Máquinas em paralelo",
+          "zh-CN": "并行设备数"
+        },
+        "value": 2,
+        "type": "number",
+        "min": 1,
+        "max": 10000,
+        "step": 1
+      },
+      {
+        "id": "perCycle",
+        "label": {
+          "ko": "설비 한 대의 사이클당 생산 수",
+          "en": "Units per machine cycle",
+          "ja": "設備1台の1サイクルあたり生産数",
+          "es": "Unidades por ciclo de cada máquina",
+          "pt-BR": "Unidades por ciclo de cada máquina",
+          "zh-CN": "单台设备每周期产量"
+        },
+        "value": 1,
+        "type": "number",
+        "min": 1,
+        "max": 10000,
+        "step": 1
+      },
+      {
+        "id": "yieldRate",
+        "label": {
+          "ko": "예상 양품률 (%)",
+          "en": "Expected yield (%)",
+          "ja": "予想良品率 (%)",
+          "es": "Rendimiento esperado (%)",
+          "pt-BR": "Rendimento esperado (%)",
+          "zh-CN": "预计合格率（%）"
+        },
+        "value": 98,
+        "type": "number",
+        "min": 0,
+        "max": 100
+      }
+    ],
+    "results": [
+      {
+        "id": "cycles",
+        "label": {
+          "ko": "설비 한 대당 완료 사이클",
+          "en": "Full cycles per machine",
+          "ja": "設備1台あたりの完了サイクル",
+          "es": "Ciclos completos por máquina",
+          "pt-BR": "Ciclos completos por máquina",
+          "zh-CN": "每台设备完整周期数"
+        }
+      },
+      {
+        "id": "gross",
+        "label": {
+          "ko": "총 생산능력",
+          "en": "Gross production capacity",
+          "ja": "総生産能力",
+          "es": "Capacidad bruta",
+          "pt-BR": "Capacidade bruta",
+          "zh-CN": "总产能"
+        }
+      },
+      {
+        "id": "good",
+        "label": {
+          "ko": "예상 양품 수",
+          "en": "Expected good units",
+          "ja": "予想良品数",
+          "es": "Unidades conformes esperadas",
+          "pt-BR": "Unidades conformes esperadas",
+          "zh-CN": "预计合格品数"
+        }
+      }
+    ],
+    "aliases": [
+      "일일 생산량",
+      "설비 생산능력 산출",
+      "manufacturing capacity per shift",
+      "日産能力",
+      "capacidad productiva por turno",
+      "capacidade produtiva por turno",
+      "班次产能"
+    ],
+    "sources": [
+      {
+        "label": "Lean Enterprise Institute · Cycle time",
+        "url": "https://www.lean.org/lexicon-terms/cycle-time/"
+      }
+    ]
+  },
+  {
+    "id": 457,
+    "slug": "machine-utilization-calculator",
+    "title": {
+      "ko": "설비 가동률 계산기",
+      "en": "Machine Utilization Calculator",
+      "ja": "設備稼働率計算機",
+      "es": "Calculadora de utilización de máquinas",
+      "pt-BR": "Calculadora de utilização de máquinas",
+      "zh-CN": "设备利用率计算器"
+    },
+    "note": {
+      "ko": "실제 가동시간을 같은 설비의 가용시간으로 나눕니다. 비교할 설비마다 같은 교대 기간과 가용시간 범위를 적용하세요.",
+      "en": "Divide actual operating time by the same machine’s available time. For comparisons, define the shift window and availability consistently across machines.",
+      "ja": "実稼働時間を、同じ設備の利用可能時間で割ります。設備を比べるときは、シフトの期間と利用可能時間の定義をそろえてください。",
+      "es": "Divide el tiempo real de funcionamiento entre el tiempo disponible del mismo equipo. Para comparar máquinas, usa el mismo período de turno y criterio de disponibilidad.",
+      "pt-BR": "Divida o tempo real de operação pelo tempo disponível da própria máquina. Para comparar equipamentos, adote o mesmo período de turno e critério de disponibilidade.",
+      "zh-CN": "用实际运行时间除以同一设备的可用时间。比较多台设备时，请采用一致的班次区间和可用时间口径。"
+    },
+    "fields": [
+      {
+        "id": "available",
+        "label": {
+          "ko": "가용시간 (h)",
+          "en": "Available time (h)",
+          "ja": "利用可能時間 (h)",
+          "es": "Tiempo disponible (h)",
+          "pt-BR": "Tempo disponível (h)",
+          "zh-CN": "可用时间（h）"
+        },
+        "value": 8,
+        "type": "number",
+        "min": 0.001,
+        "max": 1000000000.0
+      },
+      {
+        "id": "operating",
+        "label": {
+          "ko": "실제 가동시간 (h)",
+          "en": "Actual operating time (h)",
+          "ja": "実稼働時間 (h)",
+          "es": "Tiempo real de funcionamiento (h)",
+          "pt-BR": "Tempo real de operação (h)",
+          "zh-CN": "实际运行时间（h）"
+        },
+        "value": 6,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000.0
+      }
+    ],
+    "results": [
+      {
+        "id": "utilization",
+        "label": {
+          "ko": "설비 가동률",
+          "en": "Machine utilization",
+          "ja": "設備稼働率",
+          "es": "Utilización de la máquina",
+          "pt-BR": "Utilização da máquina",
+          "zh-CN": "设备利用率"
+        },
+        "unit": "%"
+      },
+      {
+        "id": "idle",
+        "label": {
+          "ko": "가용시간 중 미가동",
+          "en": "Available time not used",
+          "ja": "利用可能時間内の非稼働時間",
+          "es": "Tiempo disponible sin uso",
+          "pt-BR": "Tempo disponível sem operação",
+          "zh-CN": "可用时间内未运行时长"
+        },
+        "unit": "h"
+      }
+    ],
+    "aliases": [
+      "설비 가동시간 비율",
+      "설비 실제 사용시간",
+      "machine utilization downtime ratio",
+      "設備稼働時間比率",
+      "nivel de uso de máquina",
+      "taxa de utilização de equipamento",
+      "设备运行时间占比"
+    ]
+  },
+  {
+    "id": 458,
+    "slug": "production-yield-calculator",
+    "title": {
+      "ko": "공정 수율 계산기",
+      "en": "Production Yield Calculator",
+      "ja": "工程歩留まり計算機",
+      "es": "Calculadora de rendimiento de producción",
+      "pt-BR": "Calculadora de rendimento do processo",
+      "zh-CN": "工序良率计算器"
+    },
+    "note": {
+      "ko": "같은 로트의 투입품 중 처음에 합격한 제품의 비율을 계산합니다. 재작업이나 재검사가 필요했던 제품은 첫 통과 양품에서 제외하세요.",
+      "en": "Find the share of units from the same batch that passed on the first attempt. Exclude units that needed rework or retesting from the first-pass good count.",
+      "ja": "同じロットの投入品のうち、初回で合格した割合を求めます。手直しや再検査が必要だった品は、初回合格数から外してください。",
+      "es": "Calcula qué proporción de las unidades del mismo lote aprobó en el primer intento. Deja fuera del recuento de primera pasada las piezas con retrabajo o repetición de las pruebas.",
+      "pt-BR": "Calcule a proporção do mesmo lote aprovada na primeira passagem. Tire dessa contagem as peças que precisaram de retrabalho ou novo teste.",
+      "zh-CN": "计算同一批投入品首次检验通过的比例。需返工或复检的产品不计入一次合格件数。"
+    },
+    "fields": [
+      {
+        "id": "input",
+        "label": {
+          "ko": "공정 투입 수",
+          "en": "Units entering the process",
+          "ja": "工程投入数",
+          "es": "Unidades que entran al proceso",
+          "pt-BR": "Unidades que entram no processo",
+          "zh-CN": "工序投入件数"
+        },
+        "value": 500,
+        "type": "number",
+        "min": 1,
+        "max": 1000000000.0,
+        "step": 1
+      },
+      {
+        "id": "good",
+        "label": {
+          "ko": "첫 통과 양품 수",
+          "en": "First-pass good units",
+          "ja": "初回合格数",
+          "es": "Unidades conformes a la primera",
+          "pt-BR": "Unidades aprovadas na primeira passagem",
+          "zh-CN": "一次合格件数"
+        },
+        "value": 450,
+        "type": "number",
+        "min": 0,
+        "max": 1000000000.0,
+        "step": 1
+      }
+    ],
+    "results": [
+      {
+        "id": "yieldRate",
+        "label": {
+          "ko": "첫 통과 수율",
+          "en": "First-pass yield",
+          "ja": "直行率",
+          "es": "Rendimiento a la primera",
+          "pt-BR": "Rendimento de primeira passagem",
+          "zh-CN": "一次通过率"
+        },
+        "unit": "%"
+      },
+      {
+        "id": "other",
+        "label": {
+          "ko": "첫 통과에서 합격하지 못한 수",
+          "en": "Units that did not pass first time",
+          "ja": "初回で合格しなかった数",
+          "es": "Unidades que no aprobaron a la primera",
+          "pt-BR": "Unidades não aprovadas de primeira",
+          "zh-CN": "未一次通过件数"
+        }
+      }
+    ],
+    "aliases": [
+      "제조 수율",
+      "공정 양품률",
+      "process yield first pass yield",
+      "製造歩留まり",
+      "rendimiento de proceso",
+      "rendimento de primeira passagem",
+      "制造良品率"
+    ],
+    "sources": [
+      {
+        "label": "ASQ · First-pass yield",
+        "url": "https://my.asq.org/blogs/barbara-banek/2024/02/22/asq?hlmlt=BL"
+      }
+    ]
+  },
+  {
+    "id": 459,
+    "slug": "metal-plate-weight-calculator",
+    "title": {
+      "ko": "금속판 무게 계산기",
+      "en": "Metal Plate Weight Calculator",
+      "ja": "金属板の重量計算機",
+      "es": "Calculadora de peso de placas metálicas",
+      "pt-BR": "Calculadora de peso de chapas metálicas",
+      "zh-CN": "金属板重量计算器"
+    },
+    "note": {
+      "ko": "직사각형 금속판의 부피에 재료 밀도를 곱합니다. 기본 밀도 7,850kg/m³는 구조용 강판 예시이므로, 합금·규격이 다르면 공급사의 밀도를 사용하세요.",
+      "en": "Multiply the volume of a solid rectangular plate by its material density. The density shown is for an example structural steel plate. Use the supplier’s value for your grade or alloy.",
+      "ja": "中実の長方形金属板の体積に材料密度を掛けます。初期値の7,850kg/m³は構造用鋼板の例です。鋼種や合金が違う場合はメーカー値を使ってください。",
+      "es": "Multiplica el volumen de una placa rectangular maciza por la densidad del material. Los 7.850 kg/m³ son un ejemplo de acero estructural. Usa el dato del proveedor para tu aleación.",
+      "pt-BR": "Multiplique o volume de uma chapa retangular maciça pela densidade do material. O valor inicial de 7.850 kg/m³ é um exemplo de aço estrutural. Use o valor do fornecedor para a sua liga.",
+      "zh-CN": "用实心矩形板的体积乘以材料密度。默认值 7,850 kg/m³ 来自结构钢板示例；其他牌号或合金请填写供应商给出的密度。"
+    },
+    "fields": [
+      {
+        "id": "length",
+        "label": {
+          "ko": "길이 (mm)",
+          "en": "Length (mm)",
+          "ja": "長さ (mm)",
+          "es": "Longitud (mm)",
+          "pt-BR": "Comprimento (mm)",
+          "zh-CN": "长度（mm）"
+        },
+        "value": 2000,
+        "type": "number",
+        "min": 0.001,
+        "max": 1000000000.0
+      },
+      {
+        "id": "width",
+        "label": {
+          "ko": "너비 (mm)",
+          "en": "Width (mm)",
+          "ja": "幅 (mm)",
+          "es": "Ancho (mm)",
+          "pt-BR": "Largura (mm)",
+          "zh-CN": "宽度（mm）"
+        },
+        "value": 1000,
+        "type": "number",
+        "min": 0.001,
+        "max": 1000000000.0
+      },
+      {
+        "id": "thickness",
+        "label": {
+          "ko": "두께 (mm)",
+          "en": "Thickness (mm)",
+          "ja": "厚さ (mm)",
+          "es": "Espesor (mm)",
+          "pt-BR": "Espessura (mm)",
+          "zh-CN": "厚度（mm）"
+        },
+        "value": 5,
+        "type": "number",
+        "min": 0.001,
+        "max": 1000000000.0
+      },
+      {
+        "id": "density",
+        "label": {
+          "ko": "재료 밀도 (kg/m³)",
+          "en": "Material density (kg/m³)",
+          "ja": "材料密度 (kg/m³)",
+          "es": "Densidad del material (kg/m³)",
+          "pt-BR": "Densidade do material (kg/m³)",
+          "zh-CN": "材料密度（kg/m³）"
+        },
+        "value": 7850,
+        "type": "number",
+        "min": 0.001,
+        "max": 100000
+      },
+      {
+        "id": "count",
+        "label": {
+          "ko": "금속판 수",
+          "en": "Number of plates",
+          "ja": "金属板の枚数",
+          "es": "Número de placas",
+          "pt-BR": "Número de chapas",
+          "zh-CN": "板材数量"
+        },
+        "value": 1,
+        "type": "number",
+        "min": 1,
+        "max": 1000000000.0,
+        "step": 1
+      }
+    ],
+    "results": [
+      {
+        "id": "volume",
+        "label": {
+          "ko": "금속판 한 장의 부피",
+          "en": "Volume per plate",
+          "ja": "1枚あたりの体積",
+          "es": "Volumen por placa",
+          "pt-BR": "Volume por chapa",
+          "zh-CN": "单块板体积"
+        },
+        "unit": "m³"
+      },
+      {
+        "id": "perPlate",
+        "label": {
+          "ko": "금속판 한 장의 무게",
+          "en": "Mass per plate",
+          "ja": "1枚あたりの質量",
+          "es": "Masa por placa",
+          "pt-BR": "Massa por chapa",
+          "zh-CN": "单块板质量"
+        },
+        "unit": "kg"
+      },
+      {
+        "id": "mass",
+        "label": {
+          "ko": "총 무게",
+          "en": "Total mass",
+          "ja": "総質量",
+          "es": "Masa total",
+          "pt-BR": "Massa total",
+          "zh-CN": "总质量"
+        },
+        "unit": "kg"
+      }
+    ],
+    "aliases": [
+      "철판 무게 계산",
+      "금속판 중량 밀도",
+      "sheet plate weight calculator",
+      "鋼板重量",
+      "peso de chapa metálica",
+      "peso de chapa de aço",
+      "钢板重量"
+    ],
+    "sources": [
+      {
+        "label": "SSAB · Hot-rolled steel plate declaration",
+        "url": "https://www.ssab.com/-/media/files/en/support/certificates/885en-epd-hot-rolled-steel-plates.pdf#page=7"
+      }
+    ]
+  },
+  {
+    "id": 460,
+    "slug": "pipe-weight-calculator",
+    "title": {
+      "ko": "파이프 무게 계산기",
+      "en": "Pipe Weight Calculator",
+      "ja": "パイプの重量計算機",
+      "es": "Calculadora de peso de tuberías",
+      "pt-BR": "Calculadora de peso de tubos",
+      "zh-CN": "圆管重量计算器"
+    },
+    "note": {
+      "ko": "외경, 벽 두께, 길이와 재료 밀도로 속이 빈 원형 파이프의 무게를 계산합니다. 호칭경 대신 실제 외경을 입력하세요. 내부 유체, 이음쇠와 코팅 무게는 별도입니다.",
+      "en": "Enter actual outside diameter, wall thickness, length and density for a hollow round pipe. The estimate covers the pipe wall alone. Account for fluid, fittings and coatings separately.",
+      "ja": "中空の丸パイプの実外径、肉厚、長さ、材質密度を入力します。本体の質量の目安です。流体、継手、コーティングの質量は別に計算します。",
+      "es": "Introduce el diámetro exterior real, el espesor de pared, la longitud y la densidad de un tubo circular hueco. El resultado corresponde a la pared del tubo. Suma aparte el fluido, los accesorios y el recubrimiento.",
+      "pt-BR": "Informe o diâmetro externo real, a espessura da parede, o comprimento e a densidade do tubo circular vazado. O cálculo considera a parede do tubo. Some à parte fluido, conexões e revestimentos.",
+      "zh-CN": "输入中空圆管的实际外径、壁厚、长度和材料密度。请填写实际外径而非公称管径。管内流体、接头和涂层的质量可另行添加。"
+    },
+    "fields": [
+      {
+        "id": "diameter",
+        "label": {
+          "ko": "실제 외경 (mm)",
+          "en": "Actual outside diameter (mm)",
+          "ja": "実外径 (mm)",
+          "es": "Diámetro exterior real (mm)",
+          "pt-BR": "Diâmetro externo real (mm)",
+          "zh-CN": "实际外径（mm）"
+        },
+        "value": 50,
+        "type": "number",
+        "min": 0.001,
+        "max": 1000000000.0
+      },
+      {
+        "id": "thickness",
+        "label": {
+          "ko": "벽 두께 (mm)",
+          "en": "Wall thickness (mm)",
+          "ja": "肉厚 (mm)",
+          "es": "Espesor de pared (mm)",
+          "pt-BR": "Espessura da parede (mm)",
+          "zh-CN": "壁厚（mm）"
+        },
+        "value": 3,
+        "type": "number",
+        "min": 0.001,
+        "max": 1000000000.0
+      },
+      {
+        "id": "length",
+        "label": {
+          "ko": "길이 (mm)",
+          "en": "Length (mm)",
+          "ja": "長さ (mm)",
+          "es": "Longitud (mm)",
+          "pt-BR": "Comprimento (mm)",
+          "zh-CN": "长度（mm）"
+        },
+        "value": 2000,
+        "type": "number",
+        "min": 0.001,
+        "max": 1000000000.0
+      },
+      {
+        "id": "density",
+        "label": {
+          "ko": "재료 밀도 (kg/m³)",
+          "en": "Material density (kg/m³)",
+          "ja": "材料密度 (kg/m³)",
+          "es": "Densidad del material (kg/m³)",
+          "pt-BR": "Densidade do material (kg/m³)",
+          "zh-CN": "材料密度（kg/m³）"
+        },
+        "value": 7850,
+        "type": "number",
+        "min": 0.001,
+        "max": 100000
+      },
+      {
+        "id": "count",
+        "label": {
+          "ko": "파이프 개수",
+          "en": "Number of pipes",
+          "ja": "パイプ本数",
+          "es": "Número de tubos",
+          "pt-BR": "Número de tubos",
+          "zh-CN": "管件数量"
+        },
+        "value": 1,
+        "type": "number",
+        "min": 1,
+        "max": 1000000000.0,
+        "step": 1
+      }
+    ],
+    "results": [
+      {
+        "id": "inner",
+        "label": {
+          "ko": "내경",
+          "en": "Inside diameter",
+          "ja": "内径",
+          "es": "Diámetro interior",
+          "pt-BR": "Diâmetro interno",
+          "zh-CN": "内径"
+        },
+        "unit": "mm"
+      },
+      {
+        "id": "perMeter",
+        "label": {
+          "ko": "미터당 무게",
+          "en": "Mass per meter",
+          "ja": "1mあたりの質量",
+          "es": "Masa por metro",
+          "pt-BR": "Massa por metro",
+          "zh-CN": "每米质量"
+        },
+        "unit": "kg/m"
+      },
+      {
+        "id": "perPipe",
+        "label": {
+          "ko": "파이프 한 개의 무게",
+          "en": "Mass per pipe",
+          "ja": "1本あたりの質量",
+          "es": "Masa por tubo",
+          "pt-BR": "Massa por tubo",
+          "zh-CN": "单根质量"
+        },
+        "unit": "kg"
+      },
+      {
+        "id": "mass",
+        "label": {
+          "ko": "총 무게",
+          "en": "Total mass",
+          "ja": "総質量",
+          "es": "Masa total",
+          "pt-BR": "Massa total",
+          "zh-CN": "总质量"
+        },
+        "unit": "kg"
+      }
+    ],
+    "aliases": [
+      "강관 무게 계산",
+      "파이프 단위중량",
+      "round steel pipe weight per meter",
+      "鋼管重量",
+      "peso de tubo de acero",
+      "peso de tubo de aço",
+      "钢管每米重量"
+    ],
+    "sources": [
+      {
+        "label": "SSAB · Hot-rolled steel plate declaration",
+        "url": "https://www.ssab.com/-/media/files/en/support/certificates/885en-epd-hot-rolled-steel-plates.pdf#page=7"
+      }
+    ]
+  }
+]
