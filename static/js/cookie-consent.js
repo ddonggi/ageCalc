@@ -11,11 +11,6 @@
         document.cookie = `${key}=${value};expires=${t.toUTCString()};path=/;SameSite=Lax`;
     };
 
-    const consent = getCookie('cookieConsent');
-    if (!consent) {
-        banner.classList.add('show');
-    }
-
     banner.querySelector('#accept-cookies')?.addEventListener('click', () => {
         setCookie('cookieConsent', 'accepted');
         banner.classList.remove('show');
@@ -28,4 +23,7 @@
         setCookie('cookieConsent', 'rejected');
         banner.classList.remove('show');
     });
+
+    banner.classList.toggle('show', !getCookie('cookieConsent'));
+    banner.style.removeProperty('visibility');
 })();

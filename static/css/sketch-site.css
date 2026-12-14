@@ -161,7 +161,7 @@ html body.calculator-flat-page > .container {
   align-items: stretch;
   gap: 14px;
 }
-html body.calculator-flat-page .container > :is(.site-header,.breadcrumbs) { order: 0; }
+html body.calculator-flat-page .container > :is(.site-header,.cookie-banner,.breadcrumbs) { order: 0; }
 html body.calculator-flat-page .container > .related-paths { order: 11; }
 html body.calculator-flat-page .container > .editorial-metadata { order: 12; }
 html body.calculator-flat-page .container > .footer { order: 14; }

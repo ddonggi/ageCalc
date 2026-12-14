@@ -24,6 +24,13 @@ body.home-page .section-heading { margin: 0 0 var(--space-lg); }
 body.home-page .section-heading h2 { font-size: 28px; font-weight: 600; line-height: 1.35; }
 body.home-page .section-intro { font-size: 16px; color: var(--color-muted); margin-top: var(--space-sm); line-height: 1.65; }
 body.home-page .tool-finder-controls { margin: var(--space-lg) 0; }
+/* Reserve the controls' natural height while the deferred search handler loads. */
+@media (scripting: enabled) {
+  body.home-page .tool-finder-controls[hidden] {
+    display: block !important;
+    visibility: hidden;
+  }
+}
 body.home-page .tool-finder-controls label { display: block; font-size: 14px; margin-bottom: var(--space-xs); }
 body.home-page .tool-finder-input-row { display: flex; gap: var(--space-sm); }
 body.home-page .tool-finder-input-row input { flex: 1; width: 100%; min-width: 0; min-height: 48px; padding: var(--space-sm) var(--space-md); }

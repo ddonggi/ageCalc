@@ -41,6 +41,8 @@
     {% else %}
     {{ sketch.header() }}
     {% endif %}
+    <div class="cookie-banner" id="cookie-banner" role="region" aria-label="{{ ui.privacy }}"><p>{{ ui.cookie_notice }} <a href="{{ url_for('privacy') }}">{{ ui.privacy }}</a></p><div class="global-actions"><button id="accept-cookies" type="button">{{ ui.accept }}</button><button id="reject-cookies" class="secondary" type="button">{{ ui.reject }}</button></div></div>
+    {% include 'partials/consent-space.html' %}
     <main>
         {% if locale_code != 'ko' %}
         <nav class="breadcrumbs" aria-label="{{ ui.tools }}">
@@ -139,6 +141,5 @@
         <p class="small">© 2026 AgeCalc. {{ ui.copyright }}</p>
     </footer>
 </div>
-<div class="cookie-banner" id="cookie-banner" role="region" aria-label="{{ ui.privacy }}"><p>{{ ui.cookie_notice }} <a href="{{ url_for('privacy') }}">{{ ui.privacy }}</a></p><div class="global-actions"><button id="accept-cookies" type="button">{{ ui.accept }}</button><button id="reject-cookies" class="secondary" type="button">{{ ui.reject }}</button></div></div>
 </body>
 </html>

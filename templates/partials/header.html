@@ -43,6 +43,13 @@
     {% include 'partials/reading-progress.html' %}
     {% endif %}
 </header>
+{% if standalone_age_header | default(false) %}
+    <aside class="cookie-banner" id="cookie-banner" aria-label="쿠키 설정"><p>방문 통계 쿠키 사용에 동의하시나요? 거부해도 계산기를 이용할 수 있습니다.</p><div><button id="accept-cookies">동의</button> <button id="reject-cookies">거부</button></div></aside>
+    {% include 'partials/consent-space.html' %}
+{% elif show_cookie_banner | default(false) %}
+    {% include 'partials/cookie-banner-ko.html' %}
+    {% include 'partials/consent-space.html' %}
+{% endif %}
 
 {% include 'partials/breadcrumbs.html' %}
 

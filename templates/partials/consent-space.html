@@ -1,0 +1,11 @@
+{# Size the actual localized banner before the content below it can paint.
+   Keep the controls hidden until cookie-consent.js has bound the click handlers. #}
+<script nonce="{{ csp_nonce }}">
+(() => {
+    const banner = document.getElementById('cookie-banner');
+    if (banner && !/(?:^|; *)cookieConsent=[^;]+/.test(document.cookie)) {
+        banner.style.visibility = 'hidden';
+        banner.classList.add('show');
+    }
+})();
+</script>

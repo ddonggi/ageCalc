@@ -37,7 +37,7 @@
 
 <body class="parent-child-page calculator-flat-page" data-analytics-path-only="true" data-disable-clarity="true">
     <div class="container">
-        {% include 'partials/header.html' %}
+        {% with show_cookie_banner=true %}{% include 'partials/header.html' %}{% endwith %}
 
         <header class="calculator-page-heading">
         <h1>부모·자녀 나이 관계 계산기</h1>
@@ -155,16 +155,6 @@
         {% include 'partials/footer.html' %}
     </div>
 
-    <!-- 쿠키 동의 배너 -->
-    <div class="cookie-banner" id="cookie-banner">
-        <div class="cookie-content">
-            <p>서비스 품질 개선과 방문 통계 확인을 위해 쿠키를 사용합니다. 동의 여부는 아래에서 선택할 수 있으며, 거부해도 주요 기능은 그대로 이용할 수 있습니다.</p>
-            <div class="cookie-buttons">
-                <button id="accept-cookies" class="btn btn-primary">동의</button>
-                <button id="reject-cookies" class="btn btn-secondary">거부</button>
-            </div>
-        </div>
-    </div>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script src="{{ versioned_static('js/cookie-consent.js') }}" defer></script>

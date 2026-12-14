@@ -32,6 +32,8 @@
 {{ sprite() }}
 <div class="container">
     {{ sketch.header() }}
+    {% include 'partials/cookie-banner.html' %}
+    {% include 'partials/consent-space.html' %}
     <main>
         <nav class="breadcrumbs" aria-label="{{ ui.tools }}">
             {% for item in global_breadcrumbs %}{% if not loop.last %}<a href="{{ item.url }}">{{ item.label }}</a> / {% else %}<span aria-current="page">{{ item.label }}</span>{% endif %}{% endfor %}
@@ -52,6 +54,5 @@
         <p class="small">© 2026 AgeCalc. {{ ui.copyright }}</p>
     </footer>
 </div>
-{% include 'partials/cookie-banner.html' %}
 </body>
 </html>

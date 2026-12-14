@@ -32,6 +32,10 @@
     {% else %}
         {{ sketch.header() }}
     {% endif %}
+    {% if catalog_form and adsense_enabled %}
+        {% include 'partials/cookie-banner.html' %}
+        {% include 'partials/consent-space.html' %}
+    {% endif %}
     <main id="planner">
         {% if locale_code != 'ko' %}
         <nav class="breadcrumbs" aria-label="{{ ui.tools }}">
@@ -56,8 +60,5 @@
         </footer>
     {% endif %}
 </div>
-{% if catalog_form and adsense_enabled %}
-    {% include 'partials/cookie-banner.html' %}
-{% endif %}
 </body>
 </html>
