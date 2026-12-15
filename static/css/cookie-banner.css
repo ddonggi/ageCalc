@@ -1,0 +1,86 @@
+/* Shared by the Korean, standalone age and localized calculator layouts. */
+html body #cookie-banner {
+    --edge: 20px;
+    position: fixed;
+    inset: auto max(var(--edge), env(safe-area-inset-right)) auto auto;
+    bottom: calc(var(--cookie-anchor, 0px) + max(var(--edge), env(safe-area-inset-bottom)));
+    z-index: 1000;
+    display: none;
+    box-sizing: border-box;
+    width: 420px;
+    max-width: calc(100% - 2 * var(--edge));
+    max-height: 42vh;
+    max-height: 42dvh;
+    overflow: auto;
+    margin: 0;
+    padding: 14px 16px;
+    border: 1px dashed var(--color-rule-2, #6c625a);
+    border-radius: var(--sketch-edge, var(--sk-edge, 14px 19px 15px 12px / 17px 12px 20px 13px));
+    box-shadow: 0 3px 16px #332e311a;
+    background: var(--color-sheet, var(--sk-sheet, #fffefa));
+    color: var(--color-ink, var(--sk-ink, #332e31));
+}
+
+html body #cookie-banner.show {
+    display: grid;
+    grid-template-rows: minmax(0, auto) auto;
+    gap: 10px;
+}
+
+html body #cookie-banner .cookie-content { display: contents; }
+
+/* Keep both choices visible when the notice needs to scroll at large text sizes. */
+html body #cookie-banner p {
+    margin: 0;
+    overflow: auto;
+    overflow-wrap: anywhere;
+    font-size: .875rem;
+    line-height: 1.5;
+}
+
+html body #cookie-banner :is(.cookie-buttons, .global-actions),
+html body #cookie-banner > div:not(.cookie-content) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 0;
+    gap: 8px;
+}
+
+html body #cookie-banner button {
+    min-height: 44px;
+    min-width: 0;
+    width: 100%;
+    padding: 6px 8px;
+    border: 1px solid currentColor;
+    border-radius: 8px;
+    color: inherit;
+    background: transparent;
+    font: inherit;
+    font-size: .9375rem;
+    line-height: 1.35;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+}
+html body #cookie-banner button:is(:hover, :focus-visible) { background: #fff1c5; }
+html body #cookie-banner button:focus-visible { outline: 2px solid #295c91; outline-offset: 2px; }
+
+@media (max-width: 640px) {
+    html body #cookie-banner {
+        --edge: 12px;
+        left: max(var(--edge), env(safe-area-inset-left));
+        width: auto;
+        padding: 12px 14px;
+    }
+}
+
+@media screen {
+    /* Leave the last link reachable without first making a consent choice. */
+    html:has(#cookie-banner) { padding-bottom: var(--cookie-clearance, 0px); }
+    html:has(#cookie-banner.show) { scroll-padding-bottom: var(--cookie-clearance); }
+    body:has(#cookie-banner.show) #scroll-top { bottom: var(--cookie-clearance); }
+}
+
+@media print {
+    html body #cookie-banner.show { display: none; }
+}
