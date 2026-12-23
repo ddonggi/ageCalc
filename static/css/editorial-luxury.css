@@ -151,7 +151,7 @@ body .command-label,
 body .brand-tag {
   color: var(--lux-sage);
   font-family: var(--site-font);
-  font-size: .72rem;
+  font-size: .875rem;
   font-weight: 600;
   letter-spacing: 0;
   text-transform: uppercase;
@@ -1254,8 +1254,8 @@ body tr.is-selected {
   background: rgba(166, 139, 97, .18);
 }
 
-body .container > h1,
-body .container > h3,
+body :is(.container, .page-content) > h1,
+body :is(.container, .page-content) > h3,
 body .section-shell.direct-answer ~ section:not([class]) {
   margin-inline: auto;
 }
@@ -1264,8 +1264,8 @@ body .section-shell.direct-answer ~ section:not([class]) {
   max-width: 65ch;
 }
 
-body .container > h1,
-body .container > h3 {
+body :is(.container, .page-content) > h1,
+body :is(.container, .page-content) > h3 {
   text-align: center;
 }
 
@@ -1634,7 +1634,7 @@ body .scroll-top-btn {
 }
 
 /* Public sections show the continuous page canvas; controls and result cards remain bounded. */
-body .container > section,
+body :is(.container, .page-content) > section,
 body .section-shell,
 body .info,
 body .notice,
@@ -1781,7 +1781,8 @@ body.calculator-flat-page::after {
 
 }
 
-body.calculator-flat-page .container > * {
+body.calculator-flat-page .container > *,
+body.calculator-flat-page .page-content > * {
   order: 10;
 }
 
@@ -1793,7 +1794,7 @@ body.calculator-flat-page .container > .breadcrumbs {
   order: 0;
 }
 
-body.calculator-flat-page .container > .calculator-page-heading {
+body.calculator-flat-page :is(.container, .page-content) > .calculator-page-heading {
   order: 1;
 }
 
@@ -1855,25 +1856,27 @@ body.calculator-flat-page .calculator-page-heading:not(.hero-band) {
 }
 
 body.calculator-flat-page .container > .editorial-calculator-shell,
-body.calculator-flat-page .container > .section-shell:has(.age-form),
-body.calculator-flat-page .container > .age-form {
+body.calculator-flat-page .page-content > .editorial-calculator-shell,
+body.calculator-flat-page :is(.container, .page-content) > .section-shell:has(.age-form),
+body.calculator-flat-page :is(.container, .page-content) > .age-form {
   order: 2;
 }
 
-body.calculator-flat-page .container > .result-container,
-body.calculator-flat-page .container > .life-timeline-result,
-body.calculator-flat-page .container > .section-shell:has(.birth-year-summary),
-body.calculator-flat-page .container > :is(.result-container, .life-timeline-result, .section-shell:has(.birth-year-summary)) + .related-tools {
+body.calculator-flat-page :is(.container, .page-content) > .result-container,
+body.calculator-flat-page :is(.container, .page-content) > .life-timeline-result,
+body.calculator-flat-page :is(.container, .page-content) > .section-shell:has(.birth-year-summary),
+body.calculator-flat-page :is(.container, .page-content) > :is(.result-container, .life-timeline-result, .section-shell:has(.birth-year-summary)) + .related-tools {
   order: 3;
 }
 
-body.calculator-flat-page .container > .section-shell.direct-answer {
+body.calculator-flat-page .container > .section-shell.direct-answer,
+body.calculator-flat-page .page-content > .section-shell.direct-answer {
   order: 4;
 }
 
-body.calculator-flat-page .container > .info-coupang-promotions,
-body.calculator-flat-page .container > .home-coupang-rails,
-body.calculator-flat-page .container > .editorial-supporting-content {
+body.calculator-flat-page :is(.container, .page-content) > .info-coupang-promotions,
+body.calculator-flat-page :is(.container, .page-content) > .home-coupang-rails,
+body.calculator-flat-page :is(.container, .page-content) > .editorial-supporting-content {
   order: 5;
 }
 
@@ -1924,7 +1927,8 @@ body.calculator-flat-page .direct-answer {
 }
 
 /* Match the specificity of the global editorial surface rule. */
-body.calculator-flat-page .container > .section-shell.direct-answer {
+body.calculator-flat-page .container > .section-shell.direct-answer,
+body.calculator-flat-page .page-content > .section-shell.direct-answer {
   border: 0;
   border-radius: 0;
   background: transparent;
@@ -2198,7 +2202,7 @@ body.calculator-flat-page:not(.age-page) :is(input, select, textarea, button, .b
 }
 
 body.calculator-flat-page:not(.age-page) .editorial-calculator-shell .age-form,
-body.calculator-flat-page:not(.age-page) .container > .age-form,
+body.calculator-flat-page:not(.age-page) :is(.container, .page-content) > .age-form,
 body.calculator-flat-page:not(.age-page) .section-shell:has(> .age-form) {
   padding: clamp(20px, 3vw, 32px);
   border: 0;
@@ -2252,7 +2256,7 @@ body.calculator-flat-page:not(.age-page) .age-form input[inputmode="numeric"] {
 }
 
 body.calculator-flat-page:not(.age-page) .age-form :is(input, textarea)::placeholder {
-  color: #887c71;
+  color: #695e54;
   opacity: 1;
 }
 
@@ -2415,7 +2419,7 @@ body.editorial-calculator-page.calculator-flat-page #pet-age-form[data-pet="cat"
 }
 
 body.calculator-flat-page:not(.age-page) :is(.input-help, .small, .error-msg) {
-  font-size: 13px;
+  font-size: .875rem;
   line-height: 1.8;
   color: var(--tool-muted);
 }
@@ -2479,7 +2483,7 @@ body.calculator-flat-page:not(.age-page) :is(.age-result-links a, .result-next-l
   transform: none;
 }
 
-body.calculator-flat-page:not(.age-page) .container > section:not(.hero-band):not(.section-shell):not(.mini-game),
+body.calculator-flat-page:not(.age-page) :is(.container, .page-content) > section:not(.hero-band):not(.section-shell):not(.mini-game),
 body.calculator-flat-page:not(.age-page) .section-shell:not(:has(> .age-form)) {
   margin-top: 32px;
   padding-top: 28px;

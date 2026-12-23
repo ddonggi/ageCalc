@@ -236,7 +236,7 @@ html body svg.tool-list-icon {
     padding-block: 0;
   }
   body:is(.editorial-content-page, .trust-page) :is(
-    .editorial-article-header h1, .page-header h1, .container > h1
+    .editorial-article-header h1, .page-header h1, :is(.container, .page-content) > h1
   ) {
     color: var(--collection-ink);
     font: 700 clamp(35px, 4vw, 56px)/1.14 var(--sketch-hand);
@@ -261,7 +261,7 @@ html body svg.tool-list-icon {
   html body:is(.editorial-content-page, .trust-page, .life-hub-page) :is(
     .editorial-article, .section-shell:not(.editorial-story-list-shell, .section-card-grid),
     .guide-related-box, .guide-faq, .editorial-meta, .question-item,
-    .container > .notice, .faq > div
+    :is(.container, .page-content) > .notice, .faq > div
   ) {
     padding: var(--reading-pad);
     border: 1px solid var(--collection-rule);
@@ -282,19 +282,19 @@ html body svg.tool-list-icon {
     background: transparent;
     box-shadow: none;
   }
-  body.trust-policy-page .container > :is(h1, .page-intro, section),
-  body.trust-page .container > :is(.faq, .notice) {
+  body.trust-policy-page :is(.container, .page-content) > :is(h1, .page-intro, section),
+  body.trust-page :is(.container, .page-content) > :is(.faq, .notice) {
     max-inline-size: var(--reading-measure);
     margin-inline: auto;
     overflow-wrap: anywhere;
   }
-  body.trust-policy-page .container > h1 {
+  body.trust-policy-page :is(.container, .page-content) > h1 {
     text-align: start;
   }
   body.trust-page .page-intro {
     margin-block: .75rem 0;
   }
-  body.trust-page .container > .page-header {
+  body.trust-page :is(.container, .page-content) > .page-header {
     padding-inline: 0;
     border: 0;
     background: transparent;

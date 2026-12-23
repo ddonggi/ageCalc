@@ -39,7 +39,9 @@
 
 <body class="guide-detail-page editorial-content-page">
     <div class="container">
+        {% set show_main_skip = true %}
         {% with show_cookie_banner=true %}{% include 'partials/header.html' %}{% endwith %}
+        <main id="main" class="page-content">
 
         <article class="guide-article editorial-article" data-content-format="{{ page.content_format }}"
             {% if page.indexable %}data-reading-progress-target data-content-type="guide"{% endif %}>
@@ -185,6 +187,7 @@
             </div>
         </article>
 
+        </main>
         {% include 'partials/footer.html' %}
     </div>
 

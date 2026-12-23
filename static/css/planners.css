@@ -69,3 +69,75 @@
     font-variant-numeric: tabular-nums;
     font-weight: 700;
 }
+
+#catalog-calculation .planner-actions + .small { margin-block-start: 12px; }
+#photo-pay-result [data-pay-output] {
+    white-space: nowrap;
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+}
+#photo-pay-result th { word-break: keep-all; overflow-wrap: anywhere; }
+#photo-pay-result thead th:not(:first-child) { text-align: end; }
+#photo-pay-result .pay-note, [data-photo-pay] .pay-note {
+    margin-block: 12px;
+    color: #514a41;
+    font-size: .9375rem;
+    line-height: 1.65;
+}
+[data-photo-pay] .pay-options summary { padding-block: 10px; }
+[data-photo-pay] .pay-options[open] summary { margin-bottom: 8px; }
+[data-photo-pay] .btn-primary { width: 100%; margin-top: 12px; }
+#photo-pay-result .pay-preview {
+    display: inline-block;
+    color: #704218;
+    font-size: .875rem;
+    white-space: nowrap;
+}
+#photo-pay-result .pay-preview[hidden] { display: none; }
+#photo-pay-result tfoot { font-weight: 700; }
+#photo-pay-result .pay-side { display: none; }
+
+@media (max-width: 360px) {
+    #planner #photo-pay-result { padding-inline: 12px; }
+    #photo-pay-result table:not(.pay-breakdown) :is(th, td) { padding-inline: 6px; }
+}
+
+/* Let the table respond to the available space at the user's text size. */
+#photo-pay-result .planner-scroll { container-type: inline-size; }
+@container (max-width: 32em) {
+    #photo-pay-result .pay-breakdown { display: block; }
+    #photo-pay-result .pay-breakdown thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+    #photo-pay-result .pay-breakdown :is(tbody, tfoot, tr, th) { display: block; }
+    #photo-pay-result .pay-breakdown th { padding: 8px 10px; }
+    #photo-pay-result .pay-breakdown td {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 4px 12px;
+        padding: 6px 10px;
+    }
+    #photo-pay-result .pay-breakdown td + td { border: 0; padding-bottom: 12px; }
+    #photo-pay-result .pay-side { display: inline; color: #514a41; }
+    #photo-pay-result .pay-breakdown tfoot th { background: #fff1c5; }
+}
+
+@container (max-width: 15em) {
+    #photo-pay-result .pay-salary,
+    #photo-pay-result .pay-salary :is(tbody, tr, th, td) { display: block; }
+    #photo-pay-result .pay-salary thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+    #photo-pay-result .pay-salary :is(th, td) { padding-block: 6px; }
+    #photo-pay-result [data-pay-output] { white-space: normal; overflow-wrap: anywhere; }
+}

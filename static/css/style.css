@@ -1739,7 +1739,7 @@ body:not(.home-page) .hero-actions .btn {
 .faq > div,
 .notice,
 .age-rights-section,
-body:not(.home-page) .container > section:not(.hero-band):not(.section-shell):not(.faq):not(.notice) {
+body:not(.home-page) :is(.container, .page-content) > section:not(.hero-band):not(.section-shell):not(.faq):not(.notice) {
     border: 1px solid var(--line);
     border-radius: var(--radius-lg);
     box-shadow: 0 14px 32px rgba(73, 48, 27, 0.1);
@@ -1753,7 +1753,7 @@ body:not(.home-page) .container > section:not(.hero-band):not(.section-shell):no
 .blog-article,
 .notice,
 .age-rights-section,
-body:not(.home-page) .container > section:not(.hero-band):not(.section-shell):not(.faq):not(.notice) {
+body:not(.home-page) :is(.container, .page-content) > section:not(.hero-band):not(.section-shell):not(.faq):not(.notice) {
     padding: clamp(20px, 3vw, 30px);
 }
 
@@ -1774,7 +1774,7 @@ body:not(.home-page) .container > section:not(.hero-band):not(.section-shell):no
 }
 
 .section-heading .eyebrow {
-    font-size: 0.8rem;
+    font-size: .875rem;
     letter-spacing: 0.1em;
 }
 
@@ -1790,11 +1790,11 @@ body:not(.home-page) .container > section:not(.hero-band):not(.section-shell):no
     gap: 16px;
 }
 
-body:not(.home-page):not(.blog-page):not(.age-page) .container > h1:first-of-type {
+body:not(.home-page):not(.blog-page):not(.age-page) :is(.container, .page-content) > h1:first-of-type {
     margin-top: 4px;
 }
 
-body:not(.home-page):not(.blog-page):not(.age-page) .container > h1:first-of-type + div:not(.result-container):not(.cookie-content) {
+body:not(.home-page):not(.blog-page):not(.age-page) :is(.container, .page-content) > h1:first-of-type + div:not(.result-container):not(.cookie-content) {
     max-width: 56ch;
     color: var(--muted);
     font-size: 1rem;
@@ -2873,78 +2873,11 @@ input.error {
     align-items: center;
 }
 
-.role-dropdown {
-    position: relative;
-}
-
-.role-btn,
 .line-remove {
     border: 1px solid rgba(76, 55, 38, 0.12);
     background: rgba(255, 255, 255, 0.82);
     color: var(--text);
     box-shadow: var(--shadow-soft);
-}
-
-.role-btn {
-    width: 100%;
-    min-height: 54px;
-    padding: 0 16px;
-    border-radius: 18px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    font-weight: 700;
-}
-
-.role-btn::after {
-    content: "▾";
-    color: var(--muted);
-    font-size: 0.9rem;
-}
-
-.role-dropdown.open .role-btn::after {
-    transform: rotate(180deg);
-}
-
-.role-menu {
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: calc(100% + 8px);
-    margin: 0;
-    padding: 8px;
-    list-style: none;
-    background: rgba(255, 255, 255, 0.96);
-    border: 1px solid rgba(76, 55, 38, 0.08);
-    border-radius: 18px;
-    box-shadow: var(--shadow-card);
-    display: none;
-    z-index: 20;
-}
-
-.role-dropdown.open .role-menu {
-    display: grid;
-}
-
-.role-menu li {
-    margin: 0;
-}
-
-.role-option {
-    width: 100%;
-    border: 0;
-    padding: 12px 14px;
-    border-radius: 12px;
-    background: transparent;
-    color: var(--text);
-    text-align: left;
-}
-
-.role-option:hover {
-    background: rgba(190, 77, 36, 0.1);
-}
-
-.line-remove {
     width: 44px;
     min-height: 44px;
     padding: 0;
@@ -3802,7 +3735,7 @@ input.error {
     .blog-article,
     .notice,
     .age-rights-section,
-    body:not(.home-page) .container > section:not(.hero-band):not(.section-shell):not(.faq):not(.notice),
+    body:not(.home-page) :is(.container, .page-content) > section:not(.hero-band):not(.section-shell):not(.faq):not(.notice),
     .result-container.show,
     .footer {
         padding: 18px;

@@ -40,7 +40,9 @@
 
 <body data-disable-analytics="true" data-disable-clarity="true" class="editorial-calculator-page calculator-flat-page">
     <div class="container">
+        {% set show_main_skip = true %}
         {% include 'partials/header.html' %}
+        <main id="main" class="page-content">
 
         <section class="hero-band calculator-page-heading">
             <div class="hero-copy">
@@ -220,6 +222,7 @@
         </section>
         </div>
 
+        </main>
         {% include 'partials/footer.html' %}
     </div>
 

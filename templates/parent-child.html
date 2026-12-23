@@ -37,7 +37,9 @@
 
 <body class="parent-child-page calculator-flat-page" data-analytics-path-only="true" data-disable-clarity="true">
     <div class="container">
+        {% set show_main_skip = true %}
         {% with show_cookie_banner=true %}{% include 'partials/header.html' %}{% endwith %}
+        <main id="main" class="page-content">
 
         <header class="calculator-page-heading">
         <h1>부모·자녀 나이 관계 계산기</h1>
@@ -88,7 +90,7 @@
             </div>
         </div>
         {% include 'partials/related-tools.html' %}
-        {% include 'partials/home_coupang_rails.html' %}
+        {% include 'partials/coupang-mobile.html' %}
 
         <section class="section-shell">
             <div class="section-heading">
@@ -152,6 +154,8 @@
             </div>
         </section>
 
+        </main>
+        {% include 'partials/coupang-side-rails.html' %}
         {% include 'partials/footer.html' %}
     </div>
 

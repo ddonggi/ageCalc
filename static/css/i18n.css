@@ -29,7 +29,7 @@
 .global-page button { min-height: 44px; padding: 10px 18px; border: 1px solid #325d40; border-radius: 5px; font: inherit; cursor: pointer; background: #325d40; color: white; }
 .global-page button[type=reset], .global-page .secondary { background: transparent; color: #325d40; }
 .global-page button:disabled { opacity: .55; cursor: not-allowed; }
-.global-page .small { font-size: .85rem; }
+.global-page .small { font-size: .875rem; line-height: 1.6; }
 .global-error { color: #a02929; font-weight: 600; }
 .global-result-row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 16px; padding: 13px 0; border-bottom: 1px solid #dce0d6; }
 .global-result-row dt { font-size: .9rem; }
@@ -40,6 +40,7 @@
 .global-copy details { padding: 15px 0; border-top: 1px solid #d2d8cb; }
 .global-copy summary { cursor: pointer; font-weight: 600; min-height: 32px; }
 .global-footer { padding: 30px 0; border-top: 1px solid #d6d9cf; margin-top: 44px; }
+.global-footer nav a { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
 .global-footer nav { display: flex; flex-wrap: wrap; gap: 12px 20px; }
 .global-page .cookie-banner { display: none; position: fixed; bottom: 16px; inset-inline: 16px; max-width: 700px; margin: auto; padding: 20px; background: #fffdf9; border: 1px solid #a6b09f; border-radius: 8px; z-index: 50; box-shadow: 0 4px 24px #0002; }
 .global-page .cookie-banner.show { display: block; }

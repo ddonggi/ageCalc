@@ -34,7 +34,9 @@
 
 <body class="calculator-flat-page">
     <div class="container">
+        {% set show_main_skip = true %}
         {% with show_cookie_banner=true %}{% include 'partials/header.html' %}{% endwith %}
+        <main id="main" class="page-content">
 
         <section class="hero-band calculator-page-heading">
             <div class="hero-copy">
@@ -238,6 +240,8 @@
             <div><strong>빠른년생이나 유급도 표와 같나요?</strong><p>조기입학, 입학유예, 유급, 해외 학제는 표의 일반 기준과 다를 수 있으므로 실제 학적을 우선합니다.</p></div>
         </section>
 
+        </main>
+        {% include 'partials/coupang-side-rails.html' %}
         {% include 'partials/footer.html' %}
     </div>
 

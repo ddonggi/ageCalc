@@ -19,7 +19,7 @@
 .support[open] img { display: block; }
 .info-coupang-promo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap: 12px; }
 .info-coupang-promo img, .coupang-mobile-banner img { display: block; max-width: 100%; height: auto; margin: auto; }
-.coupang-disclosure, .home-coupang-disclosure { color: var(--muted); font-size: .8125rem; }
+.coupang-disclosure, .home-coupang-disclosure { color: var(--muted); font-size: .875rem; }
 .coupang-mobile-banner, .home-coupang-rail { display: none; }
 @media (max-width: 760px) {
   .coupang-mobile-banner { display: grid; justify-items: center; gap: 8px; }
@@ -38,3 +38,8 @@
   .notes:has(.home-coupang-rail) > .home-coupang-rail-right { grid-column: 3; }
   .home-coupang-rail img { display: block; width: 160px; height: 600px; }
 }
+
+/* The shared masthead already supplies a breadcrumb separator. */
+.age-page .breadcrumbs li + li::before { content: none; }
+.age-page .breadcrumbs ol, .age-page .result-top time, .age-page .tool small, .age-page .eyebrow { font-size: .875rem; }
+.age-page .result-top { flex-wrap: wrap; gap: 6px; }

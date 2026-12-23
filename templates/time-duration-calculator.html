@@ -124,7 +124,7 @@
     {% else %}
         <footer class="global-footer">
             {{ sketch.finance_links(contextual=true) }}
-            <nav>{% for endpoint in ('about', 'contact', 'privacy', 'terms') %}<a href="{{ url_for(endpoint) }}">{{ ui[endpoint] }} ({{ ui.korean_only }})</a>{% endfor %}</nav>
+            <nav>{% for endpoint in ('about', 'contact', 'privacy', 'terms') %}<a href="{{ url_for(endpoint) }}">{{ common_ui[endpoint] }} ({{ ui.korean_only }})</a>{% endfor %}</nav>
             <p class="small">© 2026 AgeCalc. {{ ui.copyright }}</p>
         </footer>
     {% endif %}

@@ -46,7 +46,7 @@ html:lang(ja) .sketch-localized main, html:lang(zh-CN) .sketch-localized main {
 }
 .global-directory nav a { display: flex; align-items: center; min-height: 44px; padding-inline: 10px; text-decoration: none; }
 .global-directory nav a:hover, .global-directory nav a[aria-current] { background: #fff0bc; }
-.sketch-localized main > .breadcrumbs { margin: 12px 0; color: var(--sk-muted); font-size: .8rem; }
+.sketch-localized main > .breadcrumbs { margin: 12px 0; color: var(--sk-muted); font-size: .875rem; }
 .sketch-localized .global-hero { display: flex; align-items: center; gap: 18px; max-width: 950px; padding: 12px 0 24px; }
 .sketch-localized .global-hero img { width: clamp(64px, 8vw, 98px); height: auto; flex: none; }
 .sketch-localized .global-hero h1 { font: 700 clamp(36px, 4vw, 60px)/1.08 var(--sk-hand); letter-spacing: -.035em; margin: 0 0 8px; }

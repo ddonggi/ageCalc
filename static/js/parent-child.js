@@ -55,6 +55,7 @@ class ParentChildCalculator {
                 return;
             }
             this.addParentLine();
+            this.parentLines.lastElementChild.querySelector('select').focus();
             document.dispatchEvent(new Event('agecalc:result-cleared'));
         });
         document.getElementById('add-child-line')?.addEventListener('click', () => {
@@ -63,15 +64,13 @@ class ParentChildCalculator {
                 return;
             }
             this.addChildLine();
+            this.childLines.lastElementChild.querySelector('select').focus();
             document.dispatchEvent(new Event('agecalc:result-cleared'));
         });
 
         document.addEventListener('click', (e) => {
             const target = e.target;
             if (!(target instanceof HTMLElement)) return;
-            if (!target.closest('.role-dropdown')) {
-                this.closeAllDropdowns();
-            }
             if (target.id === 'save-result-image') {
                 e.preventDefault();
                 this.saveResultAsImage();
@@ -84,27 +83,22 @@ class ParentChildCalculator {
     }
 
     addParentLine(data = {}) {
-        const id = `p${Date.now()}${Math.floor(Math.random() * 1000)}`;
-        this.parents.push({ id, role: data.role || '', birth: this.normalizeBirthValue(data) });
+        this.parents.push({ role: data.role || '', birth: this.normalizeBirthValue(data) });
         this.renderLines('parent');
     }
 
     addChildLine(data = {}) {
-        const id = `c${Date.now()}${Math.floor(Math.random() * 1000)}`;
-        this.children.push({ id, role: data.role || '', birth: this.normalizeBirthValue(data) });
+        this.children.push({ role: data.role || '', birth: this.normalizeBirthValue(data) });
         this.renderLines('child');
     }
 
-    removeLine(kind, id) {
-        if (kind === 'parent') {
-            if (this.parents.length <= 1) return;
-            this.parents = this.parents.filter(p => p.id !== id);
-            this.renderLines('parent');
-        } else {
-            if (this.children.length <= 1) return;
-            this.children = this.children.filter(c => c.id !== id);
-            this.renderLines('child');
-        }
+    removeLine(kind, index) {
+        const list = kind === 'parent' ? this.parents : this.children;
+        if (list.length <= 1) return;
+        list.splice(index, 1);
+        this.renderLines(kind);
+        const container = kind === 'parent' ? this.parentLines : this.childLines;
+        container.children[Math.min(index, list.length - 1)].querySelector('select').focus();
         document.dispatchEvent(new Event('agecalc:result-cleared'));
         this.showError('');
     }
@@ -115,7 +109,9 @@ class ParentChildCalculator {
         if (!container) return;
         container.innerHTML = '';
 
-        list.forEach((item) => {
+        list.forEach((item, index) => {
+            // Initial server rows and added rows use the same identity scheme.
+            const id = `birth-${kind}-${index}`;
             const line = document.createElement('div');
             line.className = 'person-line';
             const roleOptions = kind === 'parent'
@@ -128,66 +124,43 @@ class ParentChildCalculator {
                     { value: 'son', label: '아들' }
                 ];
             const defaultLabel = kind === 'parent' ? '엄마/아빠 선택' : '딸/아들 선택';
-            const selectedLabel = roleOptions.find(opt => opt.value === item.role)?.label || defaultLabel;
-
+            const person = kind === 'parent' ? '부모' : '자녀';
+            const rowLabel = list.length > 1 ? `${person} ${index + 1}` : person;
             line.innerHTML = `
-                <div class="role-dropdown" data-kind="${kind}" data-id="${item.id}">
-                    <button type="button" class="role-btn" aria-expanded="false">${selectedLabel}</button>
-                    <ul class="role-menu" role="listbox" aria-label="${defaultLabel}">
-                        ${roleOptions.map(opt => `
-                            <li>
-                                <button type="button" class="role-option" data-value="${opt.value}">${opt.label}</button>
-                            </li>
-                        `).join('')}
-                    </ul>
-                </div>
+                <select class="role-dropdown" aria-label="${rowLabel} 역할">
+                    <option value="">${defaultLabel}</option>
+                    ${roleOptions.map(opt => `<option value="${opt.value}">${opt.label}</option>`).join('')}
+                </select>
                 <div class="date-inputs">
-                    <label class="field-label" for="birth-${item.id}">${selectedLabel} 생년월일 8자리</label>
-                    <input type="text" id="birth-${item.id}" data-kind="${kind}" data-id="${item.id}" data-field="birth" placeholder="19921002" inputmode="numeric" pattern="[0-9]*" maxlength="8" value="${AgeCalcDateRules.formatDateDigits(item.birth || '')}" aria-describedby="parent-child-error" data-clarity-mask="true">
+                    <label class="field-label" for="${id}"></label>
+                    <input type="text" id="${id}" placeholder="19921002" inputmode="numeric" pattern="[0-9]*" maxlength="8" aria-describedby="parent-child-error" data-clarity-mask="true">
                 </div>
-                <button type="button" class="line-remove" title="삭제">-</button>
+                <button type="button" class="line-remove" aria-label="${rowLabel} 삭제" ${list.length === 1 ? 'hidden' : ''}>삭제</button>
             `;
             container.appendChild(line);
 
-            const dropdown = line.querySelector('.role-dropdown');
-            const button = line.querySelector('.role-btn');
-            const menu = line.querySelector('.role-menu');
-            button.addEventListener('click', () => {
-                const expanded = button.getAttribute('aria-expanded') === 'true';
-                this.closeAllDropdowns();
-                button.setAttribute('aria-expanded', expanded ? 'false' : 'true');
-                dropdown.classList.toggle('open', !expanded);
+            const role = line.querySelector('select');
+            const birth = line.querySelector('input');
+            const updateLabel = () => {
+                const selected = role.value ? role.selectedOptions[0].textContent : '';
+                const who = selected && list.length > 1 ? `${rowLabel} (${selected})` : selected || rowLabel;
+                line.querySelector('label').textContent = `${who} 생년월일 8자리`;
+            };
+            role.value = item.role || '';
+            birth.value = AgeCalcDateRules.formatDateDigits(item.birth || '');
+            updateLabel();
+            role.addEventListener('change', () => {
+                item.role = role.value;
+                updateLabel();
+                document.dispatchEvent(new Event('agecalc:result-cleared'));
+                this.showError('');
             });
-            menu.querySelectorAll('.role-option').forEach(optionBtn => {
-                optionBtn.addEventListener('click', () => {
-                    const value = optionBtn.dataset.value;
-                    item.role = value;
-                    document.dispatchEvent(new Event('agecalc:result-cleared'));
-                    button.textContent = roleOptions.find(opt => opt.value === value)?.label || defaultLabel;
-                    button.setAttribute('aria-expanded', 'false');
-                    dropdown.classList.remove('open');
-                    this.showError('');
-                });
+            birth.addEventListener('input', () => {
+                birth.value = AgeCalcDateRules.formatDateDigits(birth.value);
+                item.birth = birth.value;
+                this.showError('');
             });
-
-            line.querySelectorAll('input').forEach(input => {
-                input.addEventListener('input', (e) => {
-                    const field = e.target.dataset.field;
-                    if (field === 'birth') e.target.value = AgeCalcDateRules.formatDateDigits(e.target.value);
-                    item[field] = e.target.value;
-                    this.showError('');
-                });
-            });
-
-            line.querySelector('.line-remove').addEventListener('click', () => this.removeLine(kind, item.id));
-        });
-    }
-    
-    closeAllDropdowns() {
-        document.querySelectorAll('.role-dropdown.open').forEach((node) => {
-            node.classList.remove('open');
-            const btn = node.querySelector('.role-btn');
-            if (btn) btn.setAttribute('aria-expanded', 'false');
+            line.querySelector('.line-remove').addEventListener('click', () => this.removeLine(kind, index));
         });
     }
 

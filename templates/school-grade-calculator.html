@@ -35,7 +35,9 @@
 
 <body class="editorial-calculator-page calculator-flat-page">
     <div class="container">
+        {% set show_main_skip = true %}
         {% with show_cookie_banner=true %}{% include 'partials/header.html' %}{% endwith %}
+        <main id="main" class="page-content">
 
         <section class="hero-band calculator-page-heading">
             <div class="hero-copy">
@@ -255,6 +257,8 @@
         </section>
         </div>
 
+        </main>
+        {% include 'partials/coupang-side-rails.html' %}
         {% include 'partials/footer.html' %}
     </div>
 

@@ -1,0 +1,20 @@
+{% if coupang_partners_enabled %}
+{% set family_promotion_endpoints = ('baby_months', 'baby_months_table', 'parent_child', 'age_gap_calculator') %}
+{% set mobile_coupang_category = 'family' if current_page and current_page.endpoint in family_promotion_endpoints else current_hub_key|default('', true) %}
+<aside class="coupang-mobile-banner" aria-label="쿠팡 파트너스 추천 광고">
+    <p class="home-coupang-disclosure">쿠팡 파트너스 활동으로 일정액의 수수료를 제공받습니다.</p>
+    {% if mobile_coupang_category == 'family' %}
+    <a class="coupang-mobile-banner-link" href="https://link.coupang.com/a/ffBqbNUILI" target="_blank" rel="sponsored nofollow noopener" referrerpolicy="{{ coupang_referrer_policy | default('unsafe-url') }}">
+        <img src="https://ads-partners.coupang.com/banners/997624?trackingCode=AF6844979&amp;subId=&amp;traceId=V0-301-5f4982b43e2b4522-I997624&amp;w=300&amp;h=250" alt="쿠팡 파트너스 가족 육아 추천 광고" width="300" height="250" loading="lazy">
+    </a>
+    {% elif mobile_coupang_category == 'pets' %}
+    <a class="coupang-mobile-banner-link" href="https://link.coupang.com/a/ffBtTssmtg" target="_blank" rel="sponsored nofollow noopener" referrerpolicy="{{ coupang_referrer_policy | default('unsafe-url') }}">
+        <img src="https://ads-partners.coupang.com/banners/997607?trackingCode=AF6844979&amp;subId=&amp;traceId=V0-301-7e6e8eb8ddfa1bfb-I997607&amp;w=300&amp;h=250" alt="쿠팡 파트너스 반려동물 추천 광고" width="300" height="250" loading="lazy">
+    </a>
+    {% else %}
+    <a class="coupang-mobile-banner-link" href="https://link.coupang.com/a/ffBvZNWzEi" target="_blank" rel="sponsored nofollow noopener" referrerpolicy="{{ coupang_referrer_policy | default('unsafe-url') }}">
+        <img src="https://ads-partners.coupang.com/banners/1002561?trackingCode=AF6844979&amp;subId=&amp;traceId=V0-301-879dd1202e5c73b2-I1002561&amp;w=300&amp;h=250" alt="쿠팡 파트너스 추천 광고" width="300" height="250" loading="lazy">
+    </a>
+    {% endif %}
+</aside>
+{% endif %}

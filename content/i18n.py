@@ -336,7 +336,7 @@ def register_localized_routes(app, base_url):
                 error = copy['errors'].get(error_key, copy['errors']['invalid_parameters'])
                 status = 400
         response = make_response(render_template(
-            page['localization']['template'], copy=copy, ui=ui,
+            page['localization']['template'], copy=copy, ui=ui, common_ui=resources['common'],
             finance_nav=[available[key] for key in FINANCE_CALCULATOR_KEYS if key in available],
             category_tools=category_tools, header_categories=header_categories, global_categories=global_categories, global_nav=nav, related_tools=related_tools, global_schema=schema, page_key=page_key,
             global_breadcrumbs=breadcrumb_items,

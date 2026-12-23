@@ -42,7 +42,9 @@
 
 <body class="anniversary-page calculator-flat-page" data-disable-clarity="true" data-disable-analytics="true">
     <div class="container">
+        {% set show_main_skip = true %}
         {% include 'partials/header.html' %}
+        <main id="main" class="page-content">
 
         <section class="hero-band calculator-page-heading">
             <div class="hero-copy">
@@ -103,9 +105,8 @@
             </div>
 
             <div class="form-group">
-                <h3>기준 날짜</h3>
                 <div class="date-inputs">
-                    <label class="field-label" for="dday-date">기준 날짜</label>
+                    <label class="field-label" for="dday-date">기준 날짜 8자리</label>
                     <input type="text" id="dday-date" name="date" value="{{ dday_values.date }}" placeholder="19921002" inputmode="numeric" pattern="[0-9]*" maxlength="8" required aria-label="기준 날짜 8자리" aria-describedby="dday-error">
                 </div>
                 <a class="small" href="#dday-presets-heading">시험 일정에서 날짜 선택</a>
@@ -240,6 +241,7 @@
             </div>
         </section>
 
+        </main>
         {% include 'partials/footer.html' %}
     </div>
 

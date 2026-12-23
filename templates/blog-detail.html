@@ -75,8 +75,10 @@
 <body class="blog-page editorial-content-page">
     {% set article = structured_article %}
     <div class="container">
+        {% set show_main_skip = true %}
         {% with show_cookie_banner=true %}{% include 'partials/header.html' %}{% endwith %}
         {% include 'partials/home_coupang_rails.html' %}
+        <main id="main" class="page-content">
         {% if draft_mode %}
         <a class="back-link" href="{{ url_for('blog_drafts') }}">초안 목록으로 돌아가기</a>
         {% else %}
@@ -133,7 +135,8 @@
                     {% endif %}
                 </p>
                 <aside class="editorial-meta" data-editorial-meta-variant="article">
-                <div class="notice">
+                <details class="article-review"{% if review_mode or draft_mode %} open{% endif %}>
+                    <summary>작성 및 검수 정보{% if article %} · 기준일 <time datetime="{{ article.effective_date }}">{{ article.effective_date }}</time>{% endif %}</summary>
                     <p><strong>작성</strong>: {{ article.author if article else author_name }}</p>
                     {% if article %}
                     <p><strong>카테고리</strong>: <a href="{{ url_for('blog_category', category_slug=article.category) }}">{{ article.category_label }}</a></p>
@@ -146,7 +149,7 @@
                     {% endif %}
                     <p><strong>편집 기준</strong>: <a href="{{ editorial_policy_url }}">운영 원칙 보기</a></p>
                     <p><strong>문의 및 수정 요청</strong>: <a href="{{ url_for('contact') }}">문의 안내 페이지</a></p>
-                </div>
+                </details>
                 </aside>
                 {% if post.excerpt and not article %}
                 <p class="page-intro article-intro">{{ post.excerpt }}</p>
@@ -352,6 +355,7 @@
             {% endif %}
             </div>
         </article>
+        </main>
         {% include 'partials/footer.html' %}
     </div>
 

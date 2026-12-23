@@ -101,19 +101,18 @@
             } else if (value == null) {
                 output.textContent = values.healthLimitsPending ? '미확인' : '—';
             } else {
-                const preview = values.healthLimitsPending && (key === 'health' || key === 'care');
-                output.textContent = won.format(value) + (preview ? '원 (참고 · 상하한 미확인)' : '원');
+                output.textContent = won.format(value) + '원';
             }
         }
     }
 
     const fields = form.elements;
-    const pendingMessage = '건강보험과 장기요양은 상·하한을 적용하지 않은 참고액입니다. 미확인 항목이 포함된 합계는 계산하지 않습니다.';
+    const pendingMessage = '2027년 상반기에 확인할 수 있는 항목만 표시했습니다.';
 
     function updatePeriod() {
         const pending = fields.month.value.startsWith('2027-');
         for (const item of form.querySelectorAll('[data-pay-2026]')) item.hidden = pending;
-        form.querySelector('[data-pay-pending]').hidden = !pending;
+        for (const note of document.querySelectorAll('[data-pay-pending]')) note.hidden = !pending;
     }
 
     form.addEventListener('input', () => {

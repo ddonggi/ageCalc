@@ -1,5 +1,5 @@
 {% extends 'planner-base.html' %}
-{% from 'partials/photo-pay-fields.html' import month_select, sources %}
+{% from 'partials/photo-pay-fields.html' import month_select, result_note, row_label, sources %}
 {% block title %}4대보험 계산기{% endblock %}
 {% block description %}직장가입자의 2026년 4대보험료를 근로자와 사업주 부담으로 나눠 계산하고 2027년 상반기 국민연금과 건강보험·장기요양 참고액을 확인하세요.{% endblock %}
 {% block intro %}적용 월과 보수를 입력해 근로자와 사업주 부담을 비교하세요. 2027년 상반기는 일부 항목만 제공합니다.{% endblock %}
@@ -64,25 +64,33 @@
                     </select>
                 </label>
             </div>
-            <p id="photo-insurance-basis">공단에 신고하는 보험료 산정 기준 보수를 입력하세요. 세전 급여와 다를 수 있습니다. 이 계산기는 보험별 신고액이 모두 같다고 가정합니다.</p>
-            <p data-pay-2026 id="photo-industry-help">업종 요율에는 통상 출퇴근재해 요율 0.06%를 더합니다. 업종을 모르면 비워 두고 근로자 부담부터 확인하세요.</p>
             <button class="btn btn-primary" type="submit">보험료 계산하기</button>
+            <p class="pay-note" id="photo-insurance-basis">공단에 신고하는 보험료 산정 기준 보수를 입력하세요. 세전 급여와 다를 수 있습니다. 이 계산기는 보험별 신고액이 모두 같다고 가정합니다.</p>
+            <p class="pay-note" data-pay-2026 id="photo-industry-help">업종 요율에는 통상 출퇴근재해 요율 0.06%를 더합니다. 업종을 모르면 비워 두고 근로자 부담부터 확인하세요.</p>
         </fieldset>
     </form>
     <p id="photo-pay-status" role="status"></p>
 </section>
 <section class="global-panel" id="photo-pay-result" aria-labelledby="photo-pay-result-heading" hidden>
     <h2 id="photo-pay-result-heading" tabindex="-1">예상 월 보험료</h2>
-    <div class="planner-scroll" tabindex="0" role="region" aria-labelledby="photo-pay-result-heading"><table>
-        <thead><tr><th scope="col">항목</th><th scope="col">근로자</th><th scope="col">사업주</th></tr></thead>
-        <tbody>
-            {% for key, label in [('pension', '국민연금'), ('health', '건강보험'), ('care', '장기요양보험')] %}
-            <tr><th scope="row">{{ label }}</th><td data-pay-output="{{ key }}"></td><td data-pay-output="{{ key }}"></td></tr>
-            {% endfor %}
-            <tr><th scope="row">고용보험</th><td data-pay-output="employment"></td><td data-pay-output="employerEmployment"></td></tr>
-            <tr><th scope="row">산재보험</th><td>0원</td><td data-pay-output="accident"></td></tr>
+    {{ result_note() }}
+    <div class="planner-scroll" tabindex="0" role="region" aria-labelledby="photo-pay-result-heading"><table class="pay-breakdown" role="table">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">항목</th><th role="columnheader" scope="col">근로자</th><th role="columnheader" scope="col">사업주</th></tr></thead>
+        {% macro premium_row(label, worker, employer) %}
+        <tr role="row">
+            <th role="rowheader" scope="row">{{ row_label(worker, label) }}</th>
+            <td role="cell"><span class="pay-side" aria-hidden="true">근로자</span>{% if worker %}<span data-pay-output="{{ worker }}"></span>{% else %}0원{% endif %}</td>
+            <td role="cell"><span class="pay-side" aria-hidden="true">사업주</span><span data-pay-output="{{ employer }}"></span></td>
+        </tr>
+        {% endmacro %}
+        <tbody role="rowgroup">
+            {{ premium_row('국민연금', 'pension', 'pension') }}
+            {{ premium_row('건강보험', 'health', 'health') }}
+            {{ premium_row('장기요양보험', 'care', 'care') }}
+            {{ premium_row('고용보험', 'employment', 'employerEmployment') }}
+            {{ premium_row('산재보험', none, 'accident') }}
         </tbody>
-        <tfoot><tr><th scope="row">월 부담 합계</th><td data-pay-output="workerTotal"></td><td data-pay-output="employerTotal"></td></tr></tfoot>
+        <tfoot role="rowgroup">{{ premium_row('월 부담 합계', 'workerTotal', 'employerTotal') }}</tfoot>
     </table></div>
     <p>사업주 고용보험료에는 실업급여 보험료와 고용안정·직업능력개발 보험료를 합산합니다.</p>
 </section>

@@ -32,7 +32,9 @@
 
 <body class="trust-page">
     <div class="container">
+        {% set show_main_skip = true %}
         {% with show_cookie_banner=true %}{% include 'partials/header.html' %}{% endwith %}
+        <main id="main" class="page-content">
 
         <section class="hero-band">
             <div class="hero-copy">
@@ -158,6 +160,7 @@
             </p>
         </section>
 
+        </main>
         {% include 'partials/footer.html' %}
     </div>
 

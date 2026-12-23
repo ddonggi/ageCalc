@@ -38,6 +38,7 @@ html body {
   background-size: 5px 5px;
   color: var(--color-ink);
 }
+html body :is(.btn-primary, button[type="submit"]):hover { color: var(--color-accent-ink); }
 html body .sprite { position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none; }
 html body .icon { display: inline-block; width: 25px; height: 25px; flex: none; vertical-align: middle; }
 html body .container > .site-header {
@@ -115,7 +116,7 @@ html body .related-paths, html body .footer {
 }
 html body .related-path-group { border-radius: var(--sketch-edge); padding: 16px; }
 html body .footer :is(p, h4, strong, a) { color: var(--color-ink); }
-html body .footer .sketch-footer-brand { margin-bottom: 8px; font-size: 30px; }
+html body .footer .sketch-footer-brand { justify-self: start; margin-bottom: 8px; font-size: 30px; }
 html body.calculator-flat-page > .container {
   display: flex;
   flex-direction: column;
@@ -142,7 +143,7 @@ html body.calculator-flat-page:not(.age-page) .calculator-page-heading .hero-met
   background: transparent;
   padding: 8px 12px;
 }
-html body.calculator-flat-page:not(.age-page) .container > :is(.age-form,.result-container.show) {
+html body.calculator-flat-page:not(.age-page) :is(.container, .page-content) > :is(.age-form,.result-container.show) {
   width: min(100%, 760px);
   margin-inline: auto;
 }
@@ -286,3 +287,90 @@ html body.life-hub-page .container .life-hub-tools .life-hub-link-list a {
 }
 
 #pet-age-form .pet-size-option { border-radius: var(--sketch-edge); }
+
+/* Keep the calculator's existing order and spacing inside its main landmark. */
+.page-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: inherit;
+  min-width: 0;
+}
+.calculator-flat-page .page-content {
+  display: flex;
+  flex-direction: column;
+}
+html body .site-header > .skip-content {
+  position: fixed;
+  inset: 8px auto auto 8px;
+  z-index: 1200;
+  padding: 12px 16px;
+  background: var(--color-sheet);
+  color: var(--color-ink);
+  transform: translateY(-150%);
+}
+html body .site-header > .skip-content:focus { transform: none; }
+html body .page-content { scroll-margin-top: 88px; }
+.article-review summary {
+  padding-block: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.article-review summary time { white-space: nowrap; }
+.article-review[open] summary { margin-bottom: 8px; }
+.article-review p + p { margin-top: 6px; }
+
+/* The Korean footer is shared by pages with and without style.css. */
+.footer .footer-grid-compact {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 24px;
+}
+.footer .footer-section { display: grid; align-content: start; gap: 12px; min-width: 0; }
+.footer .footer-section h4 { margin: 0; }
+.footer .footer-links-compact { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+.footer .footer-links-compact a { display: inline-flex; align-items: center; min-height: 32px; }
+.footer .support-row {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  align-items: start;
+  gap: 14px;
+}
+.footer .support-qr { width: 96px; padding: 0; border: 0; background: white; }
+.footer .support-qr img { display: block; width: 96px; height: auto; }
+.footer .support-text { display: grid; gap: 8px; }
+.footer .support-link { display: inline-flex; align-items: center; min-height: 44px; }
+.footer .footer-bottom { margin-top: 16px; }
+@media (max-width: 480px) {
+  .footer .support-row { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Keep the jump link available without covering mobile inputs or the consent panel. */
+@media (max-width: 760px) {
+  html body.calculator-flat-page #scroll-top.visible {
+    position: static;
+    display: flex;
+    margin: 16px auto;
+  }
+}
+
+/* Desktop partner columns stay outside the calculator and its keyboard order. */
+@media (min-width: 1181px) {
+  html body.calculator-flat-page > .container:has(> .coupang-side-rail) {
+    display: grid;
+    grid-template-columns: var(--aside-rail-width) minmax(0, 1fr) var(--aside-rail-width);
+    column-gap: var(--aside-rail-gap);
+    align-items: start;
+  }
+  .calculator-flat-page .container > :is(.page-content, .coupang-side-rail) { grid-row: 3; }
+  .calculator-flat-page .container > .page-content { row-gap: 14px; }
+  .calculator-flat-page .home-coupang-disclosure { font-size: .875rem; }
+}
+
+.parent-child-page .person-line .role-dropdown { min-width: 0; min-height: 48px; width: 100%; }
+.parent-child-page .person-line .date-inputs { grid-template-columns: minmax(0, 1fr); }
+.parent-child-page .person-line .line-remove { font-size: .875rem; }
+@media (max-width: 760px) {
+  .parent-child-page .person-line { grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
+  .parent-child-page .person-line .role-dropdown { grid-column: 1 / -1; }
+  .parent-child-page .person-line:has(.line-remove[hidden]) .date-inputs { grid-column: 1 / -1; }
+}

@@ -40,7 +40,7 @@ body.age-hub-page .section-shell p,
 body.age-page .section-shell p { font-size: 15px; line-height: 1.8; }
 body.age-hub-page .section-heading .eyebrow,
 body.age-page .calculator-page-heading .hero-copy > .eyebrow {
-  font-size: 11px;
+  font-size: .875rem;
   line-height: 1.5;
   letter-spacing: .08em;
   color: var(--age-muted);

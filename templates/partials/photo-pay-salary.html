@@ -1,5 +1,5 @@
 {% extends 'planner-base.html' %}
-{% from 'partials/photo-pay-fields.html' import month_select, sources %}
+{% from 'partials/photo-pay-fields.html' import month_select, result_note, row_label, sources %}
 {% block title %}연봉·월급·실수령액 계산기{% endblock %}
 {% block description %}연봉과 월급을 환산하고 2026년 예상 실수령액과 2027년 상반기 국민연금, 건강보험·장기요양 참고액을 확인하세요.{% endblock %}
 {% block intro %}세전 연봉과 월급을 환산하세요. 2026년은 원천징수세액을 입력하면 예상 실수령액까지 계산합니다. 2027년 상반기는 일부 보험료만 제공합니다.{% endblock %}
@@ -23,30 +23,32 @@
                     <input name="exempt" type="number" inputmode="numeric" min="0" max="1000000000" step="1" value="0" required aria-describedby="photo-salary-exempt">
                 </label>
             </div>
-            <p id="photo-salary-exempt">연봉을 입력해도 비과세액은 월 단위로 입력하세요. 보험료 산정 보수가 따로 신고됐으면 실제 공제 내역과 차이가 날 수 있습니다.</p>
-        </fieldset>
-        <fieldset disabled>
-            <legend>월 원천징수세액 직접 입력</legend>
-            <div class="planner-fields">
-                <label>근로소득세 (원)
-                    <input name="incomeTax" type="number" inputmode="numeric" min="0" max="1000000000" step="1" aria-describedby="photo-salary-lookup">
-                </label>
-                <label>지방소득세 (원)
-                    <input name="localTax" type="number" inputmode="numeric" min="0" max="1000000000" step="1" aria-describedby="photo-salary-lookup">
-                </label>
-            </div>
-            <p id="photo-salary-lookup">같은 달의 급여명세서나 공식 간이세액표에서 확인한 금액을 넣으세요. 실제 세액이 0원이면 0을 입력하세요. 모르면 비워 두세요. 2026년은 보험료 공제 후 금액까지 표시됩니다.</p>
-            <p><a href="https://mob.tbht.hometax.go.kr/jsonAction.do?actionId=UTBSFAAM07F001" target="_blank" rel="noopener noreferrer">국세청 홈택스 근로소득 간이세액표 조회 (새 창)</a></p>
+            <p class="pay-note" id="photo-salary-exempt">비과세액은 월 단위로 입력하세요.</p>
+            <details class="pay-options">
+                <summary>월 원천징수세액 직접 입력 (선택)</summary>
+                <div class="planner-fields">
+                    <label>근로소득세 (원)
+                        <input name="incomeTax" type="number" inputmode="numeric" min="0" max="1000000000" step="1" aria-describedby="photo-salary-lookup">
+                    </label>
+                    <label>지방소득세 (원)
+                        <input name="localTax" type="number" inputmode="numeric" min="0" max="1000000000" step="1" aria-describedby="photo-salary-lookup">
+                    </label>
+                </div>
+                <p id="photo-salary-lookup">같은 달의 급여명세서나 공식 간이세액표에서 확인한 금액을 넣으세요. 실제 세액이 0원이면 0을 입력하세요. 모르면 비워 두세요. 2026년은 보험료 공제 후 금액까지 표시됩니다.</p>
+                <p><a href="https://mob.tbht.hometax.go.kr/jsonAction.do?actionId=UTBSFAAM07F001" target="_blank" rel="noopener noreferrer">국세청 홈택스 근로소득 간이세액표 조회 (새 창)</a></p>
+            </details>
             <button class="btn btn-primary" type="submit">급여 계산하기</button>
+            <p class="pay-note">세액을 비워 두면 2026년은 보험료 공제 후 월급까지 계산합니다. 신고 보수가 다르면 실제 공제액과 차이가 날 수 있습니다.</p>
         </fieldset>
     </form>
     <p id="photo-pay-status" role="status"></p>
 </section>
 <section class="global-panel" id="photo-pay-result" aria-labelledby="photo-pay-result-heading" hidden>
     <h2 id="photo-pay-result-heading" tabindex="-1">급여 환산과 예상 월 실수령액</h2>
-    <div class="planner-scroll" tabindex="0" role="region" aria-labelledby="photo-pay-result-heading"><table>
-        <thead><tr><th scope="col">항목</th><th scope="col">금액</th></tr></thead>
-        <tbody>
+    {{ result_note() }}
+    <div class="planner-scroll" tabindex="0" role="region" aria-labelledby="photo-pay-result-heading"><table class="pay-salary" role="table">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">항목</th><th role="columnheader" scope="col">금액</th></tr></thead>
+        <tbody role="rowgroup">
             {% for key, label in [
                 ('annual', '세전 연봉'), ('monthly', '세전 월급'), ('taxable', '월 과세 급여'),
                 ('pension', '국민연금'), ('health', '건강보험'), ('care', '장기요양보험'), ('employment', '고용보험'),
@@ -54,7 +56,7 @@
                 ('incomeTax', '근로소득세 (직접 입력)'), ('localTax', '지방소득세 (직접 입력)'),
                 ('takeHome', '예상 월 실수령액')
             ] %}
-            <tr><th scope="row">{{ label }}</th><td data-pay-output="{{ key }}"></td></tr>
+            <tr role="row"><th role="rowheader" scope="row">{{ row_label(key, label) }}</th><td role="cell" data-pay-output="{{ key }}"></td></tr>
             {% endfor %}
         </tbody>
     </table></div>

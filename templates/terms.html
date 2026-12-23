@@ -67,7 +67,9 @@
 
 <body class="trust-page trust-policy-page">
     <div class="container">
+        {% set show_main_skip = true %}
         {% with show_cookie_banner=true %}{% include 'partials/header.html' %}{% endwith %}
+        <main id="main" class="page-content">
 
         <h1>이용약관</h1>
 
@@ -175,6 +177,7 @@
         </section>
 
         <!-- 푸터 -->
+        </main>
         {% include 'partials/footer.html' %}
 
         <!-- 스크롤 상단 버튼 -->
