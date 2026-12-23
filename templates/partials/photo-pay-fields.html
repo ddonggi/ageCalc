@@ -1,19 +1,27 @@
 {% macro month_select() %}
 <label>보험료 적용 월
     <select name="month" required>
-        {% for month in range(1, 13) %}
-        <option value="{{ month }}"{% if month == 12 %} selected{% endif %}>2026년 {{ month }}월</option>
+        {% for year, last_month in [(2026, 12), (2027, 6)] %}
+            {% for month in range(1, last_month + 1) %}
+            <option value="{{ year }}-{{ '%02d'|format(month) }}"{% if year == 2026 and month == 12 %} selected{% endif %}>{{ year }}년 {{ month }}월{% if year == 2027 %} (일부 항목){% endif %}</option>
+            {% endfor %}
         {% endfor %}
     </select>
 </label>
+<p data-pay-pending hidden>2027년 1~6월은 국민연금과 건강보험·장기요양 참고액을 볼 수 있습니다. 건강보험 상·하한과 고용·산재보험 요율은 미확인으로, 보험료 합계와 실수령액은 제공하지 않습니다.</p>
 {% endmacro %}
 
 {% macro sources() %}
+<p>2026년에는 국민연금을 근로자와 사업주가 각각 4.75%씩, 2027년에는 각각 5%씩 부담합니다. 기준소득월액 41만~659만 원은 2026년 7월부터 2027년 6월까지 적용합니다. 2027년 7월 이후는 새 기준을 확인한 뒤 지원합니다.</p>
+<p>장기요양보험료는 2026년 10월분까지 건강보험료에 0.9448% ÷ 7.19%를 곱합니다. 11월분부터는 이 비율을 소수점 다섯째 자리에서 반올림해 건강보험료의 13.14%를 적용합니다. 2027년 1월분부터 소득 대비 요율은 0.9994%로, 건강보험료의 13.90%입니다. 최종 보험료는 10원 미만을 버립니다.</p>
 <ul data-official-source="true">
-    <li><a href="https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0038M0.do?menuId=MN24001113&amp;tab=tab5">국민연금공단 기준소득월액 상·하한</a></li>
-    <li><a href="https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0016M0.do?menuId=MN24001107">국민연금공단 연금보험료율과 부담 기준</a></li>
+    <li><a href="https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0072M0.do">국민연금공단 기준소득월액 상·하한</a></li>
+    <li><a href="https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=291347">국민연금법 부칙 연도별 연금보험료율</a></li>
+    <li><a href="https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=286217">노인장기요양보험법 제9조 및 부칙 적용례</a></li>
+    <li><a href="https://www.korea.kr/news/policyNewsView.do?newsId=148971474">2027년 건강보험료율 결정</a></li>
+    <li><a href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794935">2027년 장기요양보험료율과 적용 월</a></li>
     <li><a href="https://edi.nhis.or.kr/portal/images/popup/20251204_pop01longdesc.html">국민건강보험공단 2026년 건강보험·장기요양보험 요율</a></li>
-    <li><a href="https://www.law.go.kr/admRulLsInfoP.do?admRulSeq=2100000270472">건강보험료 상·하한 고시</a></li>
-    <li><a href="https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=280527">고용보험료율 시행령 제12조</a></li>
+    <li><a href="https://www.law.go.kr/admRulLsInfoP.do?admRulSeq=2100000270472">2026년 건강보험료 상·하한 고시</a></li>
+    <li><a href="https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=280527">2026년 적용 고용보험료율 시행령 제12조</a></li>
 </ul>
 {% endmacro %}
