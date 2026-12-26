@@ -1,1 +1,10 @@
 <link rel="stylesheet" href="{{ versioned_static('css/cookie-banner.css') }}">
+{# Reserve the translated card's own height before the deferred handlers load. #}
+<script nonce="{{ csp_nonce }}">
+(() => {
+    const banner = document.getElementById('cookie-banner');
+    if (banner && !/(?:^|; *)cookieConsent=[^;]+/.test(document.cookie)) {
+        banner.classList.add('pending');
+    }
+})();
+</script>
