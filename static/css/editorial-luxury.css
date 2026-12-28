@@ -2249,6 +2249,18 @@ body.calculator-flat-page:not(.age-page) .age-form :is(input:not([type="radio"])
   box-shadow: none;
 }
 
+body.calculator-flat-page .education-shortcuts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(3.5rem, 1fr));
+  gap: .375rem;
+  margin-top: .75rem;
+}
+
+body.calculator-flat-page .education-shortcuts .btn {
+  padding: .5rem .25rem;
+  font-size: .9375rem;
+}
+
 body.calculator-flat-page:not(.age-page) .age-form input[inputmode="numeric"] {
   font-size: 20px;
   letter-spacing: .05em;

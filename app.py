@@ -1462,8 +1462,9 @@ def _build_birth_year_zodiac_snapshot(year: int, current_year: int) -> dict[str,
     return snapshot
 
 
-def _college_entry_years(current_year):
-    return range(max(1990, current_year - 20), current_year + 2)
+def _college_entry_years(current_year: int) -> range:
+    """Keep the earliest supported cohort available across calendar years."""
+    return range(2004, current_year + 2)
 
 
 def _format_college_cohort_label(entry_year: int) -> str:
@@ -1799,7 +1800,12 @@ def _validated_grade_query(valid_stage_grades):
     stage = request.args.get("stage", "").strip()
     if stage not in valid_stage_grades:
         return "elementary", None, True
-    grade, invalid_grade = _validated_int_query("grade", 1, valid_stage_grades[stage])
+    # A form submitted without JS may still contain a grade from the previous school.
+    if request.args["grade"] == "":
+        return stage, None, False
+    grade, invalid_grade = _validated_int_query("grade", 1, max(valid_stage_grades.values()))
+    if grade is not None and grade > valid_stage_grades[stage]:
+        return stage, None, False
     return stage, grade, invalid_grade
 
 
@@ -2540,8 +2546,11 @@ def grade_birth_year_table():
             rows.append(row)
 
     selected_row = _build_grade_birth_year_snapshot(stage, grade, school_year, current_year) if grade is not None else None
-    if selected_row is not None:
+    grade_notice = ""
+    if request.args:
         _mark_result_query_noindex()
+        if grade is None:
+            grade_notice = f"선택한 학교의 1~{valid_stage_grades[stage]}학년 중에서 다시 선택해 주세요."
     examples = [
         _build_grade_birth_year_snapshot("elementary", 1, school_year, current_year),
         _build_grade_birth_year_snapshot("middle", 1, school_year, current_year),
@@ -2567,10 +2576,13 @@ def grade_birth_year_table():
 
     return render_template(
         'grade-birth-year-table.html',
+        current_year=current_year,
         preview_rows=preview_rows,
         school_year=school_year,
         selected_stage=stage,
         selected_grade=grade,
+        grade_limits=valid_stage_grades,
+        grade_notice=grade_notice,
         college_entry_years=_college_entry_years(current_year),
         selected_row=selected_row,
         grade_rows=rows,
@@ -2580,7 +2592,7 @@ def grade_birth_year_table():
         canonical_url=(
             f"{SITE_BASE_URL}/grade-birth-year-table"
         ),
-        robots_content="index,follow" if grade is None else "noindex,follow",
+        robots_content="noindex,follow" if request.args else "index,follow",
         seo_title=(
             f"{_short_grade_label(stage, grade)} 나이·출생연도 | AgeCalc"
             if grade is not None
@@ -2689,6 +2701,7 @@ def college_entry_year_calculator():
         selected_year=selected_year,
         selected_row=selected_row,
         college_rows=rows,
+        quick_entry_years=entry_years[:4],
         year_options=range(max_entry_year, min_entry_year - 1, -1),
         examples=examples,
         indexable_years=INDEXABLE_COLLEGE_ENTRY_YEARS,
