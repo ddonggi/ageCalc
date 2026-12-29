@@ -28,6 +28,7 @@
     <script src="{{ url_for('static', filename='js/clarity-init.js') }}" defer></script>
     {% include 'partials/adsense.html' %}
     <link rel="stylesheet" href="{{ versioned_static('css/related-tools.css') }}" />
+    <script src="{{ versioned_static('js/birth-year-lookup.js') }}" defer></script>
     <script src="{{ versioned_static('js/related-tools.js') }}" defer></script>
 </head>
 
@@ -83,14 +84,7 @@
             </div>
             <form class="age-form birth-year-form" method="get" action="{{ url_for('birth_year_zodiac_table') }}#birth-year-zodiac-result" data-calculator-form>
                 <div class="form-group">
-                    <div class="date-inputs">
-                        <select name="year" aria-label="출생연도 선택">
-                            <option value="">출생연도를 선택하세요</option>
-                            {% for year in year_options %}
-                            <option value="{{ year }}" {% if year == selected_year %}selected{% endif %}>{{ year }}년생</option>
-                            {% endfor %}
-                        </select>
-                    </div>
+                    {% include 'partials/year-lookup.html' %}
                     <div class="hero-actions">
                         <button class="btn btn-primary" type="submit">띠표 보기</button>
                         {% if selected_year %}
@@ -108,9 +102,13 @@
                 <p class="eyebrow">선택한 출생연도</p>
                 <h2>{{ selected_row.label }}</h2>
                 <p>{{ selected_row.detail }}</p>
+                <div class="footer-links">
+                    <a href="{{ url_for('birth_year_age_table', year=selected_year) }}">{{ selected_year }}년생 만나이와 연나이 보기</a>
+                    <a href="#zodiac-boundary">1·2월생의 설날·입춘 기준 확인</a>
+                </div>
                 <div class="summary-grid">
                     <div class="summary-card">
-                        <strong>띠</strong>
+                        <strong>출생연도 기준 띠</strong>
                         <span>{{ selected_row.zodiac_label }}</span>
                     </div>
                     <div class="summary-card">
@@ -177,7 +175,7 @@
         <section class="section-shell">
             <div class="section-heading">
                 <p class="eyebrow">자주 묻는 질문</p>
-                <h2>연도별 띠 기준 FAQ</h2>
+                <h2 id="zodiac-boundary" tabindex="-1">연도별 띠 기준 FAQ</h2>
             </div>
             <div class="section-card">
                 <h3>2027년 2월 5일에 태어나면 무슨 띠인가요?</h3>

@@ -481,9 +481,11 @@ class EditorialLuxuryThemeTests(unittest.TestCase):
         self.assertIn("border-radius: var(--lux-radius-core);", core_rules)
         self.assertIn("box-shadow: none;", core_rules)
 
-    def test_home_prioritizes_life_paths_and_aligns_hub_actions(self):
+    def test_home_keeps_quick_tools_between_calculator_and_browsing_and_aligns_hub_actions(self):
         source = Path("templates/index.html").read_text()
-        self.assertLess(source.index('class="section-shell home-life-hubs"'), source.index('class="section-shell home-quick-tools"'))
+        quick = source.index('class="section-shell home-quick-tools"')
+        self.assertLess(source.index('id="home-age-result"'), quick)
+        self.assertLess(quick, source.index('class="section-shell home-life-hubs"'))
         self.assertEqual(35, self.client.get("/").get_data(as_text=True).count("계산하러 가기"))
         self.assertNotIn("허브 보기", source)
 

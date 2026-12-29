@@ -1167,7 +1167,8 @@ assert.strictEqual(publisherRefreshes, 0);
         )
         for link in expected_links:
             self.assertIn(link, result_html)
-        self.assertEqual(4, result_html.count("<a "))
+        self.assertIn('href="/college-entry-year-calculator?year=2011"', result_html)
+        self.assertEqual(5, result_html.count("<a "))
         self.assertNotIn("birth_date=", result_html)
 
     def test_related_cards_follow_birth_year_and_birthday_results(self):
@@ -1755,7 +1756,7 @@ assert.strictEqual(publisherRefreshes, 0);
         )
         self.assertIn("<h1>몇년생 몇살? 출생연도별 나이표</h1>", base_html)
         self.assertIn(
-            '<meta name="description" content="몇년생 몇살인지 궁금할 때 출생년도를 선택해 현재 연나이와 만나이 범위, 띠, 세대명을 한눈에 보는 나이표입니다." />',
+            '<meta name="description" content="2026년 기준 생일 전후 만나이와 연나이, 띠와 입학 연도를 확인하세요. 나이를 입력하면 몇 년생인지도 찾을 수 있습니다." />',
             base_html,
         )
 
@@ -4378,7 +4379,9 @@ assert.doesNotMatch(html, /birth_date=|year=|month=|day=/);
             r'<nav class="life-hub-link-list".*?</nav>', html, re.S
         )
         self.assertIsNotNone(quick_links)
-        self.assertEqual(3, quick_links.group(0).count("<a "))
+        self.assertEqual(5, quick_links.group(0).count("<a "))
+        self.assertIn('href="/grade-birth-year-table"', quick_links.group(0))
+        self.assertIn('href="/college-entry-year-calculator"', quick_links.group(0))
         self.assertIn('href="/birth-year-age-table"', quick_links.group(0))
         self.assertIn('href="/school-grade-calculator"', quick_links.group(0))
         self.assertIn('href="/birth-year-zodiac-table"', quick_links.group(0))

@@ -2483,11 +2483,11 @@
     "slug": "book-reading-time-calculator",
     "title": {
       "ko": "독서 시간 계산기",
-      "en": "Reading Time Calculator",
+      "en": "Book Reading Time Calculator",
       "ja": "読書時間計算機",
-      "es": "Calculadora de tiempo de lectura",
-      "pt-BR": "Calculadora de tempo de leitura",
-      "zh-CN": "阅读时间计算器"
+      "es": "Calculadora de tiempo para leer un libro",
+      "pt-BR": "Tempo para ler um livro",
+      "zh-CN": "整本书阅读时间计算器"
     },
     "description": {
       "ko": "책에 남은 페이지나 단어 수와 읽는 속도로 총 읽는 시간과 하루 독서 계획에 필요한 일수를 구합니다.",

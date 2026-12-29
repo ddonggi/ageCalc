@@ -92,6 +92,20 @@
                 {% include 'partials/related-tools.html' %}
             </section>
         </section>
+        <section class="section-shell home-quick-tools">
+            <div class="section-heading">
+                <h2>빠른 표·기준 찾기</h2>
+                <p class="section-intro">날짜 입력 없이 출생연도, 입학 시점, 띠를 바로 확인하세요.</p>
+            </div>
+            <nav class="life-hub-link-list" aria-label="빠른 표와 기준 찾기">
+                <a href="{{ url_for('birth_year_age_table') }}"><strong>{{ tool_icon("birth_year_age_table") }}출생연도 나이표</strong><span>출생연도별 현재 나이 확인</span></a>
+                <a href="{{ url_for('school_grade_calculator') }}"><strong>{{ tool_icon("school_grade_calculator") }}학년 계산기</strong><span>현재 학년과 초·중·고 입학 시점 확인</span></a>
+                <a href="{{ url_for('birth_year_zodiac_table') }}"><strong>{{ tool_icon("birth_year_zodiac_table") }}띠 나이표</strong><span>출생연도별 띠 확인</span></a>
+                <a href="{{ url_for('grade_birth_year_table') }}"><strong>{{ tool_icon("grade_birth_year_table") }}학년별 나이표</strong><span>초1부터 고3까지 출생연도와 나이 확인</span></a>
+                <a href="{{ url_for('college_entry_year_calculator') }}"><strong>{{ tool_icon("college_entry_year_calculator") }}학번 계산기</strong><span>대학 입학 연도로 학번과 나이 확인</span></a>
+            </nav>
+        </section>
+
         <section class="section-shell home-tool-finder" id="tool-finder" aria-labelledby="tool-finder-title" data-clarity-mask="true">
             <div class="section-heading">
                 <h2 id="tool-finder-title">{{ icon('pencil') }} 도구 찾기</h2>
@@ -143,19 +157,6 @@
                 {% endfor %}
             </div>
         </section>
-
-        <section class="section-shell home-quick-tools">
-            <div class="section-heading">
-                <h2>빠른 표·기준 찾기</h2>
-                <p class="section-intro">날짜 입력 없이 출생연도, 입학 시점, 띠를 바로 확인하세요.</p>
-            </div>
-            <nav class="life-hub-link-list" aria-label="빠른 표와 기준 찾기">
-                <a href="{{ url_for('birth_year_age_table') }}"><strong>{{ tool_icon("birth_year_age_table") }}출생연도 나이표</strong><span>출생연도별 현재 나이 확인</span></a>
-                <a href="{{ url_for('school_grade_calculator') }}"><strong>{{ tool_icon("school_grade_calculator") }}학년 계산기</strong><span>현재 학년과 초·중·고 입학 시점 확인</span></a>
-                <a href="{{ url_for('birth_year_zodiac_table') }}"><strong>{{ tool_icon("birth_year_zodiac_table") }}띠 나이표</strong><span>출생연도별 띠 확인</span></a>
-            </nav>
-        </section>
-
 
         <section class="section-shell home-method-note direct-answer">
             <div class="section-heading">

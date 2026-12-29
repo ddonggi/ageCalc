@@ -15,6 +15,7 @@ from email.utils import format_datetime
 from zoneinfo import ZoneInfo
 from werkzeug.middleware.proxy_fix import ProxyFix
 from controllers.age_controller import AgeController
+from content.blog.birth_year_articles import BIRTH_YEAR_REFERENCE_YEAR, build_2000_article
 from content.blog_articles import BLOG_ARTICLE_BLUEPRINTS, structured_blog_article_for_slug
 from content.blog.safety import clean_blog_body, is_web_source
 from content.blog.schema import BLOG_CATEGORIES, CATEGORY_PAGE_EDITORIAL_CONTENT
@@ -415,7 +416,7 @@ def inject_csp_nonce():
         "google_site_verification": GOOGLE_SITE_VERIFICATION,
         "blog_public_indexable": blog_public_indexable,
         "blog_public_count": blog_public_count,
-        "article_by_slug": BLOG_ARTICLE_BLUEPRINTS,
+        "article_by_slug": _blog_catalog_for_view(),
         "coupang_partners_enabled": _coupang_partners_is_enabled(),
         "coupang_active_baby_promotions": _active_coupang_baby_promotions(),
         "coupang_event_promotions": _active_coupang_event_promotions(),
@@ -676,8 +677,21 @@ def _is_blog_public_indexable(published_count: int | None = None) -> bool:
     return count >= BLOG_INDEX_MIN_POSTS
 
 
+def _blog_catalog_for_view():
+    year = _current_local_date().year
+    if year == BIRTH_YEAR_REFERENCE_YEAR:
+        return BLOG_ARTICLE_BLUEPRINTS
+    return {**BLOG_ARTICLE_BLUEPRINTS, "2000-birth-year-age": build_2000_article(year)}
+
+
+def _article_for_view(slug: str) -> dict[str, object] | None:
+    if slug == "2000-birth-year-age":
+        return build_2000_article(_current_local_date().year)
+    return structured_blog_article_for_slug(slug)
+
+
 def _structured_blog_context(post) -> dict[str, object] | None:
-    return structured_blog_article_for_slug(post.slug)
+    return _article_for_view(post.slug)
 
 
 def _absolute_article_thumbnail(article: dict[str, object]) -> str:
@@ -1714,7 +1728,7 @@ def public_rss():
 
     items = []
     for post in posts:
-        article = BLOG_ARTICLE_BLUEPRINTS.get(post.slug)
+        article = _article_for_view(post.slug)
         if article is None:
             items.append({
                 "title": post.title,
@@ -2137,6 +2151,15 @@ def birth_year_age_table():
 
     return render_template(
         'birth-year-age-table.html',
+        show_2000_guide=(
+            selected_year in (None, 2000)
+            and "2000-birth-year-age" in _eligible_public_blog_slugs(today=today)
+        ),
+        college_entry_year=(
+            selected_year + 19
+            if selected_year and selected_year + 19 in _college_entry_years(current_year)
+            else None
+        ),
         current_year=current_year,
         selected_year=selected_year,
         selected_row=selected_row,
@@ -2192,6 +2215,7 @@ def school_grade_calculator():
 
     return render_template(
         'school-grade-calculator.html',
+        next_grade=_school_grade_label(selected_year, school_year + 1)[0] if selected_year else None,
         school_year=school_year,
         selected_year=selected_year,
         selected_row=selected_row,
@@ -2947,7 +2971,7 @@ def blog_list():
         blog_indexable=blog_indexable,
         canonical_url=(f"{SITE_BASE_URL}/blog" if page == 1 else f"{SITE_BASE_URL}/blog?page={page}"),
         categories=BLOG_CATEGORIES,
-        article_by_slug=BLOG_ARTICLE_BLUEPRINTS,
+        article_by_slug=_blog_catalog_for_view(),
     ))
     if not blog_indexable:
         response.headers["X-Robots-Tag"] = "noindex, nofollow"
@@ -2998,7 +3022,7 @@ def blog_category(category_slug):
             category_editorial_content=CATEGORY_PAGE_EDITORIAL_CONTENT.get(category_slug),
             category_indexable=category_indexable,
             canonical_url=canonical_url,
-            article_by_slug=BLOG_ARTICLE_BLUEPRINTS,
+            article_by_slug=_blog_catalog_for_view(),
         )
     )
     if not category_indexable:
@@ -3014,7 +3038,7 @@ def blog_detail(slug):
         .filter(GeneratedPost.slug == slug, GeneratedPost.status == "published")
         .first()
     )
-    article = structured_blog_article_for_slug(slug)
+    article = _article_for_view(slug)
     is_public_article = (
         post is not None
         and post.status == "published"

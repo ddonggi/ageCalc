@@ -11,7 +11,7 @@ EDUCATION_FAMILY_ARTICLES = {
         summary="2026학년도 일반적인 초등학교 취학 대상 출생연도와 조기입학·입학 유예 시 확인할 절차를 정리합니다.",
         category="education-family",
         tags=("2026학년도", "초등학교 입학", "취학통지서"),
-        primary_cta={"label": "입학년도 계산표", "path": "/school-entry-year-table"},
+        primary_cta={"label": "학년별 나이표", "path": "/grade-birth-year-table"},
         secondary_cta={"label": "학년 계산기", "path": "/school-grade-calculator"},
         direct_answer_title="일반적으로 2019년생이 2026학년도 초등학교 취학 대상입니다",
         direct_answer_paragraphs=[
@@ -77,7 +77,7 @@ EDUCATION_FAMILY_ARTICLES = {
             {"question": "입학을 한 해 미루려면 계산기에서 연도만 바꾸면 되나요?", "answer": "아닙니다. 입학 유예는 별도 행정 절차이므로 학교와 교육지원청의 공식 안내를 따라야 합니다."},
         ],
         related_tools=[
-            {"label": "입학년도 계산표", "path": "/school-entry-year-table", "summary": "일반 학제의 입학연도 확인"},
+            {"label": "학년별 나이표", "path": "/grade-birth-year-table", "summary": "학년별 출생연도와 나이 확인"},
             {"label": "학년 계산기", "path": "/school-grade-calculator", "summary": "출생연도별 예상 학년 확인"},
             {"label": "학년별 출생연도 표", "path": "/grade-birth-year-table", "summary": "학년과 출생연도 대응 확인"},
         ],

@@ -2519,3 +2519,39 @@ body.calculator-flat-page:not(.age-page) :is(.data-table-wrap, table) {
     font-size: 15px;
   }
 }
+
+/* 출생연도와 나이 찾기 */
+body.calculator-flat-page .lookup-fields {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: .625rem;
+}
+body.calculator-flat-page .lookup-fields [hidden],
+body.calculator-flat-page .age-lookup[hidden] {
+    display: none !important;
+}
+body.calculator-flat-page .lookup-fields :is(input, select) {
+    min-width: 0;
+    width: 100%;
+    box-sizing: border-box;
+    font-size: 1rem;
+}
+body.calculator-flat-page .lookup-fields .btn {
+    min-height: 44px;
+    margin: 0;
+}
+.age-lookup { margin-top: 1rem; }
+.age-lookup summary { cursor: pointer; font-weight: 600; padding-block: .75rem; }
+.age-lookup label { display: block; margin-block: .5rem; }
+.age-lookup [role="status"]:not(:empty) {
+    margin: .875rem 0 0;
+    white-space: pre-line;
+    word-break: keep-all;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.8;
+}
+.age-lookup [role="status"]:empty { margin: 0; }
+@media (max-width: 480px) {
+    body.calculator-flat-page .lookup-fields { grid-template-columns: minmax(0, 1fr); }
+}

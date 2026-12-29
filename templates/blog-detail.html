@@ -179,7 +179,15 @@
                     <h2>AgeCalc에서 바로 확인하는 순서</h2>
                 </div>
                 <div class="article-links">
+                    {% if article.slug == '2000-birth-year-age' %}
+                    <a href="{{ url_for('birth_year_age_table', year=2000) }}">2000년생 나이표 보기</a>
+                    <a href="{{ url_for('age') }}">생일로 정확한 만나이 계산</a>
+                    {% else %}
                     <a href="{{ article.primary_cta.path }}">{{ article.primary_cta.label }}</a>
+                    {% endif %}
+                    {% if article.slug == '2026-school-entry-birth-year' %}
+                    <a href="{{ url_for('school_grade_calculator', year=2020) }}#preview-2027">2027학년도 초등학교 입학 기준 보기</a>
+                    {% endif %}
                     <a href="{{ article.secondary_cta.path }}">{{ article.secondary_cta.label }}</a>
                 </div>
             </section>
