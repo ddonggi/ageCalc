@@ -55,6 +55,29 @@ class CalculatorCatalogTest(unittest.TestCase):
                     self.assertIn('id="cookie-banner"', html)
 
 
+    def test_freelance_withholding_requires_payment_date_and_income_type(self):
+        html = app.test_client().get('/freelance-withholding-calculator').get_data(as_text=True)
+        form = html.split('<form id="catalog-calculation"', 1)[1].split('</form>', 1)[0]
+        markup = Markup(form)
+        payment, = markup.attrs('input', **{'data-calculation-field': 'paymentDate'})
+        income, = markup.attrs('select', **{'data-calculation-field': 'incomeType'})
+        self.assertEqual('date', payment['type'])
+        self.assertEqual('', payment['value'])
+        for field in (payment, income):
+            self.assertIn('required', field)
+            self.assertNotIn('disabled', field)
+        choices = form.split('id="catalog-incomeType"', 1)[1].split('</select>', 1)[0]
+        options = Markup(choices).attrs('option')
+        self.assertEqual([''], [item['value'] for item in options if 'selected' in item])
+        self.assertEqual({'', 'general', 'exception', 'medical', 'unsupported'},
+                         {item['value'] for item in options if 'disabled' not in item})
+
+    def test_freelance_withholding_has_possible_gross_output_in_results(self):
+        html = app.test_client().get('/freelance-withholding-calculator').get_data(as_text=True)
+        results = html.split('data-calculation-results', 1)[1].split('</dl>', 1)[0]
+        self.assertIn('가능한 세전 금액', results)
+        self.assertEqual(1, len(Markup(results).attrs('dd', **{'data-result': 'possibleGross'})))
+
     def test_catalog_ad_loader_uses_existing_client_without_analytics(self):
         client = app.test_client()
         for path in ('/pressure-unit-converter', '/en/regular-expression-tester'):
