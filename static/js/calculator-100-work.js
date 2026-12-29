@@ -69,22 +69,57 @@
         };
     }
 
-    function withheldEstimate(gross) {
-        const income = Math.floor(gross * 3 / 1000) * 10;
+    function businessIncomeRules({paymentDate, incomeType}) {
+        date(paymentDate);
+        if (!incomeType) throw new RangeError('소득 유형을 선택해 주세요.');
+        if (!['general', 'exception', 'medical'].includes(incomeType)) {
+            throw new RangeError('이 계산기에서 지원하지 않는 소득 유형입니다. 지급처에 소득 구분과 세율을 확인해 주세요.');
+        }
+        return {
+            rate: incomeType === 'general' && paymentDate >= '2027-01-01' ? 2 : 3,
+            smallTaxRelief: incomeType === 'medical' || paymentDate < '2024-07-01'
+        };
+    }
+
+    function withheldEstimate(gross, {rate, smallTaxRelief}) {
+        const income = Math.floor(gross * rate / 1000) * 10;
+        if (smallTaxRelief && income < 1000) {
+            return {gross, income: 0, local: 0, withholding: 0, net: gross, rates: '소액 부징수'};
+        }
         const local = Math.floor(income / 100) * 10;
-        return {gross, income, local, net: gross - income - local};
+        const withholding = income + local;
+        const rates = `${rate}% + ${rate / 10}% = ${rate * 11 / 10}%`;
+        return {gross, income, local, withholding, net: gross - withholding, rates};
     }
 
     function businessIncome(values) {
+        const rules = businessIncomeRules(values);
         const amount = Number(values.amount);
-        if (values.direction === 'gross') return withheldEstimate(amount);
-        const unroundedBasis = Math.floor(amount * 1000 / 967);
-        // Discarding the two tax remainders can move gross by at most 22 won.
-        for (let gross = unroundedBasis; gross >= Math.max(0, unroundedBasis - 22); gross -= 1) {
-            const result = withheldEstimate(gross);
-            if (result.net === amount) return result;
+        if (values.direction === 'gross') return withheldEstimate(amount, rules);
+        // Per 1,000 won, income tax is 10 × rate and local tax is 1 × rate before truncation.
+        const unroundedBasis = Math.floor(amount * 1000 / (1000 - 11 * rules.rate));
+        // Descending order keeps the closest pre-truncation gross as the primary result.
+        const matches = [];
+        const lowerBound = Math.max(amount, unroundedBasis - 22);
+        for (let gross = unroundedBasis; gross >= lowerBound; gross -= 1) {
+            const result = withheldEstimate(gross, rules);
+            if (result.net === amount) matches.push(result);
         }
-        throw new RangeError('입력한 실수령액을 다시 확인해 주세요.');
+        // With relief, gross equals net and can lie outside the two-tax truncation window.
+        if (rules.smallTaxRelief && amount < lowerBound) {
+            const result = withheldEstimate(amount, rules);
+            if (result.net === amount) matches.push(result);
+        }
+        if (!matches.length) throw new RangeError('입력한 실수령액을 다시 확인해 주세요.');
+        const primary = matches[0];
+        if (matches.length === 1) return primary;
+
+        const possibleGross = matches.map(({gross, withholding}, index) => {
+            const won = gross.toLocaleString('ko-KR') + '원';
+            if (index === 0) return won + ' (대표)';
+            return rules.smallTaxRelief && withholding === 0 ? won + ' (소액 부징수 가능)' : won;
+        }).join('\n');
+        return {...primary, possibleGross};
     }
 
     const tenure = root.AgeCalcTenureRules ??
