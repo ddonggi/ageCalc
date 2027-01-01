@@ -5,6 +5,7 @@ from flask import Flask, Response, render_template, request, jsonify, g, send_fr
 import json
 import os
 import threading
+from calendar import isleap
 from functools import lru_cache
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -1225,6 +1226,7 @@ def _build_age_comparison_snapshot(birth_year: int, current_year: int) -> dict[s
         "label": f"{birth_year}년생",
         "annual_age": f"{annual_age}세",
         "man_age_range": man_age_range,
+        "before_birthday": f"만 {annual_age - 1}세" if annual_age > 0 else "해당 없음",
         "gap_label": gap_label,
         "diff_note": diff_note,
     }
@@ -1924,14 +1926,22 @@ def age():
     result = None
     if birth_date_digits:
         birth_date_value = f'{birth_date_digits[:4]}-{birth_date_digits[4:6]}-{birth_date_digits[6:]}'
-        result = AgeController().calculate_age_from_string(birth_date_value, calendar_type, reference_date=today)
+        result = AgeController().calculate_age_from_string(
+            birth_date_value, calendar_type, reference_date=today, include_solar_date=True,
+        )
     elif requested_birth_date:
         result = {'success': False, 'message': '생년월일을 숫자 8자리로 입력해주세요.', 'age': None}
     result_details = None
     if result and result.get('success'):
-        birth_year = result['solar_birth_year']
-        birth_month = int(birth_date_digits[4:6])
-        birth_day = int(birth_date_digits[6:])
+        solar_birth = result['solar_birth_date']
+        birth_year = solar_birth.year
+        annual_age = today.year - birth_year
+        if result['age'] < annual_age:
+            birthday_phase = 'before'
+        elif (today.month, today.day) == (solar_birth.month, solar_birth.day):
+            birthday_phase = 'today'
+        else:
+            birthday_phase = 'after'
         zodiac_animals = (
             ('🐒', '원숭이'), ('🐔', '닭'), ('🐕', '개'), ('🐷', '돼지'),
             ('🐭', '쥐'), ('🐮', '소'), ('🐯', '호랑이'), ('🐇', '토끼'),
@@ -1942,7 +1952,7 @@ def age():
             candidate_year = today.year
             while True:
                 try:
-                    next_birthday = date(candidate_year, birth_month, birth_day)
+                    next_birthday = solar_birth.replace(year=candidate_year)
                 except ValueError:
                     candidate_year += 1
                     continue
@@ -1958,6 +1968,9 @@ def age():
         zodiac_emoji, zodiac_animal = zodiac_animals[int(birth_date_digits[:4]) % 12]
         result_details = {
             'birth_year': birth_year,
+            'annual_age': annual_age,
+            'birthday_phase': birthday_phase,
+            'leap_day_in_common_year': (solar_birth.month, solar_birth.day) == (2, 29) and not isleap(today.year),
             'next_birthday_text': next_birthday_text,
             'zodiac_text': f'{zodiac_emoji} {zodiac_animal}띠',
             'rights': _age_rights_for(int(result['age']), birth_year),

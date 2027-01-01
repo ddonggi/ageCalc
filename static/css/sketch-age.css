@@ -6,6 +6,16 @@
 .calculate { min-height: 48px; padding: 8px 16px; border-radius: 10px; line-height: 1.5; }
 .more-result button { min-height: 44px; padding: 8px 16px; border-radius: 10px; }
 
+.age-formula { grid-column: 1 / -1; margin: 0 0 12px; text-align: center; font-size: .875rem; word-break: keep-all; }
+.age-formula strong { display: inline-block; }
+@media (min-width: 1100px) {
+  .filled-result .age-result-summary { grid-area: 1 / 2; }
+  .age-formula { margin-bottom: 0; font-size: 1rem; }
+}
+@media (max-width: 359px) {
+  .age-formula { margin-inline: -6px; word-spacing: -.1em; }
+}
+
 @media (max-width: 719px) {
   main.wrap { width: min(580px, calc(100% - 32px)); }
   .workbench .result { margin-top: 16px; }

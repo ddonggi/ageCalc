@@ -132,10 +132,22 @@
         {% if success %}
         <div class="filled-result">
             <div class="age-answer" aria-label="만 {{ result.age }}세"><span>만</span> <strong id="age-number">{{ result.age }}</strong> <span>세</span></div>
+            {% set phase = result_details.birthday_phase %}
+            <p class="age-formula">
+                {% if result_details.leap_day_in_common_year %}
+                    평년 3월 1일{{ ' 전' if phase == 'before' else '부터' }}
+                {% elif phase == 'today' %}
+                    오늘이 {{ '양력 생일이라' if calendar_type == 'lunar' else '생일이라' }}
+                {% else %}
+                    {{ '양력' if calendar_type == 'lunar' else '올해' }} {{ '생일 전이라' if phase == 'before' else '생일이 지나' }}
+                {% endif %}
+                <strong>{{ today.year }} − {{ result_details.birth_year }}{% if phase == 'before' %} − 1{% endif %} = 만 {{ result.age }}세</strong>
+            </p>
             <div class="age-result-summary"><dl class="facts">
                 <div><dt>{{ icon('cal') }} 생년월일</dt><dd>{{ birth_date_display[:4] }}.{{ birth_date_display[4:6] }}.{{ birth_date_display[6:] }} <small>({{ '음력' if calendar_type == 'lunar' else '양력' }})</small></dd></div>
                 <div><dt>{{ icon('cake') }} 다음 생일</dt><dd>{{ result_details.next_birthday_text | replace('다음 생일까지 ', '') }}</dd></div>
                 <div><dt>{{ icon('sun') }} 출생연도 띠</dt><dd>{{ result_details.zodiac_text }}</dd></div>
+                <div><dt>{{ icon('cal') }} 연나이</dt><dd>{{ result_details.annual_age }}세</dd></div>
             </dl></div>
             {% if calendar_type == 'lunar' %}<p class="conversion">{{ result.message }}</p>{% endif %}
             <details class="more-result"><summary>연령별 제도 및 결과 공유</summary>

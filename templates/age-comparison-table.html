@@ -107,19 +107,19 @@
             <article class="section-card birth-year-summary">
                 <p class="eyebrow">선택한 출생년도</p>
                 <h2>{{ selected_row.label }} 기준 비교</h2>
-                <p>{{ selected_row.diff_note }}</p>
+                <p>{{ current_year }}년 기준 · {% if selected_year == current_year %}올해 태어난 아기는 출생일부터 만 0세입니다.{% else %}만나이는 생일 전까지 연나이보다 한 살 적고, 생일 당일부터 같아집니다.{% endif %}</p>
                 <div class="summary-grid">
+                    <div class="summary-card">
+                        <strong>생일 전</strong>
+                        <span>{{ selected_row.before_birthday }}</span>
+                    </div>
+                    <div class="summary-card">
+                        <strong>생일 당일부터</strong>
+                        <span>만 {{ selected_row.annual_age }}</span>
+                    </div>
                     <div class="summary-card">
                         <strong>연나이</strong>
                         <span>{{ selected_row.annual_age }}</span>
-                    </div>
-                    <div class="summary-card">
-                        <strong>만나이</strong>
-                        <span>{{ selected_row.man_age_range }}</span>
-                    </div>
-                    <div class="summary-card">
-                        <strong>차이</strong>
-                        <span>{{ selected_row.gap_label }}</span>
                     </div>
                 </div>
             </article>

@@ -10,7 +10,9 @@ class AgeController:
         self.age_calculator = AgeCalculator()
         self.lunar_calendar = KoreanLunarCalendar()
     
-    def calculate_age_from_string(self, birth_date_string, calendar_type='solar', *, reference_date=None):
+    def calculate_age_from_string(
+        self, birth_date_string, calendar_type='solar', *, reference_date=None, include_solar_date=False,
+    ):
         """
         생년월일 문자열로부터 나이를 계산
         
@@ -18,6 +20,7 @@ class AgeController:
             birth_date_string (str): YYYY-MM-DD 형식의 날짜 문자열
             calendar_type (str): 'solar' (양력) 또는 'lunar' (음력)
             reference_date (date): 요청에 표시된 만나이 계산 기준일
+            include_solar_date (bool): 페이지 렌더링에만 계산에 사용한 양력 날짜 포함
             
         Returns:
             dict: 계산 결과를 담은 딕셔너리
@@ -63,9 +66,12 @@ class AgeController:
         if is_lunar:
             message += f' (음력) → 양력 환산: {birth_date_string}'
         
-        return {
+        result = {
             'success': True,
             'message': message,
             'age': age,
             'solar_birth_year': birth_date.year,
         }
+        if include_solar_date:
+            result['solar_birth_date'] = birth_date.date()
+        return result
