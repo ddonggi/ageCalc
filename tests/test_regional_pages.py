@@ -73,6 +73,8 @@ class RegionalPageTests(unittest.TestCase):
                 html = response.get_data(as_text=True)
                 self.assertEqual(200, response.status_code)
                 self.assertIn(expected, html)
+                self.assertNotIn('adsbygoogle.js', html)
+                self.assertIn('"adsense_client": ""', html)
                 self.assertIn('noindex', response.headers.get('X-Robots-Tag', ''))
                 self.assertEqual('no-store', response.headers.get('Cache-Control'))
 
@@ -101,6 +103,8 @@ class RegionalPageTests(unittest.TestCase):
         self.assertEqual(400, response.status_code)
         html = response.get_data(as_text=True)
         self.assertNotIn('<script>alert(1)</script>', html)
+        self.assertNotIn('adsbygoogle.js', html)
+        self.assertIn('"adsense_client": ""', html)
         self.assertIn('noindex', response.headers.get('X-Robots-Tag', ''))
 
     def test_review_sitemap_has_exact_regional_documents(self):

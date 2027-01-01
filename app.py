@@ -389,9 +389,14 @@ def inject_csp_nonce():
             ],
         }
 
+    is_calculator = related_source in HUB_CALCULATOR_ENDPOINTS or related_source in RELATED_TOOLS
     calculator_recommendations = (
-        related_source in HUB_CALCULATOR_ENDPOINTS or related_source in RELATED_TOOLS
-    ) and related_source != 'index' and request.path not in CATALOG_CALCULATOR_PATHS
+        is_calculator and related_source != 'index' and request.path not in CATALOG_CALCULATOR_PATHS
+    )
+    # Include invalid inputs and indexable results. URL cleanup in JS runs after parsing starts.
+    calculator_input = (request.method == "POST" or bool(request.query_string)) and (
+        is_calculator or request.path in PRIVACY_NO_THIRD_PARTY_PATHS
+    )
 
     return {
         **i18n_context(current_page, SITE_BASE_URL),
@@ -408,17 +413,17 @@ def inject_csp_nonce():
         "author_name": SITE_AUTHOR_NAME,
         "contact_email": SITE_CONTACT_EMAIL,
         "editorial_policy_url": editorial_policy_url,
-        "adsense_enabled": _adsense_is_enabled_for_path(
+        "adsense_enabled": not calculator_input and _adsense_is_enabled_for_path(
             request.path,
             blog_public_indexable=blog_public_indexable,
         ),
-        "adsense_client_id": ADSENSE_CLIENT_ID,
+        "adsense_client_id": "" if calculator_input else ADSENSE_CLIENT_ID,
         "adsense_review_mode": ADSENSE_REVIEW_MODE,
         "google_site_verification": GOOGLE_SITE_VERIFICATION,
         "blog_public_indexable": blog_public_indexable,
         "blog_public_count": blog_public_count,
         "article_by_slug": _blog_catalog_for_view(),
-        "coupang_partners_enabled": _coupang_partners_is_enabled(),
+        "coupang_partners_enabled": not calculator_input and _coupang_partners_is_enabled(),
         "coupang_active_baby_promotions": _active_coupang_baby_promotions(),
         "coupang_event_promotions": _active_coupang_event_promotions(),
         "life_hubs": NAVIGATION_HUBS,

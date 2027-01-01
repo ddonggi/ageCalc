@@ -22,6 +22,7 @@ async function checkConsent(browser, consent) {
         if (consent === 'accepted' || consent === 'rejected') {
             await context.addCookies([{name: 'cookieConsent', value: consent, url: base}]);
         }
+        let adRequests = 0;
         let gaRequests = 0;
         let clarityRequests = 0;
         let releaseLoader;
@@ -29,6 +30,7 @@ async function checkConsent(browser, consent) {
         await context.route('**/*', async route => {
             const target = new URL(route.request().url());
             if (target.origin === base) return route.continue();
+            if (target.pathname.endsWith('/adsbygoogle.js')) adRequests++;
             if (target.hostname === 'www.googletagmanager.com' && target.pathname === '/gtag/js') {
                 gaRequests++;
                 if (consent === 'late' || consent === 'withdrawn') await delayed;
@@ -41,7 +43,8 @@ async function checkConsent(browser, consent) {
         const response = await page.goto(family.href);
         assert.equal(response.status(), 200);
         assert.equal(await page.locator('#parent-child-result-content .result.success').count(), 4);
-        assert.equal(await page.locator('script[src*="/adsbygoogle.js"]').count(), 1);
+        assert.equal(await page.locator('script[src*="/adsbygoogle.js"]').count(), 0);
+        assert.equal(adRequests, 0);
         if (consent === 'late' || consent === 'withdrawn') {
             assert.equal(gaRequests, 0);
             const otherTab = consent === 'withdrawn' ? await context.newPage() : null;

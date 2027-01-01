@@ -4540,17 +4540,57 @@ assert.doesNotMatch(html, /birth_date=|year=|month=|day=/);
         self.assertLess(html.index('id="age-form"'), html.index('class="info-coupang-promotions"'))
         self.assertLess(html.index('class="info-coupang-promotions"'), html.index('class="coupang-mobile-banner"'))
 
-    def test_age_result_affiliate_links_omit_birth_date_referrer(self):
+    def test_calculator_inputs_exclude_ads_and_affiliates_before_consent_or_url_cleanup(self):
+        paths = (
+            "/age?birth_date=20000229&calendar_type=solar",
+            "/age?birth_date=20000125&calendar_type=lunar",
+            "/age?birth_date=20250229",
+            "/age?birth_date=",
+            "/age-comparison-table?year=2000",
+            "/baby-months?birth_date=20250101",
+            "/parent-child?parent_role=mother&parent_birth=19800101&child_role=son&child_birth=20100101",
+            "/dog?mode=birth-date&birth_date=20200101&years=&months=&adoption_date=&size=small",
+            "/cat?mode=adoption-date&birth_date=&years=&months=&adoption_date=20200101",
+            "/age-gap-calculator?year_a=2000&year_b=2002",
+            "/annual-age-calculator?birth_year=2000",
+            "/birth-year-age-table?year=2010",
+            "/college-entry-year-calculator?year=2026",
+            "/grade-birth-year-table?stage=high&grade=1",
+            "/en/age-calculator?birth_date=20000229",
+            "/zh-cn/days-between-dates?start=2026-01-01",
+        )
+        client = app.test_client()
+        with mock.patch.object(app_module, "COUPANG_PARTNERS_ENABLED", True):
+            for review in (False, True):
+                with mock.patch.object(app_module, "ADSENSE_REVIEW_MODE", review):
+                    for path in paths:
+                        with self.subTest(path=path, review=review):
+                            response = client.get(path)
+                            self.assertEqual(200, response.status_code)
+                            html = response.get_data(as_text=True)
+                            self.assertEqual([], re.findall(
+                                r'adsbygoogle\.js|google-adsense-account|link\.coupang\.com|'
+                                r'ads-partners\.coupang\.com|coupangcdn\.com', html,
+                            ))
+                            self.assertIn('"adsense_client": ""', html)
+                            self.assertIn('id="consent-defaults"', html)
+                            self.assertIn('id="tracking-config"', html)
+
+    def test_calculator_ads_remain_on_public_urls_and_unrelated_pages(self):
         with mock.patch.object(app_module, "ADSENSE_REVIEW_MODE", False), mock.patch.object(
             app_module, "COUPANG_PARTNERS_ENABLED", True
         ):
             client = app.test_client()
-            for path, policy in (("/age", "unsafe-url"), ("/age?birth_date=19921002", "origin")):
+            for path in ("/", "/age", "/age-comparison-table", "/parent-child", "/en/age-calculator",
+                         "/about?source=example"):
                 with self.subTest(path=path):
-                    html = client.get(path).get_data(as_text=True)
-                    links = re.findall(r'<a [^>]*href="https://link\.coupang\.com/[^>]+>', html)
-                    self.assertTrue(links)
-                    self.assertTrue(all(f'referrerpolicy="{policy}"' in link for link in links))
+                    response = client.get(path)
+                    self.assertEqual(200, response.status_code)
+                    html = response.get_data(as_text=True)
+                    self.assertEqual(1, html.count("pagead/js/adsbygoogle.js"))
+                    self.assertIn("google-adsense-account", html)
+                    if path in ("/", "/age", "/age-comparison-table", "/parent-child"):
+                        self.assertIn("link.coupang.com", html)
 
     def test_other_pages_render_event_promotions_after_hero_band(self):
         client = app.test_client()
