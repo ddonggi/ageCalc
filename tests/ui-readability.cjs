@@ -2,6 +2,41 @@
 'use strict';
 const assert = require('node:assert/strict');
 
+// A closed native select does not always move to the last option on End.
+async function nativeEndValue(page, role) {
+    const control = await role.evaluateHandle(select => document.body.appendChild(select.cloneNode(true)));
+    try {
+        await control.focus();
+        await page.keyboard.press('End');
+        return await control.evaluate(select => select.value);
+    } finally {
+        await control.evaluate(select => select.remove());
+    }
+}
+
+async function chooseSon(page, role, endValue) {
+    const state = select => [select.value, select === document.activeElement];
+    assert.deepEqual(await role.evaluate(state), ['', true]);
+    await page.keyboard.press('End');
+    assert.deepEqual(await role.evaluate(state), [endValue, true], 'End must match the native select');
+
+    if (endValue === '') {
+        if (page.context().browser().browserType().name() === 'chromium') {
+            // Non-ASCII keyboard.type uses insertText, which skips native select type-ahead.
+            const session = await page.context().newCDPSession(page);
+            try {
+                await session.send('Input.dispatchKeyEvent', {type: 'keyDown', key: '아', text: '아'});
+                await session.send('Input.dispatchKeyEvent', {type: 'keyUp', key: '아'});
+            } finally {
+                await session.detach();
+            }
+        } else {
+            for (const key of ['Space', 'ArrowDown', 'ArrowDown', 'Enter']) await page.keyboard.press(key);
+        }
+    }
+    assert.deepEqual(await role.evaluate(state), ['son', true]);
+}
+
 async function verify(page, base) {
     const open = async path => {
         await page.goto(base + path);
@@ -43,13 +78,12 @@ async function verify(page, base) {
     };
     await checkLabels();
     const children = page.locator('#child-lines select');
+    const endValue = await nativeEndValue(page, children.first());
     await children.first().focus();
-    await page.keyboard.press('End');
-    assert.ok(await children.first().evaluate(e => e.value === 'son' && e === document.activeElement));
+    await chooseSon(page, children.first(), endValue);
     assert.equal(await page.locator('#child-lines .field-label').innerText(), '아들 생년월일 8자리');
     await page.locator('#add-child-line').click();
-    assert.ok(await children.last().evaluate(e => e === document.activeElement));
-    await page.keyboard.press('End');
+    await chooseSon(page, children.last(), endValue);
     assert.deepEqual(await page.locator('#child-lines label').allTextContents(),
         ['자녀 1 (아들) 생년월일 8자리', '자녀 2 (아들) 생년월일 8자리']);
     await page.locator('#add-parent-line').click();
