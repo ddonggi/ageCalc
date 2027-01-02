@@ -1469,30 +1469,40 @@ assert.strictEqual(publisherRefreshes, 0);
             with self.subTest(cohort=cohort):
                 self.assertIn(f"{cohort}학번 나이·몇년생", html)
 
+    def _year_result_html(self, path, today):
+        with mock.patch.object(app_module, "_current_local_date", return_value=today):
+            response = app.test_client().get(path)
+        self.assertEqual(200, response.status_code)
+        return response.get_data(as_text=True)
+
+    def _selected_year_summary(self, html):
+        # Other cohorts and examples on the same page can contain the same age.
+        summary = re.search(r'<article class="section-card birth-year-summary">(.*?)</article>', html, re.S)
+        self.assertIsNotNone(summary)
+        return summary.group(1)
+
     def test_indexable_college_cohorts_render_unique_search_metadata(self):
-        client = app.test_client()
-        cases = {
-            2024: ("24학번", "2005년생", "21세", "만 20~21세"),
-            2025: ("25학번", "2006년생", "20세", "만 19~20세"),
-            2026: ("26학번", "2007년생", "19세", "만 18~19세"),
-        }
-
-        for year, (cohort, birth_year, annual_age, man_age) in cases.items():
-            with self.subTest(year=year):
-                response = client.get(f"/college-entry-year-calculator?year={year}")
-                html = response.get_data(as_text=True)
-
-                self.assertEqual(200, response.status_code)
+        cases = (
+            (date(2026, 12, 31), 2024, "24학번", "2005년생", "21세", "만 20~21세"),
+            (date(2026, 12, 31), 2025, "25학번", "2006년생", "20세", "만 19~20세"),
+            (date(2026, 12, 31), 2026, "26학번", "2007년생", "19세", "만 18~19세"),
+            (date(2027, 1, 1), 2024, "24학번", "2005년생", "22세", "만 21~22세"),
+            (date(2027, 1, 1), 2025, "25학번", "2006년생", "21세", "만 20~21세"),
+            (date(2027, 1, 1), 2026, "26학번", "2007년생", "20세", "만 19~20세"),
+        )
+        for today, year, cohort, birth_year, annual_age, man_age in cases:
+            with self.subTest(today=today, year=year):
+                html = self._year_result_html(f"/college-entry-year-calculator?year={year}", today)
+                answer = (
+                    f"{cohort}은 일반적인 진학 기준으로 {birth_year}이며, "
+                    f"{today.year}년 기준 연나이 {annual_age}·{man_age}입니다."
+                )
+                description = f"{answer} 재수·편입·학교별 학번 차이도 안내합니다."
                 self.assertIn(f"<title>{cohort} 나이·몇년생 | 학번 계산기 | AgeCalc</title>", html)
                 self.assertIn(f"<h1>{cohort} 나이·몇년생 확인</h1>", html)
-                self.assertIn(
-                    f"{cohort}은 일반적인 진학 기준으로 {birth_year}이며, 2026년 기준 연나이 {annual_age}·{man_age}입니다.",
-                    html,
-                )
-                self.assertIn(
-                    f'<meta name="description" content="{cohort}은 일반적인 진학 기준으로 {birth_year}이며, 2026년 기준 연나이 {annual_age}·{man_age}입니다. 재수·편입·학교별 학번 차이도 안내합니다."',
-                    html,
-                )
+                self.assertIn(f"<strong>{answer}</strong>", html)
+                self.assertIn(f'<meta name="description" content="{description}"', html)
+                self.assertIn(f'<meta property="og:description" content="{description}"', html)
 
     def test_college_cohort_result_links_to_distinct_followup_intents(self):
         client = app.test_client()
@@ -1506,13 +1516,14 @@ assert.strictEqual(publisherRefreshes, 0);
         self.assertIn("2007년생 현재 나이 확인", html)
 
     def test_past_college_cohort_does_not_claim_enrollment_year(self):
-        client = app.test_client()
-        response = client.get("/college-entry-year-calculator?year=2022")
-        html = response.get_data(as_text=True)
-
-        self.assertEqual(200, response.status_code)
-        self.assertIn("2022년 입학 기준이며 2026년은 입학연도보다 4년 뒤입니다", html)
-        self.assertNotIn("입학 후 4년차", html)
+        for today, elapsed in ((date(2026, 12, 31), 4), (date(2027, 1, 1), 5)):
+            with self.subTest(today=today):
+                html = self._year_result_html("/college-entry-year-calculator?year=2022", today)
+                self.assertIn(
+                    f"2022년 입학 기준이며 {today.year}년은 입학연도보다 {elapsed}년 뒤입니다",
+                    self._selected_year_summary(html),
+                )
+                self.assertNotIn(f"입학 후 {elapsed}년차", html)
 
     def test_annual_age_calculator_page_is_public(self):
         client = app.test_client()
@@ -1556,14 +1567,13 @@ assert.strictEqual(publisherRefreshes, 0);
             self.assertIn(f'href="{path}"', html)
 
     def test_annual_age_calculator_highlights_selected_birth_year(self):
-        client = app.test_client()
-        response = client.get("/annual-age-calculator?birth_year=1992")
-
-        self.assertEqual(response.status_code, 200)
-        html = response.get_data(as_text=True)
-        self.assertIn("선택한 출생연도", html)
-        self.assertIn("1992년생", html)
-        self.assertIn("34세", html)
+        for today, age in ((date(2026, 12, 31), 34), (date(2027, 1, 1), 35)):
+            with self.subTest(today=today):
+                html = self._year_result_html("/annual-age-calculator?birth_year=1992", today)
+                summary = self._selected_year_summary(html)
+                self.assertIn("선택한 출생연도", summary)
+                self.assertIn("1992년생", summary)
+                self.assertRegex(summary, rf"<strong>올해 연나이</strong>\s*<span>{age}세</span>")
 
     def test_annual_age_calculator_redirects_legacy_queries(self):
         client = app.test_client()
@@ -1785,15 +1795,14 @@ assert.strictEqual(publisherRefreshes, 0);
         self.assertIn("22학번 나이는 몇 살인가요?", html)
 
     def test_college_entry_year_calculator_highlights_selected_entry_year(self):
-        client = app.test_client()
-        response = client.get("/college-entry-year-calculator?year=2025")
-
-        self.assertEqual(response.status_code, 200)
-        html = response.get_data(as_text=True)
-        self.assertIn("선택한 학번", html)
-        self.assertIn("25학번", html)
-        self.assertIn("2006년생", html)
-        self.assertIn("만 19~20세", html)
+        for today, man_age in ((date(2026, 12, 31), "만 19~20세"), (date(2027, 1, 1), "만 20~21세")):
+            with self.subTest(today=today):
+                html = self._year_result_html("/college-entry-year-calculator?year=2025", today)
+                summary = self._selected_year_summary(html)
+                self.assertIn("선택한 학번", summary)
+                self.assertIn("25학번", summary)
+                self.assertIn("2006년생", summary)
+                self.assertIn(f"<span>{man_age}</span>", summary)
 
     def test_birthday_dday_calculator_page_is_public(self):
         client = app.test_client()
