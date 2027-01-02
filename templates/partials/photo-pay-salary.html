@@ -1,8 +1,8 @@
 {% extends 'planner-base.html' %}
-{% from 'partials/photo-pay-fields.html' import month_select, result_note, row_label, sources %}
+{% from 'partials/photo-pay-fields.html' import month_select, employment_note, sources %}
 {% block title %}연봉·월급·실수령액 계산기{% endblock %}
 {% block description %}연봉과 월급을 환산하고 2026년 예상 실수령액과 2027년 상반기 국민연금, 건강보험·장기요양 참고액을 확인하세요.{% endblock %}
-{% block intro %}세전 연봉과 월급을 환산하세요. 2026년은 원천징수세액을 입력하면 예상 실수령액까지 계산합니다. 2027년 상반기는 일부 보험료만 제공합니다.{% endblock %}
+{% block intro %}세전 연봉과 월급을 환산하세요. 원천징수세액을 입력하면 예상 실수령액까지 계산합니다.{% endblock %}
 {% block scripts %}<script defer src="{{ versioned_static('js/photo-pay.js') }}"></script>{% endblock %}
 {% block content %}
 <section class="global-panel" aria-labelledby="photo-pay-form-heading">
@@ -34,18 +34,18 @@
                         <input name="localTax" type="number" inputmode="numeric" min="0" max="1000000000" step="1" aria-describedby="photo-salary-lookup">
                     </label>
                 </div>
-                <p id="photo-salary-lookup">같은 달의 급여명세서나 공식 간이세액표에서 확인한 금액을 넣으세요. 실제 세액이 0원이면 0을 입력하세요. 모르면 비워 두세요. 2026년은 보험료 공제 후 금액까지 표시됩니다.</p>
+                <p id="photo-salary-lookup">같은 달의 급여명세서나 공식 간이세액표에서 확인한 금액을 넣으세요. 실제 세액이 0원이면 0을 입력하세요. 모르면 비워 두세요.</p>
                 <p><a href="https://mob.tbht.hometax.go.kr/jsonAction.do?actionId=UTBSFAAM07F001" target="_blank" rel="noopener noreferrer">국세청 홈택스 근로소득 간이세액표 조회 (새 창)</a></p>
             </details>
             <button class="btn btn-primary" type="submit">급여 계산하기</button>
-            <p class="pay-note">세액을 비워 두면 2026년은 보험료 공제 후 월급까지 계산합니다. 신고 보수가 다르면 실제 공제액과 차이가 날 수 있습니다.</p>
+            <p class="pay-note">세액을 비워 두면 보험료만 공제한 세금 공제 전 월급을 표시합니다. 신고 보수가 다르면 실제 공제액과 차이가 날 수 있습니다.</p>
+            {{ employment_note() }}
         </fieldset>
     </form>
     <p id="photo-pay-status" role="status"></p>
 </section>
 <section class="global-panel" id="photo-pay-result" aria-labelledby="photo-pay-result-heading" hidden>
     <h2 id="photo-pay-result-heading" tabindex="-1">급여 환산과 예상 월 실수령액</h2>
-    {{ result_note() }}
     <div class="planner-scroll" tabindex="0" role="region" aria-labelledby="photo-pay-result-heading"><table class="pay-salary" role="table">
         <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">항목</th><th role="columnheader" scope="col">금액</th></tr></thead>
         <tbody role="rowgroup">
@@ -56,7 +56,7 @@
                 ('incomeTax', '근로소득세 (직접 입력)'), ('localTax', '지방소득세 (직접 입력)'),
                 ('takeHome', '예상 월 실수령액')
             ] %}
-            <tr role="row"><th role="rowheader" scope="row">{{ row_label(key, label) }}</th><td role="cell" data-pay-output="{{ key }}"></td></tr>
+            <tr role="row"><th role="rowheader" scope="row">{{ label }}</th><td role="cell" data-pay-output="{{ key }}"></td></tr>
             {% endfor %}
         </tbody>
     </table></div>

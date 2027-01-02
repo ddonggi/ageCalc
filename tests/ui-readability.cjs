@@ -102,16 +102,28 @@ async function verify(page, base) {
             await viewport(width);
             for (const month of ['2027-01', '2026-12']) {
                 await field('month').selectOption(month);
-                for (const amount of ['3000000', '1000000000']) {
+                for (const amount of ['3000000', '150000000', '1000000000']) {
                     await field('amount').fill(amount);
                     await submit();
                     assert.ok(await page.isVisible('#photo-pay-result'));
                     await fits('#photo-pay-result .planner-scroll');
-                    assert.equal(await page.isVisible('#photo-pay-result [data-pay-pending]'), month === '2027-01');
-                    assert.equal(await page.locator('.pay-preview:visible').count(), month === '2027-01' ? 2 : 0);
+                    const jan = month === '2027-01';
                     if (amount === '3000000') {
-                        assert.equal(await result('care').innerText(), month === '2027-01' ? '14,990원' : '14,170원');
-                        assert.equal(await result('workerTotal').innerText(), month === '2027-01' ? '미확인' : '291,520원');
+                        assert.equal(await result('care').innerText(), jan ? '14,990원' : '14,170원');
+                        assert.equal(await result('workerTotal').innerText(), jan ? '302,840원' : '291,520원');
+                        if (path === '/salary-calculator') {
+                            assert.equal(await result('afterInsurance').innerText(), jan ? '2,697,160원' : '2,708,480원');
+                            assert.equal(await result('takeHome').innerText(), '—');
+                        } else {
+                            assert.equal(await result('accident').innerText(), '—');
+                            assert.equal(await result('employerTotal').innerText(), '—');
+                        }
+                    } else if (jan && amount === '150000000') {
+                        const sides = path === '/salary-calculator' ? 1 : 2;
+                        for (const [key, value] of [['health', '4,715,790원'], ['care', '655,490원']]) {
+                            const cells = page.locator('[data-pay-output="' + key + '"]');
+                            assert.deepEqual(await cells.allInnerTexts(), Array(sides).fill(value));
+                        }
                     }
                 }
             }
@@ -123,6 +135,18 @@ async function verify(page, base) {
             await fits('html');
         }
         await page.evaluate(() => { document.documentElement.style.fontSize = ''; });
+        if (path === '/four-insurance-calculator') {
+            await field('month').selectOption('2027-01');
+            assert.ok(await field('training').isVisible());
+            assert.ok(await field('industry').isVisible());
+            assert.equal(await field('industry').locator('option:not([value=""])').count(), 28);
+            await field('industry').selectOption('8');
+            await field('amount').fill('3000000');
+            await submit();
+            assert.equal(await result('employerEmployment').innerText(), '37,500원');
+            assert.equal(await result('accident').innerText(), '25,800원');
+            assert.equal(await result('employerTotal').innerText(), '336,140원');
+        }
     }
     await field('amount').fill('3000000');
     await submit();
@@ -132,6 +156,9 @@ async function verify(page, base) {
     await field('localTax').fill('0');
     await submit();
     assert.equal(await result('takeHome').innerText(), '2,708,480원');
+    await field('month').selectOption('2027-01');
+    await submit();
+    assert.equal(await result('takeHome').innerText(), '2,697,160원');
 }
 
 module.exports = verify;

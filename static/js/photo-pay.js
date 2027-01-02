@@ -27,22 +27,16 @@
         const healthRate = 71900;
         const careRate = is2027 ? 9994 : 9448;
         const uncappedHealth = premium(base, healthRate, 2000000);
-        const health = is2027 ? uncappedHealth : Math.min(4591740, Math.max(10080, uncappedHealth));
+        const health = Math.min(is2027 ? 4715790 : 4591740, Math.max(10080, uncappedHealth));
 
         // 노인장기요양보험법 제9조·부칙 제3조. Round the ratio before truncating the premium.
         const care = period < '2026-11'
             ? premium(health, careRate, healthRate)
             : premium(health, Math.round(careRate * 10000 / healthRate), 10000);
-        if (is2027) {
-            return {
-                pension, health, care, healthLimitsPending: true,
-                employment: null, employmentTraining: null, accident: null,
-                workerTotal: null, employerTotal: null,
-            };
-        }
 
-        const employment = premium(base, 9, 1000);
+        const employment = premium(base, is2027 ? 10 : 9, 1000);
         const employmentTraining = premium(base, trainingRate, 10000);
+        // Both years use industry rates in per mille plus 0.06% for commuting accidents.
         const accident = industryRate === null ? null : premium(base, industryRate * 10 + 6, 10000);
         const workerTotal = pension + health + care + employment;
         const employerTotal = accident === null ? null : workerTotal + employmentTraining + accident;
@@ -63,20 +57,17 @@
             throw new RangeError('비과세액을 제외한 월 보수가 1원 이상이어야 일반 직장가입자 보험료를 추정할 수 있습니다.');
         }
         const premiums = insurance(taxable, month);
-        const afterInsurance = premiums.workerTotal === null ? null : monthly - premiums.workerTotal;
-        if (afterInsurance !== null && afterInsurance < 0) {
+        const afterInsurance = monthly - premiums.workerTotal;
+        if (afterInsurance < 0) {
             throw new RangeError('입력한 월급이 예상 보험료보다 적습니다. 급여와 가입 조건을 확인해 주세요.');
         }
         const withholding = incomeTax === null || localTax === null ? null : incomeTax + localTax;
-        const taxLimit = afterInsurance ?? monthly;
         if ([incomeTax, localTax].some(value => value !== null && (
-            !Number.isSafeInteger(value) || value < 0 || value > taxLimit
-        )) || withholding > taxLimit) {
-            throw new RangeError(afterInsurance === null
-                ? '소득세와 지방소득세 합계는 세전 월급 이하여야 합니다.'
-                : '소득세와 지방소득세 합계는 보험료를 뺀 월급 이하여야 합니다.');
+            !Number.isSafeInteger(value) || value < 0 || value > afterInsurance
+        )) || (withholding !== null && withholding > afterInsurance)) {
+            throw new RangeError('소득세와 지방소득세 합계는 보험료를 뺀 월급 이하여야 합니다.');
         }
-        const takeHome = afterInsurance === null || withholding === null ? null : afterInsurance - withholding;
+        const takeHome = withholding === null ? null : afterInsurance - withholding;
         return { annual, monthly, taxable, premiums, afterInsurance, withholding, incomeTax, localTax, takeHome };
     }
 
@@ -92,14 +83,14 @@
     const won = new Intl.NumberFormat('ko-KR');
 
     function render(values, message) {
-        status.textContent = values.healthLimitsPending ? pendingMessage : message;
+        status.textContent = message;
         for (const output of result.querySelectorAll('[data-pay-output]')) {
             const key = output.dataset.payOutput;
             const value = values[key];
             if (key === 'incomeTax' || key === 'localTax') {
                 output.textContent = value === null ? '미입력' : won.format(value) + '원';
             } else if (value == null) {
-                output.textContent = values.healthLimitsPending ? '미확인' : '—';
+                output.textContent = '—';
             } else {
                 output.textContent = won.format(value) + '원';
             }
@@ -107,20 +98,11 @@
     }
 
     const fields = form.elements;
-    const pendingMessage = '2027년 상반기에 확인할 수 있는 항목만 표시했습니다.';
-
-    function updatePeriod() {
-        const pending = fields.month.value.startsWith('2027-');
-        for (const item of form.querySelectorAll('[data-pay-2026]')) item.hidden = pending;
-        for (const note of document.querySelectorAll('[data-pay-pending]')) note.hidden = !pending;
-    }
 
     form.addEventListener('input', () => {
         result.hidden = true;
         status.textContent = '';
     });
-    fields.month.addEventListener('change', updatePeriod);
-    updatePeriod();
 
     form.addEventListener('submit', event => {
         event.preventDefault();
@@ -129,7 +111,7 @@
             if (form.dataset.photoPay === 'insurance') {
                 const industry = fields.industry.value === '' ? null : Number(fields.industry.value);
                 const values = insurance(fields.amount.valueAsNumber, month, Number(fields.training.value), industry);
-                const employerEmployment = values.employment === null ? null : values.employment + values.employmentTraining;
+                const employerEmployment = values.employment + values.employmentTraining;
                 render({ ...values, employerEmployment }, industry === null
                     ? '근로자 부담액을 계산했습니다. 업종을 선택하면 산재보험료와 사업주 총액도 표시됩니다.'
                     : '월 보험료를 계산했습니다.');

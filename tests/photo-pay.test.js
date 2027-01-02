@@ -71,27 +71,53 @@ test('미지원 월과 잘못된 문자열에 이전 기간을 대입하지 않�
     }
 });
 
-test('2027년 미확인 요율은 사업장 조건을 넘겨도 합계나 실수령액에 사용하지 않는다', () => {
-    const result = insurance(3000000, '2027-06', 25, 8);
-    assert.equal(result.healthLimitsPending, true);
-    // Uncapped previews must never inherit the 2026 floor or ceiling.
-    assert.equal(insurance(100000, '2027-01').health, 3590);
-    assert.equal(insurance(130000000, '2027-06').health, 4673500);
-    for (const key of ['employment', 'employmentTraining', 'accident', 'workerTotal', 'employerTotal']) {
-        assert.equal(result[key], null, key);
+test('2027년부터 실업급여는 양쪽 각 1%이고 고용안정과 산재보험은 사업주만 부담한다', () => {
+    const dec = insurance(3000000, '2026-12');
+    assert.equal(dec.workerTotal, 291520);
+    for (const period of ['2027-01', '2027-06']) {
+        assert.deepEqual(insurance(3000000, period, 25, 8), {
+            pension: 150000, health: 107850, care: 14990, employment: 30000,
+            employmentTraining: 7500, accident: 25800, workerTotal: 302840, employerTotal: 336140,
+        });
+        const unknown = insurance(3000000, period, 85);
+        assert.equal(unknown.employmentTraining, 25500);
+        assert.equal(unknown.workerTotal, 302840);
+        assert.equal(unknown.accident, null);
+        assert.equal(unknown.employerTotal, null);
+        const mining = insurance(3000000, period, 85, 185);
+        assert.equal(mining.accident, 556800);
+        assert.equal(mining.workerTotal, 302840);
+        assert.equal(mining.employerTotal, 885140);
     }
-    for (const tax of [null, 0, 10000]) {
-        const pay = salary('monthly', 3000000, '2027-06', 0, tax, 0);
-        assert.equal(pay.withholding, tax);
-        assert.equal(pay.afterInsurance, null);
-        assert.equal(pay.takeHome, null);
+});
+
+test('2027년 가입자는 80만 원 미만도 계산하고 건강보험 상하한 적용 후 장기요양을 절사한다', () => {
+    for (const [base, health, care] of [
+        [100000, 10080, 1400], [280667, 10080, 1400], [280668, 10090, 1400],
+        [2999999, 107840, 14980], [3000000, 107850, 14990],
+        [131176356, 4715780, 655490], [131176357, 4715790, 655490], [150000000, 4715790, 655490],
+    ]) {
+        const result = insurance(base, '2027-01');
+        assert.deepEqual([result.health, result.care], [health, care], String(base));
     }
-    assert.throws(() => salary('monthly', 3000000, '2027-06', 0, 3000000, 1), RangeError);
+    assert.equal(insurance(799999, '2027-01').employment, 7990);
+    assert.equal(insurance(800000, '2027-01').employment, 8000);
+});
+
+test('2027년 산재 업종 없이도 세금 공제 전 월급을 제공하고 두 세액을 입력해야 실수령액을 계산한다', () => {
+    for (const [income, local, expected] of [
+        [null, null, null], [null, 0, null], [0, null, null], [0, 0, 2697160], [10000, 1000, 2686160],
+    ]) {
+        const pay = salary('monthly', 3000000, '2027-01', 0, income, local);
+        assert.equal(pay.afterInsurance, 2697160);
+        assert.equal(pay.takeHome, expected);
+    }
+    assert.throws(() => salary('monthly', 3000000, '2027-06', 0, 2697160, 1), RangeError);
 });
 
 test('두 도구의 근로자 공제가 같고 원천징수 공란과 0원이 구분된다', () => {
     for (const period of ['2026-06', '2026-07', '2026-10', '2026-11', '2026-12', '2027-01', '2027-06']) {
-        for (const base of [2005000, 2884000, 3000000, 10000000]) {
+        for (const base of [100000, 799999, 2005000, 2884000, 3000000, 10000000, 150000000]) {
             const direct = insurance(base, period, 25, 8);
             const pay = salary('monthly', base + 200000, period, 200000, 0, 0);
             for (const key of ['pension', 'health', 'care', 'employment', 'workerTotal']) {
